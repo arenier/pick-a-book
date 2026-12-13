@@ -1,47 +1,47 @@
-# Déléguer aux sous-agents Haiku
+# Delegating to the Haiku sub-agents
 
-S'applique à tout le dépôt. Les agents sont dans [`.claude/agents/`](../agents/), chacun avec
+Applies to the whole repo. The agents are in [`.claude/agents/`](../agents/), each with
 `model: haiku`.
 
-**Règle.** Le modèle principal garde la conception et l'écriture du code ; il délègue le travail
-borné dont seul le résultat compte. Un sous-agent travaille dans son propre contexte et ne renvoie
-qu'un résumé : c'est ce qui garde le contexte principal léger et les limites d'usage loin.
+**Rule.** The main model keeps the design and the writing of code; it delegates bounded work where
+only the result matters. A sub-agent works in its own context and returns only a summary: that is
+what keeps the main context light and the usage limits far away.
 
-## À déléguer
+## To delegate
 
-| Besoin | Agent |
+| Need | Agent |
 |---|---|
-| Localiser un symbole, un usage, un câblage ; savoir quels fichiers touchent un sujet | `explorer` |
-| Lancer lint, typecheck, test, build, format et n'avoir que les échecs | `check-runner` |
-| Vérifier les traductions fr/en et les textes en dur de `apps/web` | `translations-auditor` |
-| Vérifier que les valeurs maintenues à la main (plafonds du jour : API, `.env.example`, `infra/envs/prod`, `CLAUDE.md`) concordent | `config-sync-auditor` |
-| Vérifier les index (rules dans `CLAUDE.md`, ADR dans `docs/adr/README.md`) et les liens relatifs de la doc | `docs-index-auditor` |
-| Rejouer les garde-fous de `infra/` (fmt, validate, tflint, `terraform test`, checkov), jamais d'`apply` | `infra-checker` |
+| Locate a symbol, a usage, a wiring; know which files touch a subject | `explorer` |
+| Run lint, typecheck, test, build, format and get only the failures | `check-runner` |
+| Check the fr/en translations and the hard-coded text of `apps/web` | `translations-auditor` |
+| Check that the values maintained by hand (daily caps: API, `.env.example`, `infra/envs/prod`, `CLAUDE.md`) agree | `config-sync-auditor` |
+| Check the indexes (rules in `CLAUDE.md`, ADRs in `docs/adr/README.md`) and the relative links of the docs | `docs-index-auditor` |
+| Replay the guards of `infra/` (fmt, validate, tflint, `terraform test`, checkov), never an `apply` | `infra-checker` |
 
-Une recherche qui demande plus d'une ou deux requêtes `Grep`/`Glob`, ou une commande dont la sortie
-brute ne sert pas, se délègue **avant** de la faire soi-même.
+A search that takes more than one or two `Grep`/`Glob` queries, or a command whose raw output is
+of no use, is delegated **before** doing it oneself.
 
-## À garder
+## To keep
 
-- Écrire ou modifier du code, **les tests d'abord** ([`tdd.md`](tdd.md)).
-- Tout ce qui touche `domain` et `application`, les frontières de modules, la politique d'erreur.
-- Les ADR, les specs, les décisions : un sous-agent ne tranche pas.
-- Lire en entier le fichier que l'on s'apprête à modifier.
+- Writing or changing code, **tests first** ([`tdd.md`](tdd.md)).
+- Everything that touches `domain` and `application`, module boundaries, the error policy.
+- ADRs, specs, decisions: a sub-agent does not decide.
+- Reading in full the file one is about to change.
 
-## Cadrer la délégation
+## Framing the delegation
 
-- **Une tâche, un livrable.** Donner la question précise, le périmètre (projet, dossier) et le
-  format de réponse attendu.
-- **Un résultat de sous-agent est une indication, pas une preuve.** Avant de s'appuyer sur un
-  `fichier:ligne` qu'il rapporte pour modifier du code, relire ce fichier.
-- **Un échec rapporté par `check-runner` se corrige soi-même**, test de non-régression d'abord ; le
-  sous-agent ne corrige jamais.
-- Ne pas confondre avec les worktrees natifs de `.claude/worktrees/`
-  ([`always-work-in-a-worktree.md`](always-work-in-a-worktree.md)) : ici il s'agit d'isoler un
-  *contexte*, pas des fichiers.
+- **One task, one deliverable.** Give the precise question, the perimeter (project, folder) and
+  the expected answer format.
+- **A sub-agent's result is a lead, not a proof.** Before relying on a `file:line` it reports to
+  change code, re-read that file.
+- **A failure reported by `check-runner` is fixed by oneself**, regression test first; the
+  sub-agent never fixes.
+- Not to be confused with the native worktrees of `.claude/worktrees/`
+  ([`always-work-in-a-worktree.md`](always-work-in-a-worktree.md)): here the point is to isolate a
+  *context*, not files.
 
-## Ajouter un agent
+## Adding an agent
 
-Un agent se justifie par une tâche **répétée, bornée, vérifiable**. Il déclare `tools` au plus
-juste (lecture seule par défaut) et `model: haiku` tant que la tâche n'exige pas de raisonner.
-Dès qu'une tâche demande un jugement (revue, arbitrage), elle reste au modèle principal.
+An agent is justified by a **repeated, bounded, checkable** task. It declares `tools` as narrowly
+as possible (read-only by default) and `model: haiku` as long as the task needs no reasoning. As
+soon as a task needs judgement (review, arbitration), it stays with the main model.

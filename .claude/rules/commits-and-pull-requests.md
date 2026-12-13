@@ -1,14 +1,14 @@
-# Commits et pull requests
+# Commits and pull requests
 
-- **Messages de commit en anglais**, au format Conventional Commits (`feat(web): …`,
+- **Commit messages in English**, in the Conventional Commits format (`feat(web): …`,
   `fix(infra): …`, `build: …`).
-- **Le titre d'une PR est un message de commit, donc en anglais.** Le merge est un squash, et ce
-  titre devient le sujet du commit sur `main` : un titre français y laisse une trace définitive.
-- **Le corps de la PR est de la doc, donc en français.**
-- `main` est protégée : push direct refusé, force-push et suppression interdits, conversations à
-  résoudre. L'auteur merge sa propre PR (`gh pr merge --squash --delete-branch`).
-- Tout travail se fait dans un worktree dédié : voir
+- **A PR title is a commit message, so it is in English.** The merge is a squash, and the title
+  becomes the subject of the commit on `main`: a French title leaves a permanent trace there.
+- **A PR body is documentation, so it is in French.**
+- `main` is protected: direct push refused, force-push and deletion forbidden, conversations to
+  resolve. The author merges their own PR (`gh pr merge --squash --delete-branch`).
+- All work happens in a dedicated worktree: see
   [`always-work-in-a-worktree.md`](always-work-in-a-worktree.md).
-- Une décision structurante passe par un ADR avant ou avec le code : voir [`adr.md`](adr.md).
+- A structural decision goes through an ADR before or with the code: see [`adr.md`](adr.md).
 
-Ces règles valent même quand le skill `create-pr` n'est pas chargé.
+These rules hold even when the `create-pr` skill is not loaded.

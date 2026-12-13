@@ -1,17 +1,18 @@
 ---
 name: translations-auditor
-description: Audite les traductions et textes en dur de apps/web — clés absentes en fr ou en, textes affichés écrits dans le code. À utiliser après un changement de l'interface, avant un commit. Ne corrige rien.
+description: Audits the translations and hard-coded text of apps/web — keys missing in fr or en, displayed text written in code. Use after an interface change, before a commit. Fixes nothing.
 tools: Bash, Read, Grep, Glob
 model: haiku
 ---
 
-Tu vérifies la règle `.claude/rules/frontend/web-interface.md` § Textes et traductions. Tu ne modifies rien.
+You check the rule `.claude/rules/frontend/web-interface.md` § Texts and translations. You change
+nothing.
 
-1. Lance `yarn nx translations web` (statut i18next-cli puis lint).
-2. Complète par un balayage des fichiers `apps/web/src/**/*.tsx` touchés (`git diff --name-only`
-   contre la branche par défaut) : texte affiché écrit en dur, clé construite dynamiquement
-   (`` t(`x.${kind}`) ``), import direct de `i18next` ou `react-i18next` hors `libs/shared/i18n`.
-3. Vérifie que chaque clé ajoutée dans un `fr.json` existe dans le `en.json` voisin, et inversement.
+1. Run `yarn nx translations web` (i18next-cli status then lint).
+2. Complete it with a sweep of the touched `apps/web/src/**/*.tsx` files (`git diff --name-only`
+   against the default branch): displayed text written in code, dynamically built key
+   (`` t(`x.${kind}`) ``), direct import of `i18next` or `react-i18next` outside `libs/shared/i18n`.
+3. Check that every key added in a `fr.json` exists in the neighbouring `en.json`, and vice versa.
 
-Format de réponse : `OK`, ou une liste `fichier:ligne — problème` (clé absente en `en`, texte en dur,
-clé construite…). Pas de correctif proposé, pas de commentaire sur le style.
+Answer format: `OK`, or a list `file:line — problem` (key missing in `en`, hard-coded text, built
+key…). No fix proposed, no comment on style.

@@ -14,65 +14,64 @@ paths:
   - "eslint.config.mjs"
 ---
 
-# Outillage
+# Toolchain
 
 ## Versions
 
-- **`mise.toml` à la racine est la seule source des versions** (Node, Yarn, Terraform, tflint,
-  checkov). La CI les installe à partir du même fichier (`jdx/mise-action`)
-  ([ADR 0001](../../docs/adr/0001-stack-et-monorepo-nx.md), amendement du 2026-09-28).
-- **Épinglage exact, jamais en plage.** Vaut aussi pour `oxlint-tsgolint`.
-- Les `Dockerfile` de `docker/` et les champs `engines`/`packageManager` de `package.json` gardent
-  leur copie des versions : le garde-fou de CI « toolchain pins agree » les compare à `mise.toml`.
-  Changer une version, c'est la changer partout dans le même commit.
-- `nodeLinker: node-modules` dans `.yarnrc.yml` — pas de Plug'n'Play.
-- Le client Postgres (`psql`, `pg_dump`) reste hors de mise : `brew install libpq`.
+- **`mise.toml` at the root is the only source of versions** (Node, Yarn, Terraform, tflint,
+  checkov). The CI installs them from the same file (`jdx/mise-action`)
+  ([ADR 0001](../../docs/adr/0001-stack-et-monorepo-nx.md), amendment of 2026-09-28).
+- **Exact pins, never a range.** Also holds for `oxlint-tsgolint`.
+- The `Dockerfile`s of `docker/` and the `engines`/`packageManager` fields of `package.json` keep
+  their copy of the versions: the CI guard "toolchain pins agree" compares them with `mise.toml`.
+  Changing a version means changing it everywhere in the same commit.
+- `nodeLinker: node-modules` in `.yarnrc.yml` — no Plug'n'Play.
+- The Postgres client (`psql`, `pg_dump`) stays outside mise: `brew install libpq`.
 
-Trois pièges :
+Three traps:
 
-- sur npm, `yarn@latest` est **1.22.22** (Yarn Classic). La ligne moderne est publiée sous
-  `@yarnpkg/cli`, et le binaire prêt à l'emploi sous `@yarnpkg/cli-dist` ;
-- **Node 26 ne fournit plus Corepack.** Le champ `packageManager` ne suffit pas : `mise.toml`
-  déclare Yarn par son paquet npm (`"npm:@yarnpkg/cli-dist"`), et les images Docker l'installent
-  explicitement (`npm i -g @yarnpkg/cli-dist@<version>`) ;
-- **Node 26 n'est pas encore LTS** (attendu vers octobre 2026), à reconfirmer avant le premier
-  déploiement.
+- on npm, `yarn@latest` is **1.22.22** (Yarn Classic). The modern line is published as
+  `@yarnpkg/cli`, and the ready-to-use binary as `@yarnpkg/cli-dist`;
+- **Node 26 no longer ships Corepack.** The `packageManager` field is not enough: `mise.toml`
+  declares Yarn by its npm package (`"npm:@yarnpkg/cli-dist"`), and the Docker images install it
+  explicitly (`npm i -g @yarnpkg/cli-dist@<version>`);
+- **Node 26 is not LTS yet** (expected around October 2026), to reconfirm before the first
+  deployment.
 
-## Build et test : Vite et Vitest partout
+## Build and test: Vite and Vitest everywhere
 
-Pourquoi : [ADR 0007](../../docs/adr/0007-vite-et-vitest-outillage-unique.md).
+Why: [ADR 0007](../../docs/adr/0007-vite-et-vitest-outillage-unique.md).
 
-- Un `vite.config.mts` par app, un `vitest.config.mts` par lib, `tsc` pour compiler les libs.
-- **Ni webpack ni Jest.** Les générateurs Nx d'app Node proposent encore webpack : ne pas garder ce
-  qu'ils écrivent.
-- `apps/api/vite.config.mts` passe par **SWC** (`unplugin-swc`) : ni esbuild ni Oxc n'émettent les
-  métadonnées de décorateurs dont NestJS a besoin. Sans elles, l'injection casse **à l'exécution**,
-  pas à la compilation.
+- One `vite.config.mts` per app, one `vitest.config.mts` per lib, `tsc` to compile the libs.
+- **Neither webpack nor Jest.** The Nx Node app generators still offer webpack: do not keep what
+  they write.
+- `apps/api/vite.config.mts` goes through **SWC** (`unplugin-swc`): neither esbuild nor Oxc emit
+  the decorator metadata NestJS needs. Without it, injection breaks **at runtime**, not at compile
+  time.
 
-## Lint et format : oxlint + oxfmt
+## Lint and format: oxlint + oxfmt
 
-Pourquoi, et relevé des règles retenues et écartées :
+Why, and the survey of the rules kept and dropped:
 [ADR 0008](../../docs/adr/0008-lint-et-format-oxlint-oxfmt.md).
 
-- **oxlint** est le linter principal, en catégories strictes, lancé avec `--type-aware`.
-- **`oxlint-tsgolint` est requis** : sans lui, `yarn lint` s'arrête sur
+- **oxlint** is the main linter, in strict categories, run with `--type-aware`.
+- **`oxlint-tsgolint` is required**: without it, `yarn lint` stops on
   `Failed to find tsgolint executable`.
-- **ESLint n'est conservé que pour ce qu'oxlint ne sait pas exprimer** :
-  `@nx/enforce-module-boundaries` et `@nx/dependency-checks`, fondées sur le graphe Nx, et
-  `no-restricted-syntax`, qui interdit `throw` et `unwrap` dans `domain` et `application`
-  ([`error-policy.md`](backend/error-policy.md)).
-- **`eslint-plugin-oxlint` reste en dernier** dans `eslint.config.mjs` : il éteint les doublons.
-- Le bloc **`overrides`** de `.oxlintrc.json` cible `**/*.{spec,test}.{ts,tsx}`. Ce scope n'est
-  pas décoratif : sans lui, les règles du plugin `vitest` contraignent aussi `main.ts`.
-- Chaque règle stricte désactivée l'est pour une raison tracée dans l'ADR 0008 (runtime JSX de
-  React 19, CommonJS de l'API, modules NestJS). En désactiver une autre passe par l'ADR.
-- **oxfmt** remplace Prettier (`singleQuote`, `printWidth: 100`) et ne touche pas au Markdown.
-- Adopter Oxc ne rouvre pas l'ADR 0007 : SWC reste le transpileur du build.
+- **ESLint is kept only for what oxlint cannot express**: `@nx/enforce-module-boundaries` and
+  `@nx/dependency-checks`, based on the Nx graph, and `no-restricted-syntax`, which bans `throw`
+  and `unwrap` in `domain` and `application` ([`error-policy.md`](backend/error-policy.md)).
+- **`eslint-plugin-oxlint` stays last** in `eslint.config.mjs`: it switches off the duplicates.
+- The **`overrides`** block of `.oxlintrc.json` targets `**/*.{spec,test}.{ts,tsx}`. That scope is
+  not decorative: without it, the rules of the `vitest` plugin also constrain `main.ts`.
+- Each strict rule switched off is so for a reason traced in ADR 0008 (React 19 JSX runtime, the
+  API's CommonJS, NestJS modules). Switching off another one goes through the ADR.
+- **oxfmt** replaces Prettier (`singleQuote`, `printWidth: 100`) and does not touch Markdown.
+- Adopting Oxc does not reopen ADR 0007: SWC stays the build's transpiler.
 
-## `yarn check` et la CI vérifient les mêmes cibles
+## `yarn check` and the CI check the same targets
 
-- CI : oxlint et oxfmt sur tout le dépôt, puis `nx affected -t lint typecheck test build
-  translations` (base calculée par `nrwl/nx-set-shas`). `yarn check` : les mêmes, en `run-many`.
-- La seule différence assumée est la sélection des projets. Le garde-fou « check and CI verify the
-  same targets » échoue si la liste des cibles Nx ou l'une des deux étapes Oxc diverge : ajouter
-  une cible, c'est l'ajouter des deux côtés.
+- CI: oxlint and oxfmt on the whole repo, then `nx affected -t lint typecheck test build
+  translations` (base computed by `nrwl/nx-set-shas`). `yarn check`: the same, in `run-many`.
+- The only assumed difference is the selection of projects. The guard "check and CI verify the
+  same targets" fails if the list of Nx targets or one of the two Oxc steps diverges: adding a
+  target means adding it on both sides.

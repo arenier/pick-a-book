@@ -5,38 +5,39 @@ paths:
   - "libs/shared/ui/**"
 ---
 
-# Interface de `apps/web`
+# The `apps/web` interface
 
-## Textes et traductions
+## Texts and translations
 
-Pourquoi : [ADR 0011](../../../docs/adr/0011-internationalisation-de-l-interface.md).
+Why: [ADR 0011](../../../docs/adr/0011-internationalisation-de-l-interface.md).
 
-- **Aucun texte affiché à l'utilisateur n'est écrit dans le code.** Il passe par le catalogue
-  i18next de sa slice, `features/<slice>/i18n/{fr,en}.json` (celui du shell dans `app/i18n/`). Le
-  français est la langue source.
-- **Une clé s'ajoute dans les deux langues, dans le même commit.**
-- Une slice lit ses messages par `useMessages('<slice>')`, la façade de `libs/shared/i18n`. **Seule
-  cette lib importe `i18next`, `react-i18next` et `i18next-browser-languagedetector`**
-  (`bannedExternalImports` sur `type:app`).
-- `model/` et `api/` rendent un **type d'échec**, jamais une phrase. L'UI le traduit par une **table
-  explicite**, jamais par une clé construite (`` t(`failure.${kind}`) ``), qui échapperait au typage.
-- L'API ne renvoie jamais de texte destiné à l'utilisateur.
-- `yarn nx translations web` signale une traduction absente ou un texte en dur.
+- **No text shown to the user is written in code.** It goes through the i18next catalogue of its
+  slice, `features/<slice>/i18n/{fr,en}.json` (the shell's in `app/i18n/`). French is the source
+  language.
+- **A key is added in both languages, in the same commit.**
+- A slice reads its messages with `useMessages('<slice>')`, the facade of `libs/shared/i18n`.
+  **Only this lib imports `i18next`, `react-i18next` and `i18next-browser-languagedetector`**
+  (`bannedExternalImports` on `type:app`).
+- `model/` and `api/` return a **failure type**, never a sentence. The UI translates it through an
+  **explicit table**, never through a built key (`` t(`failure.${kind}`) ``), which would escape
+  typing.
+- The API never returns text meant for the user.
+- `yarn nx translations web` reports a missing translation or a hard-coded text.
 
 ## Design system
 
-Pourquoi : [ADR 0012](../../../docs/adr/0012-design-system-de-l-interface.md),
+Why: [ADR 0012](../../../docs/adr/0012-design-system-de-l-interface.md),
 [note 0002](../../../docs/decisions/0002-grandes-lignes-du-design-system.md).
 
-- **L'interface se compose avec `libs/shared/ui`.** Les composants shadcn/ui y sont copiés, et
-  **tout composant d'interface qui ne dépend d'aucune slice y vit aussi** (`PhotoPicker`,
-  `PhotoPreview`, `BookTitle`). La slice ne garde que ce qui connaît son métier, et lie ces
-  composants à son catalogue.
-- **Seule `libs/shared/ui` importe `radix-ui`** (`bannedExternalImports` sur `type:app`).
-- **Style en classes Tailwind sur les tokens du thème** : pas de CSS Module, pas de couleur écrite
-  en dur. oxfmt trie les classes (`sortTailwindcss`) ; un ordre non trié fait échouer `yarn check`.
-- **Un composant copié entre par une spec de contrat écrite d'abord** (rôle, nom accessible, cible de
-  44 px, `motion-reduce`), puis reçoit les retouches minimales qui la font passer. Le `README.md` de
-  la lib en tient la liste.
-- **Aucune chaîne en dur dans un composant de `libs/shared/ui`** : un libellé qu'il exige est une
-  prop, remplie par le catalogue de la slice.
+- **The interface is composed with `libs/shared/ui`.** The shadcn/ui components are copied there,
+  and **every interface component that depends on no slice lives there too** (`PhotoPicker`,
+  `PhotoPreview`, `BookTitle`). The slice keeps only what knows its business, and binds those
+  components to its catalogue.
+- **Only `libs/shared/ui` imports `radix-ui`** (`bannedExternalImports` on `type:app`).
+- **Style in Tailwind classes on the theme tokens**: no CSS Module, no hard-coded colour. oxfmt
+  sorts the classes (`sortTailwindcss`); an unsorted order fails `yarn check`.
+- **A copied component comes in through a contract spec written first** (role, accessible name,
+  44 px target, `motion-reduce`), then receives the minimal touch-ups that make it pass. The lib's
+  `README.md` keeps the list.
+- **No hard-coded string in a `libs/shared/ui` component**: a label it requires is a prop, filled
+  by the slice's catalogue.

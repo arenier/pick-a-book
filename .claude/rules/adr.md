@@ -7,17 +7,17 @@ paths:
   - ".specify/memory/constitution.md"
 ---
 
-# Écrire un ADR, et le relier aux rules
+# Writing an ADR, and tying it to the rules
 
-- **La procédure est dans [`docs/adr/README.md`](../../docs/adr/README.md)** : la lire avant d'écrire
-  ou de modifier un ADR (numérotation, conditions de bascule, étude dans l'issue, index).
-- **Un ADR accepté ne se réécrit pas et ne se supprime pas.** Pour changer d'avis, on en écrit un
-  nouveau, et l'ancien passe en « Remplacé par [NNNN] ».
-- **Un ADR dit pourquoi, une rule dit quoi faire.** Quand un ADR acte une règle d'exécution, la
-  même PR crée ou met à jour la rule correspondante dans `.claude/rules/`, et l'ajoute à l'index de
+- **The procedure is in [`docs/adr/README.md`](../../docs/adr/README.md)**: read it before writing
+  or changing an ADR (numbering, switch conditions, study in the issue, index).
+- **An accepted ADR is never rewritten nor deleted.** To change one's mind, write a new one, and
+  the old one becomes "Remplacé par [NNNN]".
+- **An ADR says why, a rule says what to do.** When an ADR establishes an execution rule, the same
+  PR creates or updates the matching rule in `.claude/rules/`, and adds it to the index in
   `CLAUDE.md`.
-- **Une rule ne recopie pas l'ADR** : elle donne l'impératif et renvoie à l'ADR par un lien.
-- **Ce que l'outillage peut vérifier, il le vérifie** (lint, CI). La rule se contente alors de le
-  signaler, avec le moyen de constater que le garde-fou est opérant.
-- La constitution (`.specify/memory/constitution.md`) reflète ces principes. Elle se met à jour
-  avec `/speckit-constitution`, jamais à la main.
+- **A rule does not copy the ADR**: it gives the imperative and links to the ADR.
+- **What tooling can check, it checks** (lint, CI). The rule then only points it out, with the way
+  to see that the guard is alive.
+- The constitution (`.specify/memory/constitution.md`) reflects these principles. It is updated
+  with `/speckit-constitution`, never by hand.

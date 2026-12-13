@@ -4,70 +4,69 @@ paths:
   - "cloudbuild.yaml"
 ---
 
-# Infrastructure Terraform
+# Terraform infrastructure
 
-Pourquoi : [ADR 0004](../../docs/adr/0004-hebergement-cloud-run.md) (Cloud Run + bucket, budget
-quasi nul), [ADR 0009](../../docs/adr/0009-outillage-iac-terraform.md) (Terraform). Mode
-d'emploi complet : [`infra/README.md`](../../infra/README.md).
+Why: [ADR 0004](../../docs/adr/0004-hebergement-cloud-run.md) (Cloud Run + bucket, near-zero
+budget), [ADR 0009](../../docs/adr/0009-outillage-iac-terraform.md) (Terraform). Full manual:
+[`infra/README.md`](../../infra/README.md).
 
 ## Structure
 
-- **Un module par ressource** sous `infra/modules/<nom>/` : `main.tf`, `variables.tf`,
-  `outputs.tf`, `versions.tf`, `tests/`. La ressource principale se nomme `this`.
-- **Seule la config racine (`infra/envs/prod/main.tf`) câble les modules entre eux.** Un module ne
-  dépend jamais directement d'un autre.
-- Rien de codé en dur côté scripts de déploiement : projet, région, bucket se lisent dans
-  `terraform output`. Seuls les scripts `deploy:*` lancés depuis un poste le font : un déploiement
-  de la CI ne lit jamais l'état (voir « Déployer par la CI »).
+- **One module per resource** under `infra/modules/<name>/`: `main.tf`, `variables.tf`,
+  `outputs.tf`, `versions.tf`, `tests/`. The main resource is named `this`.
+- **Only the root config (`infra/envs/prod/main.tf`) wires modules together.** A module never
+  depends directly on another one.
+- Nothing hard-coded in the deployment scripts: project, region, bucket are read from
+  `terraform output`. Only the `deploy:*` scripts run from a workstation do so: a CI deployment
+  never reads the state (see "Deploying through the CI").
 
-## Tests d'abord
+## Tests first
 
-TDD systématique ([`tdd.md`](tdd.md)) : l'assertion s'écrit avant la ressource.
+Systematic TDD ([`tdd.md`](tdd.md)): the assertion is written before the resource.
 
-- Chaque module **et** chaque env a ses tests dans `tests/*.tftest.hcl`, en `command = plan` avec
-  `mock_provider` : hermétiques, sans credentials ni coût.
-- Les tests de module prouvent le comportement d'une ressource ; ceux d'`envs/prod` prouvent le
-  **câblage** (noms dérivés, contrat de secrets dont dépend l'API, identité propre à chaque
-  service), qu'aucun test de module ne peut voir.
-- L'`error_message` d'une assertion dit **pourquoi** la propriété compte, pas seulement ce qui est
-  attendu.
-- La gate de couverture de la CI compte les blocs `run` : un dossier sans `run` échoue, un
-  `.tftest.hcl` vide aussi.
+- Every module **and** every env has its tests in `tests/*.tftest.hcl`, in `command = plan` with
+  `mock_provider`: hermetic, without credentials or cost.
+- Module tests prove the behaviour of a resource; those of `envs/prod` prove the **wiring**
+  (derived names, the secrets contract the API depends on, each service's own identity), which no
+  module test can see.
+- An assertion's `error_message` says **why** the property matters, not only what is expected.
+- The CI coverage gate counts `run` blocks: a folder without a `run` fails, an empty `.tftest.hcl`
+  too.
 
-## Sécurité et coût
+## Security and cost
 
-- **checkov passe en CI.** Un `# checkov:skip=CKV_…` n'est permis qu'avec sa raison sur la même
-  ligne (coût, intention assumée), jamais pour faire taire un constat.
-- **Moindre privilège** : un service account par service ou job, un droit par besoin.
-- **Secrets créés vides**, leur valeur posée hors-bande (`gcloud secrets versions add`). Seule
-  exception : `DATABASE_URL`, sortie d'une ressource gérée, qui peut transiter par le state.
-- **Aucune donnée personnelle ni secret dans `prod.auto.tfvars`** — le dépôt est public. Ils passent
-  par l'environnement (`NEON_API_KEY`, `TF_VAR_alert_email`).
-- **Pas de coût fixe** sans nouvel ADR : ni load balancer, ni Cloud CDN, `min_instances = 0`.
+- **checkov runs in CI.** A `# checkov:skip=CKV_…` is allowed only with its reason on the same line
+  (cost, deliberate intent), never to silence a finding.
+- **Least privilege**: one service account per service or job, one permission per need.
+- **Secrets created empty**, their value set out-of-band (`gcloud secrets versions add`). Only
+  exception: `DATABASE_URL`, output of a managed resource, which may go through the state.
+- **No personal data nor secret in `prod.auto.tfvars`** — the repo is public. They go through the
+  environment (`NEON_API_KEY`, `TF_VAR_alert_email`).
+- **No fixed cost** without a new ADR: no load balancer, no Cloud CDN, `min_instances = 0`.
 
-## Appliquer
+## Applying
 
-- **Pas de sandbox GCP** : `plan` est le seul filet avant un `apply` qui touche la prod. Ne jamais
-  lancer `terraform apply` sans que l'utilisateur ait relu le `plan`.
-- Le bucket de state `pick-a-book-tfstate` est géré à la main, hors Terraform : ne pas l'importer.
+- **No GCP sandbox**: `plan` is the only safety net before an `apply` that touches prod. Never run
+  `terraform apply` before the user has read the `plan`.
+- The state bucket `pick-a-book-tfstate` is managed by hand, outside Terraform: do not import it.
 
-## Déployer par la CI
+## Deploying through the CI
 
-Pourquoi : [ADR 0015](../../docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md).
+Why: [ADR 0015](../../docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md).
 
-- **Aucune clé de service account** dans un secret GitHub : Workload Identity Federation, une
-  identité par rôle (déploiement, `plan`, `apply`), chacune liée à son environnement et à `main`.
-- **L'état et un fichier de plan contiennent des secrets.** Le plan ne se transmet jamais par un
-  artefact GitHub (dépôt public) : il passe par le préfixe `plans/` du bucket d'état.
-- **L'identité de déploiement ne lit pas l'état.** Les valeurs non secrètes viennent de variables
-  GitHub ou de `gcloud ... describe`, pas de `terraform output`.
-- **L'`apply` applique le fichier de plan relu**, jamais un nouveau `plan`, et uniquement depuis
-  `main`. Un `destroy` ou un `replace` dans le plan fait échouer le job : cela se traite à la main.
-- **Déploiement après `apply`**, image taguée par le SHA du commit, Cloud Run redéployé par un
-  `gcloud run deploy` explicite (Terraform ignore l'image).
-- **Jamais de `plan` ni d'`apply` sur une PR** : le job `terraform` de `ci.yml` reste hermétique.
-- La règle « jamais d'`apply` sans `plan` relu » (section précédente) vaut aussi pour un
-  déclenchement du workflow par l'outil de Claude Code : la condition sur l'acteur ne l'arrête pas,
-  seule cette règle le fait.
-- Local = CI : `terraform fmt -check -recursive infra`, puis `validate`, `tflint`, `terraform test`
-  et `checkov`, commandes exactes dans le job `terraform` de `.github/workflows/ci.yml`.
+- **No service account key** in a GitHub secret: Workload Identity Federation, one identity per
+  role (deployment, `plan`, `apply`), each bound to its environment and to `main`.
+- **The state and a plan file contain secrets.** The plan never travels as a GitHub artifact
+  (public repo): it goes through the `plans/` prefix of the state bucket.
+- **The deployment identity does not read the state.** Non-secret values come from GitHub variables
+  or `gcloud ... describe`, not from `terraform output`.
+- **`apply` applies the plan file that was read**, never a fresh `plan`, and only from `main`. A
+  `destroy` or a `replace` in the plan fails the job: that is handled by hand.
+- **Deployment after `apply`**, image tagged with the commit SHA, Cloud Run redeployed by an
+  explicit `gcloud run deploy` (Terraform ignores the image).
+- **Never a `plan` nor an `apply` on a PR**: the `terraform` job of `ci.yml` stays hermetic.
+- The rule "never an `apply` without a read `plan`" (previous section) also holds when the workflow
+  is triggered by Claude Code's tool: the condition on the actor does not stop it, only this rule
+  does.
+- Local = CI: `terraform fmt -check -recursive infra`, then `validate`, `tflint`, `terraform test`
+  and `checkov`, exact commands in the `terraform` job of `.github/workflows/ci.yml`.

@@ -60,7 +60,7 @@ Tranchées — ne pas les remettre en question sans nouvel ADR. Le *pourquoi* es
 | **Note de décision** | `docs/decisions/` | Un choix de niveau inférieur, sans impact architectural. |
 | **Dette technique** | `docs/tech-debt/` | Un défaut connu et accepté, laissé hors d'une PR : le constat, pourquoi on a reporté, quand la reprendre. Disparaît quand elle est payée. |
 | **Parking** | `docs/parking.md` | Une idée ou un hors-scope qu'une spec, un plan ou un ADR reporte sans issue ni ADR pour le porter. Ajouté dans le commit qui reporte ; en sort pour devenir une issue, puis une spec ou un ADR. |
-| **Rule** | `.claude/rules/` | *Quoi faire* en écrivant le code. Vivante, courte, impérative ; renvoie à son ADR sans le recopier. |
+| **Rule** | `.claude/rules/` (transverses), `backend/`, `frontend/` | *Quoi faire* en écrivant le code. Vivante, courte, impérative, en anglais ; renvoie à son ADR sans le recopier. |
 | **Spec** | `specs/NNN-*/` | Le comportement et le scope d'une feature (Spec Kit). |
 | **Constitution** | `.specify/memory/constitution.md` | Les principes, relus par `/speckit-plan` et `/speckit-implement`. |
 
@@ -72,25 +72,39 @@ rule correspondante et la ligne de l'index ci-dessous.
 
 Les rules sans `paths` sont chargées à chaque session ; les autres quand un fichier qu'elles ciblent
 est lu. L'essentiel de chacune tient en une ligne ci-dessous, pour qu'il reste visible avant même
-que le fichier ne soit chargé.
+que le fichier ne soit chargé. Les rules sont écrites en anglais ([`language.md`](.claude/rules/language.md)) et
+rangées par portée : transverses à la racine de `.claude/rules/`, puis `backend/` et `frontend/`.
+
+### Transverses
 
 | Rule | S'applique à | L'essentiel |
 |---|---|---|
 | [`tdd.md`](.claude/rules/tdd.md) | tout le dépôt | **TDD systématique**, IaC et correctifs compris ; `domain`/`application` sans infra, adapters contre la vraie techno ou sur réponses enregistrées |
-| [`typescript.md`](.claude/rules/typescript.md) | `*.ts`, `*.tsx` | Strict, **pas de `as`** (`satisfies` ou type guard) ; value objects dans le domaine ; `async` sans `await` voulu ; `kebab-case` ; anglais dans le code |
-| [`error-policy.md`](.claude/rules/backend/error-policy.md) | tout le dépôt | `domain`/`application` ne jettent jamais : échec attendu → `Err` de `Result`, erreur à discriminant `kind`, traduction HTTP par `switch` exhaustif dans `apps/api` |
 | [`tests.md`](.claude/rules/tests.md) | specs | `*.spec.ts` ; imports `vitest` explicites ; `toStrictEqual`, `toBe(true)` |
-| [`domain-modeling.md`](.claude/rules/backend/domain-modeling.md) | `libs/*/{domain,application}` | Value object à constructeur privé et `of()` → `Result` ; port = interface + jeton chaîne ; use case `execute()` qui rend des DTO |
-| [`adapters.md`](.claude/rules/backend/adapters.md) | `libs/*/infrastructure`, `apps/api` | Réponse externe validée par `zod`, tout ou rien ; transport injecté ; fixtures à provenance ; migrations générées ; config validée au démarrage |
+| [`typescript.md`](.claude/rules/typescript.md) | `*.ts`, `*.tsx` | Strict, **pas de `as`** (`satisfies` ou type guard) ; value objects dans le domaine ; `async` sans `await` voulu ; `kebab-case` ; anglais dans le code |
 | [`module-boundaries.md`](.claude/rules/module-boundaries.md) | `apps/`, `libs/`, `tools/` | `domain` → rien, `application` → `domain` ; un contexte n'importe jamais un autre ; trois tags Nx sur chaque projet |
-| [`bibliography.md`](.claude/rules/backend/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel stocké |
-| [`web-interface.md`](.claude/rules/frontend/web-interface.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en ; composants dans `libs/shared/ui` ; classes Tailwind sur les tokens |
-| [`infra.md`](.claude/rules/infra.md) | `infra/` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
-| [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières |
-| [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, `CLAUDE.md` | Procédure de `docs/adr/README.md` ; un ADR accepté ne se réécrit pas ; ADR et rule vont ensemble |
+| [`language.md`](.claude/rules/language.md) | `.claude/`, `docs/`, `specs/`, code | **Une langue par surface** : code et `.claude/**` en anglais ; doc, specs, corps de PR en français ; une citation française reste en français |
 | [`commits-and-pull-requests.md`](.claude/rules/commits-and-pull-requests.md) | tout le dépôt | Commits et **titre de PR en anglais**, corps de PR en français |
+| [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, `CLAUDE.md` | Procédure de `docs/adr/README.md` ; un ADR accepté ne se réécrit pas ; ADR et rule vont ensemble |
 | [`delegation.md`](.claude/rules/delegation.md) | tout le dépôt | Recherche, vérifications, audits i18n, config, index de doc et infra **délégués aux sous-agents Haiku** (`.claude/agents/`) ; conception, code et décisions gardés par le modèle principal |
 | [`always-work-in-a-worktree.md`](.claude/rules/always-work-in-a-worktree.md) | tout le dépôt | Un worktree `wt` par tâche, jamais sur `main` |
+| [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières |
+| [`infra.md`](.claude/rules/infra.md) | `infra/` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
+
+### Back — [`backend/`](.claude/rules/backend/)
+
+| Rule | S'applique à | L'essentiel |
+|---|---|---|
+| [`error-policy.md`](.claude/rules/backend/error-policy.md) | tout le dépôt | `domain`/`application` ne jettent jamais : échec attendu → `Err` de `Result`, erreur à discriminant `kind`, traduction HTTP par `switch` exhaustif dans `apps/api` |
+| [`domain-modeling.md`](.claude/rules/backend/domain-modeling.md) | `libs/*/{domain,application}` | Value object à constructeur privé et `of()` → `Result` ; port = interface + jeton chaîne ; use case `execute()` qui rend des DTO |
+| [`adapters.md`](.claude/rules/backend/adapters.md) | `libs/*/infrastructure`, `apps/api` | Réponse externe validée par `zod`, tout ou rien ; transport injecté ; fixtures à provenance ; migrations générées ; config validée au démarrage |
+| [`bibliography.md`](.claude/rules/backend/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel stocké |
+
+### Front — [`frontend/`](.claude/rules/frontend/)
+
+| Rule | S'applique à | L'essentiel |
+|---|---|---|
+| [`web-interface.md`](.claude/rules/frontend/web-interface.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en ; composants dans `libs/shared/ui` ; classes Tailwind sur les tokens |
 
 ## Commandes
 

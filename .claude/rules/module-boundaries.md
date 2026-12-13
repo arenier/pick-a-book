@@ -8,49 +8,48 @@ paths:
   - "tsconfig*.json"
 ---
 
-# Frontières de modules et bounded contexts
+# Module boundaries and bounded contexts
 
-Pourquoi : [ADR 0002](../../docs/adr/0002-ddd-et-architecture-hexagonale.md) (hexagonal,
-feature-slice), [ADR 0003](../../docs/adr/0003-orchestration-sans-event-bus.md) (orchestration),
-[ADR 0010](../../docs/adr/0010-decoupage-bounded-contexts.md) (découpage). Ces règles sont
-appliquées par les `tags` Nx et `@nx/enforce-module-boundaries` dans `eslint.config.mjs` : un import
-interdit fait échouer `yarn lint`.
+Why: [ADR 0002](../../docs/adr/0002-ddd-et-architecture-hexagonale.md) (hexagonal, feature-slice),
+[ADR 0003](../../docs/adr/0003-orchestration-sans-event-bus.md) (orchestration),
+[ADR 0010](../../docs/adr/0010-decoupage-bounded-contexts.md) (split). These rules are enforced by
+the Nx `tags` and `@nx/enforce-module-boundaries` in `eslint.config.mjs`: a forbidden import fails
+`yarn lint`.
 
-## Règles de dépendance
+## Dependency rules
 
-- `domain` ne dépend de rien : ni framework, ni ORM, ni HTTP, ni autre contexte.
-- `application` dépend de `domain` seul et parle aux ports, jamais aux adapters.
-- Personne ne dépend d'`infrastructure` hors de la composition root (`apps/api`).
-- **Un contexte n'importe jamais un autre contexte.** Le croisement se fait dans l'orchestrateur de
-  `apps/api`, seul module du dépôt à connaître plus d'un contexte. Il ne manipule que des **DTO de
-  frontière** — jamais un objet de domaine — et ne porte aucune règle exprimable dans un contexte.
-- **`libs/shared/*` est importable par tous et n'importe aucun contexte.** Une lib par sujet nommé
-  (`shared/result`, `shared/ui`) — jamais de `common` ni d'`utils`.
-- Côté `web`, une slice n'importe pas l'intérieur d'une autre : passer par une lib partagée.
-- Le SQL, le schéma et les migrations restent dans `infrastructure`.
+- `domain` depends on nothing: no framework, no ORM, no HTTP, no other context.
+- `application` depends on `domain` only and talks to ports, never to adapters.
+- Nobody depends on `infrastructure` outside the composition root (`apps/api`).
+- **A context never imports another context.** They meet in the orchestrator of `apps/api`, the
+  only module of the repo that knows more than one context. It handles only **border DTOs** — never
+  a domain object — and carries no rule a context could express.
+- **`libs/shared/*` is importable by everyone and imports no context.** One lib per named subject
+  (`shared/result`, `shared/ui`) — never a `common` or a `utils`.
+- On the `web` side, a slice does not import the inside of another one: go through a shared lib.
+- SQL, schema and migrations stay in `infrastructure`.
 
 ## Bounded contexts
 
-- `recognition` est le seul contexte fondé en code.
-- `bibliography` (réconciliation + enrichissement) et `curation` (correspondance avec la
-  bibliothèque, la liste de souhaits et les préférences de l'utilisateur) ont leur frontière actée
-  mais **pas encore de lib** : chacune arrive avec sa première implémentation. Ne pas en créer au
-  jugé avant.
+- `recognition` is the only context founded in code.
+- `bibliography` (reconciliation + enrichment) and `curation` (matching with the user's library,
+  wish list and preferences) have their boundary decided but **no lib yet**: each arrives with its
+  first implementation. Do not create one on a hunch before then.
 
-## Nouveau projet Nx
+## New Nx project
 
-- Il vit sous `apps/*`, `libs/*/*` ou `tools/*`, seuls emplacements couverts par le glob des
-  workspaces Yarn. Ailleurs, il n'est pas lié et perd ses tags.
-- Il porte **les trois tags** dans le champ `nx.tags` de son `package.json`. Un projet sans tag
-  échappe aux règles.
+- It lives under `apps/*`, `libs/*/*` or `tools/*`, the only places covered by the Yarn workspaces
+  glob. Anywhere else, it is not linked and loses its tags.
+- It carries **the three tags** in the `nx.tags` field of its `package.json`. A project without a
+  tag escapes the rules.
 
-| Dimension | Valeurs |
+| Dimension | Values |
 |---|---|
 | `type:` | `domain`, `application`, `infrastructure`, `shared`, `app` |
-| `context:` | `recognition`, `bibliography`, `curation`, `none` (libs partagées) |
+| `context:` | `recognition`, `bibliography`, `curation`, `none` (shared libs) |
 | `scope:` | `api`, `web`, `shared` |
 
-- Après un déplacement de projet : `yarn nx sync` pour resynchroniser les références TypeScript.
+- After moving a project: `yarn nx sync` to resynchronise the TypeScript references.
 
-Pour vérifier que le garde-fou est opérant : ajouter un import interdit dans
-`libs/recognition/domain` et constater que `yarn lint` échoue.
+To check the guard is alive: add a forbidden import in `libs/recognition/domain` and see
+`yarn lint` fail.
