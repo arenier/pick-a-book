@@ -6,11 +6,11 @@ paths:
 
 # Modéliser `domain` et `application`
 
-Pourquoi : [ADR 0002](../../docs/adr/0002-ddd-et-architecture-hexagonale.md) (DDD, hexagonal),
-[ADR 0003](../../docs/adr/0003-orchestration-sans-event-bus.md) (DTO de frontière),
-[ADR 0013](../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md) (`Result`). Modèle à
+Pourquoi : [ADR 0002](../../../docs/adr/0002-ddd-et-architecture-hexagonale.md) (DDD, hexagonal),
+[ADR 0003](../../../docs/adr/0003-orchestration-sans-event-bus.md) (DTO de frontière),
+[ADR 0013](../../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md) (`Result`). Modèle à
 suivre : `libs/recognition/`. Les échecs obéissent à [`error-policy.md`](error-policy.md), les
-dépendances à [`module-boundaries.md`](module-boundaries.md).
+dépendances à [`module-boundaries.md`](../module-boundaries.md).
 
 ## Value object
 
@@ -66,5 +66,5 @@ export class BookTitle {
 
 `bibliography` et `curation` n'ont pas encore de lib. Quand le premier code arrive, reproduire
 `recognition` : `libs/<contexte>/{domain,application,infrastructure}`, les trois tags Nx
-([`module-boundaries.md`](module-boundaries.md)), un `README.md` par lib, et le câblage dans un
+([`module-boundaries.md`](../module-boundaries.md)), un `README.md` par lib, et le câblage dans un
 module `apps/api/src/<contexte>/`.

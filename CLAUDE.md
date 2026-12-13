@@ -78,13 +78,13 @@ que le fichier ne soit chargé.
 |---|---|---|
 | [`tdd.md`](.claude/rules/tdd.md) | tout le dépôt | **TDD systématique**, IaC et correctifs compris ; `domain`/`application` sans infra, adapters contre la vraie techno ou sur réponses enregistrées |
 | [`typescript.md`](.claude/rules/typescript.md) | `*.ts`, `*.tsx` | Strict, **pas de `as`** (`satisfies` ou type guard) ; value objects dans le domaine ; `async` sans `await` voulu ; `kebab-case` ; anglais dans le code |
-| [`error-policy.md`](.claude/rules/error-policy.md) | tout le dépôt | `domain`/`application` ne jettent jamais : échec attendu → `Err` de `Result`, erreur à discriminant `kind`, traduction HTTP par `switch` exhaustif dans `apps/api` |
+| [`error-policy.md`](.claude/rules/backend/error-policy.md) | tout le dépôt | `domain`/`application` ne jettent jamais : échec attendu → `Err` de `Result`, erreur à discriminant `kind`, traduction HTTP par `switch` exhaustif dans `apps/api` |
 | [`tests.md`](.claude/rules/tests.md) | specs | `*.spec.ts` ; imports `vitest` explicites ; `toStrictEqual`, `toBe(true)` |
-| [`domain-modeling.md`](.claude/rules/domain-modeling.md) | `libs/*/{domain,application}` | Value object à constructeur privé et `of()` → `Result` ; port = interface + jeton chaîne ; use case `execute()` qui rend des DTO |
-| [`adapters.md`](.claude/rules/adapters.md) | `libs/*/infrastructure`, `apps/api` | Réponse externe validée par `zod`, tout ou rien ; transport injecté ; fixtures à provenance ; migrations générées ; config validée au démarrage |
+| [`domain-modeling.md`](.claude/rules/backend/domain-modeling.md) | `libs/*/{domain,application}` | Value object à constructeur privé et `of()` → `Result` ; port = interface + jeton chaîne ; use case `execute()` qui rend des DTO |
+| [`adapters.md`](.claude/rules/backend/adapters.md) | `libs/*/infrastructure`, `apps/api` | Réponse externe validée par `zod`, tout ou rien ; transport injecté ; fixtures à provenance ; migrations générées ; config validée au démarrage |
 | [`module-boundaries.md`](.claude/rules/module-boundaries.md) | `apps/`, `libs/`, `tools/` | `domain` → rien, `application` → `domain` ; un contexte n'importe jamais un autre ; trois tags Nx sur chaque projet |
-| [`bibliography.md`](.claude/rules/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel stocké |
-| [`web-interface.md`](.claude/rules/web-interface.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en ; composants dans `libs/shared/ui` ; classes Tailwind sur les tokens |
+| [`bibliography.md`](.claude/rules/backend/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel stocké |
+| [`web-interface.md`](.claude/rules/frontend/web-interface.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en ; composants dans `libs/shared/ui` ; classes Tailwind sur les tokens |
 | [`infra.md`](.claude/rules/infra.md) | `infra/` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
 | [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières |
 | [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, `CLAUDE.md` | Procédure de `docs/adr/README.md` ; un ADR accepté ne se réécrit pas ; ADR et rule vont ensemble |
@@ -148,7 +148,7 @@ CORS depuis `WEB_ORIGIN` (requise en production) et un **filtre d'exception glob
 le corps des erreurs (`statusCode`, `message`, `timestamp`, `path`), respecte le statut des
 `HttpException` et répond un `500` générique — sans stack — à tout le reste, journalisé en
 `severity: ERROR`. Il ne traduit aucune erreur de domaine : c'est le rôle de chaque contexte
-([error-policy](.claude/rules/error-policy.md)).
+([error-policy](.claude/rules/backend/error-policy.md)).
 
 La **CI** (`.github/workflows/ci.yml`) tourne sur chaque PR et push `main`, et vérifie les mêmes
 cibles que `yarn check` sur les seuls projets touchés — détail dans

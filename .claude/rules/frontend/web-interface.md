@@ -9,7 +9,7 @@ paths:
 
 ## Textes et traductions
 
-Pourquoi : [ADR 0011](../../docs/adr/0011-internationalisation-de-l-interface.md).
+Pourquoi : [ADR 0011](../../../docs/adr/0011-internationalisation-de-l-interface.md).
 
 - **Aucun texte affiché à l'utilisateur n'est écrit dans le code.** Il passe par le catalogue
   i18next de sa slice, `features/<slice>/i18n/{fr,en}.json` (celui du shell dans `app/i18n/`). Le
@@ -25,8 +25,8 @@ Pourquoi : [ADR 0011](../../docs/adr/0011-internationalisation-de-l-interface.md
 
 ## Design system
 
-Pourquoi : [ADR 0012](../../docs/adr/0012-design-system-de-l-interface.md),
-[note 0002](../../docs/decisions/0002-grandes-lignes-du-design-system.md).
+Pourquoi : [ADR 0012](../../../docs/adr/0012-design-system-de-l-interface.md),
+[note 0002](../../../docs/decisions/0002-grandes-lignes-du-design-system.md).
 
 - **L'interface se compose avec `libs/shared/ui`.** Les composants shadcn/ui y sont copiés, et
   **tout composant d'interface qui ne dépend d'aucune slice y vit aussi** (`PhotoPicker`,

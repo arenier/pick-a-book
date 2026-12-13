@@ -5,10 +5,10 @@ paths:
 
 # Contexte `bibliography` : réconcilier et enrichir
 
-Pourquoi : [ADR 0014](../../docs/adr/0014-referentiel-bibliographique-bnf.md) (référentiel,
-appariement, enrichissement), [ADR 0005](../../docs/adr/0005-reconnaissance-livres-photo-etagere.md)
+Pourquoi : [ADR 0014](../../../docs/adr/0014-referentiel-bibliographique-bnf.md) (référentiel,
+appariement, enrichissement), [ADR 0005](../../../docs/adr/0005-reconnaissance-livres-photo-etagere.md)
 (la réconciliation est le filet anti-hallucination),
-[ADR 0013](../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md) (échecs attendus). Les
+[ADR 0013](../../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md) (échecs attendus). Les
 réglages (seuils, marge, pages de résultats, ordre de la cascade) vivent dans la spec de réconciliation, pas ici.
 
 ## La BnF décide, les compléments complètent
@@ -59,7 +59,7 @@ réglages (seuils, marge, pages de résultats, ordre de la cascade) vivent dans 
 - **La clé Google Books est un secret de configuration**, validée au démarrage
   ([`adapters.md`](adapters.md)). Elle n'apparaît jamais dans le dépôt ni dans les logs.
 - **Les adapters se testent sur des réponses enregistrées**, BnF comme Google Books, avec leur
-  provenance ([`tdd.md`](tdd.md)). Les cas de départ sont listés dans l'ADR 0014.
+  provenance ([`tdd.md`](../tdd.md)). Les cas de départ sont listés dans l'ADR 0014.
 
 ## Don't
 

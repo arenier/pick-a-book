@@ -2,7 +2,7 @@
 
 **Rule.** `domain` and `application` **never throw**. An expected failure is a value — an `Err` of
 a `Result` (`libs/shared/result`) — written in the return type. Exceptions exist only in
-`infrastructure` and `apps`. Decided in [ADR 0013](../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md).
+`infrastructure` and `apps`. Decided in [ADR 0013](../../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md).
 
 ## Why
 

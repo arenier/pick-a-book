@@ -6,11 +6,11 @@ paths:
 
 # Adapters et composition root
 
-Pourquoi : [ADR 0002](../../docs/adr/0002-ddd-et-architecture-hexagonale.md),
-[ADR 0005](../../docs/adr/0005-reconnaissance-livres-photo-etagere.md) (reconnaissance),
-[ADR 0006](../../docs/adr/0006-persistance-postgres-neon.md) (Postgres),
-[ADR 0013](../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md) (erreurs). Modèle à
-suivre : [`libs/recognition/infrastructure/README.md`](../../libs/recognition/infrastructure/README.md).
+Pourquoi : [ADR 0002](../../../docs/adr/0002-ddd-et-architecture-hexagonale.md),
+[ADR 0005](../../../docs/adr/0005-reconnaissance-livres-photo-etagere.md) (reconnaissance),
+[ADR 0006](../../../docs/adr/0006-persistance-postgres-neon.md) (Postgres),
+[ADR 0013](../../../docs/adr/0013-politique-d-erreur-result-aux-frontieres.md) (erreurs). Modèle à
+suivre : [`libs/recognition/infrastructure/README.md`](../../../libs/recognition/infrastructure/README.md).
 
 ## Écrire un adapter
 
@@ -18,7 +18,7 @@ suivre : [`libs/recognition/infrastructure/README.md`](../../libs/recognition/in
   port déclare** pour ses échecs attendus, et rejette librement pour le reste
   ([`error-policy.md`](error-policy.md)).
 - **Toute réponse externe se valide par un schéma `zod`**, jamais par un `as`
-  ([`typescript.md`](typescript.md)). Le schéma est **étroit** : il ne décrit que les champs dont
+  ([`typescript.md`](../typescript.md)). Le schéma est **étroit** : il ne décrit que les champs dont
   l'adapter dépend, pour qu'un ajout côté fournisseur ne casse rien.
 - **Tout ou rien** : une réponse qui ne se prouve pas entièrement est refusée en bloc. Garder la
   partie valide livrerait un résultat silencieusement tronqué.
