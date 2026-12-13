@@ -59,6 +59,11 @@
     "typescript/strict-boolean-expressions": "error",
     "typescript/unbound-method": "error",
 
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+
     "typescript/prefer-readonly-parameter-types": "off",
 
     "require-await": "off",

@@ -12,3 +12,22 @@
 - A structural decision goes through an ADR before or with the code: see [`adr.md`](adr.md).
 
 These rules hold even when the `create-pr` skill is not loaded.
+
+## A PR description proves what it claims
+
+- **A ticked box names what made it true**: the CI job, or the command run and its result
+  (`yarn check` OK locally, job `terraform` green). An unticked box carries one line saying why.
+- **"Verified" says what and where.** A check run once by hand is written "run locally", not
+  "covered". Something validated only after the merge (a deployment, a measurement on prod) says so,
+  and names what will prove it.
+- **What could not be verified is written "non vérifié : X, parce que Y"** — a credential missing,
+  a device not at hand, a live provider call outside CI. Never left out.
+- **A gate named in the description exists**: cite the workflow job or the script, not a check
+  nobody runs.
+- **Every link resolves at the head of the branch.** Relative links do not work in a PR body: link
+  the file on `main`, or a permalink to the head commit.
+- **No figure the next push would make false** (a count of tests, a duration): leave it out, or
+  link the run that shows it.
+- **The description covers the whole diff**, and is re-read after the last push. It names the twins
+  checked and left behind ([`fix-twins.md`](shared/fix-twins.md)) and links the tech-debt entries
+  it opens or closes ([`tech-debt.md`](tech-debt.md)), without restating them.

@@ -9,6 +9,16 @@ import oxlint from 'eslint-plugin-oxlint';
 // `eslint-plugin-oxlint` is spread last and disables every ESLint rule oxlint already owns, so the
 // two linters never report the same finding twice. The `no-as` and `no-unused-vars` conventions
 // now live in .oxlintrc.json.
+
+// `no-restricted-syntax` is declared in two blocks below, and a later block replaces the options
+// of an earlier one for the files it matches: each selector shared by both is defined once here
+// and spread into both, so that narrowing the files never drops a ban.
+const noEnum = {
+  selector: 'TSEnumDeclaration',
+  message:
+    'No enum (.claude/rules/typescript.md): a closed set is an `as const` array, and its type is derived from it.',
+};
+
 export default [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
@@ -113,12 +123,21 @@ export default [
     },
   },
   {
+    // No `enum`: oxlint has no rule for it, so it is the same core rule as the `throw` ban below.
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', noEnum],
+    },
+  },
+  {
     // ADR 0013 — `domain` and `application` never throw: an expected failure is a `Result`, an
     // exceptional one has no channel here and lives in `infrastructure`/`apps`. A core ESLint
     // rule rather than a custom one: oxlint does not know `no-restricted-syntax`, so this is
     // the layer of "what oxlint cannot express" (ADR 0008), and `eslint-plugin-oxlint` cannot
     // switch it off. `unwrap` is banned too — it throws in the caller's place, which would
     // reopen through the side door what the first selector closes.
+    // The clock is banned there too: a rule that reads "now" itself cannot be tested at a chosen
+    // instant, and two layers reading two clocks disagree at midnight.
     // Specs and test doubles are exempt: a double stands where an adapter would, and a spec
     // builds its fixtures with `unwrap` on purpose.
     // `basePath` anchors the globs at the workspace root: ESLint runs from each lib
@@ -130,6 +149,7 @@ export default [
     rules: {
       'no-restricted-syntax': [
         'error',
+        noEnum,
         {
           selector: 'ThrowStatement',
           message:
@@ -139,6 +159,16 @@ export default [
           selector: "CallExpression[callee.name='unwrap']",
           message:
             'unwrap throws, and domain and application never do (ADR 0013): handle the Err. unwrap is for infrastructure, apps and specs.',
+        },
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+          message:
+            'domain and application never read the clock (.claude/rules/dates.md): receive the instant from the caller or let the database stamp it. `new Date(value)` to parse is fine.',
+        },
+        {
+          selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']",
+          message:
+            'domain and application never read the clock (.claude/rules/dates.md): receive the instant from the caller or let the database stamp it.',
         },
       ],
     },
