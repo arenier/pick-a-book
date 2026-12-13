@@ -41,9 +41,24 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0 # nx affected diffs base..head: it needs the full history
+
+      # A third-party action runs with this workflow's token: a tag can be moved to other code after
+      # it was reviewed, a commit SHA cannot (.claude/rules/github-actions.md). Pure text, so it runs
+      # first. The two `|| true` are a grep that finds nothing — an answer, which the next line reads.
+      - name: actions are pinned to a commit SHA
+        run: |
+          set -euo pipefail
+          uses=$(grep -hE '^[[:space:]]*(-[[:space:]]+)?uses:' .github/workflows/*.yml || true)
+          [ -n "$uses" ] || { echo "::error::found no 'uses:' line under .github/workflows — the guard's pattern moved, update it"; exit 1; }
+          unpinned=$(echo "$uses" | grep -vE 'uses:[[:space:]]+[^@[:space:]]+@[0-9a-f]{40}([[:space:]]|$)' | grep -vE 'uses:[[:space:]]+\./' || true)
+          if [ -n "$unpinned" ]; then
+            echo "::error::pin these actions to a full commit SHA, with their version as a comment (.claude/rules/github-actions.md):"
+            echo "$unpinned"
+            exit 1
+          fi
 
       # `yarn check` (package.json) and this workflow must verify the same thing, so a green
       # `yarn check` can never hide a red CI and vice versa. They cannot share one command —
@@ -178,13 +193,13 @@ jobs:
 
       # Node and Yarn from mise.toml, where they are pinned (ADR 0001). Node 26 ships no
       # Corepack, so Yarn 4 comes from its npm package, declared there too.
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
           version: 2026.9.15 # mise itself, pinned exactly like the tools it installs
           install_args: node npm:@yarnpkg/cli-dist
 
       - name: Cache Yarn & Nx
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             .yarn/cache
@@ -215,7 +230,7 @@ jobs:
 
       # Compute NX_BASE / NX_HEAD for `nx affected`:
       #   PR -> merge-base with main; push to main -> last green commit.
-      - uses: nrwl/nx-set-shas@v5
+      - uses: nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c # v5.1.0
 
       # oxlint and oxfmt cover the whole repo (fast, not bound to the Nx graph); nx affected
       # restricts lint (ESLint/boundaries), typecheck, test, build and translations (i18next-cli,
@@ -235,11 +250,11 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # Terraform, tflint and checkov from mise.toml, like the check job's Node and Yarn: the
       # versions CI runs are the ones a local `mise install` gives, by construction.
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
           version: 2026.9.15 # mise itself, pinned exactly like the tools it installs
           install_args: terraform tflint checkov

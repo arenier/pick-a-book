@@ -47,8 +47,8 @@ export function FallbackImage({
     return (
       <div
         // An image in the accessibility tree, drawn from an icon: a `<div role="img">` is the one
-        // way to name it, an `<img>` needing a file to point at.
-        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
+        // way to name it.
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an <img> needs a file to point at, and this image is an icon
         role="img"
         aria-label={placeholderLabel}
         className={cn('flex items-center justify-center bg-muted text-muted-foreground', className)}
