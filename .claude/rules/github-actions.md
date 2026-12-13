@@ -17,9 +17,14 @@ CI. What the Terraform jobs do is in [`infra.md`](infra.md); which targets the C
   `uses: actions/checkout@11d5960a… # v4.4.0`. A tag can be moved to other code after it was
   reviewed; a SHA cannot. The step « actions are pinned to a commit SHA » of `ci.yml` fails
   otherwise.
-- **A pin is bumped deliberately**: resolve the SHA the new tag points to
-  (`git ls-remote --tags https://github.com/<owner>/<repo>.git`), read the release notes, update
-  the SHA and the comment together. No automated updater runs on this repo.
+- **Dependabot keeps the pins up to date** (`.github/dependabot.yml`): one grouped PR a month,
+  a release left to settle for seven days first. Its PR is reviewed like any other — read the
+  release notes of each action it moves — and merged only with a green CI.
+- **A pin bumped by hand** resolves the SHA the new tag points to
+  (`git ls-remote --tags https://github.com/<owner>/<repo>.git`) and updates the SHA and the
+  comment together. Dependabot then takes over from that version.
+- `dependabot.yml` covers the actions only: npm packages and the toolchain are bumped by hand
+  ([`toolchain.md`](toolchain.md)). Adding an ecosystem is a decision of its own, with its groups.
 - Prefer an action from GitHub or from the tool's own maintainers; a script of a few lines in a
   `run:` beats an unknown action.
 
