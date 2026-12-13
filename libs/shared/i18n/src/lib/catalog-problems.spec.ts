@@ -80,3 +80,51 @@ describe('catalogProblems, on placeholders', () => {
     ).toStrictEqual([]);
   });
 });
+
+// French typography (.claude/rules/frontend/i18n.md): a non-breaking space before « : ; ! ? »,
+// the curly apostrophe, the ellipsis character. A plain space before a colon breaks the line in
+// front of it on a narrow screen. Only French is checked: English puts no space there.
+describe('catalogProblems, on French typography', () => {
+  it('finds nothing in a catalog that follows it', () => {
+    expect(
+      catalogProblems({
+        fr: {
+          shelf: {
+            refused: 'Photo refusée\u00A0: réessayez.',
+            question: 'Relancer l’analyse\u202F?',
+            loading: 'Chargement…',
+          },
+        },
+      }),
+    ).toStrictEqual([]);
+  });
+
+  it.each([
+    ['a plain space before a colon', 'Photo refusée : réessayez.'],
+    ['a plain space before a question mark', 'Relancer ?'],
+    ['no space before an exclamation mark', 'Terminé!'],
+    ['a straight apostrophe', "Relancer l'analyse"],
+    ['three dots for an ellipsis', 'Chargement...'],
+  ])('reports %s', (_case, text) => {
+    expect(catalogProblems({ fr: { shelf: { message: text } } })).toStrictEqual([
+      `fr/shelf: "message" breaks French typography: ${JSON.stringify(text)}`,
+    ]);
+  });
+
+  it('leaves the inside of a placeholder alone', () => {
+    expect(
+      catalogProblems({
+        fr: { history: { sentAt: '{{date, datetime(dateStyle: medium; timeStyle: short)}}' } },
+      }),
+    ).toStrictEqual([]);
+  });
+
+  it('does not check English', () => {
+    expect(
+      catalogProblems({
+        fr: { shelf: { message: 'Photo refusée\u00A0: réessayez.' } },
+        en: { shelf: { message: 'Photo refused: try again.' } },
+      }),
+    ).toStrictEqual([]);
+  });
+});

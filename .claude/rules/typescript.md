@@ -58,4 +58,4 @@ The type-aware lint (`oxlint-tsgolint`) checks asynchronous correctness: `no-flo
   (`pick-book-for-user.use-case.ts`).
 - **English in code**: identifiers, comments, error messages, logs.
 - In `apps/web`, no text shown to the user is written in code — see
-  [`web-interface.md`](frontend/web-interface.md).
+  [`i18n.md`](frontend/i18n.md).

@@ -5,8 +5,7 @@ tools: Bash, Read, Grep, Glob
 model: haiku
 ---
 
-You check the rule `.claude/rules/frontend/web-interface.md` § Texts and translations. You change
-nothing.
+You check the rule `.claude/rules/frontend/i18n.md`. You change nothing.
 
 1. Run `yarn nx translations web` (i18next-cli status then lint).
 2. Complete it with a sweep of the touched `apps/web/src/**/*.tsx` files (`git diff --name-only`

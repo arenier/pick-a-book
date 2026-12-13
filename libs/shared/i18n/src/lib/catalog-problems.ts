@@ -6,6 +6,8 @@
  *   `_other`.
  * - **placeholders**: a translation must use the same `{{…}}` as French, the source language. A
  *   renamed one leaves a hole in the sentence.
+ * - **French typography**: a non-breaking space before « : ; ! ? » (a plain one lets the line
+ *   break in front of the sign on a narrow screen), `’` rather than `'`, `…` rather than `...`.
  *
  * A key missing from a translation is left to `i18next-cli status`, which reports it already.
  */
@@ -16,6 +18,12 @@ type Catalogs = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 const SOURCE_LANGUAGE = 'fr';
 
 const PLURAL_SUFFIX = /_(?<category>zero|one|two|few|many|other)$/u;
+
+/**
+ * A plain space, or a letter, right before « : ; ! ? »; a straight apostrophe; three dots. The
+ * colon is only checked after a space, so that a time (`10:30`) is not reported.
+ */
+const FRENCH_TYPOGRAPHY_BREACH = /(?: [:;!?])|(?:\p{L}[;!?])|'|\.\.\./u;
 
 /** `{{name}}`, and `{{name, format}}` too: the name is what the call site passes. */
 const PLACEHOLDER = /\{\{\s*(?<name>[^,}\s]+)[^}]*\}\}/gu;
@@ -37,7 +45,7 @@ export function catalogProblems(catalogs: Catalogs): string[] {
         pluralProblems(where, language, key, entry),
       );
       return language === SOURCE_LANGUAGE
-        ? plurals
+        ? plurals.concat(typographyProblems(where, catalog))
         : plurals.concat(placeholderProblems(where, entries, entriesOf(source[namespace])));
     }),
   );
@@ -56,6 +64,13 @@ function placeholderProblems(
           `${where}: "${key}" uses ${listed(entry.placeholders)} where French uses ${listed(reference.placeholders)}`,
         ];
   });
+}
+
+/** French only: the source language is the one written by hand, and English puts no space there. */
+function typographyProblems(where: string, catalog: unknown): string[] {
+  return leaves(catalog, '')
+    .filter(([, text]) => FRENCH_TYPOGRAPHY_BREACH.test(text.replace(PLACEHOLDER, '')))
+    .map(([key, text]) => `${where}: "${key}" breaks French typography: ${JSON.stringify(text)}`);
 }
 
 function pluralProblems(where: string, language: string, key: string, entry: Entry): string[] {

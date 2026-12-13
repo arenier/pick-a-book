@@ -120,7 +120,14 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 
 | Rule | S'applique à | L'essentiel |
 |---|---|---|
-| [`web-interface.md`](.claude/rules/frontend/web-interface.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en ; composants dans `libs/shared/ui` ; classes Tailwind sur les tokens |
+| [`i18n.md`](.claude/rules/frontend/i18n.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en, clés typées, table explicite pour un type d'échec ; **typographie française** (espace insécable avant « : ; ! ? », `’`, `…`) vérifiée par `catalogProblems` |
+| [`design-system.md`](.claude/rules/frontend/design-system.md) | `apps/web`, `libs/shared/ui` | Composants dans `libs/shared/ui`, Radix là seul ; classes Tailwind sur les tokens ; `min-h-*` pour ce qui peut grandir ; cible de 44 px ; la couleur jamais seule |
+| [`semantic-html.md`](.claude/rules/frontend/semantic-html.md) | `apps/web`, `libs/shared/ui` | Le shell porte `<main>` et l'unique `<h1>` ; un lien navigue, un bouton agit ; liste sans puces = `role="list"` |
+| [`composition.md`](.claude/rules/frontend/composition.md) | `apps/web`, `libs/shared/ui` | Composition plutôt que configuration : peu de props, enfants et slots, parties en exports plats |
+| [`loading-states.md`](.claude/rules/frontend/loading-states.md) | `apps/web`, `libs/shared/ui` | État d'écran en union ; attente dans un `<output>`, jamais `role="alert"` ; toute attente a une sortie : contenu, erreur avec issue, vide avec étape suivante |
+| [`slices.md`](.claude/rules/frontend/slices.md) | `apps/web` | `features/<slice>/{api,model,ui,i18n}` ; imports vers le bas, jamais d'une slice à l'autre ; routes déclarées par le shell ; modèle mince |
+| [`web-ports.md`](.claude/rules/frontend/web-ports.md) | `apps/web` | Seul `api/` appelle `fetch`, injecté ; l'écran reçoit sa fonction d'API en prop ; réponse prouvée par garde, tout ou rien ; échecs en types, distingués par `code` |
+| [`web-tests.md`](.claude/rules/frontend/web-tests.md) | specs du front | Requêtes par rôle et nom accessible, en français ; jamais de test id ; doubles passés en props ; specs découpées par comportement |
 
 ## Commandes
 
