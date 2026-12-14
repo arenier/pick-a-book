@@ -95,28 +95,11 @@ describe('catalogProblems, on French typography', () => {
             loading: 'Chargement…',
             time: 'Envoyé à 10:30\u00A0!',
             doubled: 'Encore\u202F?!',
+            link: 'Voir https://exemple.fr:8080/aide\u00A0!',
           },
         },
       }),
     ).toStrictEqual([]);
-  });
-
-  it.each([
-    ['a plain space before a colon', 'Photo refusée : réessayez.'],
-    ['a plain space before a question mark', 'Relancer ?'],
-    ['no space before an exclamation mark', 'Terminé!'],
-    ['a straight apostrophe', "Relancer l'analyse"],
-    ['three dots for an ellipsis', 'Chargement...'],
-    ['no space before a colon', 'Note: réessayez.'],
-    ['a colon glued on both sides', 'Attention:réessayez.'],
-    ['a colon glued after a digit', 'Étape 3: réessayez.'],
-    ['no space before an exclamation mark after a digit', 'Encore 2!'],
-    ['no space before a question mark after a parenthesis', 'Relancer (vraiment)?'],
-    ['no space between a placeholder and an exclamation mark', '{{count}}!'],
-  ])('reports %s', (_case, text) => {
-    expect(catalogProblems({ fr: { shelf: { message: text } } })).toStrictEqual([
-      `fr/shelf: "message" breaks French typography: ${JSON.stringify(text)}`,
-    ]);
   });
 
   it('leaves the inside of a placeholder alone', () => {
@@ -134,5 +117,25 @@ describe('catalogProblems, on French typography', () => {
         en: { shelf: { message: 'Photo refused: try again.' } },
       }),
     ).toStrictEqual([]);
+  });
+});
+
+describe('catalogProblems, on breaches of French typography', () => {
+  it.each([
+    ['a plain space before a colon', 'Photo refusée : réessayez.'],
+    ['a plain space before a question mark', 'Relancer ?'],
+    ['no space before an exclamation mark', 'Terminé!'],
+    ['a straight apostrophe', "Relancer l'analyse"],
+    ['three dots for an ellipsis', 'Chargement...'],
+    ['no space before a colon', 'Note: réessayez.'],
+    ['a colon glued on both sides', 'Attention:réessayez.'],
+    ['a colon glued after a digit', 'Étape 3: réessayez.'],
+    ['no space before an exclamation mark after a digit', 'Encore 2!'],
+    ['no space before a question mark after a parenthesis', 'Relancer (vraiment)?'],
+    ['no space between a placeholder and an exclamation mark', '{{count}}!'],
+  ])('reports %s', (_case, text) => {
+    expect(catalogProblems({ fr: { shelf: { message: text } } })).toStrictEqual([
+      `fr/shelf: "message" breaks French typography: ${JSON.stringify(text)}`,
+    ]);
   });
 });

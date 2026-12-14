@@ -21,14 +21,17 @@ const PLURAL_SUFFIX = /_(?<category>zero|one|two|few|many|other)$/u;
 
 /**
  * A plain space before « : ; ! ? », or no space at all; a straight apostrophe; three dots. A colon
- * between two digits (a time, `10:30`) or before `//` (a URL) passes; « ?! » passes too, as one
- * sign.
+ * between two digits (a time, `10:30`) passes; « ?! » passes too, as one sign. URLs are left out
+ * before the check.
  */
 const FRENCH_TYPOGRAPHY_BREACH =
-  /(?: [:;!?])|(?:[^\s\u00A0\u202F\d]:(?!\/\/))|(?:\d:(?!\d))|(?:(?:^|[^\s\u00A0\u202F!?])[;!?])|'|\.\.\./u;
+  /(?: [:;!?])|(?:[^\s\u00A0\u202F\d]:)|(?:\d:(?!\d))|(?:(?:^|[^\s\u00A0\u202F!?])[;!?])|'|\.\.\./u;
 
-/** What a placeholder stands for when typography is checked: a word, glued to what follows it. */
+/** What a placeholder or a URL stands for when typography is checked: a word. */
 const PLACEHOLDER_STAND_IN = 'x';
+
+/** A URL, up to the next space: its colons and slashes are not French punctuation. */
+const URL_TEXT = /https?:\/\/\S+/gu;
 
 /** `{{name}}`, and `{{name, format}}` too: the name is what the call site passes. */
 const PLACEHOLDER = /\{\{\s*(?<name>[^,}\s]+)[^}]*\}\}/gu;
@@ -75,7 +78,9 @@ function placeholderProblems(
 function typographyProblems(where: string, catalog: unknown): string[] {
   return leaves(catalog, '')
     .filter(([, text]) =>
-      FRENCH_TYPOGRAPHY_BREACH.test(text.replace(PLACEHOLDER, PLACEHOLDER_STAND_IN)),
+      FRENCH_TYPOGRAPHY_BREACH.test(
+        text.replace(PLACEHOLDER, PLACEHOLDER_STAND_IN).replace(URL_TEXT, PLACEHOLDER_STAND_IN),
+      ),
     )
     .map(([key, text]) => `${where}: "${key}" breaks French typography: ${JSON.stringify(text)}`);
 }
