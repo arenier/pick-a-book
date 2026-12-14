@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Revue automatique des PR par CodeRabbit — pourquoi et comment : docs/decisions/0003-revue-automatique-coderabbit.md
+#
+# Les critères de revue ne s'écrivent PAS ici : CodeRabbit lit d'office CLAUDE.md et
+# .claude/rules/**/*.md, et applique chaque rule aux seuls fichiers de son frontmatter `paths`.
+# Une convention à faire respecter en revue s'écrit dans une rule.
+
+language: fr-FR
+tone_instructions: >-
+  Sobre et factuel. Quand un point découle d'une rule de .claude/rules/ ou d'un ADR, cite le fichier.
+  Pas de remarque de style que oxfmt ou oxlint tranchent déjà.
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    # Généré, ou importé tel quel de Spec Kit : rien à relire.
+    - '!yarn.lock'
+    - '!**/drizzle/migrations/meta/**'
+    - '!.specify/**'
+    - '!.claude/skills/speckit-*/**'
+  tools:
+    # Formateur et linter concurrents d'oxfmt/oxlint (ADR 0008) : ses avis contrediraient la CI.
+    biome:
+      enabled: false
+
+chat:
+  art: false
