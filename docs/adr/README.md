@@ -69,4 +69,10 @@ décisions fait partie de la valeur du dossier.
 Tout ne mérite pas un ADR. On y consigne ce qui a un **impact architectural** : ce qui contraint
 les autres décisions, ou qui coûterait cher à défaire. Les choix plus volatils et sans impact
 structurel (version précise d'un modèle, région d'un service, bibliothèque interchangeable) se
-documentent dans le code ou le README du module concerné.
+documentent ailleurs :
+
+- dans une **note de décision** ([`docs/decisions/`](../decisions/)) quand le choix mérite d'être
+  argumenté (candidats comparés, raison retenue, quand le revoir). Une note se révise sur place,
+  sans nouvel ADR. C'est aussi là qu'un ADR délègue un choix plus fin : l'ADR 0005 laisse le
+  fournisseur VLM à la [note 0001](../decisions/0001-fournisseur-vlm-par-defaut.md) ;
+- dans le code ou le README du module concerné quand il suffit de le constater.
