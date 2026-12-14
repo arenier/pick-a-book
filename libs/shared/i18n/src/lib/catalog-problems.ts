@@ -20,10 +20,15 @@ const SOURCE_LANGUAGE = 'fr';
 const PLURAL_SUFFIX = /_(?<category>zero|one|two|few|many|other)$/u;
 
 /**
- * A plain space, or a letter, right before « : ; ! ? »; a straight apostrophe; three dots. The
- * colon is only checked after a space, so that a time (`10:30`) is not reported.
+ * A plain space before « : ; ! ? », or no space at all; a straight apostrophe; three dots. A colon
+ * glued to the text is only reported when a space or the end follows it, so that a time (`10:30`)
+ * passes; « ?! » passes too, as one sign.
  */
-const FRENCH_TYPOGRAPHY_BREACH = /(?: [:;!?])|(?:\p{L}[;!?])|'|\.\.\./u;
+const FRENCH_TYPOGRAPHY_BREACH =
+  /(?: [:;!?])|(?:[^\s\u00A0\u202F]:(?=\s|$))|(?:(?:^|[^\s\u00A0\u202F!?])[;!?])|'|\.\.\./u;
+
+/** What a placeholder stands for when typography is checked: a word, glued to what follows it. */
+const PLACEHOLDER_STAND_IN = 'x';
 
 /** `{{name}}`, and `{{name, format}}` too: the name is what the call site passes. */
 const PLACEHOLDER = /\{\{\s*(?<name>[^,}\s]+)[^}]*\}\}/gu;
@@ -69,7 +74,9 @@ function placeholderProblems(
 /** French only: the source language is the one written by hand, and English puts no space there. */
 function typographyProblems(where: string, catalog: unknown): string[] {
   return leaves(catalog, '')
-    .filter(([, text]) => FRENCH_TYPOGRAPHY_BREACH.test(text.replace(PLACEHOLDER, '')))
+    .filter(([, text]) =>
+      FRENCH_TYPOGRAPHY_BREACH.test(text.replace(PLACEHOLDER, PLACEHOLDER_STAND_IN)),
+    )
     .map(([key, text]) => `${where}: "${key}" breaks French typography: ${JSON.stringify(text)}`);
 }
 

@@ -93,6 +93,8 @@ describe('catalogProblems, on French typography', () => {
             refused: 'Photo refusée\u00A0: réessayez.',
             question: 'Relancer l’analyse\u202F?',
             loading: 'Chargement…',
+            time: 'Envoyé à 10:30\u00A0!',
+            doubled: 'Encore\u202F?!',
           },
         },
       }),
@@ -105,6 +107,10 @@ describe('catalogProblems, on French typography', () => {
     ['no space before an exclamation mark', 'Terminé!'],
     ['a straight apostrophe', "Relancer l'analyse"],
     ['three dots for an ellipsis', 'Chargement...'],
+    ['no space before a colon', 'Note: réessayez.'],
+    ['no space before an exclamation mark after a digit', 'Encore 2!'],
+    ['no space before a question mark after a parenthesis', 'Relancer (vraiment)?'],
+    ['no space between a placeholder and an exclamation mark', '{{count}}!'],
   ])('reports %s', (_case, text) => {
     expect(catalogProblems({ fr: { shelf: { message: text } } })).toStrictEqual([
       `fr/shelf: "message" breaks French typography: ${JSON.stringify(text)}`,
