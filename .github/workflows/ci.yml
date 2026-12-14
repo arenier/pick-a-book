@@ -47,13 +47,18 @@ jobs:
 
       # A third-party action runs with this workflow's token: a tag can be moved to other code after
       # it was reviewed, a commit SHA cannot (.claude/rules/github-actions.md). Pure text, so it runs
-      # first. The two `|| true` are a grep that finds nothing — an answer, which the next line reads.
+      # first. Every `uses` key is read, in a block step or a flow mapping, in `.yml` and `.yaml`
+      # files, and its value is checked without its quotes. The two `|| true` are a grep that finds nothing —
+      # an answer, which the next line reads.
       - name: actions are pinned to a commit SHA
         run: |
           set -euo pipefail
-          uses=$(grep -hE '^[[:space:]]*(-[[:space:]]+)?uses:' .github/workflows/*.yml || true)
-          [ -n "$uses" ] || { echo "::error::found no 'uses:' line under .github/workflows — the guard's pattern moved, update it"; exit 1; }
-          unpinned=$(echo "$uses" | grep -vE 'uses:[[:space:]]+[^@[:space:]]+@[0-9a-f]{40}([[:space:]]|$)' | grep -vE 'uses:[[:space:]]+\./' || true)
+          shopt -s nullglob
+          workflows=(.github/workflows/*.yml .github/workflows/*.yaml)
+          [ ${#workflows[@]} -gt 0 ] || { echo "::error::found no workflow under .github/workflows"; exit 1; }
+          refs=$(grep -ohE "(^|[{,-])[[:space:]]*uses:[[:space:]]*[\"']?[^\"'[:space:]#,}]+" "${workflows[@]}" | sed -E "s/.*uses:[[:space:]]*[\"']?//" || true)
+          [ -n "$refs" ] || { echo "::error::found no 'uses:' key under .github/workflows — the guard's pattern moved, update it"; exit 1; }
+          unpinned=$(echo "$refs" | grep -vE '^[^@]+@[0-9a-f]{40}$' | grep -vE '^\./' || true)
           if [ -n "$unpinned" ]; then
             echo "::error::pin these actions to a full commit SHA, with their version as a comment (.claude/rules/github-actions.md):"
             echo "$unpinned"
