@@ -8,6 +8,12 @@ Un **seul** prompt couvre les deux déclenchements possibles — l'**ouverture /
 et l'**ajout du label `claude`** — parce que la seule chose qui change entre eux (la déduplication)
 se **déduit à l'exécution de la présence du label `claude`** sur la PR.
 
+> **Depuis le 2026-12-14, déclencheur label seul.** La revue automatique de chaque PR est confiée à
+> CodeRabbit ([`.coderabbit.yaml`](../../.coderabbit.yaml), note de décision
+> [0003](../../docs/decisions/0003-revue-automatique-coderabbit.md)). Cette routine ne garde que la
+> revue **à la demande**, confrontée aux ADR : poser le label `claude` sur la PR. Le déclencheur
+> d'ouverture est retiré dans l'interface des routines ; le prompt, lui, ne change pas.
+
 ## Comportement unifié
 
 La config des déclencheurs dans l'UI décide **quand** la routine se réveille ; le prompt décide

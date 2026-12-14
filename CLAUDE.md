@@ -226,5 +226,11 @@ gh pr merge --squash --delete-branch
 wt remove                            # nettoie le worktree ; supprime la branche si mergée
 ```
 
+**Revue** : CodeRabbit relit chaque PR non draft ([`.coderabbit.yaml`](.coderabbit.yaml)). Il lit
+d'office `CLAUDE.md` et `.claude/rules/**`, chaque rule selon son `paths` : un critère de revue
+s'écrit dans une rule, jamais dans sa config. Revue approfondie à la demande par le label `claude`
+([routine `pr-review`](routines/pr-review/README.md)) · [note
+0003](docs/decisions/0003-revue-automatique-coderabbit.md).
+
 Toute décision structurante passe par un ADR avant ou avec le code — procédure dans
 [`docs/adr/README.md`](docs/adr/README.md).
