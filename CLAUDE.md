@@ -83,7 +83,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `backe
 | [`tests.md`](.claude/rules/tests.md) | specs | `*.spec.ts` ; imports `vitest` explicites ; `toStrictEqual`, `toBe(true)` |
 | [`typescript.md`](.claude/rules/typescript.md) | `*.ts`, `*.tsx` | Strict, **pas de `as`** (`satisfies` ou type guard) ; value objects dans le domaine ; `async` sans `await` voulu ; `kebab-case` ; anglais dans le code |
 | [`module-boundaries.md`](.claude/rules/module-boundaries.md) | `apps/`, `libs/`, `tools/` | `domain` → rien, `application` → `domain` ; un contexte n'importe jamais un autre ; trois tags Nx sur chaque projet |
-| [`language.md`](.claude/rules/language.md) | `.claude/`, `docs/`, `specs/`, code, `README.md` | **Une langue par surface** : code et `.claude/**` en anglais ; doc, specs, corps de PR en français ; une citation française reste en français |
+| [`language.md`](.claude/rules/language.md) | tout le dépôt | **Une langue par surface** : code et `.claude/**` en anglais ; doc, specs, corps de PR en français ; une citation française reste en français |
 | [`commits-and-pull-requests.md`](.claude/rules/commits-and-pull-requests.md) | tout le dépôt | Commits et **titre de PR en anglais**, corps de PR en français |
 | [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, `CLAUDE.md` | Procédure de `docs/adr/README.md` ; un ADR accepté ne se réécrit pas ; ADR et rule vont ensemble |
 | [`delegation.md`](.claude/rules/delegation.md) | tout le dépôt | Recherche, vérifications, audits i18n, config, index de doc et infra **délégués aux sous-agents Haiku** (`.claude/agents/`) ; conception, code et décisions gardés par le modèle principal |

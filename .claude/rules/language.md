@@ -1,15 +1,3 @@
----
-paths:
-  - ".claude/**"
-  - "docs/**"
-  - "specs/**"
-  - "apps/**"
-  - "libs/**"
-  - "tools/**"
-  - "CLAUDE.md"
-  - "**/README.md"
----
-
 # One language per surface
 
 **Rule.** Each surface has one language, and a file never mixes two. What an agent reads to work
