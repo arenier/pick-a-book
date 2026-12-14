@@ -1,4 +1,4 @@
-# Un bucket qui refuse la vignette laisse la photo sans ligne en base
+# Une écriture qui échoue en cours d'envoi laisse la photo, voire la vignette, sans ligne en base
 
 Ouverte par la revue de la PR #82 (spec 002, historique des envois).
 
@@ -8,6 +8,9 @@ Ouverte par la revue de la PR #82 (spec 002, historique des envois).
 **invalide** est écartée sans faire échouer l'envoi (contrat §5). Mais si le bucket **refuse** la
 vignette, `storeThumbnail` rejette : l'envoi finit en 500, et la photo écrite juste avant reste dans
 le bucket sans ligne en base. L'utilisateur réessaie sous un autre id ; rien ne nettoie l'orphelin.
+
+Même chose quand `createPending` échoue après les deux écritures (base indisponible) : la photo
+**et** la vignette, sous `shelf_photo_thumbnail/`, restent sans ligne.
 
 ## Pourquoi on a reporté
 

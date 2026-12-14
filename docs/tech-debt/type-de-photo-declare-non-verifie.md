@@ -4,20 +4,22 @@ Ouverte par la revue CodeRabbit de la PR #91 (rules du back).
 
 ## Constat
 
-`ShelfPhoto.of(bytes, mediaType)` (`libs/recognition/domain`) compare le type **déclaré** par
-l'envoi à sa liste fermée, sans lire les octets. Un fichier quelconque étiqueté `image/jpeg` est
-donc accepté, stocké, puis resservi par `GET /shelf-photos/:id/photo` sous ce type, sans en-tête
+`ShelfPhoto.of(bytes, mediaType)` et `ShelfPhotoThumbnail.of(bytes, mediaType)`
+(`libs/recognition/domain`) comparent le type **déclaré** par l'envoi à leur liste fermée, sans lire
+les octets. Un fichier quelconque étiqueté `image/jpeg` est donc accepté, stocké, puis resservi par
+`GET /shelf-photos/:id/photo` ou `/thumbnail` sous ce type, sans en-tête
 `X-Content-Type-Options: nosniff`.
 
 ## Pourquoi on a reporté
 
-Usage personnel, un seul propriétaire qui envoie ses propres photos ; le VLM refuse de toute façon
-ce qui n'est pas une image. La faille relevée l'a été en relisant une rule, pas sur un incident.
+Usage personnel, un seul propriétaire qui envoie ses propres photos. Le VLM refuse ce qui n'est
+pas une image, mais après coup : la photo est déjà stockée, et les routes la resservent depuis le
+bucket. La faille relevée l'a été en relisant une rule, pas sur un incident.
 
 ## Ce qu'il faudrait faire
 
-- Vérifier la signature des octets (les premiers octets de JPEG, PNG, WebP, HEIC) dans le value
-  object, à côté de la liste fermée, avec un cas de spec par format.
+- Vérifier la signature des octets (les premiers octets de JPEG, PNG, WebP, HEIC) dans les deux
+  value objects, à côté de leur liste fermée, avec un cas de spec par format.
 - Servir les images avec `X-Content-Type-Options: nosniff`, sur la frontière HTTP.
 
 ## À reprendre quand

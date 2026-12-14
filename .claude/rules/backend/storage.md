@@ -44,10 +44,12 @@ paths:
 
 - **A purge of photos names the keys it deletes**, read from the records it settles; it never
   sweeps a prefix or lists the bucket to guess. An object referenced by a row is kept.
-- **The one exception is the orphan photo** that a refused thumbnail leaves without a row
+- **The one exception is the orphan object** — a photo, or a photo and its thumbnail — that an
+  upload leaves without a row when a later write fails
   ([`docs/tech-debt/photo-orpheline-apres-vignette.md`](../../../docs/tech-debt/photo-orpheline-apres-vignette.md)):
-  no record names it. Its clean-up comes with that entry — listing the prefix, deleting only what
-  no row references, tested against the emulator.
+  no record names it. Its clean-up comes with that entry — listing both prefixes, deleting only
+  what no row references **and** what is older than any upload can last (an upload in progress
+  writes its objects before its row), tested against the emulator with an upload interleaved.
 - The backup job lists its own snapshots for retention, by design (`tools/db-backup/README.md`).
 - No purge exists yet: the first one comes with its spec, its test against the bucket emulator, and
   the tech-debt entry it closes.
