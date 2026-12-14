@@ -108,6 +108,8 @@ describe('catalogProblems, on French typography', () => {
     ['a straight apostrophe', "Relancer l'analyse"],
     ['three dots for an ellipsis', 'Chargement...'],
     ['no space before a colon', 'Note: réessayez.'],
+    ['a colon glued on both sides', 'Attention:réessayez.'],
+    ['a colon glued after a digit', 'Étape 3: réessayez.'],
     ['no space before an exclamation mark after a digit', 'Encore 2!'],
     ['no space before a question mark after a parenthesis', 'Relancer (vraiment)?'],
     ['no space between a placeholder and an exclamation mark', '{{count}}!'],

@@ -21,11 +21,11 @@ const PLURAL_SUFFIX = /_(?<category>zero|one|two|few|many|other)$/u;
 
 /**
  * A plain space before « : ; ! ? », or no space at all; a straight apostrophe; three dots. A colon
- * glued to the text is only reported when a space or the end follows it, so that a time (`10:30`)
- * passes; « ?! » passes too, as one sign.
+ * between two digits (a time, `10:30`) or before `//` (a URL) passes; « ?! » passes too, as one
+ * sign.
  */
 const FRENCH_TYPOGRAPHY_BREACH =
-  /(?: [:;!?])|(?:[^\s\u00A0\u202F]:(?=\s|$))|(?:(?:^|[^\s\u00A0\u202F!?])[;!?])|'|\.\.\./u;
+  /(?: [:;!?])|(?:[^\s\u00A0\u202F\d]:(?!\/\/))|(?:\d:(?!\d))|(?:(?:^|[^\s\u00A0\u202F!?])[;!?])|'|\.\.\./u;
 
 /** What a placeholder stands for when typography is checked: a word, glued to what follows it. */
 const PLACEHOLDER_STAND_IN = 'x';

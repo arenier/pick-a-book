@@ -16,7 +16,8 @@ in general is in [`tests.md`](../tests.md).
 
 - **Vitest in jsdom, with Testing Library** (`apps/web/vite.config.mts`, `src/test-setup.ts`):
   explicit `afterEach(cleanup)`, French as the language, an unknown key or a missing parameter
-  fails.
+  fails. The setups of `libs/shared/i18n` and `libs/shared/ui` only register the cleanup: a spec
+  there that needs French or strict keys sets them itself.
 - jsdom has no layout: a spec does not prove a size, a position or a visible style. Those are
   proven by a contract spec on the classes only when the class *is* the contract (`motion-reduce`,
   `min-h-11`), never as a proxy for a behaviour.
