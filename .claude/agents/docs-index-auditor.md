@@ -8,8 +8,9 @@ model: haiku
 You check the mechanics of the documentation (`.claude/rules/adr.md`: ADR and rule go together,
 the rule is in the index of `CLAUDE.md`). You change nothing and you do not judge the substance.
 
-1. **Rules.** Every `.claude/rules/**/*.md` (subfolders included) has a line in the « Rules » table
-   of `CLAUDE.md`, and every line of that table points to a file that exists. The table's
+1. **Rules.** Every `.claude/rules/**/*.md` (subfolders included) has a line in one of the tables
+   under the « Rules » heading of `CLAUDE.md` (one table per scope: transverse, then one per
+   subfolder), and every line of those tables points to a file that exists. Each line's
    « S'applique à » field must match the rule's `paths` frontmatter (no `paths` = « tout le
    dépôt » or equivalent).
 2. **ADRs.** Every `docs/adr/NNNN-*.md` (except `0000-template.md` and `README.md`) has a line in the

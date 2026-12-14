@@ -7,6 +7,7 @@ paths:
   - "libs/**"
   - "tools/**"
   - "CLAUDE.md"
+  - "**/README.md"
 ---
 
 # One language per surface
