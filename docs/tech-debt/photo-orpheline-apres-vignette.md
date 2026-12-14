@@ -29,6 +29,10 @@ Au choix, après un ADR :
 - écrire la ligne en base **avant** les objets, et un balayage rattrape les lignes sans objet —
   ce qui couvre les deux cas.
 
+L'ADR qui tranche traite aussi l'envoi incomplet de la seconde option : ligne et photo écrites,
+vignette refusée. La ligne a alors un objet, et seul un état explicite de la ligne (envoi en
+cours, avec une échéance) permet de le reconnaître et de le nettoyer sans toucher un envoi actif.
+
 ## À reprendre quand
 
 Le bucket réel (GCS) a des échecs d'écriture visibles dans les logs, ou que la taille du bucket
