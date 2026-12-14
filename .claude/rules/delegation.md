@@ -15,7 +15,7 @@ what keeps the main context light and the usage limits far away.
 | Run lint, typecheck, test, build, format and get only the failures | `check-runner` |
 | Check the fr/en translations and the hard-coded text of `apps/web` | `translations-auditor` |
 | Check that the values maintained by hand (daily caps: API, `.env.example`, `infra/envs/prod`, `CLAUDE.md`) agree | `config-sync-auditor` |
-| Check the indexes (rules in `CLAUDE.md`, ADRs in `docs/adr/README.md`) and the relative links of the docs | `docs-index-auditor` |
+| Check the indexes (rules and ADRs, both in `CLAUDE.md`) and the relative links of the docs | `docs-index-auditor` |
 | Replay the guards of `infra/` (fmt, validate, tflint, `terraform test`, checkov), never an `apply` | `infra-checker` |
 
 A search that takes more than one or two `Grep`/`Glob` queries, or a command whose raw output is

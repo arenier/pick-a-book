@@ -1,78 +1,85 @@
 # Architecture Decision Records
 
-Les ADR consignent les décisions structurantes du projet : le cadre dans lequel elles ont été
-prises, l'arbitrage réel, l'option retenue et ce qu'elle coûte. Un ADR n'est pas de la
-documentation d'architecture — il ne décrit pas comment le système marche, il explique
-**pourquoi** il est comme ça, et **à quelles conditions** on en changerait.
+Chaque fichier consigne **une décision prise** : ce qui a été décidé, pourquoi, ce que ça engage et
+ce qui a été écarté. Un ADR n'est pas de la documentation d'architecture — il ne décrit pas comment
+le système marche, il explique **pourquoi** il est comme ça, et **à quelles conditions** on en
+changerait.
+
+Le débat n'a pas lieu dans l'ADR : il a lieu dans l'**issue** (options, critères pondérés, mesures,
+analyse de chaque candidat) et dans la **PR**. L'ADR en garde le résultat, assez court pour se lire
+comme une décision et non comme un rapport d'étude.
+
+## Ce qui mérite un ADR
+
+Une décision mérite un ADR quand elle est **transverse** — elle touche au moins deux bounded
+contexts ou les deux apps, ou elle établit une convention qu'une rule devra encoder — **et
+coûteuse à défaire**. Les deux, pas l'un ou l'autre. Le reste a déjà sa place :
+
+| La décision… | Vit dans |
+|---|---|
+| est transverse et coûteuse à défaire | un ADR, ici |
+| est un choix plus volatil, sans impact structurel (fournisseur par défaut, grandes lignes d'un design) | une note de [`docs/decisions/`](../decisions/) |
+| ne concerne qu'une feature | sa spec et son `research.md` (`specs/NNN-*/`) |
+| est un raccourci assumé, avec un signal de reprise | une fiche de [`docs/tech-debt/`](../tech-debt/) |
+| tient dans un module (version d'un modèle, région, bibliothèque interchangeable) | le code ou le `README.md` du module |
+
+Une note de décision se révise sur place, sans nouvel ADR. C'est aussi là qu'un ADR délègue un
+choix plus fin : l'ADR 0005 laisse le fournisseur VLM à la
+[note 0001](../decisions/0001-fournisseur-vlm-par-defaut.md).
 
 ## Index
 
-| #                                                   | Titre                                                   | Statut   | Phase | Date       |
-| --------------------------------------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| [0000](0000-template.md)                            | _Squelette à copier — jamais une décision_              | —        | —     | —          |
-| [0001](0001-stack-et-monorepo-nx.md)                | Stack Node/TypeScript et monorepo Nx                    | Accepté  | Socle | 2026-07-29 |
-| [0002](0002-ddd-et-architecture-hexagonale.md)      | DDD complet, hexagonal au back, feature-slice au front  | Accepté  | Socle | 2026-07-29 |
-| [0003](0003-orchestration-sans-event-bus.md)        | Orchestration inter-contextes sans event bus            | Accepté  | Socle | 2026-07-29 |
-| [0004](0004-hebergement-cloud-run.md)               | Hébergement sur Cloud Run + bucket                      | Accepté  | Socle | 2026-07-29 |
-| [0005](0005-reconnaissance-livres-photo-etagere.md) | Source de reconnaissance des livres sur photo d'étagère  | Proposé  | 1     | 2026-07-29 |
-| [0006](0006-persistance-postgres-neon.md)           | Persistance : Postgres managé (Neon)                    | Proposé  | Socle | 2026-08-14 |
-| [0007](0007-vite-et-vitest-outillage-unique.md)     | Vite et Vitest comme outillage unique de build et de test | Accepté  | Socle | 2026-07-31 |
-| [0008](0008-lint-et-format-oxlint-oxfmt.md)         | Lint et format : oxlint + oxfmt, ESLint réduit aux frontières | Accepté  | Socle | 2026-08-14 |
-| [0009](0009-outillage-iac-terraform.md)             | Outillage d'infrastructure as code : Terraform          | Proposé  | 1     | 2026-08-19 |
-| [0010](0010-decoupage-bounded-contexts.md)          | Découpage en bounded contexts                           | Proposé  | —     | 2026-09-07 |
-| [0011](0011-internationalisation-de-l-interface.md) | Internationalisation de l'interface : i18next | Accepté  | —     | 2026-09-27 |
-| [0012](0012-design-system-de-l-interface.md)       | Design system de l'interface : shadcn/ui et Tailwind, dans `libs/shared/ui` | Accepté  | 1     | 2026-09-27 |
-| [0013](0013-politique-d-erreur-result-aux-frontieres.md) | Politique d'erreur : `Result` aux frontières du domaine et de l'application | Proposé  | —     | 2026-09-28 |
-| [0014](0014-referentiel-bibliographique-bnf.md)      | Référentiel bibliographique : catalogue général de la BnF, appariement en cascade, Google Books en complément | Proposé  | —     | 2026-09-30 |
-| [0015](0015-deploiement-par-la-ci-wif-et-apply-approuve.md) | Déploiement par la CI : Workload Identity Federation, et `apply` Terraform sur un plan relu | Proposé  | —     | 2026-10-04 |
-
-Les ADR marqués **Socle** consignent des contraintes actées avant l'ouverture du repo ; ils ont
-été rédigés a posteriori et leurs sections « Alternatives » et « Conséquences » sont une
-reconstitution du raisonnement, à valider.
+Il n'y a pas de tableau d'index ici : **la liste des fichiers est l'index** (triée par numéro, les
+noms portent les titres), et le résumé de chaque décision en vigueur est dans « Décisions actées »
+de [`CLAUDE.md`](../../CLAUDE.md), lu à chaque session. Un second tableau à tenir à la main serait
+le fichier en conflit à chaque PR parallèle, et le premier à dériver.
 
 ## Ajouter un ADR
 
-1. Copier [`0000-template.md`](0000-template.md) en `NNNN-titre-en-kebab-case.md`, `NNNN` étant le
-   numéro suivant. Un numéro **s'attribue à la création du fichier** — jamais de réservation à
-   l'avance, qui laisserait un trou dans la suite. Un numéro n'est en revanche jamais réutilisé,
-   même si l'ADR est rejeté ou abandonné.
-2. **Renvoyer à un ADR non écrit par son sujet, pas par un numéro** (« l'ADR d'enrichissement »).
-   Un numéro annoncé avant l'écriture devient faux dès que l'ordre change.
-3. Le rédiger au présent, en énonçant la décision — pas « on pourrait », mais « nous faisons ».
-4. Pondérer les critères, et rattacher chaque raison de la solution retenue à un critère fort.
-5. **Mettre l'étude des candidats dans l'issue, pas dans l'ADR.** L'issue qui porte la décision
-   rassemble les options examinées, la méthode, les mesures, les constats et l'analyse de chaque
-   candidat. L'ADR résume la démarche en quelques lignes et renvoie à l'issue. Il ne garde que ce
-   qui fonde la décision : la solution retenue, ses raisons, et les alternatives que nomment ses
-   conditions de bascule. Un ADR se lit ainsi comme une décision, et non comme un rapport
-   d'étude. La règle vaut à partir de l'ADR
-   [0011](0011-internationalisation-de-l-interface.md). Les ADR antérieurs gardent leur étude,
-   puisqu'un ADR accepté ne se réécrit pas.
-6. Donner les **conditions de bascule** : le seuil mesurable qui rouvrirait la décision.
-7. Ajouter la ligne dans l'index ci-dessus.
-8. Le faire passer en PR, comme le code. La discussion a lieu dans la PR ; l'ADR mergé en est
-   le résultat.
+1. Ouvrir l'**issue** qui porte la décision : options examinées, critères pondérés, méthode,
+   mesures, constats. C'est là qu'on délibère.
+2. Copier [`0000-template.md`](0000-template.md) en `NNNN-titre-en-kebab-case.md`, `NNNN` étant le
+   numéro suivant. Un numéro s'attribue à la création du fichier, ne se réserve pas et ne se
+   réutilise jamais. Si deux branches prennent le même, celle mergée en second renumérote.
+3. **Une décision par ADR.** « On prend A, et aussi B » fait deux ADR : aucun des deux ne pourrait
+   être remplacé seul.
+4. Rédiger au présent, en énonçant la décision : pas « on pourrait », mais « nous faisons ».
+   Renvoyer à un ADR non écrit par son sujet, jamais par un numéro.
+5. Remplir les quatre sections du modèle. Une section sans contenu porte « s.o. » et une phrase de
+   raison, jamais une suppression : une section absente ne se distingue pas d'un oubli.
+6. Ajouter la ligne de la décision dans « Décisions actées » de `CLAUDE.md`, et, si l'ADR établit
+   une convention, **créer ou modifier la rule correspondante** dans `.claude/rules/` — dans la
+   même PR, sinon la décision n'oblige personne
+   ([`adr.md`](../../.claude/rules/adr.md)).
+7. Le faire passer en PR, comme le code. **Le merge est l'acceptation.**
 
 ## Statuts
 
-- **Proposé** — en discussion, PR ouverte, ou décision prise mais pas encore éprouvée par le code.
-- **Accepté** — en vigueur.
-- **Déprécié** — plus pertinent, sans remplaçant.
-- **Remplacé par [NNNN]** — une décision plus récente prend le dessus.
+| Statut | Sens |
+|---|---|
+| **Accepté** | En vigueur. Un ADR arrive accepté : le merge de sa PR est la décision. |
+| **Déprécié** | Ne s'applique plus, sans remplaçant (fonctionnalité retirée, technologie abandonnée). |
+| **Remplacé par [NNNN]** | Une décision plus récente prend le dessus. Le nouveau porte « Remplace [NNNN] », dans la même PR. |
 
-Un ADR accepté ne se réécrit pas et ne se supprime pas. Pour changer d'avis, on en écrit un
-nouveau, et on met à jour le statut de l'ancien avec un lien vers le nouveau. L'historique des
-décisions fait partie de la valeur du dossier.
+Il n'y a pas de statut « proposé » : tant que la décision se discute, elle vit dans l'issue et la
+PR, pas sur `main`. Ce qui reste à éprouver après la décision (un essai, une mesure) est une
+conséquence, suivie par une issue ou une fiche de dette, pas un état de l'ADR.
 
-## Niveaux
+**Un refus est une décision**, et arrive accepté lui aussi, avec un titre négatif (« Ne pas
+adopter X pour Y ») : il oblige autant qu'une adoption, et c'est lui qu'on rediscuterait dans un an
+faute de l'avoir écrit. Une proposition **abandonnée** sans décision ne produit aucun fichier :
+l'issue se ferme et en garde la trace.
 
-Tout ne mérite pas un ADR. On y consigne ce qui a un **impact architectural** : ce qui contraint
-les autres décisions, ou qui coûterait cher à défaire. Les choix plus volatils et sans impact
-structurel (version précise d'un modèle, région d'un service, bibliothèque interchangeable) se
-documentent ailleurs :
+## Modifier un ADR
 
-- dans une **note de décision** ([`docs/decisions/`](../decisions/)) quand le choix mérite d'être
-  argumenté (candidats comparés, raison retenue, quand le revoir). Une note se révise sur place,
-  sans nouvel ADR. C'est aussi là qu'un ADR délègue un choix plus fin : l'ADR 0005 laisse le
-  fournisseur VLM à la [note 0001](../decisions/0001-fournisseur-vlm-par-defaut.md) ;
-- dans le code ou le README du module concerné quand il suffit de le constater.
+Un ADR accepté ne se réécrit pas et ne se supprime pas. Les faits ont changé ? On écrit l'ADR qui
+le remplace. Seule la ligne de statut s'ajoute après coup, avec le lien vers le remplaçant.
+L'historique des décisions fait partie de la valeur du dossier.
+
+## Les ADR antérieurs
+
+Les ADR 0001 à 0015 suivent l'ancien modèle (critères pondérés, étude des candidats, question
+ouverte) et le gardent, puisqu'un ADR accepté ne se réécrit pas. Les ADR marqués **Socle** ont été
+rédigés a posteriori ; leurs sections « Alternatives » et « Conséquences » reconstituent le
+raisonnement. Tous sont passés à « Accepté » avec cette procédure : leur statut « proposé »
+signifiait « décidé, pas encore éprouvé par le code », état qui n'existe plus.

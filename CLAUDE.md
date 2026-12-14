@@ -8,6 +8,7 @@ simple et peu coûteux.
 ## Décisions actées
 
 Tranchées — ne pas les remettre en question sans nouvel ADR. Le *pourquoi* est dans `docs/adr/`.
+Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans la PR qui le merge.
 
 - **Stack** — Node/TypeScript, NestJS + React, monorepo Nx, **Yarn** (ligne 4.x, jamais Classic) ·
   [0001](docs/adr/0001-stack-et-monorepo-nx.md)
@@ -26,6 +27,8 @@ Tranchées — ne pas les remettre en question sans nouvel ADR. Le *pourquoi* es
   [0007](docs/adr/0007-vite-et-vitest-outillage-unique.md)
 - **Lint et format** — **oxlint** (strict) + **oxfmt**, écosystème Oxc. ESLint conservé pour les
   seules frontières de modules Nx · [0008](docs/adr/0008-lint-et-format-oxlint-oxfmt.md)
+- **Infrastructure as code** — **Terraform** dans `infra/`, un module par ressource, testé
+  (`terraform test`) avant d'être écrit · [0009](docs/adr/0009-outillage-iac-terraform.md)
 - **Référentiel bibliographique** — catalogue général de la **BnF** (API SRU), seul juge de la
   réconciliation (appel critique) ; **Google Books** en complément d'enrichissement (appel toléré,
   ne remplit que les champs vides) ; éditions françaises, traductions comprises ; appariement en
@@ -89,7 +92,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`tech-debt.md`](.claude/rules/tech-debt.md) | tout le dépôt | Rembourser dans le changement si c'est dans le périmètre, sans ADR, sans attente extérieure et prouvable par un test ou un contrôle ; sinon consigner dans `docs/tech-debt/` dans le même changement ; une limite écrite ailleurs est une fiche |
 | [`language.md`](.claude/rules/language.md) | tout le dépôt | **Une langue par surface** : code et `.claude/**` en anglais ; doc, specs, corps de PR en français ; une citation française reste en français |
 | [`commits-and-pull-requests.md`](.claude/rules/commits-and-pull-requests.md) | tout le dépôt | Commits et **titre de PR en anglais**, corps de PR en français ; chaque case cochée nomme sa preuve, « non vérifié : X » écrit |
-| [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, `CLAUDE.md` | Procédure de `docs/adr/README.md` ; un ADR accepté ne se réécrit pas ; ADR et rule vont ensemble |
+| [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, specs, `CLAUDE.md` | ADR si transverse **et** coûteux à défaire ; 4 sections, débat et critères dans l'issue ; **accepté au merge**, jamais réécrit ; une décision par ADR ; ADR et rule dans la même PR ; index unique : « Décisions actées » |
 | [`delegation.md`](.claude/rules/delegation.md) | tout le dépôt | Recherche, vérifications, audits i18n, config, index de doc et infra **délégués aux sous-agents Haiku** (`.claude/agents/`) ; conception, code et décisions gardés par le modèle principal |
 | [`always-work-in-a-worktree.md`](.claude/rules/always-work-in-a-worktree.md) | tout le dépôt | Un worktree `wt` par tâche, jamais sur `main` |
 | [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières ; suppression : directive de l'outil qui porte la règle, raison sur la ligne |

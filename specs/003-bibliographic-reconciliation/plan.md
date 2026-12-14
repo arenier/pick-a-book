@@ -99,8 +99,8 @@ le plan en reporte les réglages mesurés (research §5) et respecte ses deux r�
 critique, aucun complément ici. L'enrichissement et Google Books sont renvoyés à la spec 004
 (research §14). ADR 0013 fixe la forme des échecs ; ADR 0010 l'existence de `bibliography`, qui
 arrive avec sa première implémentation ; la réconciliation reste synchrone dans la requête, dans le
-cadre d'ADR 0003. L'ADR 0014 est encore au statut « proposé » : il passe « accepté » avant ou avec
-la première PR de code de cette feature.
+cadre d'ADR 0003. L'ADR 0014 est accepté : il est en vigueur, et cette feature est la première à
+l'appliquer.
 
 Aucune violation : pas d'entrée dans Complexity Tracking.
 

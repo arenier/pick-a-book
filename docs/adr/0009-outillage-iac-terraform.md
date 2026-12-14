@@ -1,6 +1,6 @@
 # ADR 0009 — Outillage d'infrastructure as code : Terraform
 
-Statut : proposé · Date : 2026-08-19 · Phase 1 · Couplé aux ADR [0004](0004-hebergement-cloud-run.md)
+Statut : accepté · Date : 2026-08-19 · Phase 1 · Couplé aux ADR [0004](0004-hebergement-cloud-run.md)
 (hébergement) et [0006](0006-persistance-postgres-neon.md) (persistance)
 
 ## Contexte
