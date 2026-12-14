@@ -273,5 +273,5 @@ s'écrit dans une rule, jamais dans sa config. Revue approfondie à la demande p
 ([routine `pr-review`](routines/pr-review/README.md)) · [note
 0003](docs/decisions/0003-revue-automatique-coderabbit.md).
 
-Toute décision structurante passe par un ADR avant ou avec le code — procédure dans
-[`docs/adr/README.md`](docs/adr/README.md).
+Une décision transverse **et** coûteuse à défaire passe par un ADR avant ou avec le code — seuil et
+procédure dans [`docs/adr/README.md`](docs/adr/README.md).

@@ -72,8 +72,14 @@ l'issue se ferme et en garde la trace.
 
 ## Modifier un ADR
 
-Un ADR accepté ne se réécrit pas et ne se supprime pas. Les faits ont changé ? On écrit l'ADR qui
-le remplace. Seule la ligne de statut s'ajoute après coup, avec le lien vers le remplaçant.
+Un ADR accepté ne se réécrit pas et ne se supprime pas. Seule sa ligne de statut change après
+coup :
+
+- **les faits ont changé** : on écrit l'ADR qui le remplace, et l'ancien passe « Remplacé par
+  [NNNN] », avec le lien, dans la PR du remplaçant ;
+- **la décision tombe sans remplaçant** (fonctionnalité retirée, technologie abandonnée) : il passe
+  « Déprécié », dans la PR qui retire ce qu'il gouvernait, et sa ligne quitte « Décisions actées ».
+
 L'historique des décisions fait partie de la valeur du dossier.
 
 ## Les ADR antérieurs

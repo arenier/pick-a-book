@@ -1,6 +1,6 @@
 # ADR 0015 — Déploiement par la CI : Workload Identity Federation, et `apply` Terraform sur un plan relu
 
-Statut : accepté · Date : 2026-10-04 · Couplé aux ADR [0004](0004-hebergement-cloud-run.md)
+Statut : accepté · Date : 2026-10-04 · Essai de la « Question ouverte » : #95 · Couplé aux ADR [0004](0004-hebergement-cloud-run.md)
 (hébergement), [0006](0006-persistance-postgres-neon.md) (persistance) et
 [0009](0009-outillage-iac-terraform.md) (Terraform)
 

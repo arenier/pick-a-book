@@ -34,7 +34,8 @@ tech-debt entry, a module's `README.md` (table in the README).
   entry. A refusal lands accepted too, with a negative title.
 - **An accepted ADR is never rewritten nor deleted.** To change course, write the one that
   supersedes it; the old one's status line becomes « Remplacé par [NNNN] » and the new one says
-  « Remplace [NNNN] », in the same PR.
+  « Remplace [NNNN] », in the same PR. A decision that falls with no successor becomes
+  « Déprécié », in the PR that removes what it governed.
 
 ## Tying it to the rest
 
