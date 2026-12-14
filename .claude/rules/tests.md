@@ -5,25 +5,23 @@ paths:
   - "**/vitest.config.mts"
 ---
 
-# Écrire une spec
+# Writing a spec
 
-Vitest partout ([ADR 0007](../../docs/adr/0007-vite-et-vitest-outillage-unique.md)). Le code de
-test a son propre jeu de règles oxlint, dans le bloc `overrides` de `.oxlintrc.json` ; la liste et
-son relevé sont dans l'[ADR 0008](../../docs/adr/0008-lint-et-format-oxlint-oxfmt.md).
+Vitest everywhere ([ADR 0007](../../docs/adr/0007-vite-et-vitest-outillage-unique.md)). Test code
+has its own set of oxlint rules, in the `overrides` block of `.oxlintrc.json`; the list and its
+survey are in [ADR 0008](../../docs/adr/0008-lint-et-format-oxlint-oxfmt.md).
 
-- **Nom de fichier en `*.spec.ts`**, jamais `*.test.ts` — `consistent-test-filename` le fait
-  échouer.
-- **Importer ce qu'on utilise** — `import { describe, expect, it } from 'vitest'`. Les globales de
-  Vitest sont désactivées (pas de `globals: true`) : un fichier de test se lit seul.
-- **Côté front, pas d'auto-nettoyage** de Testing Library : le `afterEach(cleanup)` est explicite
-  dans `apps/web/src/test-setup.ts`. Ne pas le retirer.
-- **Assertions strictes** : `toStrictEqual` plutôt que `toEqual`, `toBe(true)` plutôt que
-  `toBeTruthy`. Les matchers flous affirment au lieu de prouver, comme le `as`. Le lint le fait
-  respecter.
-- **Descriptions en anglais** : `it('rejects an empty image')`.
-- **Deux `it` de même titre dans un `describe`** font échouer `yarn lint`.
-- `vitest` est le seul import externe autorisé en plus de `tslib` dans `type:domain` et
+- **File name in `*.spec.ts`**, never `*.test.ts` — `consistent-test-filename` fails it.
+- **Import what you use** — `import { describe, expect, it } from 'vitest'`. Vitest's globals are
+  off (no `globals: true`): a test file reads on its own.
+- **On the front, no Testing Library auto-cleanup**: the `afterEach(cleanup)` is explicit in
+  `apps/web/src/test-setup.ts`. Do not remove it.
+- **Strict assertions**: `toStrictEqual` rather than `toEqual`, `toBe(true)` rather than
+  `toBeTruthy`. Loose matchers assert instead of proving, like `as`. Lint enforces it.
+- **Descriptions in English**: `it('rejects an empty image')`.
+- **Two `it` with the same title in one `describe`** fail `yarn lint`.
+- `vitest` is the only external import allowed besides `tslib` in `type:domain` and
   `type:application` (`allowedExternalImports`, `eslint.config.mjs`).
-- **Specs de `apps/web`** : elles lisent le français, fixé par `test-setup.ts` (jsdom annonce
-  `en-US`). Une clé i18n inconnue ou un paramètre d'interpolation manquant fait échouer le test.
-- **Specs d'adapters** : contre la vraie techno ou sur réponses enregistrées — voir [`tdd.md`](tdd.md).
+- **Specs of `apps/web`** read French, set by `test-setup.ts` (jsdom announces `en-US`). An unknown
+  i18n key or a missing interpolation parameter fails the test.
+- **Adapter specs**: against the real technology or on recorded responses — see [`tdd.md`](tdd.md).

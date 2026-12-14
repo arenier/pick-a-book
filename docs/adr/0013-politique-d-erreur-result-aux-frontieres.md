@@ -87,7 +87,7 @@ les signatures muettes, c'est-à-dire le problème.
    `libs/recognition/domain` et constater que `yarn lint` échoue.
 
 Le mode d'emploi appliqué (où passe la frontière, fabriques, contrat de port, traduction HTTP) vit
-dans [`.claude/rules/error-policy.md`](../../.claude/rules/error-policy.md), et le réflexe court
+dans [`.claude/rules/backend/error-policy.md`](../../.claude/rules/backend/error-policy.md), et le réflexe court
 dans `CLAUDE.md`.
 
 ### Conditions de bascule
