@@ -15,8 +15,10 @@ paths:
 
 ## The port
 
-- **Only the adapter imports `@google-cloud/storage`**
-  (`gcs-shelf-photo-storage.adapter.ts`). A context never builds a client, a URL or a `File`.
+- **Only the adapter imports `@google-cloud/storage`** for the photo bucket
+  (`gcs-shelf-photo-storage.adapter.ts`). A context never builds a client, a URL or a `File`. The
+  other imports are the backup job's own bucket (`tools/db-backup/src/lib/snapshot-bucket.ts`) and
+  the test helpers that prepare the emulator (`test-bucket.ts`, `test-services.ts`).
 - **The port stores under the key it is handed and never builds one.** The layout of the bucket
   (`{ownerId}/shelf_photo/{id}`, `{ownerId}/shelf_photo_thumbnail/{id}`) is a decision of the use case
   that stores, written in one place per kind of object. A new kind of object gets its own prefix,
@@ -32,15 +34,21 @@ paths:
   under the same key fails instead of replacing. A key is never reused.
 - **An upload is received by the API, bounded before it is buffered**: multer's `fileSize` limit
   on the interceptor, then the domain's own limits (empty file, size, media type) in the value
-  object ([`controllers.md`](controllers.md)). Never trust the `Content-Type` alone: the value
-  object checks the media type against its closed list.
+  object ([`controllers.md`](controllers.md)). The value object refuses a media type outside its
+  closed list, but it checks the declared type, not the bytes
+  ([`docs/tech-debt/type-de-photo-declare-non-verifie.md`](../../../docs/tech-debt/type-de-photo-declare-non-verifie.md)).
 - **A daily cap is checked before writing to the bucket** ([`CLAUDE.md`](../../../CLAUDE.md),
   spec 002): a refused upload leaves nothing.
 
 ## Deleting
 
-- **A purge names the keys it deletes**, read from the records it settles; it never sweeps a prefix
-  or lists the bucket to guess. An object referenced by a row is kept.
+- **A purge of photos names the keys it deletes**, read from the records it settles; it never
+  sweeps a prefix or lists the bucket to guess. An object referenced by a row is kept.
+- **The one exception is the orphan photo** that a refused thumbnail leaves without a row
+  ([`docs/tech-debt/photo-orpheline-apres-vignette.md`](../../../docs/tech-debt/photo-orpheline-apres-vignette.md)):
+  no record names it. Its clean-up comes with that entry — listing the prefix, deleting only what
+  no row references, tested against the emulator.
+- The backup job lists its own snapshots for retention, by design (`tools/db-backup/README.md`).
 - No purge exists yet: the first one comes with its spec, its test against the bucket emulator, and
   the tech-debt entry it closes.
 

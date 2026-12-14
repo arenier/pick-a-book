@@ -15,13 +15,15 @@ a URL, a log or a response. The repo is public: what is written once is publishe
 ## Logs
 
 - **The logging module owns redaction** (`apps/api/src/logging/`): `redactSensitive` removes the
-  keys of `SENSITIVE_KEYS` at any depth, and the request line carries method, path, status and
+  keys of `SENSITIVE_KEYS` at any depth of plain objects and arrays, and the request line carries method, path, status and
   duration — never headers, query string or body (see the logging paragraph of `CLAUDE.md`).
+  An `Error` is left as it is, for pino to serialise: never set a secret on an error's property.
+  Redaction goes by key, so it never sees a secret inside a string.
 - **A new secret is added to `SENSITIVE_KEYS` in the same change as its variable**, with a case in
   `redact-sensitive.spec.ts`. The list names provider keys one by one: a key it does not name
   (`GOOGLE_BOOKS_API_KEY`, the next provider's) goes through.
 - **A hand-written log line carries ids, never values**: the scan id, the owner id, a kind, a byte
-  count — not a book title, an author, the photo's bytes, a provider's raw answer body.
+  count — not a book title, an author, the photo's bytes, what a provider read in the photo.
 - **In `apps/api`, log with Nest's `Logger`**, never `console.*`: `console` bypasses pino and its
   redaction. Two known exceptions: the startup failure in `main.ts`, printed before the logger
   exists, and the `console.error` of `ScanStoredShelfPhotoUseCase`, for want of a logging port
@@ -32,9 +34,11 @@ a URL, a log or a response. The repo is public: what is written once is publishe
 
 ## Errors
 
-- **An error message never interpolates a secret, a URL with credentials or a provider's raw
-  answer.** What the provider said goes to the logs at `error` level; the caller gets a generic
-  message (`orRespondWithError` in `shelf-photos.controller.ts`).
+- **An error message never interpolates a secret or a URL with credentials.** A provider's
+  *refusal* (its status and the body of its error answer) goes into the `ShelfScanFailed` message,
+  logged at `error` level so that an operator sees the quota or the model it names; the caller gets
+  a generic message (`orRespondWithError` in `shelf-photos.controller.ts`, `contracts/scan-api.md`
+  §2 of spec 001). A *successful* answer — the books read — is never logged.
 - The global filter answers a generic `500` with no stack ([`error-policy.md`](error-policy.md)).
 
 ## Secrets

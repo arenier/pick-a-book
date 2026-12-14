@@ -15,5 +15,7 @@ dette, jamais avant.
 | Fiche | Sujet |
 |---|---|
 | [`analyses-sans-delai.md`](analyses-sans-delai.md) | L'appel au scanner n'a pas de délai propre, et une base qui rejette `markCompleted` verrouille l'envoi |
+| [`reponses-http-non-reconstruites.md`](reponses-http-non-reconstruites.md) | Trois routes de l'API renvoient le DTO du use case tel quel |
+| [`type-de-photo-declare-non-verifie.md`](type-de-photo-declare-non-verifie.md) | Le type d'une photo envoyée est cru sur parole |
 | [`photo-orpheline-apres-vignette.md`](photo-orpheline-apres-vignette.md) | Un bucket qui refuse la vignette laisse la photo sans ligne en base |
 | [`verifications-hors-ci.md`](verifications-hors-ci.md) | T076 (iPhone) et `X-Forwarded-For` sur une révision déployée |

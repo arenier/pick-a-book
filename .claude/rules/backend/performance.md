@@ -38,5 +38,5 @@ time, and a provider bills or throttles by call.
 
 ## Enforced
 
-Review only. A loop that issues a query, or a `Promise.all` over a list of external calls, is a
-finding in review.
+Review only. A loop that issues a query, or a `Promise.all` over a list of external calls that no
+limiter bounds, is a finding in review.

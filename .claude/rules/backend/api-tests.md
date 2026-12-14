@@ -19,7 +19,8 @@ how to write a spec is in [`tests.md`](../tests.md).
 | `domain` | invariants of value objects and entities, verdicts, policies | nothing: pure functions and classes |
 | `application` | the orchestration of a use case: what it asks the ports, what it returns, which `Err` | the in-memory doubles of `testing/`, which carry the adapters' rules |
 | `infrastructure` | that the adapter keeps the port's promise against the real technology | the Postgres and bucket emulator of `docker compose`; recorded responses for paid providers |
-| `apps/api` HTTP specs | the HTTP contract: status, body, headers, refusals, limits, wiring of the module | real HTTP on an ephemeral port (`testing/running-api.ts`), doubles behind the ports |
+| `apps/api` HTTP specs | the HTTP contract: status, body, headers, refusals, limits | real HTTP on an ephemeral port (`testing/running-api.ts`), doubles behind the ports |
+| `apps/api` module specs | the wiring of the production module: what it registers, what it closes | the module itself (`recognition.module.spec.ts`); the HTTP harness registers the controller directly and proves none of it |
 | `apps/api` config and factories | that each configuration value binds the right adapter, that a missing variable fails startup | the factory and `environment.ts` specs |
 
 - **Do not re-prove a lower layer from a higher one**: an HTTP spec does not enumerate every invalid

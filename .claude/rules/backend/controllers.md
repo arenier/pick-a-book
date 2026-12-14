@@ -17,7 +17,10 @@ maximum. No business rule lives in a controller.
   [`adapters.md`](adapters.md)).
 - **It handles border DTOs only, never a domain object** ([ADR 0003](../../../docs/adr/0003-orchestration-sans-event-bus.md)).
 - **A response is rebuilt field by field from the DTO**, never the DTO spread or returned as is:
-  whatever the use case one day adds does not leak (`store` returns `{ id }` only).
+  whatever the use case one day adds does not leak (`store` returns `{ id }` only). The list, the
+  detail and the scan of `shelf-photos.controller.ts` still return the DTO as is
+  ([`docs/tech-debt/reponses-http-non-reconstruites.md`](../../../docs/tech-debt/reponses-http-non-reconstruites.md)):
+  do not copy them.
 - **A route that crosses contexts** goes through the orchestrating use case of `apps/api`, never
   through two use cases chained in a controller.
 
