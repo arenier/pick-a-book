@@ -36,7 +36,8 @@ Otherwise, log it.
   postponed**, **what should be done**, and **the signal to take it up again**. A trigger that
   nobody can observe ("when we have time") is not a trigger.
 - **Add its line to the table of the README** in the same change.
-- **The entry is deleted in the PR that repays it**, never before, and that PR says so.
+- **The entry and its line in the README are deleted in the PR that repays it**, never before, and
+  that PR says so.
 
 ## What counts as debt
 

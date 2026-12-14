@@ -7,6 +7,7 @@ paths:
   - "docker/**"
   - ".github/**"
   - "*.config.{mjs,mts,ts}"
+  - "cloudbuild*.yaml"
 ---
 
 # Comments — say what the code cannot

@@ -1,17 +1,3 @@
----
-paths:
-  - "apps/**"
-  - "libs/**"
-  - "tools/**"
-  - "infra/**"
-  - "docker/**"
-  - ".github/**"
-  - "docs/**"
-  - "specs/**"
-  - ".claude/**"
-  - "CLAUDE.md"
----
-
 # Twins — a change reaches everything that says the same thing
 
 **Rule.** A rename, an inverted invariant or a fix is not done when the file at hand is: it is done

@@ -124,7 +124,7 @@ export default [
   },
   {
     // No `enum`: oxlint has no rule for it, so it is the same core rule as the `throw` ban below.
-    files: ['**/*.ts', '**/*.tsx'],
+    files: ['**/*.ts', '**/*.tsx', '**/*.mts'],
     rules: {
       'no-restricted-syntax': ['error', noEnum],
     },
