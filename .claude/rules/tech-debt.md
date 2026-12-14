@@ -1,15 +1,3 @@
----
-paths:
-  - "apps/**"
-  - "libs/**"
-  - "tools/**"
-  - "infra/**"
-  - "docker/**"
-  - ".github/**"
-  - "docs/tech-debt/**"
-  - "specs/**"
----
-
 # Tech debt — repaid now, or logged in the same change
 
 **Rule.** A known defect is never left only in a head, a chat or a PR comment. Either the change

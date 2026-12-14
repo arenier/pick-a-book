@@ -30,4 +30,5 @@ These rules hold even when the `create-pr` skill is not loaded.
   link the run that shows it.
 - **The description covers the whole diff**, and is re-read after the last push. It names the twins
   checked and left behind ([`fix-twins.md`](shared/fix-twins.md)) and links the tech-debt entries
-  it opens or closes ([`tech-debt.md`](tech-debt.md)), without restating them.
+  it opens or closes ([`tech-debt.md`](tech-debt.md)), without restating them. An entry it closes
+  is gone at the head: link it by a permalink to the last commit that holds it.

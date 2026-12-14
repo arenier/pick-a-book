@@ -43,8 +43,11 @@ caps of spec 002).
 
 ## On the wire and on screen
 
-- An instant crosses the API as an ISO 8601 string (`createdAt` of the history DTOs), is checked by
-  the slice's guard and parsed once, at the border (`model/history-entry.ts`).
+- An instant crosses the API as an ISO 8601 string with its offset (`createdAt` of the history
+  DTOs, written by `toISOString()` in `to-shelf-scan-dto.ts`, hence the `Z`), and is parsed once, at the border
+  (`model/history-entry.ts`). The slice's guard (`isDateText`) only checks that the string parses:
+  a value without offset would pass and be read in the browser's time zone, so the API never sends
+  one.
 - The web formats an instant through the catalogue's `datetime` formatter
   (`"{{date, datetime(dateStyle: medium; timeStyle: short)}}"`), which follows the reader's
   language; it never formats by hand nor rebuilds a day by string slicing.
