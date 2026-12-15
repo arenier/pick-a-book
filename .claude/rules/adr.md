@@ -20,7 +20,9 @@ are in [`docs/adr/README.md`](../../docs/adr/README.md): read it before writing 
 A decision that is **cross-cutting** — it spans two bounded contexts or both apps, or it
 establishes a convention a rule will encode — **and expensive to reverse**. Both, not either.
 Anything narrower has its home: a note in `docs/decisions/`, a feature's spec and `research.md`, a
-tech-debt entry, a module's `README.md` (table in the README).
+tech-debt entry, a module's `README.md` (table in the README). Going back on what an ADR in effect
+settled always takes a new ADR, even when the change alone would fall below the bar (a fixed cost
+undoes ADR 0004, hence [`infra.md`](infra.md)).
 
 ## Writing one
 

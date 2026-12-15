@@ -23,6 +23,11 @@ coûteuse à défaire**. Les deux, pas l'un ou l'autre. Le reste a déjà sa pla
 | est un raccourci assumé, avec un signal de reprise | une fiche de [`docs/tech-debt/`](../tech-debt/) |
 | tient dans un module (version d'un modèle, région, bibliothèque interchangeable) | le code ou le `README.md` du module |
 
+**Revenir sur ce qu'un ADR en vigueur a tranché demande toujours un nouvel ADR**, même si ce
+retour, pris seul, resterait sous le seuil : passer `min_instances` à 1 se défait en une ligne,
+mais défait l'ADR 0004 (« sans coût fixe »), d'où la règle de
+[`infra.md`](../../.claude/rules/infra.md).
+
 Une note de décision se révise sur place, sans nouvel ADR. C'est aussi là qu'un ADR délègue un
 choix plus fin : l'ADR 0005 laisse le fournisseur VLM à la
 [note 0001](../decisions/0001-fournisseur-vlm-par-defaut.md).
