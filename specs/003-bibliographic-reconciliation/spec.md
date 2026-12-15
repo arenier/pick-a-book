@@ -382,7 +382,7 @@ que chaque livre peut être rangé dans une catégorie d'écart (SC-007).
 
 ## Assumptions
 
-- **Le référentiel est le catalogue général de la BnF** — ADR 0014 (statut : proposé). Les
+- **Le référentiel est le catalogue général de la BnF** — ADR 0014 (statut : accepté). Les
   principes d'appariement (cascade de requêtes, seuil 0,85, formes rejetées des autorités, verdict
   et regroupement par une règle du domaine, rapprochement partiel qui ne confirme pas seul) y sont
   posés ; les réglages mesurés (séparateurs, taille des pages, pondération, marge, ordre détaillé

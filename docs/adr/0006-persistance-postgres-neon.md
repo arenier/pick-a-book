@@ -1,6 +1,6 @@
 # ADR 0006 — Persistance : Postgres managé (Neon)
 
-Statut : proposé · Date : 2026-08-14 · Amendé : 2026-09-27 (cadence et rétention du `pg_dump`) · Socle · Précise l'ADR 0004 (hébergement)
+Statut : accepté · Date : 2026-08-14 · Amendé : 2026-09-27 (cadence et rétention du `pg_dump`) · Socle · Précise l'ADR 0004 (hébergement)
 
 ## Contexte
 

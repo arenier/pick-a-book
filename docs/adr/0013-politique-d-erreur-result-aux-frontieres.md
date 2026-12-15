@@ -1,6 +1,6 @@
 # ADR 0013 — Politique d'erreur : `Result` aux frontières du domaine et de l'application
 
-Statut : proposé · Date : 2026-09-28 · Couplé aux ADR [0002](0002-ddd-et-architecture-hexagonale.md) (couches pures), [0003](0003-orchestration-sans-event-bus.md) (l'app assemble, sans règle) et [0008](0008-lint-et-format-oxlint-oxfmt.md) (garde-fous lint)
+Statut : accepté · Date : 2026-09-28 · Couplé aux ADR [0002](0002-ddd-et-architecture-hexagonale.md) (couches pures), [0003](0003-orchestration-sans-event-bus.md) (l'app assemble, sans règle) et [0008](0008-lint-et-format-oxlint-oxfmt.md) (garde-fous lint)
 
 ## Contexte
 

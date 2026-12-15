@@ -9,7 +9,8 @@
   resolve. The author merges their own PR (`gh pr merge --squash --delete-branch`).
 - All work happens in a dedicated worktree: see
   [`always-work-in-a-worktree.md`](always-work-in-a-worktree.md).
-- A structural decision goes through an ADR before or with the code: see [`adr.md`](adr.md).
+- A decision that is cross-cutting **and** costly to reverse goes through an ADR before or with the
+  code: see [`adr.md`](adr.md).
 
 These rules hold even when the `create-pr` skill is not loaded.
 

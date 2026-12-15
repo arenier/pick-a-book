@@ -559,8 +559,8 @@ retenues et écartées, cause d'un « non vérifié », et résultat automatique
 - [ ] T072 `yarn check` vert (`check-runner`) ; vérifier que les garde-fous opèrent (import interdit
       `bibliography` → `recognition`, `throw` dans `bibliography-domain`, qui font échouer
       `yarn lint`, puis retirés)
-- [ ] T073 Passer l'ADR 0014 au statut « accepté » dans le fichier et dans l'index de
-      `docs/adr/README.md`, avant ou avec la première PR de code (procédure de `docs/adr/README.md`)
+- [x] T073 ADR 0014 passé au statut « accepté » par l'allègement de la politique d'ADR, qui
+      supprime aussi l'index de `docs/adr/README.md` : rien à faire dans la PR de code
 
 ---
 
