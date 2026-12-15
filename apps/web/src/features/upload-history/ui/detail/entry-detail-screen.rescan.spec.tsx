@@ -174,7 +174,7 @@ describe('EntryDetailScreen, telling the list what an upload became', () => {
 
 const WORDINGS: readonly (readonly [RescanFailure, string])[] = [
   ['upstream', 'Le service de reconnaissance ne répond pas pour le moment. Réessayez plus tard.'],
-  ['dailyQuota', 'Limite d’analyses du jour atteinte : réessayez demain.'],
+  ['dailyQuota', 'Limite d’analyses du jour atteinte\u00A0: réessayez demain.'],
   ['inProgress', 'Une analyse de cette photo est déjà en cours.'],
   ['rateLimited', 'Trop de demandes en peu de temps. Patientez une minute puis réessayez.'],
   ['offline', 'Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.'],

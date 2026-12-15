@@ -11,7 +11,7 @@ bodies) is in French.
 | Commit messages and PR titles ([`commits-and-pull-requests.md`](commits-and-pull-requests.md)) | English |
 | PR bodies and PR comments | French |
 | `docs/**` (ADRs, decision notes, tech debt), `specs/**`, `CLAUDE.md`, the `README.md` files | French |
-| Text shown to the user | French source, English translation, both in the i18n catalogues ([`web-interface.md`](frontend/web-interface.md)) |
+| Text shown to the user | French source, English translation, both in the i18n catalogues ([`i18n.md`](frontend/i18n.md)) |
 | Chat with the user | French |
 
 - **French quoted inside an English file stays French**, inline and in quotes: a heading of

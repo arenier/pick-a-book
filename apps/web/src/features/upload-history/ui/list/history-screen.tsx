@@ -130,7 +130,8 @@ function LoadedHistory({ state, observeEnd, onLoadMore }: LoadedHistoryProps) {
 
   return (
     <section className="flex min-w-0 flex-col gap-3">
-      <ul className="flex flex-col gap-3">
+      {/* No bullets: WebKit drops the list semantics unless the role is restated. */}
+      <ul role="list" className="flex flex-col gap-3">
         {state.entries.map((entry) => (
           <li key={entry.id}>
             <HistoryEntryCard entry={entry} />

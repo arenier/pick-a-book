@@ -47,7 +47,7 @@ describe('PhotoPreview, showing the photo', () => {
 
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText(/Aperçu indisponible/u).textContent).toBe(
-      'Aperçu indisponible pour ce format : la photo peut tout de même être analysée.',
+      'Aperçu indisponible pour ce format\u00A0: la photo peut tout de même être analysée.',
     );
   });
 

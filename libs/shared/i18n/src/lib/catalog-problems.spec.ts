@@ -80,3 +80,64 @@ describe('catalogProblems, on placeholders', () => {
     ).toStrictEqual([]);
   });
 });
+
+// French typography (.claude/rules/frontend/i18n.md): a non-breaking space before « : ; ! ? »,
+// the curly apostrophe, the ellipsis character. A plain space before a colon breaks the line in
+// front of it on a narrow screen. Only French is checked: English puts no space there.
+describe('catalogProblems, on French typography', () => {
+  it('finds nothing in a catalog that follows it', () => {
+    expect(
+      catalogProblems({
+        fr: {
+          shelf: {
+            refused: 'Photo refusée\u00A0: réessayez.',
+            question: 'Relancer l’analyse\u202F?',
+            loading: 'Chargement…',
+            time: 'Envoyé à 10:30\u00A0!',
+            doubled: 'Encore\u202F?!',
+            link: 'Voir https://exemple.fr:8080/aide\u00A0!',
+            shouted: 'Voir HTTPS://exemple.fr/aide\u00A0!',
+          },
+        },
+      }),
+    ).toStrictEqual([]);
+  });
+
+  it('leaves the inside of a placeholder alone', () => {
+    expect(
+      catalogProblems({
+        fr: { history: { sentAt: '{{date, datetime(dateStyle: medium; timeStyle: short)}}' } },
+      }),
+    ).toStrictEqual([]);
+  });
+
+  it('does not check English', () => {
+    expect(
+      catalogProblems({
+        fr: { shelf: { message: 'Photo refusée\u00A0: réessayez.' } },
+        en: { shelf: { message: 'Photo refused: try again.' } },
+      }),
+    ).toStrictEqual([]);
+  });
+});
+
+describe('catalogProblems, on breaches of French typography', () => {
+  it.each([
+    ['a plain space before a colon', 'Photo refusée : réessayez.'],
+    ['a plain space before a question mark', 'Relancer ?'],
+    ['no space before an exclamation mark', 'Terminé!'],
+    ['a straight apostrophe', "Relancer l'analyse"],
+    ['three dots for an ellipsis', 'Chargement...'],
+    ['no space before a colon', 'Note: réessayez.'],
+    ['a colon glued on both sides', 'Attention:réessayez.'],
+    ['no space before an exclamation mark after a URL', 'Voir (https://exemple.fr/aide)!'],
+    ['a colon glued after a digit', 'Étape 3: réessayez.'],
+    ['no space before an exclamation mark after a digit', 'Encore 2!'],
+    ['no space before a question mark after a parenthesis', 'Relancer (vraiment)?'],
+    ['no space between a placeholder and an exclamation mark', '{{count}}!'],
+  ])('reports %s', (_case, text) => {
+    expect(catalogProblems({ fr: { shelf: { message: text } } })).toStrictEqual([
+      `fr/shelf: "message" breaks French typography: ${JSON.stringify(text)}`,
+    ]);
+  });
+});
