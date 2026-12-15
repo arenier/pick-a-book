@@ -23,8 +23,9 @@ rules win over the skill's reflexes.
 | On request | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | A pass on one named screen |
 
 - **The plan reads the brief, new or existing.** `setup-plan.sh` copies the template only when
-  `plan.md` is absent: when replanning a feature whose `plan.md` lacks the « Design Brief » line,
-  add it and fill it from `design-brief.md` before anything else. The generated `speckit-plan`
+  `plan.md` is absent: on every replanning of a screen, re-read `design-brief.md` and rewrite the
+  plan's « Design Brief » line from it — add the line when missing, refresh it when present —
+  before anything else. The generated `speckit-plan`
   skill is not edited — a Spec Kit update would overwrite it.
 - **Target `apps/web`** (or a file under it), so that the skill reads `apps/web/PRODUCT.md` and
   `apps/web/DESIGN.md`.

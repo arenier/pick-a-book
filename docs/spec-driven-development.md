@@ -138,8 +138,9 @@ feature déjà spécifiée :
 1. Rouvrir `specs/NNN-nom-feature/spec.md`, pas repartir d'une conversation.
 2. `/speckit-specify` avec la description du changement, pour mettre `spec.md` à jour.
 3. Si le changement touche un écran de `apps/web`, `/impeccable shape <surface>` pour mettre à jour
-   `specs/NNN-nom-feature/design-brief.md`. Un `plan.md` antérieur à la ligne « Design Brief » du
-   template la reçoit avant de replanifier : `/speckit-plan` garde un plan existant tel quel.
+   `specs/NNN-nom-feature/design-brief.md`. La ligne « Design Brief » du `plan.md` se réécrit
+   alors depuis le brief, ajoutée si elle manque, actualisée sinon : `/speckit-plan` garde un plan
+   existant tel quel.
 4. Reprendre le pipeline à partir de `/speckit-plan` (ou `/speckit-clarify` si le changement rouvre
    une ambiguïté).
 
