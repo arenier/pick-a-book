@@ -69,9 +69,10 @@ la planifier — une clarification tardive (après `/speckit-plan`) coûte un al
 Pour une feature qui touche un écran de `apps/web` seulement. Le skill
 [impeccable](decisions/0004-impeccable-dans-le-flux-de-conception.md) mène un court entretien
 (qui, dans quelle situation, quels états) et rend un brief de conception confirmé, sans code. Le
-ranger dans `specs/NNN-nom-feature/design-brief.md` : `/speckit-plan` le lit comme la spec, et
-l'étape suivante peut reprendre à froid. Le brief ne tranche ni le comportement (c'est la spec) ni
-les tokens (c'est la [note 0002](decisions/0002-grandes-lignes-du-design-system.md)). Tant
+ranger dans `specs/NNN-nom-feature/design-brief.md` : la ligne « Design Brief » du template de plan
+(`.specify/templates/plan-template.md`) le fait lire par `/speckit-plan`, et l'étape suivante peut
+reprendre à froid. Le brief ne tranche ni le comportement (c'est la spec) ni les tokens (c'est la
+[note 0002](decisions/0002-grandes-lignes-du-design-system.md)). Tant
 qu'`apps/web/PRODUCT.md` n'existe pas, le `shape` d'un nouvel écran commence par `/impeccable init`,
 et `PRODUCT.md` entre dans le même commit que la spec.
 

@@ -28,7 +28,7 @@ dans une PR.
 
 | Étape du flux | Commande | Ce qu'elle produit |
 |---|---|---|
-| Après `/speckit-specify`, avant `/speckit-plan` | `/impeccable shape <surface>` | Un brief de conception confirmé, rangé dans `specs/NNN-*/design-brief.md`, que le plan lit |
+| Après `/speckit-specify`, avant `/speckit-plan` | `/impeccable shape <surface>` | Un brief de conception confirmé, rangé dans `specs/NNN-*/design-brief.md`, que le plan lit par la ligne « Design Brief » de `.specify/templates/plan-template.md` |
 | Pendant `/speckit-implement`, tâches d'interface | `/impeccable` avec la demande de la tâche | Le code de l'écran, sous les rules du dépôt (voir plus bas) |
 | Avant la PR, écran touché | `/impeccable audit <surface>`, qui passe aussi le détecteur du skill sur les fichiers | Les défauts mécaniques et techniques (a11y, responsive, performance), corrigés dans la PR |
 | À la demande | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | Une revue ou une passe ciblée, sur un écran nommé |
@@ -46,11 +46,12 @@ dans une PR.
   aucun texte en dur, cible de 44 px, tokens plutôt que valeurs, rien chargé depuis un CDN, test de
   contrat écrit d'abord. Une recommandation d'impeccable qui les contredit est écartée, ou fait
   changer la rule par une PR à part.
-- **Pas de hook pour l'instant.** Le détecteur d'impeccable peut tourner à chaque édition
-  (`/impeccable hooks on`), mais ce réglage s'écrit dans `.impeccable/config.json`, à la racine,
-  versionné : l'activer change le dépôt, et passe donc par une PR qui révise cette note. D'ici là,
-  le détecteur tourne une fois, par `audit`, avant la PR.
-- **Une exception du détecteur est versionnée avec sa raison** : `impeccable hooks ignore-value …
+- **Pas de hook pour l'instant.** Le plugin installe un hook qui passe le détecteur après chaque
+  édition, actif par défaut. `.impeccable/config.json`, versionné à la racine, le coupe
+  (`hook.enabled: false`, écrit par `/impeccable hooks off`). Le rallumer change le dépôt, et passe
+  donc par une PR qui révise cette note. D'ici là, le détecteur tourne une fois, par `audit`, avant
+  la PR.
+- **Une exception du détecteur est versionnée avec sa raison** : `/impeccable hooks ignore-value …
   --reason "…"`, dans `.impeccable/config.json`, relue en PR comme une suppression de
   lint. `ignore-file` et `ignore-rule`, qui taisent trop, demandent l'accord de l'auteur. Les
   exceptions privées (`config.local.json`) ne sont pas versionnées.
@@ -72,6 +73,8 @@ dans une PR.
 
 ## Quand revoir
 
+- Une mise à jour de Spec Kit réécrit `.specify/templates/plan-template.md` : la ligne « Design
+  Brief » doit y revenir dans la même PR, sinon le plan ne lit plus le brief.
 - Ses recommandations contredisent les rules plus souvent qu'elles ne les complètent, sur plusieurs
   features.
 - `DESIGN.md` et la note 0002 divergent malgré la régénération : il faudra n'en garder qu'un.

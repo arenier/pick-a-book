@@ -17,7 +17,7 @@ rules win over the skill's reflexes.
 
 | Step | Command | Leaves behind |
 |---|---|---|
-| After `/speckit-specify`, before `/speckit-plan` | `/impeccable shape <surface>` | The confirmed brief, saved as `specs/NNN-*/design-brief.md`; `plan.md` cites it |
+| After `/speckit-specify`, before `/speckit-plan` | `/impeccable shape <surface>` | The confirmed brief, saved as `specs/NNN-*/design-brief.md`; the « Design Brief » line of `.specify/templates/plan-template.md` makes the plan read it |
 | `/speckit-implement`, a task that draws a screen | `/impeccable` with the task's request | The screen's code, tests first |
 | Before the PR, on the changed UI | `/impeccable audit <surface>` — it also runs the skill's bundled detector | Findings fixed in the PR, or a written exception |
 | On request | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | A pass on one named screen |
@@ -53,10 +53,11 @@ A recommendation that contradicts a rule is dropped, or the rule changes first i
 
 ## Detector exceptions
 
-- A false positive is silenced by `impeccable hooks ignore-value <rule> <value> --reason "<who:
+- A false positive is silenced by `/impeccable hooks ignore-value <rule> <value> --reason "<who:
   evidence>"`, in the versioned `.impeccable/config.json`, and named in the PR like a lint
   suppression.
 - `ignore-file` and `ignore-rule` need the author's go. Never an exception to get past a real
   finding.
-- The per-edit hook stays off: turning it on writes the shared config, so it goes through a PR that
-  revises note 0004.
+- The plugin's per-edit hook is on by default; the versioned `.impeccable/config.json` turns it off
+  (`hook.enabled: false`). Turning it back on goes through a PR that revises note 0004.
+- Never edit `.impeccable/config.json` by hand: go through `/impeccable hooks`.
