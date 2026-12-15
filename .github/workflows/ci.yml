@@ -41,7 +41,7 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # nx affected diffs base..head: it needs the full history
 
@@ -198,13 +198,13 @@ jobs:
 
       # Node and Yarn from mise.toml, where they are pinned (ADR 0001). Node 26 ships no
       # Corepack, so Yarn 4 comes from its npm package, declared there too.
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.9.15 # mise itself, pinned exactly like the tools it installs
           install_args: node npm:@yarnpkg/cli-dist
 
       - name: Cache Yarn & Nx
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             .yarn/cache
@@ -255,11 +255,11 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Terraform, tflint and checkov from mise.toml, like the check job's Node and Yarn: the
       # versions CI runs are the ones a local `mise install` gives, by construction.
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.9.15 # mise itself, pinned exactly like the tools it installs
           install_args: terraform tflint checkov
