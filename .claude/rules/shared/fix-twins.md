@@ -24,6 +24,7 @@ when every place that states the same thing has followed, or the change says why
 | An environment variable | `apps/api/src/config/environment.ts` and its spec, `.env.example`, `infra/envs/prod`, `docker-compose.yml` |
 | A rule or an ADR | its line in `CLAUDE.md` (rules table, « Décisions actées »), checked by the `docs-index-auditor` agent; the rule an ADR binds and the constitution, which no agent checks — read them |
 | A user-facing text | both catalogues, `fr.json` and `en.json` |
+| A design token, the typography or the dark mode | [note 0002](../../../docs/decisions/0002-grandes-lignes-du-design-system.md), the `libs/shared/ui` stylesheet, and `apps/web/DESIGN.md` with its sidecar ([`impeccable.md`](../frontend/impeccable.md)) |
 | Code | the prose that describes it: the lib's `README.md`, the rule, the spec |
 
 ## Look-alikes that are not twins

@@ -180,3 +180,9 @@ fixtures/reference-photos/
 # Sortie du bench (#10) : détections brutes + tableau, dérivées des photos privées et d'appels
 # live. Le tableau final validé vit dans la note de décision commitée, pas ici.
 tools/bench/output/
+
+# impeccable (note 0004) : rapports de critique, cache du détecteur et exceptions privées. La
+# config partagée `.impeccable/config.json` et le sidecar de DESIGN.md, eux, sont versionnés.
+**/.impeccable/critique/
+**/.impeccable/hook.cache.json
+**/.impeccable/config.local.json

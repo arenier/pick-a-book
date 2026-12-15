@@ -1,0 +1,57 @@
+---
+paths:
+  - "apps/web/**"
+  - "libs/shared/ui/**"
+  - "specs/**"
+---
+
+# Designing a screen with impeccable
+
+Why: [note 0004](../../../docs/decisions/0004-impeccable-dans-le-flux-de-conception.md).
+
+**Rule.** A feature that changes a screen of `apps/web` is shaped with `/impeccable shape` before
+its plan, and the screen goes through `detect` and `/impeccable audit` before its PR. The repo's
+rules win over the skill's reflexes.
+
+## When
+
+| Step | Command | Leaves behind |
+|---|---|---|
+| After `/speckit-specify`, before `/speckit-plan` | `/impeccable shape <surface>` | The confirmed brief, saved as `specs/NNN-*/design-brief.md`; `plan.md` cites it |
+| `/speckit-implement`, a task that draws a screen | `/impeccable` with the task's request | The screen's code, tests first |
+| Before the PR, on the changed UI | `scripts/impeccable detect --json <changed files>`, then `/impeccable audit <surface>` | Findings fixed in the PR, or a written exception |
+| On request | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | A pass on one named screen |
+
+- **Target `apps/web`** (or a file under it), so that the skill reads `apps/web/PRODUCT.md` and
+  `apps/web/DESIGN.md`.
+- A screen-free change (an API port, a model, a catalogue key alone) skips impeccable.
+
+## The repo wins
+
+A recommendation that contradicts a rule is dropped, or the rule changes first in a separate PR:
+
+- components in `libs/shared/ui`, Radix there only ([`design-system.md`](design-system.md));
+- no hard-coded text, French typography ([`i18n.md`](i18n.md)) — `clarify` edits the catalogues,
+  `fr.json` and `en.json` together;
+- tokens, never a raw value; 44 px targets; colour never alone; `motion-reduce`;
+- nothing loaded from a CDN, fonts included;
+- a test written and seen red before the code ([`tdd.md`](../tdd.md)), contract spec first for a
+  copied component.
+
+## Design context
+
+- **Note 0002 decides the tokens, typography and dark mode; `DESIGN.md` describes them.** A token
+  changes in note 0002 and in the `libs/shared/ui` stylesheet, then `/impeccable document`
+  refreshes `DESIGN.md` and its sidecar in the same PR ([`fix-twins.md`](../shared/fix-twins.md)).
+- `PRODUCT.md` and `DESIGN.md` are written in French ([`language.md`](../language.md)), and never
+  overwritten without the author's go.
+
+## Detector exceptions
+
+- A false positive is silenced by `impeccable hooks ignore-value <rule> <value> --reason "<who:
+  evidence>"`, in the versioned `.impeccable/config.json`, and named in the PR like a lint
+  suppression.
+- `ignore-file` and `ignore-rule` need the author's go. Never an exception to get past a real
+  finding.
+- The per-edit hook stays off: turning it on writes the shared config, so it goes through a PR that
+  revises note 0004.
