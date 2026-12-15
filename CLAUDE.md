@@ -94,7 +94,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`always-work-in-a-worktree.md`](.claude/rules/always-work-in-a-worktree.md) | tout le dépôt | Un worktree `wt` par tâche, jamais sur `main` |
 | [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières ; suppression : directive de l'outil qui porte la règle, raison sur la ligne |
 | [`infra.md`](.claude/rules/infra.md) | `infra/` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
-| [`github-actions.md`](.claude/rules/github-actions.md) | `.github/` | Actions **épinglées par SHA** (garde dans `ci.yml`), tenues à jour par Dependabot ; `permissions:` minimales ; valeur d'événement par `env:`, jamais `${{ }}` dans `run:` ; une garde par étape, `set -euo pipefail`, jamais `|| true` pour passer ; `!cancelled()` |
+| [`github-actions.md`](.claude/rules/github-actions.md) | `.github/` | Actions **épinglées par SHA** (garde dans `ci.yml`), tenues à jour par Dependabot ; `permissions:` minimales ; valeur d'événement par `env:`, jamais `${{ }}` dans `run:` ; une garde par étape, `set -euo pipefail`, jamais `\|\| true` pour passer ; `!cancelled()` |
 
 ### Partagées — [`shared/`](.claude/rules/shared/)
 
