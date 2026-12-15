@@ -30,8 +30,11 @@ const FRENCH_TYPOGRAPHY_BREACH =
 /** What a placeholder or a URL stands for when typography is checked: a word. */
 const PLACEHOLDER_STAND_IN = 'x';
 
-/** A URL, up to the next space: its colons and slashes are not French punctuation. */
-const URL_TEXT = /https?:\/\/\S+/gu;
+/**
+ * A URL, any case, up to the next space: its colons and slashes are not French punctuation. The
+ * punctuation that closes the sentence after it is kept, so it is still checked.
+ */
+const URL_TEXT = /https?:\/\/\S*?(?<trailing>[).,;:!?»]*)(?=\s|$)/giu;
 
 /** `{{name}}`, and `{{name, format}}` too: the name is what the call site passes. */
 const PLACEHOLDER = /\{\{\s*(?<name>[^,}\s]+)[^}]*\}\}/gu;
@@ -79,7 +82,9 @@ function typographyProblems(where: string, catalog: unknown): string[] {
   return leaves(catalog, '')
     .filter(([, text]) =>
       FRENCH_TYPOGRAPHY_BREACH.test(
-        text.replace(PLACEHOLDER, PLACEHOLDER_STAND_IN).replace(URL_TEXT, PLACEHOLDER_STAND_IN),
+        text
+          .replace(PLACEHOLDER, PLACEHOLDER_STAND_IN)
+          .replace(URL_TEXT, `${PLACEHOLDER_STAND_IN}$<trailing>`),
       ),
     )
     .map(([key, text]) => `${where}: "${key}" breaks French typography: ${JSON.stringify(text)}`);
