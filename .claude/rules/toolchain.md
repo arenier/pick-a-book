@@ -68,6 +68,21 @@ Why, and the survey of the rules kept and dropped:
 - **oxfmt** replaces Prettier (`singleQuote`, `printWidth: 100`) and does not touch Markdown.
 - Adopting Oxc does not reopen ADR 0007: SWC stays the build's transpiler.
 
+### Suppressing a finding
+
+- **The directive of the tool that owns the rule**: `// oxlint-disable-next-line <rule>` for an
+  oxlint rule (the TypeScript, React, a11y, import rules), `// eslint-disable-next-line <rule>` only
+  for what ESLint keeps (`@nx/enforce-module-boundaries`, `@nx/dependency-checks`,
+  `no-restricted-syntax`). ESLint does not read an `oxlint-disable` directive, and naming the tool
+  tells the reader which linter the line silences.
+- **The rule named, the reason on the same line**: `// oxlint-disable-next-line
+  react/no-array-index-key -- two spines can carry the same title` ([`comments.md`](comments.md)).
+  Never a blanket `disable`, never a file-wide `disable` without its reason at the top.
+- **The directive sits right above the line the linter reports**, which in multi-line JSX can be an
+  attribute's line rather than the element's: run `yarn lint` to see the line before placing it.
+- **A rule switched off for the whole repo goes through ADR 0008**, not through repeated
+  directives.
+
 ## `yarn check` and the CI check the same targets
 
 - CI: oxlint and oxfmt on the whole repo, then `nx affected -t lint typecheck test build

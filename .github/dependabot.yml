@@ -1,0 +1,21 @@
+# Keeps the SHA-pinned actions of .github/workflows up to date (.claude/rules/github-actions.md):
+# Dependabot moves the SHA and its version comment together. Only the actions: the npm packages
+# are bumped by hand, with their pins in mise.toml (.claude/rules/toolchain.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # A release is left to settle for a week before it is proposed: a tag hijacked upstream is
+    # usually found and pulled within days.
+    cooldown:
+      default-days: 7
+    # One PR a month for every action, rather than one per action.
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: ci
+      include: scope

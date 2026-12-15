@@ -26,8 +26,7 @@ export function DetectedBooksList({ books }: DetectedBooksListProps) {
       {books.map((book, index) => (
         // The title alone is set in the book typeface (docs/decisions/0002), so it has its own
         // element; the catalog words what follows it.
-        // Two spines can carry the same title: the position is the only stable identity.
-        // oxlint-disable-next-line react/no-array-index-key
+        // oxlint-disable-next-line react/no-array-index-key -- two spines can carry the same title: the position is the only stable identity
         <li key={index}>
           <BookTitle>{book.title}</BookTitle>
           {book.author !== undefined && t('books.byAuthor', { author: book.author })}

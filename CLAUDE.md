@@ -92,8 +92,9 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, `CLAUDE.md` | Procédure de `docs/adr/README.md` ; un ADR accepté ne se réécrit pas ; ADR et rule vont ensemble |
 | [`delegation.md`](.claude/rules/delegation.md) | tout le dépôt | Recherche, vérifications, audits i18n, config, index de doc et infra **délégués aux sous-agents Haiku** (`.claude/agents/`) ; conception, code et décisions gardés par le modèle principal |
 | [`always-work-in-a-worktree.md`](.claude/rules/always-work-in-a-worktree.md) | tout le dépôt | Un worktree `wt` par tâche, jamais sur `main` |
-| [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières |
+| [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières ; suppression : directive de l'outil qui porte la règle, raison sur la ligne |
 | [`infra.md`](.claude/rules/infra.md) | `infra/` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
+| [`github-actions.md`](.claude/rules/github-actions.md) | `.github/` | Actions **épinglées par SHA** (garde dans `ci.yml`), tenues à jour par Dependabot ; `permissions:` minimales ; valeur d'événement par `env:`, jamais `${{ }}` dans `run:` ; une garde par étape, `set -euo pipefail`, jamais `\|\| true` pour passer ; `!cancelled()` |
 
 ### Partagées — [`shared/`](.claude/rules/shared/)
 
