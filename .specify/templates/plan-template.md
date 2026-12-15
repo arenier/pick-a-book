@@ -36,6 +36,8 @@
 
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
+**Design Brief**: [read `design-brief.md` in this feature's folder (from `/impeccable shape`) and list the screen decisions this plan follows, or N/A when the feature changes no screen of `apps/web`]
+
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
