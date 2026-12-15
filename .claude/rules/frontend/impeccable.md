@@ -10,7 +10,7 @@ paths:
 Why: [note 0004](../../../docs/decisions/0004-impeccable-dans-le-flux-de-conception.md).
 
 **Rule.** A feature that changes a screen of `apps/web` is shaped with `/impeccable shape` before
-its plan, and the screen goes through `detect` and `/impeccable audit` before its PR. The repo's
+its plan, and the screen goes through `/impeccable audit` before its PR. The repo's
 rules win over the skill's reflexes.
 
 ## When
@@ -19,12 +19,17 @@ rules win over the skill's reflexes.
 |---|---|---|
 | After `/speckit-specify`, before `/speckit-plan` | `/impeccable shape <surface>` | The confirmed brief, saved as `specs/NNN-*/design-brief.md`; `plan.md` cites it |
 | `/speckit-implement`, a task that draws a screen | `/impeccable` with the task's request | The screen's code, tests first |
-| Before the PR, on the changed UI | `scripts/impeccable detect --json <changed files>`, then `/impeccable audit <surface>` | Findings fixed in the PR, or a written exception |
+| Before the PR, on the changed UI | `/impeccable audit <surface>` — it also runs the skill's bundled detector | Findings fixed in the PR, or a written exception |
 | On request | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | A pass on one named screen |
 
 - **Target `apps/web`** (or a file under it), so that the skill reads `apps/web/PRODUCT.md` and
   `apps/web/DESIGN.md`.
+- **No `shape` for a new screen without `apps/web/PRODUCT.md`**: run `/impeccable init` first, and
+  commit `PRODUCT.md` with the spec. A touch-up of an existing screen may rely on the code and
+  note 0002 until then.
 - A screen-free change (an API port, a model, a catalogue key alone) skips impeccable.
+- The plugin is declared in `.claude/settings.json`, pinned by `ref`: accept its install when
+  Claude Code offers it. A version bump changes that `ref` in a PR.
 
 ## The repo wins
 

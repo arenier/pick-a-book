@@ -24,7 +24,7 @@ avant le code — `specs/NNN-nom-feature/` en reste la source de vérité durabl
         │
 /speckit-implement       exécute tasks.md — TDD, une tâche à la fois
         │
-impeccable detect + /impeccable audit   (interface seulement) relecture de l'écran avant la PR
+/impeccable audit       (interface seulement) relecture de l'écran, détecteur compris, avant la PR
         │
 /speckit-taskstoissues   (optionnel) convertit tasks.md en issues GitHub, pour un suivi partagé
 ```
@@ -71,7 +71,9 @@ Pour une feature qui touche un écran de `apps/web` seulement. Le skill
 (qui, dans quelle situation, quels états) et rend un brief de conception confirmé, sans code. Le
 ranger dans `specs/NNN-nom-feature/design-brief.md` : `/speckit-plan` le lit comme la spec, et
 l'étape suivante peut reprendre à froid. Le brief ne tranche ni le comportement (c'est la spec) ni
-les tokens (c'est la [note 0002](decisions/0002-grandes-lignes-du-design-system.md)).
+les tokens (c'est la [note 0002](decisions/0002-grandes-lignes-du-design-system.md)). Tant
+qu'`apps/web/PRODUCT.md` n'existe pas, le `shape` d'un nouvel écran commence par `/impeccable init`,
+et `PRODUCT.md` entre dans le même commit que la spec.
 
 ### 4. `/speckit-plan` — traduit la spec en conception
 
@@ -102,8 +104,8 @@ frontières de bounded context au fil de l'exécution, pas en rattrapage après 
 
 Une tâche qui dessine un écran passe par `/impeccable`, sous les rules du dépôt
 ([`.claude/rules/frontend/impeccable.md`](../.claude/rules/frontend/impeccable.md)). Avant la PR,
-l'écran touché passe par `impeccable detect` sur les fichiers changés, puis par
-`/impeccable audit` ; ce qu'ils trouvent se corrige dans la PR.
+l'écran touché passe par `/impeccable audit`, qui lance aussi le détecteur du skill ; ce qu'il
+trouve se corrige dans la PR.
 
 ### 8. `/speckit-taskstoissues` — optionnel
 

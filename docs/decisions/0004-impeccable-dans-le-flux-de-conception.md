@@ -20,11 +20,17 @@ diff, et l'interface se juge entre les deux, faute d'un temps prévu pour ça.
 
 ## Décision
 
+**Installation.** Le plugin est déclaré dans `.claude/settings.json` (`extraKnownMarketplaces` et
+`enabledPlugins`), épinglé sur une version du dépôt `pbakaus/impeccable` (`ref`). Claude Code propose
+de l'installer à l'ouverture du dépôt, une fois le dossier approuvé. Le skill embarque sa propre CLI
+(détecteur compris), sans dépendance au `package.json`. Changer de version, c'est changer ce `ref`
+dans une PR.
+
 | Étape du flux | Commande | Ce qu'elle produit |
 |---|---|---|
 | Après `/speckit-specify`, avant `/speckit-plan` | `/impeccable shape <surface>` | Un brief de conception confirmé, rangé dans `specs/NNN-*/design-brief.md`, que le plan lit |
 | Pendant `/speckit-implement`, tâches d'interface | `/impeccable` avec la demande de la tâche | Le code de l'écran, sous les rules du dépôt (voir plus bas) |
-| Avant la PR, écran touché | `impeccable detect` sur les fichiers changés, puis `/impeccable audit <surface>` | Les défauts mécaniques et techniques (a11y, responsive, performance), corrigés dans la PR |
+| Avant la PR, écran touché | `/impeccable audit <surface>`, qui passe aussi le détecteur du skill sur les fichiers | Les défauts mécaniques et techniques (a11y, responsive, performance), corrigés dans la PR |
 | À la demande | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | Une revue ou une passe ciblée, sur un écran nommé |
 
 - **Le contexte produit et visuel vit dans `apps/web`** : `apps/web/PRODUCT.md` (qui utilise
@@ -43,7 +49,7 @@ diff, et l'interface se juge entre les deux, faute d'un temps prévu pour ça.
 - **Pas de hook pour l'instant.** Le détecteur d'impeccable peut tourner à chaque édition
   (`/impeccable hooks on`), mais ce réglage s'écrit dans `.impeccable/config.json`, à la racine,
   versionné : l'activer change le dépôt, et passe donc par une PR qui révise cette note. D'ici là,
-  `detect` tourne une fois, à la main, avant la PR.
+  le détecteur tourne une fois, par `audit`, avant la PR.
 - **Une exception du détecteur est versionnée avec sa raison** : `impeccable hooks ignore-value …
   --reason "…"`, dans `.impeccable/config.json`, relue en PR comme une suppression de
   lint. `ignore-file` et `ignore-rule`, qui taisent trop, demandent l'accord de l'auteur. Les
@@ -58,8 +64,11 @@ diff, et l'interface se juge entre les deux, faute d'un temps prévu pour ça.
 - Les rapports de `critique` (`.impeccable/critique/`) sont des traces de travail : ils
   ne sont pas versionnés.
 - `PRODUCT.md` et `DESIGN.md` n'existent pas encore : ils s'écrivent par `/impeccable init`
-  (entretien) puis `/impeccable document`, dans une PR à part. D'ici là, impeccable s'appuie sur le
-  code et la note 0002.
+  (entretien) puis `/impeccable document`, dans une PR à part. D'ici là :
+  - une **retouche** d'un écran existant (`audit`, `polish`, `clarify`…) s'appuie sur le code et la
+    note 0002 ;
+  - un **nouvel écran** attend `PRODUCT.md` : son `shape` commence par `/impeccable init`, et
+    `apps/web/PRODUCT.md` entre dans la PR de la spec, avant le plan. Pas de `shape` sans lui.
 
 ## Quand revoir
 
