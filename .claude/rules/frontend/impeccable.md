@@ -22,6 +22,10 @@ rules win over the skill's reflexes.
 | Before the PR, on the changed UI | `/impeccable audit <surface>` — it also runs the skill's bundled detector | Findings fixed in the PR, or a written exception |
 | On request | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | A pass on one named screen |
 
+- **The plan reads the brief, new or existing.** `setup-plan.sh` copies the template only when
+  `plan.md` is absent: when replanning a feature whose `plan.md` lacks the « Design Brief » line,
+  add it and fill it from `design-brief.md` before anything else. The generated `speckit-plan`
+  skill is not edited — a Spec Kit update would overwrite it.
 - **Target `apps/web`** (or a file under it), so that the skill reads `apps/web/PRODUCT.md` and
   `apps/web/DESIGN.md`.
 - **No `shape` for a new screen without `apps/web/PRODUCT.md`**: run `/impeccable init` first, and

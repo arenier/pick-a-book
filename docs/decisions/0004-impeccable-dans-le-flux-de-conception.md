@@ -28,7 +28,7 @@ dans une PR.
 
 | Étape du flux | Commande | Ce qu'elle produit |
 |---|---|---|
-| Après `/speckit-specify`, avant `/speckit-plan` | `/impeccable shape <surface>` | Un brief de conception confirmé, rangé dans `specs/NNN-*/design-brief.md`, que le plan lit par la ligne « Design Brief » de `.specify/templates/plan-template.md` |
+| Après `/speckit-specify`, avant `/speckit-plan` | `/impeccable shape <surface>` | Un brief de conception confirmé, rangé dans `specs/NNN-*/design-brief.md`, que le plan lit par sa ligne « Design Brief » (template `.specify/templates/plan-template.md` ; un plan existant la reçoit à la main) |
 | Pendant `/speckit-implement`, tâches d'interface | `/impeccable` avec la demande de la tâche | Le code de l'écran, sous les rules du dépôt (voir plus bas) |
 | Avant la PR, écran touché | `/impeccable audit <surface>`, qui passe aussi le détecteur du skill sur les fichiers | Les défauts mécaniques et techniques (a11y, responsive, performance), corrigés dans la PR |
 | À la demande | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | Une revue ou une passe ciblée, sur un écran nommé |
