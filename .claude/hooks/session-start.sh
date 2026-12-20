@@ -117,12 +117,28 @@ fi
 # fetches them on its own: without this their skills (create-pr, ...) are simply absent.
 # Installed through the plugin CLI rather than copied into .claude/skills, because the skills
 # call `${CLAUDE_SKILL_DIR}/../../scripts` and need the plugin layout intact. Every marketplace
-# and plugin is read from settings.json, a marketplace with its `ref` pin as `owner/repo#ref`.
-# Non-fatal: a missing plugin must not block the session.
+# and plugin is read from settings.json: a `github` or `git` source keeps its `ref` pin
+# (`owner/repo#ref`), a `url` or `directory` source is passed as is, and an entry of another
+# shape is reported and skipped without dropping the others. One source per line, so a local
+# path with spaces survives. Non-fatal: a missing plugin must not block the session.
 if command -v claude >/dev/null 2>&1; then
-  for marketplace in $(node -e 'const s=require("./.claude/settings.json");console.log(Object.values(s.extraKnownMarketplaces).map(({source:{repo,ref}})=>ref?`${repo}#${ref}`:repo).join(" "))'); do
+  marketplaces=$(node -e '
+    const pinned = (location, ref) => (ref ? `${location}#${ref}` : location);
+    for (const [name, entry] of Object.entries(require("./.claude/settings.json").extraKnownMarketplaces ?? {})) {
+      const source = entry?.source ?? {};
+      const location =
+        source.source === "github" ? source.repo && pinned(source.repo, source.ref)
+        : source.source === "git" ? source.url && pinned(source.url, source.ref)
+        : source.source === "url" ? source.url
+        : source.source === "directory" ? source.path
+        : undefined;
+      if (location) console.log(location);
+      else console.error(`warning: marketplace ${name} has a source this hook cannot add, skipped`);
+    }')
+  while IFS= read -r marketplace; do
+    [ -n "$marketplace" ] || continue
     claude plugin marketplace add "$marketplace" >/dev/null 2>&1 || echo "warning: could not add marketplace $marketplace" >&2
-  done
+  done <<<"$marketplaces"
   for plugin in $(node -e 'console.log(Object.keys(require("./.claude/settings.json").enabledPlugins).join(" "))'); do
     claude plugin install "$plugin" >/dev/null 2>&1 || echo "warning: could not install plugin $plugin" >&2
   done

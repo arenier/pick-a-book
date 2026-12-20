@@ -18,4 +18,5 @@ dette, jamais avant.
 | [`reponses-http-non-reconstruites.md`](reponses-http-non-reconstruites.md) | Trois routes de l'API renvoient le DTO du use case tel quel |
 | [`type-de-photo-declare-non-verifie.md`](type-de-photo-declare-non-verifie.md) | Le type d'une photo envoyée est cru sur parole |
 | [`photo-orpheline-apres-vignette.md`](photo-orpheline-apres-vignette.md) | Une écriture qui échoue en cours d'envoi laisse la photo, voire la vignette, sans ligne en base |
+| [`hook-de-session-web-non-teste.md`](hook-de-session-web-non-teste.md) | Le hook de session web n'est couvert par aucun test ni par la CI |
 | [`verifications-hors-ci.md`](verifications-hors-ci.md) | T076 (iPhone) et `X-Forwarded-For` sur une révision déployée |
