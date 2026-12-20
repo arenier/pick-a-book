@@ -81,7 +81,11 @@ la bibliothèque, de la liste de souhaits et des préférences en texte libre de
 - « historique des envois », jamais « bibliothèque d'uploads » ;
 - « bibliothèque » désigne les livres que l'utilisateur possède (contexte `curation`) ;
 - la **confiance** de la reconnaissance et le **score de réconciliation** sont deux mesures
-  distinctes, jamais fusionnées (ADR 0014).
+  distinctes, jamais fusionnées (ADR 0014) ;
+- un livre « non trouvé » se dit **« inconnu du catalogue »** : le catalogue ne le connaît pas, ce
+  qui ne veut pas dire que le livre n'existe pas (spec 003, FR-009) ;
+- un livre confirmé sans qu'aucun auteur ait été lu est **« confirmé sur le titre seul »**, la
+  preuve la plus faible du filet (spec 003, FR-022).
 
 **Contraintes** :
 
@@ -89,7 +93,14 @@ la bibliothèque, de la liste de souhaits et des préférences en texte libre de
   jamais de texte destiné à l'utilisateur (ADR 0011) ;
 - un seul compte, identifié par un identifiant technique fixe, sans authentification (parking) ;
 - front servi en statique depuis un bucket, routé par fragment d'URL ; rien n'est chargé depuis un
-  CDN, polices comprises.
+  CDN, polices comprises ;
+- **la source se cite** : partout où s'affiche une forme de référence ou un candidat tiré du
+  catalogue, l'écran nomme le catalogue général de la BnF (Licence Ouverte, spec 003, FR-023) ;
+- **le score de réconciliation ne s'affiche pas**, ni les données gardées pour analyser les erreurs ;
+  l'écran n'en montre que la conséquence la plus nette, « confirmé sur le titre seul » (spec 003,
+  FR-018) ;
+- **pas de correction manuelle** : l'utilisateur ne ressaisit ni titre ni auteur ; une lecture
+  mauvaise se corrige en renvoyant une photo (spec 003, décision du 27/09/2026).
 
 **Pas encore décidé** :
 

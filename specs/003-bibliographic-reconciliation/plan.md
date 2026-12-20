@@ -82,6 +82,17 @@ aucun score ni cause exposé par l'API (FR-018) ; aucun texte utilisateur renvoy
 quelques milliers de requêtes BnF par mois au plus, et autant de lignes de tentatives — aucune
 préoccupation de volume.
 
+**Design Brief**: [design-brief.md](design-brief.md) (`/impeccable shape apps/web`, 2026-12-20) —
+le plan suit : statut écrit en toutes lettres avec une icône de silhouette distincte, en neutre,
+sans couleur nouvelle (`confidence-*` réservées à la confiance de lecture, note 0002 inchangée) ;
+liste ordonnée dans l'ordre de l'étagère, une ligne de synthèse en tête une fois la vérification
+terminée ; une seule attente annoncée pour toute la liste, pas par ligne ; ambiguïté levée par
+dépliage dans la ligne, choix unique sans pré-sélection, puis « Valider » ; une seule relance
+« Relancer la vérification », absente sans livre non vérifié ; mention de la BnF sous la liste ;
+« Analyser la photo » reste l'unique action primaire. Deux composants entrent dans
+`libs/shared/ui`, spec de contrat d'abord : une étiquette de statut et un groupe de choix unique
+(`RadioGroup` de shadcn/ui).
+
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
