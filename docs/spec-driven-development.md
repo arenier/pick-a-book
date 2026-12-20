@@ -14,6 +14,8 @@ avant le code — `specs/NNN-nom-feature/` en reste la source de vérité durabl
         │
 /speckit-clarify        (optionnel) désambiguïse spec.md — à faire avant /speckit-plan
         │
+/impeccable shape       (interface seulement) brief de conception → specs/NNN-nom-feature/design-brief.md
+        │
 /speckit-plan           crée plan.md (+ artefacts de conception) à partir de spec.md
         │
 /speckit-tasks          découpe plan.md en tasks.md, ordonné par dépendance
@@ -21,6 +23,8 @@ avant le code — `specs/NNN-nom-feature/` en reste la source de vérité durabl
 /speckit-analyze        (optionnel) vérifie la cohérence spec.md / plan.md / tasks.md
         │
 /speckit-implement       exécute tasks.md — TDD, une tâche à la fois
+        │
+/impeccable audit       (interface seulement) relecture de l'écran, détecteur compris, avant la PR
         │
 /speckit-taskstoissues   (optionnel) convertit tasks.md en issues GitHub, pour un suivi partagé
 ```
@@ -60,6 +64,18 @@ Pose jusqu'à 5 questions ciblées sur les zones sous-spécifiées de `spec.md`,
 dans le document. Utile dès que la spec a été écrite vite ou par quelqu'un d'autre que celui qui va
 la planifier — une clarification tardive (après `/speckit-plan`) coûte un aller-retour en plus.
 
+### 3 bis. `/impeccable shape` — l'écran, avant le plan
+
+Pour une feature qui touche un écran de `apps/web` seulement. Le skill
+[impeccable](decisions/0004-impeccable-dans-le-flux-de-conception.md) mène un court entretien
+(qui, dans quelle situation, quels états) et rend un brief de conception confirmé, sans code. Le
+ranger dans `specs/NNN-nom-feature/design-brief.md` : la ligne « Design Brief » du template de plan
+(`.specify/templates/plan-template.md`) le fait lire par `/speckit-plan` — pour un plan qui existe
+déjà, voir « Repartir d'une feature existante » —, et l'étape suivante peut reprendre à froid. Le brief ne tranche ni le comportement (c'est la spec) ni les tokens (c'est la
+[note 0002](decisions/0002-grandes-lignes-du-design-system.md)). Tant
+qu'`apps/web/PRODUCT.md` n'existe pas, le `shape` d'un nouvel écran commence par `/impeccable init`,
+et `PRODUCT.md` entre dans le même commit que la spec.
+
 ### 4. `/speckit-plan` — traduit la spec en conception
 
 Lit `spec.md`, vérifie sa conformité à `.specify/memory/constitution.md` et aux ADR actés, et
@@ -86,6 +102,11 @@ Non destructif — il ne corrige rien, il pointe. À faire sur une feature dont 
 Traite les tâches dans l'ordre, en TDD systématique (test rouge d'abord, code minimal, refactor —
 [`.claude/rules/tdd.md`](../.claude/rules/tdd.md)). Respecte l'architecture hexagonale et les
 frontières de bounded context au fil de l'exécution, pas en rattrapage après coup.
+
+Une tâche qui dessine un écran passe par `/impeccable`, sous les rules du dépôt
+([`.claude/rules/frontend/impeccable.md`](../.claude/rules/frontend/impeccable.md)). Avant la PR,
+l'écran touché passe par `/impeccable audit`, qui lance aussi le détecteur du skill ; ce qu'il
+trouve se corrige dans la PR.
 
 ### 8. `/speckit-taskstoissues` — optionnel
 
@@ -116,7 +137,11 @@ feature déjà spécifiée :
 
 1. Rouvrir `specs/NNN-nom-feature/spec.md`, pas repartir d'une conversation.
 2. `/speckit-specify` avec la description du changement, pour mettre `spec.md` à jour.
-3. Reprendre le pipeline à partir de `/speckit-plan` (ou `/speckit-clarify` si le changement rouvre
+3. Si le changement touche un écran de `apps/web`, `/impeccable shape <surface>` pour mettre à jour
+   `specs/NNN-nom-feature/design-brief.md`. La ligne « Design Brief » du `plan.md` se réécrit
+   alors depuis le brief, ajoutée si elle manque, actualisée sinon : `/speckit-plan` garde un plan
+   existant tel quel.
+4. Reprendre le pipeline à partir de `/speckit-plan` (ou `/speckit-clarify` si le changement rouvre
    une ambiguïté).
 
 Ne jamais coder un changement de comportement sur une feature spécifiée sans repasser par sa spec —

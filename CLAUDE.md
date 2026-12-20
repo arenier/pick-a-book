@@ -126,6 +126,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 |---|---|---|
 | [`i18n.md`](.claude/rules/frontend/i18n.md) | `apps/web`, `libs/shared/{i18n,ui}` | Aucun texte en dur : catalogue i18next fr + en, clés typées, table explicite pour un type d'échec ; **typographie française** (espace insécable avant « : ; ! ? », `’`, `…`) vérifiée par `catalogProblems` |
 | [`design-system.md`](.claude/rules/frontend/design-system.md) | `apps/web`, `libs/shared/ui` | Composants dans `libs/shared/ui`, Radix là seul ; classes Tailwind sur les tokens ; `min-h-*` pour ce qui peut grandir ; cible de 44 px ; la couleur jamais seule |
+| [`impeccable.md`](.claude/rules/frontend/impeccable.md) | `apps/web`, `libs/shared/ui`, `specs/` | Écran nouveau ou changé : `/impeccable shape` avant le plan (brief dans la spec), `/impeccable audit` avant la PR ; pas de `shape` d'écran neuf sans `apps/web/PRODUCT.md` ; les rules du dépôt l'emportent sur le skill |
 | [`semantic-html.md`](.claude/rules/frontend/semantic-html.md) | `apps/web`, `libs/shared/ui` | Le shell porte `<main>` et l'unique `<h1>` ; un lien navigue, un bouton agit ; liste sans puces = `role="list"` |
 | [`composition.md`](.claude/rules/frontend/composition.md) | `apps/web`, `libs/shared/ui` | Composition plutôt que configuration : peu de props, enfants et slots, parties en exports plats |
 | [`loading-states.md`](.claude/rules/frontend/loading-states.md) | `apps/web`, `libs/shared/ui` | État d'écran en union ; attente dans un `<output>`, jamais `role="alert"` ; toute attente a une sortie : contenu, erreur avec issue, vide avec étape suivante |
@@ -244,6 +245,12 @@ reste le point d'entrée de discussion et de suivi ; elle référence la spec sa
 /speckit-implement      # exécute tasks.md
 /speckit-taskstoissues  # (optionnel) convertit tasks.md en issues GitHub
 ```
+
+Une feature qui touche un écran de `apps/web` passe aussi par le skill **impeccable** : `/impeccable
+shape` entre la spec et le plan, `/impeccable audit` avant la PR. Le plugin est déclaré, épinglé,
+dans `.claude/settings.json`. Le contexte produit
+et visuel du skill vit dans `apps/web/PRODUCT.md` et `apps/web/DESIGN.md` ; la note 0002 reste
+l'autorité sur les tokens · [note 0004](docs/decisions/0004-impeccable-dans-le-flux-de-conception.md).
 
 Mode d'emploi détaillé — ordre d'enchaînement, entrée/sortie de chaque commande, comment reprendre
 une feature déjà spécifiée — dans [`docs/spec-driven-development.md`](docs/spec-driven-development.md).
