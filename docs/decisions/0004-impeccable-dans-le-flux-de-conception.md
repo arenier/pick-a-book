@@ -65,12 +65,11 @@ changer ce `ref` dans une PR.
   ponctuels, hors du flux.
 - Les rapports de `critique` (`.impeccable/critique/`) sont des traces de travail : ils
   ne sont pas versionnés.
-- `PRODUCT.md` et `DESIGN.md` n'existent pas encore : ils s'écrivent par `/impeccable init`
-  (entretien) puis `/impeccable document`, dans une PR à part. D'ici là :
-  - une **retouche** d'un écran existant (`audit`, `polish`, `clarify`…) s'appuie sur le code et la
-    note 0002 ;
-  - un **nouvel écran** attend `PRODUCT.md` : son `shape` commence par `/impeccable init`, et
-    `apps/web/PRODUCT.md` entre dans la PR de la spec, avant le plan. Pas de `shape` sans lui.
+- `PRODUCT.md` et `DESIGN.md` ont été écrits le 2026-12-20, par `/impeccable init` (entretien)
+  puis `/impeccable document`. Ils ne se tiennent pas à jour seuls : `PRODUCT.md` se reprend par
+  `/impeccable init` quand un fait produit change (une spec livrée, un signal de curation décidé),
+  et `DESIGN.md` se régénère par `/impeccable document` quand la note 0002 ou la feuille de
+  `libs/shared/ui` change.
 
 ## Quand revoir
 
