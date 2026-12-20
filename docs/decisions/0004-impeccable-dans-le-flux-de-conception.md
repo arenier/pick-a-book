@@ -22,9 +22,10 @@ diff, et l'interface se juge entre les deux, faute d'un temps prévu pour ça.
 
 **Installation.** Le plugin est déclaré dans `.claude/settings.json` (`extraKnownMarketplaces` et
 `enabledPlugins`), épinglé sur une version du dépôt `pbakaus/impeccable` (`ref`). Claude Code propose
-de l'installer à l'ouverture du dépôt, une fois le dossier approuvé. Le skill embarque sa propre CLI
-(détecteur compris), sans dépendance au `package.json`. Changer de version, c'est changer ce `ref`
-dans une PR.
+de l'installer à l'ouverture du dépôt, une fois le dossier approuvé ; sur Claude Code on the web,
+c'est le hook `.claude/hooks/session-start.sh` qui l'installe, à la même version. Le skill embarque
+sa propre CLI (détecteur compris), sans dépendance au `package.json`. Changer de version, c'est
+changer ce `ref` dans une PR.
 
 | Étape du flux | Commande | Ce qu'elle produit |
 |---|---|---|
