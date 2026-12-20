@@ -175,7 +175,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
       Aucune clé étrangère vers les tables de `recognition` (research §4). Puis `yarn db:generate`
       → `drizzle/migrations/0000_*.sql`, commité, jamais écrit à la main ; `drizzle/test-database.ts`
       sur le modèle de celui de `recognition`
-- [ ] T018 `drizzle-book-reconciliation-repository.adapter.ts` (+ `.spec.ts` contre Postgres) :
+- [X] T018 `drizzle-book-reconciliation-repository.adapter.ts` (+ `.spec.ts` contre Postgres) :
       `saveAttempt` écrit la tentative et ses notices (retenues et écartées, `raw` compris) **dans
       une transaction** et rend `Err(BookAlreadyReconciled)` sur violation de l'index unique
       partiel ; `findByScan` et `find` reconstruisent les agrégats, tentatives ordonnées par

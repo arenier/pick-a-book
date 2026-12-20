@@ -2,12 +2,12 @@ import { sql } from 'drizzle-orm';
 import {
   boolean,
   check,
+  doublePrecision,
   index,
   integer,
   jsonb,
   pgTable,
   primaryKey,
-  real,
   text,
   timestamp,
   uniqueIndex,
@@ -50,8 +50,11 @@ export const reconciliationAttempts = pgTable(
     catalog: text('catalog').notNull(),
     verdict: text('verdict').notNull(),
     cascadeStep: text('cascade_step'),
-    reconciliationScore: real('reconciliation_score'),
+    // Double precision, not real: a score must read back as the value the domain computed.
+    reconciliationScore: doublePrecision('reconciliation_score'),
     notVerifiedCause: text('not_verified_cause'),
+    // An ambiguity that comes from a read segment no record explains (research.md §5.5).
+    ambiguityPartial: boolean('ambiguity_partial').notNull().default(false),
     // The consultation date (ADR 0014), and the order a book's attempts are read back in.
     attemptedAt: timestamp('attempted_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -87,6 +90,10 @@ export const reconciliationAttempts = pgTable(
       'reconciliation_attempts_cause_value_check',
       sql`${table.notVerifiedCause} in ('unavailable', 'timeout', 'invalid_response')`,
     ),
+    check(
+      'reconciliation_attempts_partial_check',
+      sql`not ${table.ambiguityPartial} or ${table.verdict} = 'ambiguous'`,
+    ),
     index('reconciliation_attempts_book_idx').on(table.scanRef, table.position),
     // At most one definitive attempt per book: two reconciliations of one scan at once cannot both
     // record one (research.md §3). Only the « non vérifié » ones may pile up.
@@ -112,9 +119,9 @@ export const reconciliationCandidates = pgTable(
     // The record as received: enrichment (spec 004) starts from it instead of calling again.
     raw: text('raw').notNull(),
     format: text('format').notNull(),
-    titleScore: real('title_score').notNull(),
-    authorScore: real('author_score'),
-    score: real('score').notNull(),
+    titleScore: doublePrecision('title_score').notNull(),
+    authorScore: doublePrecision('author_score'),
+    score: doublePrecision('score').notNull(),
     retained: boolean('retained').notNull(),
   },
   (table) => [

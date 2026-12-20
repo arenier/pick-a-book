@@ -1,5 +1,5 @@
 {
-  "id": "f0100c1c-a4a7-4da4-ae69-e9f8f19d86fc",
+  "id": "1198cdc9-6006-45de-b723-16559b483976",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -59,7 +59,7 @@
         },
         "reconciliation_score": {
           "name": "reconciliation_score",
-          "type": "real",
+          "type": "double precision",
           "primaryKey": false,
           "notNull": false
         },
@@ -68,6 +68,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "ambiguity_partial": {
+          "name": "ambiguity_partial",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "attempted_at": {
           "name": "attempted_at",
@@ -158,6 +165,10 @@
         "reconciliation_attempts_cause_value_check": {
           "name": "reconciliation_attempts_cause_value_check",
           "value": "\"reconciliation_attempts\".\"not_verified_cause\" in ('unavailable', 'timeout', 'invalid_response')"
+        },
+        "reconciliation_attempts_partial_check": {
+          "name": "reconciliation_attempts_partial_check",
+          "value": "not \"reconciliation_attempts\".\"ambiguity_partial\" or \"reconciliation_attempts\".\"verdict\" = 'ambiguous'"
         }
       },
       "isRLSEnabled": false
@@ -222,19 +233,19 @@
         },
         "title_score": {
           "name": "title_score",
-          "type": "real",
+          "type": "double precision",
           "primaryKey": false,
           "notNull": true
         },
         "author_score": {
           "name": "author_score",
-          "type": "real",
+          "type": "double precision",
           "primaryKey": false,
           "notNull": false
         },
         "score": {
           "name": "score",
-          "type": "real",
+          "type": "double precision",
           "primaryKey": false,
           "notNull": true
         },

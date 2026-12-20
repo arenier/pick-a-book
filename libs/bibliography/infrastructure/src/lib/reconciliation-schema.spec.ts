@@ -25,15 +25,23 @@ describe('the reconciliation schema', () => {
     readonly cascadeStep?: string | null;
     readonly score?: number | null;
     readonly cause?: string | null;
+    readonly partial?: boolean;
   }
 
   async function insertAttempt(row: AttemptRow, scanRef = crypto.randomUUID()): Promise<string> {
     const { rows } = await pool.query<{ id: string }>(
       `insert into reconciliation_attempts
          (scan_ref, position, query_title, catalog, verdict, cascade_step, reconciliation_score,
-          not_verified_cause)
-       values ($1, 0, 'La Peste', 'bnf', $2, $3, $4, $5) returning id`,
-      [scanRef, row.verdict, row.cascadeStep ?? null, row.score ?? null, row.cause ?? null],
+          not_verified_cause, ambiguity_partial)
+       values ($1, 0, 'La Peste', 'bnf', $2, $3, $4, $5, $6) returning id`,
+      [
+        scanRef,
+        row.verdict,
+        row.cascadeStep ?? null,
+        row.score ?? null,
+        row.cause ?? null,
+        row.partial ?? false,
+      ],
     );
     return rows[0]?.id ?? '';
   }
@@ -66,6 +74,11 @@ describe('the reconciliation schema', () => {
       'a « non vérifié » with no cause',
       { verdict: 'not_verified' },
       'reconciliation_attempts_cause_check',
+    ],
+    [
+      'a partial match on anything but an ambiguity',
+      { verdict: 'confirmed', cascadeStep: 'segment', score: 0.8, partial: true },
+      'reconciliation_attempts_partial_check',
     ],
     [
       'a judged attempt with a cause',

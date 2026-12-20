@@ -4212,7 +4212,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@pick-a-book/bibliography-domain@workspace:libs/bibliography/domain":
+"@pick-a-book/bibliography-domain@workspace:*, @pick-a-book/bibliography-domain@workspace:libs/bibliography/domain":
   version: 0.0.0-use.local
   resolution: "@pick-a-book/bibliography-domain@workspace:libs/bibliography/domain"
   dependencies:
@@ -4225,9 +4225,13 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@pick-a-book/bibliography-infrastructure@workspace:libs/bibliography/infrastructure"
   dependencies:
+    "@pick-a-book/bibliography-domain": "workspace:*"
+    "@pick-a-book/shared-result": "workspace:*"
     "@pick-a-book/shared-sql-migrations": "workspace:*"
     drizzle-orm: "npm:^0.45.3"
+    pg: "npm:^8.23.0"
     tslib: "npm:^2.3.0"
+    zod: "npm:^4.5.4"
   languageName: unknown
   linkType: soft
 

@@ -7,8 +7,9 @@ CREATE TABLE "reconciliation_attempts" (
 	"catalog" text NOT NULL,
 	"verdict" text NOT NULL,
 	"cascade_step" text,
-	"reconciliation_score" real,
+	"reconciliation_score" double precision,
 	"not_verified_cause" text,
+	"ambiguity_partial" boolean DEFAULT false NOT NULL,
 	"attempted_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "reconciliation_attempts_position_check" CHECK ("reconciliation_attempts"."position" >= 0),
 	CONSTRAINT "reconciliation_attempts_verdict_check" CHECK ("reconciliation_attempts"."verdict" in ('confirmed', 'ambiguous', 'not_found', 'not_verified')),
@@ -17,7 +18,8 @@ CREATE TABLE "reconciliation_attempts" (
 	CONSTRAINT "reconciliation_attempts_score_range_check" CHECK ("reconciliation_attempts"."reconciliation_score" between 0 and 1),
 	CONSTRAINT "reconciliation_attempts_score_check" CHECK (("reconciliation_attempts"."reconciliation_score" is null) = ("reconciliation_attempts"."verdict" = 'not_verified')),
 	CONSTRAINT "reconciliation_attempts_cause_check" CHECK (("reconciliation_attempts"."not_verified_cause" is not null) = ("reconciliation_attempts"."verdict" = 'not_verified')),
-	CONSTRAINT "reconciliation_attempts_cause_value_check" CHECK ("reconciliation_attempts"."not_verified_cause" in ('unavailable', 'timeout', 'invalid_response'))
+	CONSTRAINT "reconciliation_attempts_cause_value_check" CHECK ("reconciliation_attempts"."not_verified_cause" in ('unavailable', 'timeout', 'invalid_response')),
+	CONSTRAINT "reconciliation_attempts_partial_check" CHECK (not "reconciliation_attempts"."ambiguity_partial" or "reconciliation_attempts"."verdict" = 'ambiguous')
 );
 --> statement-breakpoint
 CREATE TABLE "reconciliation_candidates" (
@@ -30,9 +32,9 @@ CREATE TABLE "reconciliation_candidates" (
 	"context" jsonb NOT NULL,
 	"raw" text NOT NULL,
 	"format" text NOT NULL,
-	"title_score" real NOT NULL,
-	"author_score" real,
-	"score" real NOT NULL,
+	"title_score" double precision NOT NULL,
+	"author_score" double precision,
+	"score" double precision NOT NULL,
 	"retained" boolean NOT NULL,
 	CONSTRAINT "reconciliation_candidates_attempt_id_rank_pk" PRIMARY KEY("attempt_id","rank"),
 	CONSTRAINT "reconciliation_candidates_rank_check" CHECK ("reconciliation_candidates"."rank" >= 1),

@@ -225,9 +225,13 @@ n'en a pas l'usage.
 | `catalog` | text | not null |
 | `verdict` | text | `in ('confirmed','ambiguous','not_found','not_verified')` |
 | `cascade_step` | text | nullable, `in ('title_and_author','author_only','title_only','segment')` ; non nul si `verdict in ('confirmed','ambiguous')` (check) |
-| `reconciliation_score` | real | [0, 1] ; nul **si et seulement si** `verdict = 'not_verified'` (check) |
+| `reconciliation_score` | double precision | [0, 1] ; nul **si et seulement si** `verdict = 'not_verified'` (check) |
 | `not_verified_cause` | text | non nul **si et seulement si** `verdict = 'not_verified'` (check) |
+| `ambiguity_partial` | boolean | not null, défaut faux ; vrai seulement si `verdict = 'ambiguous'` (check) — le `partial` de `MatchOutcome` (research §5.5) |
 | `attempted_at` | timestamptz | not null, `defaultNow()` — date de consultation |
+
+Les scores sont en `double precision` : relus, ils valent ce que le domaine a calculé (un `real`
+rendrait 0,9 en 0,8999999761…).
 
 Index `(scan_ref, position)` ; **index unique partiel** `(scan_ref, position) where verdict <> 'not_verified'`.
 
@@ -244,9 +248,9 @@ Index `(scan_ref, position)` ; **index unique partiel** `(scan_ref, position) wh
 | `context` | jsonb | not null — `{ series?, volume?, collection?, publisher? }` |
 | `raw` | text | not null — la notice telle que reçue |
 | `format` | text | `in ('unimarc','dublin-core')` |
-| `title_score` | real | [0, 1] |
-| `author_score` | real | nullable, [0, 1] |
-| `score` | real | [0, 1] |
+| `title_score` | double precision | [0, 1] |
+| `author_score` | double precision | nullable, [0, 1] |
+| `score` | double precision | [0, 1] |
 | `retained` | boolean | not null |
 
 ### `reconciliation_decisions`
