@@ -407,10 +407,10 @@ alors que seules deux transitions existent.
   à la place de `DetectedBooksList`. Après une relance d'analyse qui aboutit (`useRescan`), la
   liste réconciliée se monte avec les nouveaux livres et réconcilie (§3).
 
-La liste réconciliée affiche d'abord les livres détectés avec une mention « vérification en cours »,
+La liste réconciliée affiche d'abord les livres détectés sous une seule mention « vérification en cours »,
 puis le statut de chacun : forme de référence pour un confirmé (et la lecture en second quand elle
 diffère), mention « confirmé sur le titre seul » quand aucun auteur n'avait été lu (FR-022),
-candidats dépliables avec « aucun ne correspond » pour un ambigu, « inconnu du catalogue » pour un
+candidats dépliables avec « aucun ne correspond », puis « valider », pour un ambigu, « inconnu du catalogue » pour un
 non trouvé, « non vérifié » avec un bouton de relance global. Une mention « Source : catalogue
 général de la BnF » accompagne la liste dès qu'une forme de référence ou un candidat s'affiche
 (FR-023). Un échec de l'appel lui-même (réseau, 5xx) s'affiche comme si tous les livres étaient

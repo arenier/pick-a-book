@@ -383,7 +383,10 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       seul » si `titleOnly` (FR-022) ; ambigu : « ambigu » (le choix arrive en US2) ; non trouvé :
       « inconnu du catalogue », jamais « inexistant » (FR-009) ; non vérifié ;
       en `failed`, tous les livres « non vérifiés » (FR-008), avec le message de la spec 002 pour
-      `rate_limited` ; mention « Source : catalogue général de la BnF » dès qu'une forme de
+      `rate_limited` ; dès qu'au moins un livre est non vérifié ou que l'appel a échoué (`offline`,
+      `unexpected`), une phrase sous la synthèse dit que le catalogue n'a pas répondu, distincte
+      d'« inconnu du catalogue » et d'un échec de l'analyse (FR-008, `design-brief.md` §5), clé
+      dans les deux langues ; mention « Source : catalogue général de la BnF » dès qu'une forme de
       référence ou un candidat s'affiche (FR-023). Textes dans `i18n/fr.json` et `i18n/en.json`,
       namespace `reconciliation` enregistré dans `apps/web/src/i18n/resources.ts` ; composants de
       `@pick-a-book/shared-ui` et classes Tailwind sur les tokens — l'étiquette de statut (icône +
@@ -439,8 +442,11 @@ depuis l'écran de résultat comme depuis le détail d'un envoi.
       « choisir l'œuvre » (`aria-expanded`) déplie dans la ligne un choix unique entre les candidats
       (titre — auteurs, dans l'ordre reçu) et « aucun ne correspond », **sans pré-sélection**, puis
       un bouton « valider », désactivé tant que rien n'est choisi et occupé pendant l'envoi
-      (`design-brief.md` §3, §5) ; le livre est remplacé par la réponse ; sur `conflict`, l'état est relu par `read` ; sur
-      `rate_limited`, le choix reste ouvert avec le message de la spec 002 ; le `RadioGroup` de
+      (`design-brief.md` §3, §5) ; le livre est remplacé par la réponse ; sur `conflict`, l'état
+      est relu par `read` ; sur `offline`, `rate_limited` et `unexpected`, le choix reste ouvert et
+      sélectionné, « valider » de nouveau disponible, et un `Alert` dans la ligne dit que la
+      décision n'a pas été enregistrée — message de la spec 002 pour `rate_limited`
+      (`design-brief.md` §5) ; le `RadioGroup` de
       shadcn/ui entre d'abord dans `libs/shared/ui`, par sa spec de contrat ; cibles tactiles de
       44 px ; clés i18n dans les deux langues ; fonctionne dans les deux hôtes (T047)
 
@@ -521,8 +527,12 @@ retenues et écartées, cause d'un « non vérifié », et résultat automatique
       les `not_verified` reçoivent un statut définitif, sans nouvel appel au scanner
 - [ ] T064 [US4] `apps/web/src/features/reconciliation/ui/reconciled-book-list.tsx` et
       `use-reconciliation.ts` (+ specs) : un bouton « relancer la vérification » s'affiche quand au
-      moins un livre est non vérifié ou que l'appel a échoué, désactivé pendant la relance ; il
-      rappelle `reconcile` et remplace l'état ; absent quand tous les statuts sont définitifs (US4
+      moins un livre est non vérifié ou que l'appel a échoué, sous la synthèse et la phrase « le
+      catalogue n'a pas répondu » (T046), en contour et pleine largeur, occupé et désactivé pendant
+      la relance ; il rappelle `reconcile` et remplace l'état par la réponse, mais **la liste garde
+      ses statuts pendant la relance** : `reconciliation-state.ts` (T044) gagne un membre
+      `rechecking { books }`, jamais un retour à `checking` (`design-brief.md` §5, §6) ; un échec de
+      la relance garde les statuts déjà obtenus ; absent quand tous les statuts sont définitifs (US4
       scénario 2) ; présent aussi dans le détail d'un envoi (US4 scénario 3) ; clés i18n dans les
       deux langues
 

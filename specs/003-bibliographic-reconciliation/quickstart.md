@@ -26,11 +26,12 @@ docker compose exec db psql -U pick_a_book -c '\dt *reconciliation*'
 
 Dans l'écran : choisir une photo quelconque, l'analyser. Attendu :
 
-1. la liste des livres détectés s'affiche dès la fin de l'analyse, chaque livre marqué
-   « vérification en cours » ;
+1. la liste des livres détectés s'affiche dès la fin de l'analyse, titres et auteurs tels que lus,
+   sous **une seule** mention « vérification en cours » pour toute la liste, sans marque par livre ;
 2. puis, en quelques secondes, les statuts : Duras, Perec et Ernaux **confirmés** avec leur forme de
    référence ; « Titre peu lisible » **inconnu du catalogue** ; le livre sans auteur **ambigu** ; la
-   mention de la BnF sous la liste ;
+   mention « vérification en cours » laisse place à la ligne de synthèse ; la mention de la BnF sous
+   la liste ;
 3. ouvrir l'historique (`#/historique`), puis cet envoi : les mêmes statuts s'affichent, **sans**
    « vérification en cours » ni nouvel appel au catalogue ;
 4. aucun défilement horizontal à 360 px de large, sur les deux écrans (SC-006).
@@ -49,9 +50,11 @@ Rejouer le `POST` rend exactement le même état, sans nouvelle tentative en bas
 
 ## Scénario 2 — lever une ambiguïté (US2)
 
-Dans l'écran : déplier le livre ambigu, choisir un candidat. Attendu : le livre passe **confirmé**
-avec la notice choisie. Sur une autre analyse, depuis le **détail de l'envoi** dans l'historique,
-choisir « aucun ne correspond » : le livre passe **inconnu du catalogue**.
+Dans l'écran : déplier le livre ambigu (« choisir l'œuvre ») ; aucun candidat n'est pré-sélectionné
+et « valider » reste désactivé. Choisir un candidat : rien n'est encore décidé. Puis « valider » :
+le livre passe **confirmé** avec la notice choisie, et la synthèse se met à jour. Sur une autre
+analyse, depuis le **détail de l'envoi** dans l'historique, choisir « aucun ne correspond » puis
+« valider » : le livre passe **inconnu du catalogue**.
 
 ```bash
 BOOK=$(curl -s localhost:3000/shelf-photos/$ID/reconciliation | jq -c '.books[] | select(.status == "ambiguous")')
@@ -68,8 +71,8 @@ curl -s -X POST localhost:3000/shelf-photos/$ID/books/$POS/decision \
 BIBLIOGRAPHIC_CATALOG_PROVIDER=offline yarn api
 ```
 
-Analyser une photo : les livres s'affichent, tous **non vérifiés**, avec un bouton de relance ; pas
-de message d'échec de l'analyse. Arrêter l'API, la relancer avec `stub`, puis, sans renvoyer la
+Analyser une photo : les livres s'affichent, tous **non vérifiés**, avec une phrase qui dit que le
+catalogue n'a pas répondu et un bouton de relance ; pas de message d'échec de l'analyse. Arrêter l'API, la relancer avec `stub`, puis, sans renvoyer la
 photo ni recharger la page, relancer la vérification : les livres reçoivent leur statut définitif.
 Recommencer avec un autre envoi, en relançant cette fois depuis son détail dans l'historique.
 
