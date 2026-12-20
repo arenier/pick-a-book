@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+
+import { ReadBook } from './read-book.js';
+
+/** The decomposition of a read title, in the terms the matching rule uses. */
+function decompose(title: string, author?: string) {
+  const read = ReadBook.of(title, author);
+  if (!read.ok) {
+    return read.error.kind;
+  }
+  return {
+    segments: read.value.segments,
+    volume: read.value.volume,
+    names: read.value.names,
+  };
+}
+
+describe('ReadBook', () => {
+  it('keeps what was read, spaces normalised', () => {
+    const read = ReadBook.of('  La   Peste ', ' Albert  Camus ');
+
+    expect(read.ok && { title: read.value.title, author: read.value.author }).toStrictEqual({
+      title: 'La Peste',
+      author: 'Albert Camus',
+    });
+  });
+
+  it('reads a book with no author as having none', () => {
+    const read = ReadBook.of('La Peste');
+
+    expect(read.ok && { author: read.value.author, names: read.value.names }).toStrictEqual({
+      author: undefined,
+      names: [],
+    });
+  });
+
+  describe('decomposes the title', () => {
+    it.each([
+      ['a plain title, as one segment', 'La Peste', ['La Peste'], undefined],
+      ['a mention in parentheses, removed', 'La Peste (Folio)', ['La Peste'], undefined],
+      [
+        'an edition code in parentheses, removed',
+        'Le Petit Prince (J2690)',
+        ['Le Petit Prince'],
+        undefined,
+      ],
+      [
+        'segments on a spaced dash',
+        'Percy Jackson - La Mer des Monstres',
+        ['Percy Jackson', 'La Mer des Monstres'],
+        undefined,
+      ],
+      ['segments on a colon', 'Dune : Le Messie', ['Dune', 'Le Messie'], undefined],
+      [
+        'segments on a slash',
+        'Astérix / Le Tour de Gaule',
+        ['Astérix', 'Le Tour de Gaule'],
+        undefined,
+      ],
+      ['a hyphen inside a word, kept', 'Au-delà du réel', ['Au-delà du réel'], undefined],
+      ['a volume in parentheses, extracted and kept', 'Éternels (tome 3)', ['Éternels'], 3],
+      ['a volume written T2', 'Harry Potter T2', ['Harry Potter'], 2],
+      ['a volume written as an ordinal', 'Les Rois maudits 2e', ['Les Rois maudits'], 2],
+      ['a volume of its own segment', 'Tome 4 - Le Sang des elfes', ['Le Sang des elfes'], 4],
+      ['a lone number beside a title', 'Percy Jackson - 2', ['Percy Jackson'], 2],
+      ['a title that is only a number, kept as the title', '1984', ['1984'], undefined],
+      ['a number inside a title, kept', '17 lunes', ['17 lunes'], undefined],
+    ])('%s', (_case, title, segments, volume) => {
+      expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
+    });
+  });
+
+  describe('decomposes the author', () => {
+    it.each([
+      ['one name', 'Albert Camus', ['Albert Camus']],
+      ['two names on a spaced dash', 'D. Pennac - J. Ferrandez', ['D. Pennac', 'J. Ferrandez']],
+      ['a hyphenated first name, kept whole', 'Jean-Paul Sartre', ['Jean-Paul Sartre']],
+      ['two names on a slash', 'Goscinny/Uderzo', ['Goscinny', 'Uderzo']],
+      ['two names on « et »', 'Goscinny et Uderzo', ['Goscinny', 'Uderzo']],
+      ['two names on an ampersand', 'Goscinny & Uderzo', ['Goscinny', 'Uderzo']],
+      ['names on commas', 'Uderzo, Goscinny, Morris', ['Uderzo', 'Goscinny', 'Morris']],
+    ])('%s', (_case, author, names) => {
+      const decomposition = decompose('Astérix', author);
+
+      expect(decomposition !== 'invalid-value' && decomposition.names).toStrictEqual(names);
+    });
+  });
+
+  it.each([
+    ['an empty title', '', undefined],
+    ['a blank title', '   ', undefined],
+    ['a title over 500 characters', 'a'.repeat(501), undefined],
+    ['an empty author, never read as no author', 'La Peste', ''],
+    ['a blank author, never read as no author', 'La Peste', '   '],
+  ])('refuses %s', (_case, title, author) => {
+    expect(decompose(title, author)).toBe('invalid-value');
+  });
+});

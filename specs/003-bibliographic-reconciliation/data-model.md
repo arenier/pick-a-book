@@ -63,23 +63,27 @@ l'application les a obtenues.
 
 `MatchingSettings` (valeurs de l'étude de l'issue #20, objet construit validé — seuils dans [0, 1],
 entiers ≥ 1) : seuil titre 0,85 ; seuil auteur 0,85 ; poids titre 0,7 ; marge 0,1 ; candidats max 5 ;
-écartés conservés max 3 ; séparateurs de segments ` - `, ` : `, ` / ` ; séparateurs de noms `-`, `/`,
-` et `, `&`, `,` ; articles initiaux ; poids des étapes et pénalité sans auteur du score de
-réconciliation (research §5.8).
+écartés conservés max 3 ; poids des étapes et pénalité sans auteur du score de réconciliation
+(research §5.8). Les séparateurs (segments ` - `, ` : `, ` / ` ; noms ` - `, `/`, ` et `, `&`, `,`)
+et les articles initiaux sont des règles fixes de la lecture (`ReadBook`, formes de titre), pas des
+réglages : le bench mesure des seuils, pas une grammaire.
 
 `reconciliationScore(outcome, step, authorRead): ReconciliationScore` — fonction pure du domaine
 (FR-021).
 
 ### `ReconciliationAttempt`
 
-Une tentative sur un livre : `bookRef`, `read`, `catalog: CatalogName`, `attemptedAt`, et
-`result` : soit `{ outcome: MatchOutcome, step: CascadeStep | null, score: ReconciliationScore }`
+Une tentative sur un livre : `bookRef`, `read`, `catalog: CatalogName`, et `result` : soit
+`{ kind: 'judged', outcome: MatchOutcome, step: CascadeStep | null, score: ReconciliationScore }`
 (`step` nul pour un `not_found` après toute la cascade), soit
-`{ verdict: 'not_verified', cause: NotVerifiedCause }`.
+`{ kind: 'not_verified', cause: NotVerifiedCause }`. Sa date (`attempted_at`) est posée par le
+stockage, et le dépôt rend les tentatives dans cet ordre : le domaine ne lit jamais l'horloge
+(`dates.md`).
 
 ### `AmbiguityDecision`
 
-`{ kind: 'chosen', recordId: CatalogRecordId, decidedAt }` ou `{ kind: 'rejected', decidedAt }`.
+`{ kind: 'chosen', recordId: CatalogRecordId }` ou `{ kind: 'rejected' }` ; `decided_at` est posé
+par le stockage.
 
 ### `BookReconciliation` — agrégat
 

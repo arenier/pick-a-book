@@ -4216,6 +4216,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@pick-a-book/bibliography-domain@workspace:libs/bibliography/domain"
   dependencies:
+    "@pick-a-book/shared-result": "workspace:*"
     tslib: "npm:^2.3.0"
   languageName: unknown
   linkType: soft

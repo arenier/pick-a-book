@@ -130,35 +130,36 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
 
 ### Domaine `bibliography` (`libs/bibliography/domain/src/lib/`)
 
-- [ ] T011 [P] `shelf-book-ref.ts`, `catalog-name.ts`, `catalog-record-id.ts`, `authority-id.ts`,
+- [X] T011 [P] `shelf-book-ref.ts`, `catalog-name.ts`, `catalog-record-id.ts`, `authority-id.ts`,
       `match-score.ts`, `reconciliation-score.ts`, `cascade-step.ts`, `not-verified-cause.ts`
       (+ specs) : fabriques `of()` → `Result<VO, InvalidValue>`, validations de `data-model.md`
       §Value objects ; type guards pour relire `CascadeStep` et `NotVerifiedCause` depuis le stockage
-- [ ] T012 [P] `read-book.ts` (+ spec) : `ReadBook.of(title, author?)` et sa décomposition
+- [X] T012 [P] `read-book.ts` (+ spec) : `ReadBook.of(title, author?)` et sa décomposition
       (research §5.1). **Rouge**, table de cas : parenthèses retirées (« La Peste (Folio) ») ;
       segments sur ` - `, ` : `, ` / ` (« Percy Jackson - La Mer des Monstres ») ; mention de tome
-      extraite et gardée (« Éternels (tome 3) » → volume 3 ; « T2 », « 2e ») ; noms sur `-`, `/`,
+      extraite et gardée (« Éternels (tome 3) » → volume 3 ; « T2 », « 2e ») ; noms sur ` - `, `/`,
       ` et `, `&`, `,` (« D. Pennac - J. Ferrandez » → deux noms) ; titre vide ou > 500 caractères
       refusé ; auteur vide ou blanc refusé, jamais converti en absent
-- [ ] T013 [P] `catalog-query.ts`, `catalog-record.ts` (+ specs) : `CatalogQuery` — au moins un de
+- [X] T013 [P] `catalog-query.ts`, `catalog-record.ts` (+ specs) : `CatalogQuery` — au moins un de
       titre et auteur, `maxRecords` dans [1, 100], `format` ; `CatalogRecord` — `id`, `title`,
       `titleComplement?`, `authors` (`name`, `role`, `authorityId?`), `context`, `raw`, `format`
-- [ ] T014 `*.error.ts` : `CatalogUnavailable` (avec `cause` : `unavailable` | `invalid_response`),
+- [X] T014 `*.error.ts` : `CatalogUnavailable` (avec `cause` : `unavailable` | `invalid_response`),
       `BookAlreadyReconciled`, `BookNotAmbiguous`, `UnknownCandidate`,
       `BookReconciliationNotFound` — une classe par fichier, `readonly kind` littéral
       (`data-model.md` §Erreurs) ; `match-outcome.ts` : types `ScoredRecord` et `MatchOutcome`
       (`confirmed` | `ambiguous` avec `partial` | `not_found`, chacun avec `examined` et
       `needsAuthorityCheck`)
-- [ ] T015 `book-reconciliation.ts` (+ `.spec.ts`) : `ReconciliationAttempt`, `AmbiguityDecision`,
+- [X] T015 `book-reconciliation.ts` (+ `.spec.ts`) : `ReconciliationAttempt`, `AmbiguityDecision`,
       agrégat `BookReconciliation`. **Rouge** : table de cas du statut déduit (`data-model.md`
       §Statut courant, lignes sans décision), `needsAttempt()` vrai seulement pour `pending` et
       `not_verified`, `recordAttempt()` qui rend `Err(BookAlreadyReconciled)` sur un statut
       définitif. La décision (`decide`) arrive en US2 (T048)
-- [ ] T016 `bibliographic-catalog.port.ts`, `authority.port.ts`,
+- [X] T016 `bibliographic-catalog.port.ts`, `authority.port.ts`,
       `book-reconciliation-repository.port.ts` : signatures de `data-model.md` §Ports, en `Result` ;
       jetons chaîne `BIBLIOGRAPHIC_CATALOG_PORT`, `AUTHORITY_PORT`,
       `BOOK_RECONCILIATION_REPOSITORY_PORT` (`domain-modeling.md`) ; tout exporter depuis
-      `src/index.ts`
+      `src/index.ts`. Le dépôt n'expose que `findByScan` et `saveAttempt` : `find` et
+      `saveDecision` arrivent avec leur premier usage, en US2 (T049)
 
 ### Persistance (`libs/bibliography/infrastructure/src/lib/`)
 
@@ -413,8 +414,9 @@ depuis l'écran de résultat comme depuis le détail d'un envoi.
       → `not_found` ; `Err(BookNotAmbiguous)` « si le statut n'est pas `ambiguous` — donc aussi
       après une première décision » ; `Err(UnknownCandidate)` si `recordId` n'est pas un candidat ;
       la tentative ambiguë reste inchangée (FR-016)
-- [ ] T049 [US2] `drizzle-book-reconciliation-repository.adapter.ts` : `saveDecision(bookRef,
-      decision)`, rattachée à l'unique tentative définitive du livre ; une seconde décision →
+- [ ] T049 [US2] Port `BookReconciliationRepositoryPort` : ajouter `find(bookRef)` et
+      `saveDecision(bookRef, decision)`, au dépôt en mémoire comme à
+      `drizzle-book-reconciliation-repository.adapter.ts` : `saveDecision` est rattachée à l'unique tentative définitive du livre ; une seconde décision →
       `Err(BookNotAmbiguous)` (contrainte unique). **Rouge** (contre Postgres) : aller-retour des
       deux genres, seconde décision refusée, ligne de tentative identique avant et après
 - [ ] T050 [P] [US2] `libs/recognition/infrastructure/src/lib/scanner/stub-shelf-scanner.adapter.ts`
