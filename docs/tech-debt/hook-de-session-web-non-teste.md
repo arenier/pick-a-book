@@ -8,12 +8,20 @@ la CI ne l'exécute pas. Un défaut n'y prévient personne : jusqu'à la PR #99,
 première marketplace déclarée, si bien qu'impeccable ne s'installait jamais sur le web. Seul un
 avertissement le signalait, au démarrage d'une session.
 
-Constaté encore le 2026-12-20, après la PR #99 : sur une session web, le hook a bien posé la
-toolchain (Node 26.5.1 présent), mais aucun plugin n'était installé (ni impeccable, ni ceux
-d'`adri-skills`) et leurs skills manquaient à la session. `claude plugin marketplace add
-'pbakaus/impeccable#skill-v4.8.0'` puis `claude plugin install impeccable@impeccable`, lancés à la
-main, ont réussi : la cause n'est pas dans la source déclarée. Les sorties du hook étant renvoyées
-vers `/dev/null`, rien ne dit quelle commande a échoué ni pourquoi.
+Constaté encore le 2026-12-20, après la PR #99, sur une session web :
+
+- aucun plugin n'était installé (ni impeccable, ni ceux d'`adri-skills`), et leurs skills
+  manquaient à la session ;
+- Node 26.5.1 était présent dans `~/.local`, de même que `node_modules` et `.env`, mais le `PATH`
+  des commandes de la session donnait encore Node 22, et `yarn` échouait sur Corepack : l'export
+  que le hook écrit dans `$CLAUDE_ENV_FILE` n'a pas été écrit, ou n'a pas pris effet ;
+- `claude plugin marketplace add 'pbakaus/impeccable#skill-v4.8.0'` puis `claude plugin install
+  impeccable@impeccable`, lancés à la main, ont réussi : la source déclarée n'est pas en cause.
+
+Deux causes restent possibles, sans que rien ne permette de trancher : le hook n'a pas tourné pour
+cette session (la toolchain, les dépendances et `.env` venant alors d'un conteneur mis en cache),
+ou il a tourné et sa section « Claude plugins » a échoué. Les sorties de ces commandes étant
+renvoyées vers `/dev/null`, la session ne garde aucune trace qui les départage.
 
 Le correctif de la PR #99 a été prouvé à la main : la section « Claude plugins » a été rejouée avec
 un faux `claude` qui enregistre ses appels, avant et après, sur les réglages du dépôt et sur des

@@ -2,8 +2,8 @@
 name: pick-a-book
 description: Prenez une étagère en photo pour voir les livres qu’elle contient.
 colors:
-  ink: "oklch(0.145 0 0)"
-  paper: "oklch(1 0 0)"
+  foreground: "oklch(0.145 0 0)"
+  background: "oklch(1 0 0)"
   card: "oklch(1 0 0)"
   primary: "oklch(0.205 0 0)"
   primary-foreground: "oklch(0.985 0 0)"
@@ -19,8 +19,8 @@ colors:
   confidence-medium-soft: "oklch(0.965 0.035 85)"
   confidence-low: "oklch(0.5 0.17 27)"
   confidence-low-soft: "oklch(0.965 0.015 25)"
-  ink-dark: "oklch(0.985 0 0)"
-  paper-dark: "oklch(0.145 0 0)"
+  foreground-dark: "oklch(0.985 0 0)"
+  background-dark: "oklch(0.145 0 0)"
   card-dark: "oklch(0.205 0 0)"
   primary-dark: "oklch(0.922 0 0)"
   primary-foreground-dark: "oklch(0.205 0 0)"
@@ -76,20 +76,20 @@ components:
     padding: "8px 16px"
     height: "44px"
   button-outline:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "8px 16px"
     height: "44px"
   button-ghost:
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "8px 16px"
     height: "44px"
   input:
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "4px 12px"
@@ -102,7 +102,7 @@ components:
     padding: "12px 16px"
   history-entry:
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.lg}"
     padding: "12px"
 ---
@@ -175,8 +175,8 @@ couleur existe en clair et en sombre (clé suffixée `-dark` dans l'en-tête) ; 
 
 ### Neutral
 
-- **Encre** (`ink`) : le texte courant et les titres.
-- **Papier** (`paper`, `card`) : le fond de page et des cartes ; en sombre, la carte se détache
+- **Encre** (`foreground`) : le texte courant et les titres.
+- **Papier** (`background`, `card`) : le fond de page et des cartes ; en sombre, la carte se détache
   d'un cran plus clair que la page.
 - **Gris de marge** (`muted`, `muted-foreground`) : le fond des emplacements vides (vignette
   indisponible) et le texte secondaire (date d'envoi, accroche sous le titre de l'application).
