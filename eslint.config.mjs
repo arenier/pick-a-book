@@ -100,6 +100,11 @@ export default [
               onlyDependOnLibsWithTags: ['context:recognition', 'context:none'],
             },
             {
+              // Reconciliation and enrichment (ADR 0010): the same wall as recognition's.
+              sourceTag: 'context:bibliography',
+              onlyDependOnLibsWithTags: ['context:bibliography', 'context:none'],
+            },
+            {
               // context:none = libs/shared/*: importable by all, importing no context.
               sourceTag: 'context:none',
               onlyDependOnLibsWithTags: ['context:none'],

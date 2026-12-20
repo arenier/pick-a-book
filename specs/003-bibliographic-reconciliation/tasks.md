@@ -58,17 +58,17 @@ déclarées ; lanceur de migrations partagé justifié ; SC-003 prouvé par une 
 
 ## Phase 1: Setup
 
-- [ ] T001 Créer la lib `libs/bibliography/domain/` sur le modèle de `libs/recognition/domain/`
+- [X] T001 Créer la lib `libs/bibliography/domain/` sur le modèle de `libs/recognition/domain/`
       (`package.json`, `tsconfig.json`, `tsconfig.lib.json`, `tsconfig.spec.json`,
       `vitest.config.mts`, `eslint.config.mjs`, `src/index.ts` vide, `README.md` d'une ligne) :
       nom `@pick-a-book/bibliography-domain`, `nx.name` `bibliography-domain`, tags
       `type:domain`, `context:bibliography`, `scope:api` ; dépendances `tslib`,
       `@pick-a-book/shared-text-match` et `@pick-a-book/shared-result` (`workspace:*`)
-- [ ] T002 [P] Créer `libs/bibliography/application/` sur le modèle de `libs/recognition/application/` :
+- [X] T002 [P] Créer `libs/bibliography/application/` sur le modèle de `libs/recognition/application/` :
       `@pick-a-book/bibliography-application`, tags `type:application`, `context:bibliography`,
       `scope:api`, dépendances `@pick-a-book/bibliography-domain` et `@pick-a-book/shared-result` ;
       `tsconfig.lib.json` exclut `src/**/testing/**` comme la lib modèle
-- [ ] T003 [P] Créer `libs/bibliography/infrastructure/` sur le modèle de
+- [X] T003 [P] Créer `libs/bibliography/infrastructure/` sur le modèle de
       `libs/recognition/infrastructure/` : `@pick-a-book/bibliography-infrastructure`, tags
       `type:infrastructure`, `context:bibliography`, `scope:api`, dépendances
       `@pick-a-book/bibliography-domain`, `drizzle-orm`, `pg`, `zod` (mêmes versions que
@@ -76,20 +76,20 @@ déclarées ; lanceur de migrations partagé justifié ; SC-003 prouvé par une 
       `schema: './libs/bibliography/infrastructure/src/lib/drizzle/schema.ts'`,
       `out: './libs/bibliography/infrastructure/src/lib/drizzle/migrations'` et
       `migrations: { table: '__drizzle_migrations_bibliography' }` (research §8)
-- [ ] T004 [P] Créer `libs/shared/sql-migrations/` : `@pick-a-book/shared-sql-migrations`, tags
+- [X] T004 [P] Créer `libs/shared/sql-migrations/` : `@pick-a-book/shared-sql-migrations`, tags
       `type:shared`, `context:none`, `scope:api`, dépendances `drizzle-orm`, `pg`, `tslib`
-- [ ] T005 Ajouter à `eslint.config.mjs` la contrainte
+- [X] T005 Ajouter à `eslint.config.mjs` la contrainte
       `{ sourceTag: 'context:bibliography', onlyDependOnLibsWithTags: ['context:bibliography', 'context:none'] }`
       (commentaire : ADR 0010), et étendre aux libs `bibliography` la règle qui bannit `throw` et
       `unwrap` dans `domain`/`application` ; puis `yarn install && yarn nx sync` pour lier les
       quatre projets ; vérifier que les garde-fous opèrent : un import temporaire de
       `@pick-a-book/recognition-domain`, puis un `throw`, dans `libs/bibliography/domain/src/index.ts`
       font échouer `yarn lint` — puis les retirer
-- [ ] T006 [P] Dans `package.json` racine, faire générer par `db:generate` les migrations des deux
+- [X] T006 [P] Dans `package.json` racine, faire générer par `db:generate` les migrations des deux
       contextes (`drizzle-kit generate --config libs/recognition/infrastructure/drizzle.config.ts
       && drizzle-kit generate --config libs/bibliography/infrastructure/drizzle.config.ts`) ;
       mettre à jour la ligne `yarn db:generate` de `CLAUDE.md` (« des deux contextes »)
-- [ ] T007 [P] Documenter dans `.env.example` `BIBLIOGRAPHIC_CATALOG_PROVIDER=stub` : optionnel,
+- [X] T007 [P] Documenter dans `.env.example` `BIBLIOGRAPHIC_CATALOG_PROVIDER=stub` : optionnel,
       défaut `stub`, valeurs `bnf` (catalogue général de la BnF, sans clé), `stub` (catalogue en
       mémoire) et `offline` (catalogue toujours indisponible, pour voir « non vérifié » et la
       relance) — research §12
