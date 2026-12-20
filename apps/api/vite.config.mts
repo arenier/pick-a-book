@@ -5,23 +5,25 @@ import { defineConfig, type Plugin } from 'vitest/config';
 import swc from 'unplugin-swc';
 
 /**
- * Copies the committed Drizzle migrations next to the bundle, where the API applies them at
- * boot (`recognition.module.ts`). They are SQL files, not code: the bundler would never pick
- * them up, and an image without them would boot against a schema it cannot create.
+ * Copies each context's committed Drizzle migrations next to the bundle, where the API applies
+ * them at boot (`database/database.module.ts`), one folder per context. They are SQL files, not
+ * code: the bundler would never pick them up, and an image without them would boot against a
+ * schema it cannot create.
  */
 function copyMigrations(): Plugin {
-  const source = join(
-    import.meta.dirname,
-    '../../libs/recognition/infrastructure/src/lib/persistence/drizzle/migrations',
-  );
+  const sources = {
+    recognition: '../../libs/recognition/infrastructure/src/lib/persistence/drizzle/migrations',
+    bibliography: '../../libs/bibliography/infrastructure/src/lib/drizzle/migrations',
+  };
 
   return {
     name: 'copy-migrations',
     apply: 'build',
     writeBundle(options) {
-      cpSync(source, join(options.dir ?? join(import.meta.dirname, 'dist'), 'migrations'), {
-        recursive: true,
-      });
+      const target = join(options.dir ?? join(import.meta.dirname, 'dist'), 'migrations');
+      for (const [context, source] of Object.entries(sources)) {
+        cpSync(join(import.meta.dirname, source), join(target, context), { recursive: true });
+      }
     },
   };
 }

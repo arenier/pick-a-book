@@ -5,10 +5,9 @@ import type {
 import {
   DrizzleShelfScanRepositoryAdapter,
   GcsShelfPhotoStorageAdapter,
-  migrateDatabase,
   openShelfPhotoBucket,
 } from '@pick-a-book/recognition-infrastructure';
-import { Pool } from 'pg';
+import type { Pool } from 'pg';
 
 import type { Environment } from '../config/environment';
 
@@ -19,9 +18,6 @@ import type { Environment } from '../config/environment';
 export interface ShelfScanArchive {
   readonly storage: ShelfPhotoStoragePort;
   readonly repository: ShelfScanRepositoryPort;
-  /** Applies the committed migrations — run once at boot, before any request. */
-  migrate(migrationsFolder: string): Promise<void>;
-  close(): Promise<void>;
 }
 
 /**
@@ -30,21 +26,20 @@ export interface ShelfScanArchive {
  *
  * Lives in the composition root, the only place allowed to know
  * `recognition-infrastructure` (ADR 0002). The clients are built here, from the validated
- * configuration, so the adapters never read the environment themselves.
+ * configuration, so the adapters never read the environment themselves. The pool is the
+ * database module's, already migrated: the archive neither migrates nor closes it.
  */
 export function createShelfScanArchive(
-  configuration: Pick<Environment, 'databaseUrl' | 'bucketName' | 'bucketEmulatorHost'>,
+  configuration: Pick<Environment, 'bucketName' | 'bucketEmulatorHost'>,
+  pool: Pool,
 ): ShelfScanArchive {
   const bucket = openShelfPhotoBucket({
     bucketName: configuration.bucketName,
     emulatorHost: configuration.bucketEmulatorHost,
   });
-  const pool = new Pool({ connectionString: configuration.databaseUrl });
 
   return {
     storage: new GcsShelfPhotoStorageAdapter(bucket),
     repository: new DrizzleShelfScanRepositoryAdapter(pool),
-    migrate: async (migrationsFolder) => migrateDatabase(pool, migrationsFolder),
-    close: async () => pool.end(),
   };
 }

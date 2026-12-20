@@ -103,7 +103,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
 
 ### Migrations et pool
 
-- [ ] T008 Déplacer `migrateDatabase` de
+- [X] T008 Déplacer `migrateDatabase` de
       `libs/recognition/infrastructure/src/lib/persistence/migrate-database.ts` (et sa spec) vers
       `libs/shared/sql-migrations/src/lib/migrate-database.ts`, avec la signature
       `migrateDatabase(pool, { migrationsFolder, migrationsTable })`. **Rouge** : la spec déplacée
@@ -114,7 +114,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
       (la table actuelle, pour ne pas rejouer les migrations déjà appliquées de `recognition`) ;
       ajouter `@pick-a-book/shared-sql-migrations` (`workspace:*`) aux dépendances de
       `libs/recognition/infrastructure/package.json` (sinon `@nx/dependency-checks` échoue)
-- [ ] T009 Créer `apps/api/src/database/database.module.ts` (+ `.spec.ts`) : fournit un `Pool`
+- [X] T009 Créer `apps/api/src/database/database.module.ts` (+ `.spec.ts`) : fournit un `Pool`
       unique (`DATABASE_POOL`) depuis `environment.databaseUrl`, applique au démarrage les
       migrations de `recognition` (`dist/migrations/recognition`, table `__drizzle_migrations`)
       puis de `bibliography` (`dist/migrations/bibliography`, table

@@ -7,11 +7,12 @@ import { afterAll, beforeAll } from 'vitest';
 
 import { AppModule } from '../../app/app.module';
 import { loadEnvironment } from '../../config/environment';
+import { DATABASE_POOL } from '../../database/database.module';
 import { anInMemoryPhotoStorage } from '../../recognition/testing/in-memory-photo-storage';
 import { applyHttpBoundary } from '../http-boundary';
 
 /**
- * The real `AppModule`, with the archive replaced by the in-memory doubles: neither Postgres nor
+ * The real `AppModule`, with the pool and the archive replaced by doubles: neither Postgres nor
  * the bucket is touched, and the migration never runs. Excluded from the app build
  * (`tsconfig.app.json`).
  */
@@ -44,16 +45,16 @@ export function aRunningApplication() {
       // Requests are not what these specs are about: 300 log lines would drown the report.
       .overrideModule(LoggerModule)
       .useModule(LoggerModule.forRoot({ pinoHttp: { level: 'silent' } }))
+      .overrideProvider(DATABASE_POOL)
+      .useValue({
+        end: async (): Promise<void> => {
+          // Nothing to release: no pool was opened.
+        },
+      })
       .overrideProvider('ShelfScanArchive')
       .useValue({
         storage: anInMemoryPhotoStorage(),
         repository: new InMemoryShelfScanRepository(),
-        migrate: async (): Promise<void> => {
-          // Nothing to migrate: there is no database.
-        },
-        close: async (): Promise<void> => {
-          // Nothing to release.
-        },
       })
       .compile();
     app = moduleRef.createNestApplication<NestExpressApplication>();
