@@ -123,7 +123,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
       Adapter `apps/api/src/recognition/shelf-scan-archive.factory.ts` (+ spec) pour **recevoir**
       le pool au lieu de l'ouvrir (aujourd'hui `new Pool(...)`), et `recognition.module.ts` pour ne
       plus migrer ni fermer ; ajouter `@pick-a-book/shared-sql-migrations` à `apps/api/package.json`
-- [ ] T010 Dans `apps/api/vite.config.mts`, copier les deux dossiers de migrations vers
+- [X] T010 Dans `apps/api/vite.config.mts`, copier les deux dossiers de migrations vers
       `dist/migrations/recognition` et `dist/migrations/bibliography` ; vérifier par
       `yarn nx build api && ls apps/api/dist/migrations/*` ; relire `docker/` pour s'assurer que
       l'image embarque `dist/migrations/` en entier
@@ -163,7 +163,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
 
 ### Persistance (`libs/bibliography/infrastructure/src/lib/`)
 
-- [ ] T017 `drizzle/schema.ts` : les trois tables de `data-model.md` §Stockage, contraintes
+- [X] T017 `drizzle/schema.ts` : les trois tables de `data-model.md` §Stockage, contraintes
       recopiées telles quelles — `reconciliation_attempts` (verdict, `cascade_step` non nul pour un
       confirmé ou un ambigu, `reconciliation_score` nul si et seulement si `not_verified`,
       `not_verified_cause` « non nul si et seulement si `verdict = 'not_verified'` », `position >= 0`,
