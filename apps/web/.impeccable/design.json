@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T22:44:20.152Z",
+  "title": "Design System: pick-a-book",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Encre de catalogue",
+        "canonical": "oklch(0.205 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Rouge de rature",
+        "canonical": "oklch(0.5 0.22 27.325)",
+        "tonalRamp": [
+          "oklch(0.15 0.108 27.325)",
+          "oklch(0.27 0.142 27.325)",
+          "oklch(0.39 0.175 27.325)",
+          "oklch(0.51 0.209 27.325)",
+          "oklch(0.63 0.198 27.325)",
+          "oklch(0.75 0.164 27.325)",
+          "oklch(0.87 0.130 27.325)",
+          "oklch(0.95 0.108 27.325)"
+        ]
+      },
+      "confidence-high": {
+        "role": "tertiary",
+        "displayName": "Confiance élevée",
+        "canonical": "oklch(0.42 0.11 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.054 150)",
+          "oklch(0.27 0.071 150)",
+          "oklch(0.39 0.088 150)",
+          "oklch(0.51 0.104 150)",
+          "oklch(0.63 0.099 150)",
+          "oklch(0.75 0.082 150)",
+          "oklch(0.87 0.065 150)",
+          "oklch(0.95 0.054 150)"
+        ]
+      },
+      "confidence-medium": {
+        "role": "tertiary",
+        "displayName": "Confiance moyenne",
+        "canonical": "oklch(0.46 0.095 65)",
+        "tonalRamp": [
+          "oklch(0.15 0.047 65)",
+          "oklch(0.27 0.061 65)",
+          "oklch(0.39 0.076 65)",
+          "oklch(0.51 0.090 65)",
+          "oklch(0.63 0.085 65)",
+          "oklch(0.75 0.071 65)",
+          "oklch(0.87 0.056 65)",
+          "oklch(0.95 0.047 65)"
+        ]
+      },
+      "confidence-low": {
+        "role": "tertiary",
+        "displayName": "Confiance faible",
+        "canonical": "oklch(0.5 0.17 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.083 27)",
+          "oklch(0.27 0.109 27)",
+          "oklch(0.39 0.135 27)",
+          "oklch(0.51 0.161 27)",
+          "oklch(0.63 0.153 27)",
+          "oklch(0.75 0.127 27)",
+          "oklch(0.87 0.101 27)",
+          "oklch(0.95 0.083 27)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papier",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Gris de marge",
+        "canonical": "oklch(0.52 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "oklch(0.922 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Trait de champ",
+        "canonical": "oklch(0.64 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "ring": {
+        "role": "neutral",
+        "displayName": "Anneau de focus",
+        "canonical": "oklch(0.6 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.51 0 0)",
+          "oklch(0.63 0 0)",
+          "oklch(0.75 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Le nom de l’application, unique <h1> du cadre."
+      },
+      "book-title": {
+        "displayName": "Titre de livre",
+        "purpose": "Le titre d’un livre détecté, et rien d’autre."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant, listes de livres, messages ; 16 px dans les champs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Boutons, dates, textes secondaires ; plancher de 14 px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Souligne le bouton en contour et le champ de saisie, sans porter de sens."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-standard",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Survol et focus des boutons, cartes et champs ; coupée sous prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton primaire",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L’unique action primaire d’un écran.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Analyser la photo</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 8px 16px; border: none; border-radius: 8px; background: var(--primary, oklch(0.205 0 0)); color: var(--primary-foreground, oklch(0.985 0 0)); font: 500 0.875rem/1.43 system-ui, sans-serif; transition: background 150ms; } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary, oklch(0.205 0 0)) 90%, transparent); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.6 0 0)) 50%, transparent); } @media (prefers-reduced-motion: reduce) { .ds-btn-primary { transition: none; } }"
+    },
+    {
+      "name": "Bouton en contour",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Actions secondaires et lien de navigation à l’allure d’un bouton.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#/historique\">Historique</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 8px 16px; border: 1px solid var(--border, oklch(0.922 0 0)); border-radius: 8px; background: var(--background, oklch(1 0 0)); color: var(--foreground, oklch(0.145 0 0)); font: 500 0.875rem/1.43 system-ui, sans-serif; text-decoration: none; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: background 150ms; } .ds-btn-outline:hover { background: var(--accent, oklch(0.97 0 0)); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.6 0 0)) 50%, transparent); }"
+    },
+    {
+      "name": "Champ",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ de saisie et sélecteur de photo.",
+      "html": "<label class=\"ds-field\"><span>Photo de l’étagère</span><input class=\"ds-input\" type=\"file\" accept=\"image/jpeg,image/png,image/webp,image/heic\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font: 600 1rem/1.5 system-ui, sans-serif; color: var(--foreground, oklch(0.145 0 0)); } .ds-input { height: 44px; padding: 4px 12px; border: 1px solid var(--input, oklch(0.64 0 0)); border-radius: 8px; background: transparent; font: 400 1rem/1.5 system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-input:focus-visible { outline: none; border-color: var(--ring, oklch(0.6 0 0)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.6 0 0)) 50%, transparent); }"
+    },
+    {
+      "name": "Alerte d’échec",
+      "kind": "card",
+      "refersTo": "alert-destructive",
+      "description": "Un échec dit, avec son issue.",
+      "html": "<div class=\"ds-alert\" role=\"alert\"><div class=\"ds-alert-title\">Analyse impossible</div><div>Le service de reconnaissance ne répond pas pour le moment. Réessayez dans quelques instants.</div></div>",
+      "css": ".ds-alert { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--border, oklch(0.922 0 0)); border-radius: 10px; background: var(--card, oklch(1 0 0)); color: var(--destructive, oklch(0.5 0.22 27.325)); font: 400 0.875rem/1.43 system-ui, sans-serif; } .ds-alert-title { font-weight: 500; letter-spacing: -0.025em; }"
+    },
+    {
+      "name": "Entrée d’historique",
+      "kind": "card",
+      "refersTo": "history-entry",
+      "description": "Un envoi passé : vignette, date, issue ; la carte entière est le lien.",
+      "html": "<a class=\"ds-entry\" href=\"#/historique/1\"><span class=\"ds-entry-thumb\" role=\"img\" aria-label=\"Vignette indisponible\"></span><span class=\"ds-entry-text\"><time class=\"ds-entry-date\">20 déc. 2026, 14:32</time><span class=\"ds-entry-outcome\">12 livres détectés</span></span></a>",
+      "css": ".ds-entry { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 12px; border: 1px solid var(--border, oklch(0.922 0 0)); border-radius: 10px; background: var(--card, oklch(1 0 0)); color: var(--card-foreground, oklch(0.145 0 0)); text-decoration: none; transition: background 150ms; } .ds-entry:hover { background: var(--accent, oklch(0.97 0 0)); } .ds-entry:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.6 0 0)) 50%, transparent); } .ds-entry-thumb { width: 96px; aspect-ratio: 3 / 2; flex-shrink: 0; border-radius: 6px; background: var(--muted, oklch(0.97 0 0)); } .ds-entry-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-family: system-ui, sans-serif; } .ds-entry-date { font-size: 0.875rem; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-entry-outcome { font-weight: 500; }"
+    },
+    {
+      "name": "Titre de livre",
+      "kind": "custom",
+      "refersTo": "book-title",
+      "description": "Le titre d’un livre détecté en Literata 600, suivi de l’auteur.",
+      "html": "<ul class=\"ds-books\" role=\"list\"><li><span class=\"ds-book-title\">La Peste</span> — Albert Camus</li><li><span class=\"ds-book-title\">Les Misérables</span></li></ul>",
+      "css": ".ds-books { margin: 0; padding-left: 20px; list-style: disc; font: 400 1rem/1.5 system-ui, sans-serif; color: var(--foreground, oklch(0.145 0 0)); overflow-wrap: anywhere; } .ds-book-title { font-family: Literata, ui-serif, Georgia, serif; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La fiche de catalogue",
+    "overview": "pick-a-book a la rigueur d'une fiche de bibliothèque. Chaque information est à sa place, dit d'où elle vient, et la notice fait foi : ce qui a été lu sur une tranche ne prend jamais l'allure d'une référence vérifiée. Le ton est **précis, fiable, factuel**. L'interface inspire confiance par l'exactitude, pas par le style.\n\nLe système est neutre et plat. Encre presque noire sur papier blanc (et l'inverse quand le téléphone passe en sombre), des bordures fines pour séparer, aucune ombre qui porte un sens. La seule voix typographique distincte est celle des **titres de livres**, en Literata : tout le reste est en police système, pour que le titre ressorte sur un écran parcouru debout, d'une main, sous un néon ou dans un coin sombre. La densité est celle d'une liste à lire vite : une colonne, des lignes qui respirent, des cibles larges.\n\nRéférences écartées, confirmées par l'auteur : l'allure de **librairie en ligne** (bandeaux promo, étoiles, prix barrés, carrousels de couvertures), le **vintage papier jauni** (fonds crème, textures, ornements de bouquinerie) et le **tableau de bord tech** (jauges, pourcentages, scores et graphiques mis en avant).",
+    "keyCharacteristics": [
+      "Palette neutre, sans couleur d'accent ; seules couleurs fonctionnelles : l'erreur et trois niveaux de confiance.",
+      "Literata 600 pour les titres de livres, et pour rien d'autre.",
+      "Plat : la profondeur vient des bordures et des fonds tonals, pas des ombres.",
+      "Une colonne centrée, pensée d'abord pour un téléphone de 360 px.",
+      "Cibles tactiles de 44 px, actions principales en pleine largeur.",
+      "Mode sombre qui suit le système, sans sélecteur ni JavaScript."
+    ],
+    "rules": [
+      {
+        "name": "La règle de la seule voix",
+        "body": "Une seule action primaire par écran, en encre de catalogue ; les",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du mot écrit",
+        "body": "Une couleur redouble toujours un texte, elle ne le remplace jamais :",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des deux thèmes",
+        "body": "Toute couleur se vérifie en clair et en sombre ; une valeur qui",
+        "section": "colors"
+      },
+      {
+        "name": "La règle de la notice",
+        "body": "Literata est réservée aux titres de livres. Un intitulé d'écran, un",
+        "section": "typography"
+      },
+      {
+        "name": "La règle des 14 px",
+        "body": "Aucun texte à lire sous 14 px ; un composant copié qui descend plus bas",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de la fiche à plat",
+        "body": "Pas d'ombre portée pour hiérarchiser : une information plus",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** composer chaque écran avec les composants de `libs/shared/ui` et les classes Tailwind des tokens, jamais une valeur en dur.",
+      "**Do** garder une seule action primaire par écran, en pleine largeur quand c'est l'action principale.",
+      "**Do** donner 44 px à toute cible tactile.",
+      "**Do** écrire en toutes lettres tout statut ou niveau de confiance porté par une couleur.",
+      "**Do** réserver Literata 600 aux titres de livres.",
+      "**Do** vérifier chaque écran en clair et en sombre.",
+      "**Do** dimensionner en `min-h-*` ce qui peut s'allonger (une traduction, un titre long)."
+    ],
+    "donts": [
+      "**Don't** emprunter les codes de la librairie en ligne : bandeaux promo, étoiles, prix barrés, carrousels de couvertures.",
+      "**Don't** habiller l'écran en bouquinerie d'autrefois : fond crème, texture de papier jauni, ornements.",
+      "**Don't** mettre en avant jauges, pourcentages, scores ou graphiques comme dans un tableau de bord.",
+      "**Don't** introduire une couleur d'accent hors de `primary`, ni une couleur qui ne dit rien.",
+      "**Don't** utiliser une ombre pour hiérarchiser.",
+      "**Don't** charger une police ou une icône depuis un CDN.",
+      "**Don't** afficher un texte à lire sous 14 px."
+    ]
+  }
+}

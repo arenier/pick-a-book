@@ -8,6 +8,13 @@ la CI ne l'exécute pas. Un défaut n'y prévient personne : jusqu'à la PR #99,
 première marketplace déclarée, si bien qu'impeccable ne s'installait jamais sur le web. Seul un
 avertissement le signalait, au démarrage d'une session.
 
+Constaté encore le 2026-12-20, après la PR #99 : sur une session web, le hook a bien posé la
+toolchain (Node 26.5.1 présent), mais aucun plugin n'était installé (ni impeccable, ni ceux
+d'`adri-skills`) et leurs skills manquaient à la session. `claude plugin marketplace add
+'pbakaus/impeccable#skill-v4.8.0'` puis `claude plugin install impeccable@impeccable`, lancés à la
+main, ont réussi : la cause n'est pas dans la source déclarée. Les sorties du hook étant renvoyées
+vers `/dev/null`, rien ne dit quelle commande a échoué ni pourquoi.
+
 Le correctif de la PR #99 a été prouvé à la main : la section « Claude plugins » a été rejouée avec
 un faux `claude` qui enregistre ses appels, avant et après, sur les réglages du dépôt et sur des
 sources de chaque type. Ce rejeu n'est pas versionné.
