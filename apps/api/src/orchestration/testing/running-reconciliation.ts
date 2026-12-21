@@ -1,0 +1,81 @@
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { InMemoryBookReconciliationRepository } from '@pick-a-book/bibliography-application/testing';
+import type { AuthorityPort, BibliographicCatalogPort } from '@pick-a-book/bibliography-domain';
+import { StubAuthorityAdapter } from '@pick-a-book/bibliography-infrastructure';
+import { InMemoryShelfScanRepository } from '@pick-a-book/recognition-application/testing';
+import { afterAll, beforeAll } from 'vitest';
+
+import { CountingCatalog } from './counting-catalog';
+import { startReconciliationApp } from './reconciliation-app';
+
+/** A JPEG in a multipart form, as the photo of an upload. */
+function aPhotoForm(): FormData {
+  const form = new FormData();
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
+  form.append('photo', new Blob([jpeg], { type: 'image/jpeg' }), 'IMG_0001.jpg');
+  return form;
+}
+
+/** The id out of a 201 body, proven rather than cast. */
+function idOf(body: unknown): string {
+  if (typeof body !== 'object' || body === null || !('id' in body) || typeof body.id !== 'string') {
+    throw new TypeError(`no id in ${JSON.stringify(body)}`);
+  }
+  return body.id;
+}
+
+/**
+ * The real `AppModule` over real HTTP, its ports on doubles that carry the adapters' rules: the
+ * stub scanner, a catalogue chosen by the spec, the scans and the reconciliations in memory.
+ * The adapters have their own specs, against Postgres and the recorded BnF answers. Excluded from
+ * the app build (`tsconfig.app.json`). Called inside a `describe`.
+ */
+export function aRunningReconciliation(
+  sources: {
+    readonly catalog?: BibliographicCatalogPort;
+    readonly authorities?: AuthorityPort;
+  } = {},
+  dailyScanLimit = 50,
+) {
+  const scans = new InMemoryShelfScanRepository();
+  const reconciliations = new InMemoryBookReconciliationRepository();
+  const catalog = new CountingCatalog(sources.catalog);
+  const authorities = sources.authorities ?? new StubAuthorityAdapter();
+  let app: NestExpressApplication;
+  let baseUrl = '';
+  // Each call comes from a source of its own: the write tier of the limit by source (10 a
+  // minute) is not what these specs are about.
+  let sourceCount = 0;
+
+  beforeAll(async () => {
+    app = await startReconciliationApp(
+      { scans, reconciliations, catalog, authorities },
+      dailyScanLimit,
+    );
+    baseUrl = await app.getUrl();
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  const call = async (path: string, method: 'GET' | 'POST', body?: FormData) => {
+    sourceCount += 1;
+    return fetch(`${baseUrl}${path}`, {
+      method,
+      headers: { 'x-forwarded-for': `203.0.113.${sourceCount}` },
+      ...(body === undefined ? {} : { body }),
+    });
+  };
+
+  return {
+    scans,
+    reconciliations,
+    catalog,
+    /** A photo uploaded, and the id the API gave it. */
+    upload: async () => idOf(await (await call('/shelf-photos', 'POST', aPhotoForm())).json()),
+    scan: async (id: string) => call(`/shelf-photos/${id}/scan`, 'POST'),
+    reconcile: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'POST'),
+    read: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'GET'),
+  };
+}

@@ -71,6 +71,8 @@ export class RecognitionModule {
         },
         ...providersOfUseCases(environment),
       ],
+      // The orchestration reads a scan's books to reconcile them (ADR 0003).
+      exports: [GetShelfScanUseCase],
     };
   }
 }

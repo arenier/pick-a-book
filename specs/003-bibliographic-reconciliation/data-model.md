@@ -170,13 +170,19 @@ livres dans l'ordre des positions.
 
 | Use case | Lit | Sortie |
 |---|---|---|
-| `ReconcileShelfPhotoUseCase` | `GetShelfScanUseCase` (recognition), puis `ReconcileDetectedBooksUseCase` | `Result<ShelfReconciliationDto, ShelfScanNotFound \| ShelfScanNotCompleted>` |
+| `ReconcileShelfPhotoUseCase` | `GetShelfScanUseCase` (recognition), puis `ReconcileDetectedBooksUseCase` | `Result<ShelfReconciliationDto, ShelfScanNotFound \| ShelfScanNotCompleted \| InvalidValue>` |
 | `GetShelfPhotoReconciliationUseCase` | `GetShelfScanUseCase`, puis `GetShelfReconciliationUseCase` | idem |
 | `DecideShelfBookAmbiguityUseCase` | `GetShelfScanUseCase` (propriétaire), puis `DecideAmbiguityUseCase` | `Result<BookReconciliationDto, ShelfScanNotFound \| BookReconciliationNotFound \| BookNotAmbiguous \| UnknownCandidate>` |
 
 `ShelfScanNotCompleted` (`kind: 'shelf-scan-not-completed'`) est une erreur de l'orchestrateur :
 le détail existe mais son `outcome` n'est pas `completed`. `recognition` ne change pas : ni nouveau
 use case, ni nouvelle erreur, ni changement de schéma.
+
+`InvalidValue` est celle des use cases de `bibliography`, que l'orchestrateur laisse passer : un
+livre que `recognition` a validé selon les mêmes règles (titre non vide, 500 caractères au plus)
+ne la produit pas, et elle se traduit en 500 générique, sa raison journalisée. L'orchestrateur ne
+nomme les erreurs des contextes que par la signature de leurs use cases (`FailureOf`), sans
+importer leur `domain`.
 
 ## DTO de frontière
 

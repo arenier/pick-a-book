@@ -8,7 +8,7 @@ import { DatabaseModule } from '../database/database.module';
 import { HealthController } from '../health/health.controller';
 import { RateLimitGuard } from '../http/rate-limit.guard';
 import { buildLoggerOptions } from '../logging/logger-options';
-import { RecognitionModule } from '../recognition/recognition.module';
+import { OrchestrationModule } from '../orchestration/orchestration.module';
 
 /** One minute, the window of both tiers of the limit by source. */
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -63,7 +63,8 @@ export class AppModule {
         }),
         // The one Postgres pool, migrated for every context before any of them is built.
         DatabaseModule.withEnvironment(environment),
-        RecognitionModule.withEnvironment(environment),
+        // The contexts, and the routes that cross them (ADR 0003).
+        OrchestrationModule.withEnvironment(environment),
       ],
       controllers: [HealthController],
       providers: [
