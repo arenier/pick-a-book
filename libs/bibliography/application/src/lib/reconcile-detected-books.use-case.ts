@@ -1,34 +1,24 @@
 import {
-  BookReconciliation,
-  ReadBook,
-  ShelfBookRef,
+  type BookReconciliation,
   type AuthorityPort,
   type BibliographicCatalogPort,
   type BookReconciliationRepositoryPort,
   type InvalidValue,
   type MatchingSettings,
 } from '@pick-a-book/bibliography-domain';
-import { err, ok, type Result } from '@pick-a-book/shared-result';
+import { ok, type Result } from '@pick-a-book/shared-result';
 
-import { ReconciliationCascade } from './reconciliation-cascade.js';
 import {
-  toBookReconciliationDto,
-  type DetectedBookInput,
-  type ShelfReconciliationDto,
-} from './reconciliation.dto.js';
+  parseBooks,
+  storedFor,
+  type DetectedBooksCommand,
+  type ParsedBook,
+} from './detected-books.js';
+import { ReconciliationCascade } from './reconciliation-cascade.js';
+import { toBookReconciliationDto, type ShelfReconciliationDto } from './reconciliation.dto.js';
 import { RequestLimiter, type ReconciliationLimits } from './run-with-limits.js';
 
-export interface ReconcileDetectedBooksCommand {
-  /** The scan the books were detected in. */
-  readonly scanRef: string;
-  readonly books: readonly DetectedBookInput[];
-}
-
-interface ParsedBook {
-  readonly input: DetectedBookInput;
-  readonly ref: ShelfBookRef;
-  readonly read: ReadBook;
-}
+export type ReconcileDetectedBooksCommand = DetectedBooksCommand;
 
 /** What became of one book: settled by this run, or settled first by a concurrent run. */
 type BookOutcome =
@@ -61,7 +51,7 @@ export class ReconcileDetectedBooksUseCase {
     if (!parsed.ok) {
       return parsed;
     }
-    const books = parsed.value.toSorted((left, right) => left.ref.position - right.ref.position);
+    const books = parsed.value;
     const first = books.at(0);
     if (first === undefined) {
       return ok({ books: [] });
@@ -122,27 +112,4 @@ export class ReconcileDetectedBooksUseCase {
       ),
     );
   }
-}
-
-function storedFor(book: ParsedBook, stored: readonly BookReconciliation[]): BookReconciliation {
-  return (
-    stored.find((reconciliation) => reconciliation.bookRef.equals(book.ref)) ??
-    BookReconciliation.start(book.ref)
-  );
-}
-
-function parseBooks(command: ReconcileDetectedBooksCommand): Result<ParsedBook[], InvalidValue> {
-  const parsed: ParsedBook[] = [];
-  for (const input of command.books) {
-    const ref = ShelfBookRef.of({ scanRef: command.scanRef, position: input.position });
-    if (!ref.ok) {
-      return err(ref.error);
-    }
-    const read = ReadBook.of(input.title, input.author);
-    if (!read.ok) {
-      return err(read.error);
-    }
-    parsed.push({ input, ref: ref.value, read: read.value });
-  }
-  return ok(parsed);
 }

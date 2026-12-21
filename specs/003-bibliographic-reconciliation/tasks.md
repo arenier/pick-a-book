@@ -271,7 +271,7 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       relit l'état et le rend ; **SC-003** — 30 livres, catalogue factice à 1,5 s par requête et
       1,3 requête par livre, faux timers : tous les livres ont un statut définitif en ≤ 18 s
       simulées, aucun en `timeout`. Exporter depuis `src/index.ts`
-- [ ] T028 [US1] `get-shelf-reconciliation.use-case.ts` (+ spec) : rend l'état conservé de chaque
+- [X] T028 [US1] `get-shelf-reconciliation.use-case.ts` (+ spec) : rend l'état conservé de chaque
       livre fourni, `pending` pour un livre jamais tenté ; **aucun** appel au catalogue ni aux
       autorités (compteurs à zéro, SC-005)
 
