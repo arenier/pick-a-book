@@ -17,8 +17,8 @@
 const DEFAULT_THRESHOLD = 0.85;
 
 /**
- * Folds a string to its comparable core: lower case, no diacritics, alphanumerics separated
- * by single spaces. Everything else — punctuation, symbols, runs of space — collapses.
+ * Folds a string to its comparable core: lower case, no diacritics, ligatures spelt out (« œ »
+ * as « oe », as catalogues write them), alphanumerics separated by single spaces. Everything else — punctuation, symbols, runs of space — collapses.
  *
  * Exposed, not private: reconciliation will want the same canonical form to key on.
  */
@@ -29,6 +29,9 @@ export function normalizeText(raw: string): string {
       // Strip the combining marks NFD split off, so "é" becomes "e".
       .replaceAll(/\p{Diacritic}/gu, '')
       .toLowerCase()
+      // A ligature is one letter NFD does not split: « Œil » would never meet « oeil ».
+      .replaceAll('œ', 'oe')
+      .replaceAll('æ', 'ae')
       // Anything that is not a letter or a digit becomes a separator.
       .replaceAll(/[^\p{Letter}\p{Number}]+/gu, ' ')
       .trim()

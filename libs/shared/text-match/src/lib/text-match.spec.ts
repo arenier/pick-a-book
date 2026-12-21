@@ -12,6 +12,10 @@ describe('normalizeText', () => {
     expect(normalizeText('Émile Zola')).toBe('emile zola');
   });
 
+  it('spells the ligatures out, as the BnF writes them', () => {
+    expect(normalizeText("L'Œil du loup, Ægée")).toBe('l oeil du loup aegee');
+  });
+
   it('folds punctuation and separators to single spaces', () => {
     expect(normalizeText('Voyage au bout de la nuit.')).toBe('voyage au bout de la nuit');
     expect(normalizeText('Saint-Exupéry')).toBe('saint exupery');
