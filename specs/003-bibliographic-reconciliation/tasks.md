@@ -250,7 +250,7 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 
 ### Réconciliation (`libs/bibliography/application/src/lib/`)
 
-- [ ] T026 [US1] `run-with-limits.ts` (+ spec, faux timers de Vitest) : exécute des requêtes avec
+- [X] T026 [US1] `run-with-limits.ts` (+ spec, faux timers de Vitest) : exécute des requêtes avec
       **4** en parallèle au plus, un `AbortSignal` par requête déclenché à **8 s**, **une nouvelle
       tentative** sur `Err` `unavailable` s'il reste du budget, et une **échéance globale de 18 s**
       au-delà de laquelle rien n'est plus lancé ; rend, par requête, `ok`, `failed` (avec la cause)
