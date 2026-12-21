@@ -238,3 +238,22 @@ describe('loadEnvironment, DAILY_UPLOAD_LIMIT (specs/002-upload-history, FR-017)
     );
   });
 });
+
+describe('loadEnvironment, bibliographic catalogue selection (ADR 0014)', () => {
+  // The stub needs no network: a fresh checkout boots and reconciles offline.
+  it('defaults to the stub catalogue', () => {
+    expect(load().bibliographicCatalog).toStrictEqual({ provider: 'stub' });
+  });
+
+  it.each(['bnf', 'stub', 'offline'] as const)('selects the %s catalogue', (provider) => {
+    expect(load({ BIBLIOGRAPHIC_CATALOG_PROVIDER: provider }).bibliographicCatalog).toStrictEqual({
+      provider,
+    });
+  });
+
+  it('rejects an unknown catalogue, naming the ones it accepts', () => {
+    expect(() => load({ BIBLIOGRAPHIC_CATALOG_PROVIDER: 'google-books' })).toThrow(
+      /BIBLIOGRAPHIC_CATALOG_PROVIDER[\s\S]*bnf[\s\S]*stub[\s\S]*offline/u,
+    );
+  });
+});

@@ -23,6 +23,8 @@ services:
       SHELF_SCANNER_PROVIDER: ${SHELF_SCANNER_PROVIDER:-stub}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      # The stub catalogue answers from memory; `bnf` queries the BnF, `offline` never answers.
+      BIBLIOGRAPHIC_CATALOG_PROVIDER: ${BIBLIOGRAPHIC_CATALOG_PROVIDER:-stub}
       # Shelf photos land in the emulated bucket below. BUCKET_EMULATOR_HOST is what points
       # the GCS client at it; it is never set in production, where the real API answers.
       BUCKET_NAME: pick-a-book-photos

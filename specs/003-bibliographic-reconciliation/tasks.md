@@ -185,17 +185,18 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
 
 ### Application et composition
 
-- [ ] T019 [P] `libs/bibliography/application/src/lib/testing/` : dépôt en mémoire qui respecte la
+- [X] T019 [P] `libs/bibliography/application/src/testing/` (exporté en `./testing`, comme
+      `recognition-application`, pour les specs HTTP d'`apps/api`) : dépôt en mémoire qui respecte la
       même règle d'unicité que l'index partiel ; catalogue factice scriptable (notices par requête —
       titre, auteur, format —, `Err` avec une cause, délai, compteur d'appels par requête) ;
       autorités factices (formes rejetées, `Err`, compteur)
-- [ ] T020 [P] `libs/bibliography/application/src/lib/reconciliation.dto.ts` (+ `to-dto.spec.ts`) :
+- [X] T020 [P] `libs/bibliography/application/src/lib/reconciliation.dto.ts` (+ `to-dto.spec.ts`) :
       `DetectedBookInput`, `ShelfReconciliationDto`, `BookReconciliationDto`, `ReferenceDto` tels que
       `data-model.md` §DTO de frontière, et `toBookReconciliationDto(aggregate)`. **Rouge** : une
       ligne par statut (dont `pending`), `confirmedBy`, `titleOnly`, `author` absent — jamais `""` —,
       auteurs principaux avant les secondaires, et **aucun** score, catalogue, étape ni cause dans
       le DTO (FR-018)
-- [ ] T021 [P] `apps/api/src/config/environment.ts` (+ spec) : `bibliographicCatalog: { provider:
+- [X] T021 [P] `apps/api/src/config/environment.ts` (+ spec) : `bibliographicCatalog: { provider:
       'bnf' | 'stub' | 'offline' }`, lu de `BIBLIOGRAPHIC_CATALOG_PROVIDER`, défaut `stub` ; toute
       autre valeur ajoute un problème listé au démarrage, comme `SHELF_SCANNER_PROVIDER`
 

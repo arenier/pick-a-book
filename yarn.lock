@@ -4208,6 +4208,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@pick-a-book/bibliography-application@workspace:libs/bibliography/application"
   dependencies:
+    "@pick-a-book/bibliography-domain": "workspace:*"
+    "@pick-a-book/shared-result": "workspace:*"
     tslib: "npm:^2.3.0"
   languageName: unknown
   linkType: soft

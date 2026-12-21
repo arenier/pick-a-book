@@ -27,6 +27,8 @@ export interface Environment {
   readonly databaseUrl: string;
   /** Which VLM answers a scan, and the key it needs (ADR 0005). */
   readonly shelfScanner: ShelfScannerConfiguration;
+  /** Which catalogue judges a reconciliation (ADR 0014). */
+  readonly bibliographicCatalog: BibliographicCatalogConfiguration;
   /** Bucket that keeps the shelf photos (ADR 0004). */
   readonly bucketName: string;
   /**
@@ -87,6 +89,23 @@ const PROVIDER_KEY_VARIABLES = {
   qwen: 'OPENROUTER_API_KEY',
 } as const;
 
+/**
+ * Catalogue selection (ADR 0014). `bnf` is the general catalogue of the BnF, which needs no key;
+ * `stub` answers from memory, so the API boots and reconciles with no network; `offline` never
+ * answers, to see « non vérifié » and the relaunch locally (research.md §12).
+ */
+export type BibliographicCatalogProvider = 'bnf' | 'stub' | 'offline';
+
+export interface BibliographicCatalogConfiguration {
+  readonly provider: BibliographicCatalogProvider;
+}
+
+const BIBLIOGRAPHIC_CATALOG_PROVIDERS: readonly BibliographicCatalogProvider[] = [
+  'bnf',
+  'stub',
+  'offline',
+];
+
 const NODE_ENVIRONMENTS: readonly NodeEnvironment[] = ['development', 'test', 'production'];
 
 const DEFAULT_OWNER_ID = 'default';
@@ -136,6 +155,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
   }
 
   const shelfScanner = readShelfScanner(source, problems);
+  const bibliographicCatalog = readBibliographicCatalog(source, problems);
 
   const photoStorage = readPhotoStorage(source, problems);
   const dailyLimits = readDailyLimits((name) => optional(source, name), problems);
@@ -150,6 +170,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     port,
     databaseUrl,
     shelfScanner,
+    bibliographicCatalog,
     ...photoStorage,
     ...dailyLimits,
     webOrigin,
@@ -242,6 +263,22 @@ function readShelfScanner(
   }
 
   return { provider: raw, apiKey };
+}
+
+function readBibliographicCatalog(
+  source: NodeJS.ProcessEnv,
+  problems: string[],
+): BibliographicCatalogConfiguration {
+  const raw = source.BIBLIOGRAPHIC_CATALOG_PROVIDER ?? 'stub';
+  const provider = BIBLIOGRAPHIC_CATALOG_PROVIDERS.find((candidate) => candidate === raw);
+  if (provider === undefined) {
+    problems.push(
+      `BIBLIOGRAPHIC_CATALOG_PROVIDER is "${raw}" — expected one of ${BIBLIOGRAPHIC_CATALOG_PROVIDERS.join(', ')}`,
+    );
+    // The fallback never escapes: a non-empty `problems` throws before the caller returns.
+    return { provider: 'stub' };
+  }
+  return { provider };
 }
 
 function isShelfScannerProvider(value: string): value is ShelfScannerProvider {
