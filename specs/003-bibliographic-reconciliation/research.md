@@ -143,7 +143,10 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 ### 5.2 Lire la notice en entier (`CatalogRecord`, domaine)
 
 - **Titre** : le titre propre, le titre avec son complément, et les formes coupées avant ` : ` ou
-  ` / ` ; le score titre est le maximum sur ces formes.
+  ` / ` ; le score titre est le maximum sur ces formes. Une forme dont les nombres diffèrent de
+  ceux de la lecture ne compte pas : « 17 lunes » contre « 18 lunes » vaut 0,875 en distance
+  d'édition. L'article initial est retiré **en plus** de la forme entière, pas à sa place : « pest »
+  contre « peste » tombe à 0,8, « la pest » contre « la peste » reste à 0,875.
 - **Auteurs** : tous, principaux et secondaires (illustrateurs, traducteurs : 700–702 en UNIMARC),
   dans les deux ordres du nom ; le **nom de famille seul** vaut correspondance ; une forme abrégée
   compatible (« A. Camus ») aussi.
@@ -188,8 +191,9 @@ ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   œuvre est celui de sa meilleure notice.
 - **Marge** : ne restent candidates que les œuvres dont le score combiné est à moins de **0,1** de
   la meilleure.
-- **Verdict** : 0 œuvre → non trouvé ; 1 → confirmé ; ≥ 2 → ambigu, candidats classés par score
-  décroissant, **5 au plus** (FR-010, écran de téléphone).
+- **Verdict** : 0 œuvre → non trouvé ; 1 → confirmé, sauf rapprochement partiel (5.5) : ambigu,
+  avec cette seule candidate, que l'utilisateur retient ou écarte ; ≥ 2 → ambigu, candidats classés
+  par score décroissant, **5 au plus** (FR-010, écran de téléphone).
 
 ### 5.7 Notice représentative
 

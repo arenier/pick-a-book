@@ -1,0 +1,181 @@
+import type { AuthorityId } from './authority-id.js';
+import { nameScore, type RejectedForms } from './author-forms.js';
+import type { CatalogRecord } from './catalog-record.js';
+import { byScoreThenArk, groupByWork, withoutSeriesAlone } from './group-by-work.js';
+import type { AuthorityCheck, MatchOutcome, ScoredRecord } from './match-outcome.js';
+import { MatchScore } from './match-score.js';
+import type { MatchingSettings } from './matching-settings.js';
+import type { ReadBook } from './read-book.js';
+import { titleMatchOf, type TitleMatch } from './title-match.js';
+
+/** Why a record whose title matched is not retained. */
+type SetAside = 'volume' | 'author';
+
+interface Assessment {
+  readonly record: CatalogRecord;
+  readonly titleScore: number;
+  readonly authorScore: number | undefined;
+  readonly score: number;
+  readonly titleMatch: TitleMatch;
+  readonly setAside: SetAside | undefined;
+}
+
+/**
+ * The matching rule of ADR 0014 (specs/003-bibliographic-reconciliation/research.md §5.3–5.7):
+ * which work of a page of records the reading designates. Pure: the cascade of queries and the
+ * calls to the authorities belong to the application.
+ *
+ * `rejectedForms` holds the rejected forms the application obtained for the authorities a
+ * previous call listed in `needsAuthorityCheck`; an authority found there is not asked again.
+ */
+export function matchBook(
+  read: ReadBook,
+  records: readonly CatalogRecord[],
+  settings: MatchingSettings,
+  rejectedForms: RejectedForms = new Map(),
+): MatchOutcome {
+  const { fields } = settings;
+  const assessed = records.map((record) => assess(read, record, settings, rejectedForms));
+  const matching = assessed.filter(
+    (assessment) => assessment.titleMatch !== 'none' && assessment.setAside === undefined,
+  );
+
+  const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings).map((work) =>
+    representative(work, read, settings, rejectedForms),
+  );
+  const ranked = works.toSorted(byScoreThenArk);
+  const best = ranked.at(0);
+  const candidates =
+    best === undefined
+      ? []
+      : ranked
+          .filter((work) => work.score >= best.score - fields.margin)
+          .slice(0, fields.maxCandidates);
+
+  const retained = candidates.map((candidate, index) => scored(candidate, index + 1, true));
+  const examined = assessed
+    .filter((assessment) => !candidates.includes(assessment))
+    .toSorted(byScoreThenArk)
+    .slice(0, fields.maxExamined)
+    .map((assessment, index) => scored(assessment, retained.length + index + 1, false));
+  const needsAuthorityCheck = authoritiesToCheck(assessed, rejectedForms);
+  const examination = { examined, needsAuthorityCheck };
+
+  const first = retained.at(0);
+  if (first === undefined) {
+    return { verdict: 'not_found', ...examination };
+  }
+  const partial = candidates.some((candidate) => candidate.titleMatch === 'partial');
+  if (retained.length === 1 && !partial) {
+    return { verdict: 'confirmed', retained: first, ...examination };
+  }
+  return { verdict: 'ambiguous', candidates: retained, partial, ...examination };
+}
+
+function assess(
+  read: ReadBook,
+  record: CatalogRecord,
+  settings: MatchingSettings,
+  rejectedForms: RejectedForms,
+): Assessment {
+  const { titleThreshold, authorThreshold, titleWeight } = settings.fields;
+  const title = titleMatchOf(read, record, titleThreshold);
+
+  const authorRead = read.names.length > 0;
+  const author = authorRead
+    ? Math.max(
+        0,
+        ...read.names.flatMap((name) =>
+          record.authors.map((recordAuthor) => nameScore(name, recordAuthor, rejectedForms)),
+        ),
+      )
+    : undefined;
+  const score =
+    author === undefined ? title.score : titleWeight * title.score + (1 - titleWeight) * author;
+
+  return {
+    record,
+    titleScore: title.score,
+    authorScore: author,
+    score,
+    titleMatch: title.match,
+    setAside: setAsideBy(read, record, author, authorThreshold),
+  };
+}
+
+function setAsideBy(
+  read: ReadBook,
+  record: CatalogRecord,
+  author: number | undefined,
+  authorThreshold: number,
+): SetAside | undefined {
+  // A volume read is compared with the record's number, never dropped (FR-019).
+  const volume = record.context.volume;
+  if (read.volume !== undefined && volume !== undefined && volume !== read.volume) {
+    return 'volume';
+  }
+  if (author !== undefined && author < authorThreshold) {
+    return 'author';
+  }
+  return undefined;
+}
+
+/**
+ * The record that stands for a work (research.md §5.7): the one whose main authors are the ones
+ * read — never an adaptation co-signed by an illustrator when the reading names the original —,
+ * then the best scored, then the smallest ARK. Never the order of the answer (FR-020).
+ */
+function representative(
+  work: readonly Assessment[],
+  read: ReadBook,
+  settings: MatchingSettings,
+  rejectedForms: RejectedForms,
+): Assessment {
+  const threshold = settings.fields.authorThreshold;
+  const mainAuthorsRead = (assessment: Assessment) => {
+    const main = assessment.record.authors.filter((author) => author.role === 'main');
+    return (
+      main.length > 0 &&
+      main.every((author) =>
+        read.names.some((name) => nameScore(name, author, rejectedForms) >= threshold),
+      )
+    );
+  };
+  const [chosen] = work.toSorted(
+    (left, right) =>
+      Number(mainAuthorsRead(right)) - Number(mainAuthorsRead(left)) || byScoreThenArk(left, right),
+  );
+  return chosen;
+}
+
+/** The authorities to ask about the records set aside by their author alone (research.md §5.4). */
+function authoritiesToCheck(
+  assessed: readonly Assessment[],
+  rejectedForms: RejectedForms,
+): AuthorityCheck[] {
+  return assessed
+    .filter((assessment) => assessment.titleMatch !== 'none' && assessment.setAside === 'author')
+    .map((assessment) => ({
+      record: assessment.record,
+      authorities: assessment.record.authors
+        .map((author) => author.authorityId)
+        .filter((authority): authority is AuthorityId => authority !== undefined)
+        .filter((authority) => !rejectedForms.has(authority.value)),
+    }))
+    .filter((check) => check.authorities.length > 0);
+}
+
+function scored(assessment: Assessment, rank: number, retained: boolean): ScoredRecord {
+  const authorScore =
+    assessment.authorScore === undefined
+      ? {}
+      : { authorScore: MatchScore.computed(assessment.authorScore) };
+  return {
+    record: assessment.record,
+    titleScore: MatchScore.computed(assessment.titleScore),
+    ...authorScore,
+    score: MatchScore.computed(assessment.score),
+    rank,
+    retained,
+  };
+}

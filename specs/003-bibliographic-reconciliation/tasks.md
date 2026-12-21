@@ -216,20 +216,20 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 
 ### Règle d'appariement (`libs/bibliography/domain/src/lib/`)
 
-- [ ] T022 [P] [US1] `title-forms.ts` (+ spec) : formes comparables d'un titre (research §5.1–5.2) —
+- [X] T022 [P] [US1] `title-forms.ts` (+ spec) : formes comparables d'un titre (research §5.1–5.2) —
       `normalizeText` de `@pick-a-book/shared-text-match`, article initial retiré ; côté notice,
       titre propre, titre avec complément, formes coupées avant ` : ` ou ` / ` ;
       `titleScore(segment, record)` = maximum de `similarity` sur ces formes. **Rouge** :
       « La Peste » vs « La peste / Albert Camus » = 1 ; « La Pest » ≥ 0,85 ; « Cuisine évasion » vs
       « La Cuisine évasion » = 1 ; deux titres différents < 0,85
-- [ ] T023 [P] [US1] `author-forms.ts` (+ spec) : `authorScore(name, record, rejectedForms?)`
+- [X] T023 [P] [US1] `author-forms.ts` (+ spec) : `authorScore(name, record, rejectedForms?)`
       (research §5.2–5.4) — tous les auteurs, principaux et secondaires, dans les deux ordres du nom ;
       dates entre parenthèses retirées ; nom de famille seul et forme abrégée compatible
       (« A. Camus ») correspondent ; formes rejetées de l'autorité comparées au même seuil.
       **Rouge** : chacun de ces cas ; « J. Ferrandez » contre un illustrateur ; « Alaa El Aswany »
       contre « Aswānī, ʿAlāʾ al- » sans puis avec la forme rejetée « Aswany, Alaa el- » ; un auteur
       franchement différent < 0,85
-- [ ] T024 [US1] `match-book.ts` (+ spec) : `MatchingSettings` validé à la construction, valeurs de
+- [X] T024 [US1] `match-book.ts` (+ spec) : `MatchingSettings` validé à la construction, valeurs de
       l'étude (data-model.md) ; `matchBook(read, records, settings, rejectedForms?)` (research
       §5.3–5.7). **Rouge**, une table de cas : lecture exacte → confirmé ; une lettre en moins →
       confirmé (FR-003) ; auteur lu contradictoire → notice écartée et listée dans
@@ -243,7 +243,7 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       est la notice représentative (FR-020) ; une œuvre hors marge n'est pas candidate ; au plus 5
       candidats, rangs 1..n sans trou ; score combiné = titre seul sans auteur lu,
       0,7 × titre + 0,3 × auteur sinon
-- [ ] T025 [US1] `reconciliation-score.ts` (+ spec) : `reconciliationScore(outcome, step, authorRead)`
+- [X] T025 [US1] `reconciliation-score.ts` (+ spec) : `reconciliationScore(outcome, step, authorRead)`
       (research §5.8). **Rouge** : dans [0, 1] ; une confirmation sans auteur lu note moins que la
       même avec l'auteur ; l'étape « titre et auteur » note plus que « segment » ; aucun paramètre
       ne reçoit la confiance de lecture (FR-021)
@@ -371,7 +371,7 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 - [ ] T045 [P] [US1] `features/reconciliation/api/reconciliation-api.ts` (+ spec, `fetch` injecté) :
       `reconcile(id)` → `POST …/reconciliation`, `read(id)` → `GET …/reconciliation` ; ne rejettent
       jamais ; valident chaque élément selon son `status` (`reference`, `confirmedBy`, `titleOnly`
-      pour `confirmed` ; 2 à 5 `candidates` pour `ambiguous`), tout ou rien ; absence de réponse →
+      pour `confirmed` ; 1 à 5 `candidates` pour `ambiguous`), tout ou rien ; absence de réponse →
       `offline`, 429 → `rate_limited`, tout autre statut ou corps invalide → `unexpected`
 - [ ] T046 [US1] `features/reconciliation/ui/use-reconciliation.ts` et `ui/reconciled-book-list.tsx`
       (+ specs, français) : deux modes — **après analyse** (`reconcile`) et **à l'ouverture d'un
@@ -488,7 +488,7 @@ retenues et écartées, cause d'un « non vérifié », et résultat automatique
 
 **Independent Test** : quickstart scénario 4 ; SC-007 prouvé par T059.
 
-- [ ] T057 [US5] `libs/bibliography/domain/src/lib/match-book.ts` : `examined` — les notices
+- [X] T057 [US5] `libs/bibliography/domain/src/lib/match-book.ts` : `examined` — les notices
       examinées **non retenues**, « 3 au plus, les mieux notées », avec leurs scores. **Rouge**
       dans `match-book.spec.ts` : présent pour les trois verdicts, jamais une notice retenue, trié
       par score

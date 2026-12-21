@@ -40,7 +40,10 @@ export type MatchOutcome =
     })
   | (Examination & {
       readonly verdict: 'ambiguous';
-      /** 2 to 5 records, one per work, ranked 1..n. */
+      /**
+       * 1 to 5 records, one per work, ranked 1..n — a single one when a partial match is all
+       * that answers the reading (research.md §5.6).
+       */
       readonly candidates: readonly ScoredRecord[];
       /** True when the ambiguity comes from a read segment no record explains (research.md §5.5). */
       readonly partial: boolean;

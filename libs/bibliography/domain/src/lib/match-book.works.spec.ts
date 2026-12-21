@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest';
+
+import { aRecord, by } from './testing/a-record.js';
+import { match, verdictOf } from './testing/matching.js';
+
+describe('matchBook, grouping by work (FR-007)', () => {
+  const queneau = by('Queneau, Raymond');
+  const seventeen = aRecord({ id: '17', title: '17 lunes', authors: [by('Garcia, Kami')] });
+  const eighteen = aRecord({ id: '18', title: '18 lunes', authors: [by('Garcia, Kami')] });
+
+  it('confirms a work found in several editions', () => {
+    const first = aRecord({ id: 'style-1', title: 'Exercices de style', authors: [queneau] });
+    const second = aRecord({
+      id: 'style-2',
+      title: 'Exercices de style : nouvelle édition',
+      authors: [queneau],
+    });
+
+    expect(verdictOf(match('Exercices de style', undefined, [second, first]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['style-1'],
+    });
+  });
+
+  it('never takes « 18 lunes » for « 17 lunes »', () => {
+    expect(verdictOf(match('17 lunes', undefined, [eighteen, seventeen]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['17'],
+    });
+  });
+
+  it('keeps apart two titles that differ by a number', () => {
+    expect(verdictOf(match('17 lunes - 18 lunes', undefined, [seventeen, eighteen]))).toStrictEqual(
+      { verdict: 'ambiguous', retained: ['17', '18'], partial: true },
+    );
+  });
+});
+
+describe('matchBook, the representative record of a work (FR-020)', () => {
+  it('takes the record whose main authors are the ones read', () => {
+    const title = 'Le mystère des pavots blancs';
+    const comic = aRecord({
+      id: 'ark:/12148/cb0001',
+      title,
+      authors: [by('Vernes, Henri'), by('Coria, William')],
+    });
+    const novel = aRecord({ id: 'ark:/12148/cb0002', title, authors: [by('Vernes, Henri')] });
+
+    expect(verdictOf(match(title, 'Henri Vernes', [comic, novel]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['ark:/12148/cb0002'],
+    });
+  });
+
+  it('breaks a tie by the smallest ARK, never by the order of the answer', () => {
+    const perec = by('Perec, Georges');
+    const later = aRecord({ id: 'ark:/12148/cb0009', title: 'Les choses', authors: [perec] });
+    const earlier = aRecord({ id: 'ark:/12148/cb0003', title: 'Les choses', authors: [perec] });
+
+    expect(verdictOf(match('Les Choses', 'Georges Perec', [later, earlier]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['ark:/12148/cb0003'],
+    });
+  });
+});
+
+describe('matchBook, series and segments (FR-004, FR-019)', () => {
+  const riordan = by('Riordan, Rick');
+  const read = 'Percy Jackson - La Mer des Monstres';
+  const volume = aRecord({
+    id: 'mer-des-monstres',
+    title: 'La mer des monstres',
+    authors: [riordan],
+    context: { series: 'Percy Jackson', volume: 2 },
+  });
+  const confirmedVolume = { verdict: 'confirmed', retained: ['mer-des-monstres'] };
+
+  it('confirms a segment the record explains by its context', () => {
+    expect(verdictOf(match(read, 'Rick Riordan', [volume]))).toStrictEqual(confirmedVolume);
+  });
+
+  it('does not confirm a segment the record leaves unexplained', () => {
+    const bare = aRecord({ id: 'mer-seule', title: 'La mer des monstres', authors: [riordan] });
+
+    expect(verdictOf(match(read, 'Rick Riordan', [bare]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['mer-seule'],
+      partial: true,
+    });
+  });
+
+  it('prefers the volume that names the series read to the series alone', () => {
+    const series = aRecord({ id: 'percy-jackson', title: 'Percy Jackson', authors: [riordan] });
+
+    expect(verdictOf(match(read, 'Rick Riordan', [series, volume]))).toStrictEqual(confirmedVolume);
+  });
+});
+
+describe('matchBook, a volume read (FR-019)', () => {
+  const confirmedThird = { verdict: 'confirmed', retained: ['eternels-3'] };
+
+  it('sets aside a volume other than the one read', () => {
+    const first = aRecord({ id: 'eternels-1', title: 'Éternels', context: { volume: 1 } });
+    const third = aRecord({ id: 'eternels-3', title: 'Éternels', context: { volume: 3 } });
+
+    expect(verdictOf(match('Éternels (tome 3)', undefined, [first, third]))).toStrictEqual(
+      confirmedThird,
+    );
+  });
+
+  it('finds a volume by its series and its number', () => {
+    const third = aRecord({
+      id: 'eternels-3',
+      title: 'Le retour',
+      context: { series: 'Éternels', volume: 3 },
+    });
+
+    expect(verdictOf(match('Éternels (tome 3)', undefined, [third]))).toStrictEqual(confirmedThird);
+  });
+});

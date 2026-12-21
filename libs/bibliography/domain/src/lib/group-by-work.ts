@@ -1,0 +1,113 @@
+import { normalizeText, similarity } from '@pick-a-book/shared-text-match';
+
+import { nameForms } from './author-forms.js';
+import type { CatalogRecord, RecordAuthor } from './catalog-record.js';
+import type { MatchingSettings } from './matching-settings.js';
+import type { ReadBook } from './read-book.js';
+import { contextScore } from './title-match.js';
+import { numbersOf, recordTitles, titleScore } from './title-forms.js';
+
+/** What the grouping needs of a record the matching rule kept. */
+export interface Ranked {
+  readonly record: CatalogRecord;
+  readonly score: number;
+}
+
+/** Best score first; equal scores by the smallest ARK, never by the order of the answer. */
+export function byScoreThenArk(left: Ranked, right: Ranked): number {
+  const leftArk = left.record.id.value;
+  const rightArk = right.record.id.value;
+  // Code-point order, not `localeCompare`: the order must not depend on the server's locale.
+  return right.score - left.score || (leftArk < rightArk ? -1 : leftArk > rightArk ? 1 : 0);
+}
+
+/**
+ * The records left once a series alone is set aside for one of its volumes that names the series
+ * read (FR-019): the volume answers the reading, the series is not one more candidate.
+ */
+export function withoutSeriesAlone<T extends Ranked>(
+  matching: readonly T[],
+  read: ReadBook,
+  settings: MatchingSettings,
+): T[] {
+  const threshold = settings.fields.titleThreshold;
+  const seriesRead = matching
+    .map((ranked) => ranked.record.context.series)
+    .filter((series) => series !== undefined)
+    .filter((series) =>
+      read.segments.some((segment) => contextScore(segment, series) >= threshold),
+    );
+  return matching.filter(
+    (ranked) =>
+      ranked.record.context.volume !== undefined ||
+      !seriesRead.some((series) => titleScore(series, ranked.record) >= threshold),
+  );
+}
+
+/**
+ * Records grouped by work, by our rule and never by the catalogue's work identifier (FR-007): the
+ * same title, a main author in common, the same numbers and the same volume.
+ */
+export function groupByWork<T extends Ranked>(
+  matching: readonly T[],
+  settings: MatchingSettings,
+): T[][] {
+  const works: T[][] = [];
+  for (const ranked of matching.toSorted(byScoreThenArk)) {
+    const work = works.find((members) =>
+      members.some((member) => sameWork(member.record, ranked.record, settings)),
+    );
+    if (work === undefined) {
+      works.push([ranked]);
+    } else {
+      work.push(ranked);
+    }
+  }
+  return works;
+}
+
+function sameWork(left: CatalogRecord, right: CatalogRecord, settings: MatchingSettings): boolean {
+  const { titleThreshold, authorThreshold } = settings.fields;
+  return (
+    left.context.volume === right.context.volume &&
+    sameTitle(left, right, titleThreshold) &&
+    sameAuthor(left, right, authorThreshold)
+  );
+}
+
+function sameTitle(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  return recordTitles(left).some((leftTitle) =>
+    recordTitles(right).some((rightTitle) => {
+      const leftForm = normalizeText(leftTitle);
+      const rightForm = normalizeText(rightTitle);
+      // « 17 lunes » and « 18 lunes » are 0.875 alike and two works (research.md §5.6).
+      return (
+        numbersOf(leftForm) === numbersOf(rightForm) && similarity(leftForm, rightForm) >= threshold
+      );
+    }),
+  );
+}
+
+/** A main author in common — every author when a record names no main one. */
+function sameAuthor(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  const leftAuthors = principalAuthors(left);
+  const rightAuthors = principalAuthors(right);
+  if (leftAuthors.length === 0 || rightAuthors.length === 0) {
+    return leftAuthors.length === rightAuthors.length;
+  }
+  // The full name, not the surname alone: two Camus are not one author.
+  return leftAuthors.some((leftAuthor) =>
+    rightAuthors.some(
+      (rightAuthor) => similarity(fullName(leftAuthor), fullName(rightAuthor)) >= threshold,
+    ),
+  );
+}
+
+function fullName(author: RecordAuthor): string {
+  return nameForms(author.name).at(0) ?? author.name;
+}
+
+function principalAuthors(record: CatalogRecord): readonly RecordAuthor[] {
+  const main = record.authors.filter((author) => author.role === 'main');
+  return main.length > 0 ? main : record.authors;
+}

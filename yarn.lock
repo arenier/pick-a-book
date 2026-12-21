@@ -4219,6 +4219,7 @@ __metadata:
   resolution: "@pick-a-book/bibliography-domain@workspace:libs/bibliography/domain"
   dependencies:
     "@pick-a-book/shared-result": "workspace:*"
+    "@pick-a-book/shared-text-match": "workspace:*"
     tslib: "npm:^2.3.0"
   languageName: unknown
   linkType: soft

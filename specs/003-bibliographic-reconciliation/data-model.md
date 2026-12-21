@@ -50,7 +50,7 @@ Union discriminée :
 | `verdict` | Porte | Invariant |
 |---|---|---|
 | `confirmed` | `retained`: la notice représentative de l'unique œuvre (research §5.7) | exactement 1 retenue |
-| `ambiguous` | `candidates`: 2 à 5 notices, une par œuvre, classées ; `partial` vrai si l'ambiguïté vient d'un segment non expliqué | rangs 1..n sans trou |
+| `ambiguous` | `candidates`: 1 à 5 notices, une par œuvre, classées — une seule quand l'ambiguïté vient d'un rapprochement partiel sur une seule œuvre (FR-004) ; `partial` vrai si l'ambiguïté vient d'un segment non expliqué | rangs 1..n sans trou |
 | `not_found` | — | aucune retenue |
 
 Chaque issue porte aussi `examined` : les notices examinées **non retenues**, 3 au plus, les mieux
@@ -68,8 +68,9 @@ entiers ≥ 1) : seuil titre 0,85 ; seuil auteur 0,85 ; poids titre 0,7 ; marge 
 et les articles initiaux sont des règles fixes de la lecture (`ReadBook`, formes de titre), pas des
 réglages : le bench mesure des seuils, pas une grammaire.
 
-`reconciliationScore(outcome, step, authorRead): ReconciliationScore` — fonction pure du domaine
-(FR-021).
+`reconciliationScore(outcome, step, settings): ReconciliationScore` — fonction pure du domaine
+(FR-021). Qu'un auteur ait été lu se lit dans l'issue elle-même (une notice notée sans score
+auteur) : pas de second paramètre qui pourrait la contredire.
 
 ### `ReconciliationAttempt`
 

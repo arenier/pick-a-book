@@ -13,4 +13,12 @@ export class MatchScore {
 
     return ok(new MatchScore(raw));
   }
+
+  /**
+   * A score the domain computed itself — a similarity, or a weighted mean of similarities — which lies in [0, 1] by construction. Clamped
+   * so that floating-point drift (1.0000000000000002) never makes it invalid.
+   */
+  static computed(raw: number): MatchScore {
+    return new MatchScore(Math.min(1, Math.max(0, raw)));
+  }
 }
