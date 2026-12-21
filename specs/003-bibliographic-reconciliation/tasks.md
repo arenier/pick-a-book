@@ -277,13 +277,13 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 
 ### Adapters (`libs/bibliography/infrastructure/src/lib/`)
 
-- [ ] T029 [P] [US1] `stub-bibliographic-catalog.adapter.ts`, `stub-authority.adapter.ts` (+ specs) :
+- [X] T029 [P] [US1] `stub-bibliographic-catalog.adapter.ts`, `stub-authority.adapter.ts` (+ specs) :
       `name` = `stub`, catalogue en mémoire qui, avec `matchBook`, confirme les livres du scanner
       stub — « L'Amant » (Duras, **deux éditions**), « Les Choses » (Perec), « La Place » (Ernaux,
       **plus** une autre œuvre « La Place » d'un autre auteur, écartée par l'auteur lu) — et ne
       connaît rien d'approchant « Titre peu lisible » ; filtre par titre et auteur normalisés,
       respecte `maxRecords` ; une autorité stub rend une forme rejetée
-- [ ] T030 [P] [US1] `offline-bibliographic-catalog.adapter.ts` (+ spec) : `name` = `offline`, rend
+- [X] T030 [P] [US1] `offline-bibliographic-catalog.adapter.ts` (+ spec) : `name` = `offline`, rend
       toujours `Err(CatalogUnavailable('unavailable'))`, pour la recherche comme pour les autorités
 - [ ] T031 [US1] Enregistrer les réponses SRU de la BnF dans `bnf/fixtures/` pour les cas de
       l'ADR 0014 (« Percy Jackson - La Mer des Monstres », « 17 lunes », « 18 lunes », « Éternels

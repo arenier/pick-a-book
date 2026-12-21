@@ -1,1 +1,4 @@
 export * from './lib/drizzle-book-reconciliation-repository.adapter.js';
+export * from './lib/offline/offline-bibliographic-catalog.adapter.js';
+export * from './lib/stub/stub-authority.adapter.js';
+export * from './lib/stub/stub-bibliographic-catalog.adapter.js';
