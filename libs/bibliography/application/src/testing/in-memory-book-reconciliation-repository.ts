@@ -23,12 +23,12 @@ export class InMemoryBookReconciliationRepository implements BookReconciliationR
 
   async findByScan(scanRef: string): Promise<readonly BookReconciliation[]> {
     const ofScan = this.saved.filter((attempt) => attempt.bookRef.scanRef === scanRef);
-    const positions = [...new Set(ofScan.map((attempt) => attempt.bookRef.position))].sort(
+    const positions = [...new Set(ofScan.map((attempt) => attempt.bookRef.position))].toSorted(
       (left, right) => left - right,
     );
     return positions.flatMap((position) => {
       const attempts = ofScan.filter((attempt) => attempt.bookRef.position === position);
-      const [first] = attempts;
+      const first = attempts.at(0);
       return first === undefined
         ? []
         : [BookReconciliation.rebuild({ bookRef: first.bookRef, attempts })];

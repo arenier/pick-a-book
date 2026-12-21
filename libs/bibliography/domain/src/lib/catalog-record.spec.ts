@@ -1,6 +1,8 @@
+import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
 import { CatalogRecord, type CatalogRecordFields } from './catalog-record.js';
+import { kindOf } from './testing/results.js';
 
 const laPeste = {
   id: 'ark:/12148/cb35487063b',
@@ -17,23 +19,21 @@ const laPeste = {
 
 describe('CatalogRecord', () => {
   it('describes a record as the catalogue gives it', () => {
-    const record = CatalogRecord.of(laPeste);
+    const record = unwrap(CatalogRecord.of(laPeste));
 
-    expect(
-      record.ok && {
-        id: record.value.id.value,
-        title: record.value.title,
-        titleComplement: record.value.titleComplement,
-        authors: record.value.authors.map((author) => ({
-          name: author.name,
-          role: author.role,
-          authorityId: author.authorityId?.value,
-        })),
-        context: record.value.context,
-        raw: record.value.raw,
-        format: record.value.format,
-      },
-    ).toStrictEqual({
+    expect({
+      id: record.id.value,
+      title: record.title,
+      titleComplement: record.titleComplement,
+      authors: record.authors.map(({ name, role, authorityId }) => ({
+        name,
+        role,
+        authorityId: authorityId?.value,
+      })),
+      context: record.context,
+      raw: record.raw,
+      format: record.format,
+    }).toStrictEqual({
       id: 'ark:/12148/cb35487063b',
       title: 'La peste',
       titleComplement: 'roman',
@@ -46,11 +46,13 @@ describe('CatalogRecord', () => {
       format: 'unimarc',
     });
   });
+});
 
+describe('CatalogRecord, what it accepts and refuses', () => {
   it('may name no author at all', () => {
     const record = CatalogRecord.of({ ...laPeste, authors: [] });
 
-    expect(record.ok && record.value.authors).toStrictEqual([]);
+    expect(unwrap(record).authors).toStrictEqual([]);
   });
 
   it.each([
@@ -65,6 +67,6 @@ describe('CatalogRecord', () => {
   ])('refuses %s', (_case, fields) => {
     const record = CatalogRecord.of(fields);
 
-    expect(record.ok || record.error.kind).toBe('invalid-value');
+    expect(kindOf(record)).toBe('invalid-value');
   });
 });

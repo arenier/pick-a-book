@@ -1,3 +1,4 @@
+import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
 import { ReadBook } from './read-book.js';
@@ -19,7 +20,7 @@ describe('ReadBook', () => {
   it('keeps what was read, spaces normalised', () => {
     const read = ReadBook.of('  La   Peste ', ' Albert  Camus ');
 
-    expect(read.ok && { title: read.value.title, author: read.value.author }).toStrictEqual({
+    expect({ title: unwrap(read).title, author: unwrap(read).author }).toStrictEqual({
       title: 'La Peste',
       author: 'Albert Camus',
     });
@@ -28,12 +29,14 @@ describe('ReadBook', () => {
   it('reads a book with no author as having none', () => {
     const read = ReadBook.of('La Peste');
 
-    expect(read.ok && { author: read.value.author, names: read.value.names }).toStrictEqual({
+    expect({ author: unwrap(read).author, names: unwrap(read).names }).toStrictEqual({
       author: undefined,
       names: [],
     });
   });
+});
 
+describe('ReadBook, the title decomposed', () => {
   describe('decomposes the title', () => {
     it.each([
       ['a plain title, as one segment', 'La Peste', ['La Peste'], undefined],
@@ -69,7 +72,9 @@ describe('ReadBook', () => {
       expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
     });
   });
+});
 
+describe('ReadBook, the author decomposed', () => {
   describe('decomposes the author', () => {
     it.each([
       ['one name', 'Albert Camus', ['Albert Camus']],
@@ -80,12 +85,16 @@ describe('ReadBook', () => {
       ['two names on an ampersand', 'Goscinny & Uderzo', ['Goscinny', 'Uderzo']],
       ['names on commas', 'Uderzo, Goscinny, Morris', ['Uderzo', 'Goscinny', 'Morris']],
     ])('%s', (_case, author, names) => {
-      const decomposition = decompose('Astérix', author);
-
-      expect(decomposition !== 'invalid-value' && decomposition.names).toStrictEqual(names);
+      expect(decompose('Astérix', author)).toStrictEqual({
+        segments: ['Astérix'],
+        volume: undefined,
+        names,
+      });
     });
   });
+});
 
+describe('ReadBook, what it refuses', () => {
   it.each([
     ['an empty title', '', undefined],
     ['a blank title', '   ', undefined],

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { aBookRef, anAttempt, attemptResults, SCAN } from '../lib/testing/attempt-fixtures.js';
+import {
+  aBookRef,
+  anAttempt,
+  attemptResults,
+  kindOf,
+  SCAN,
+} from '../lib/testing/attempt-fixtures.js';
 import { InMemoryBookReconciliationRepository } from './in-memory-book-reconciliation-repository.js';
 
 /** The double carries the rule of the partial unique index of the real adapter. */
@@ -34,7 +40,7 @@ describe('InMemoryBookReconciliationRepository', () => {
 
     const second = await repository.saveAttempt(anAttempt(attemptResults.ambiguous));
 
-    expect(second.ok || second.error.kind).toBe('book-already-reconciled');
+    expect(kindOf(second)).toBe('book-already-reconciled');
     expect(repository.attempts).toHaveLength(1);
   });
 

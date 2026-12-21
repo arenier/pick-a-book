@@ -94,12 +94,16 @@ export class DrizzleBookReconciliationRepositoryAdapter implements BookReconcili
   async saveAttempt(attempt: ReconciliationAttempt): Promise<Result<void, BookAlreadyReconciled>> {
     try {
       await this.db.transaction(async (tx) => {
-        const [row] = await tx
+        const inserted = await tx
           .insert(reconciliationAttempts)
           .values(toAttemptRow(attempt))
           .returning({ id: reconciliationAttempts.id });
+        const row = inserted.at(0);
+        if (row === undefined) {
+          throw new Error('Inserting a reconciliation attempt returned no row');
+        }
         const records = scoredRecordsOf(attempt.result);
-        if (row !== undefined && records.length > 0) {
+        if (records.length > 0) {
           await tx
             .insert(reconciliationCandidates)
             .values(records.map((record) => toCandidateRow(row.id, record)));

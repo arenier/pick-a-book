@@ -58,6 +58,7 @@ export async function openDatabase<P extends ClosablePool>(
   const pool = wiring.createPool(databaseUrl);
   try {
     for (const source of CONTEXT_MIGRATIONS) {
+      // oxlint-disable-next-line no-await-in-loop -- the contexts migrate one after the other, in order
       await wiring.migrate(pool, source);
     }
   } catch (error) {

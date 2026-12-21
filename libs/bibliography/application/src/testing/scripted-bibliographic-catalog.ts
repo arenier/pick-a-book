@@ -124,11 +124,11 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
     if (script === undefined) {
       return { kind: 'records', records: [] };
     }
-    const [answer, ...rest] = script.answers;
+    const answer = script.answers.at(0);
     if (answer === undefined) {
       return { kind: 'records', records: [] };
     }
-    if (rest.length > 0) {
+    if (script.answers.length > 1) {
       script.answers.shift();
     }
     return answer;

@@ -92,7 +92,7 @@ export class CatalogRecord {
       new CatalogRecord(
         id.value,
         title,
-        fields.titleComplement?.trim() || undefined,
+        complementOf(fields.titleComplement),
         authors,
         fields.context,
         fields.raw,
@@ -100,4 +100,10 @@ export class CatalogRecord {
       ),
     );
   }
+}
+
+/** A complement is kept only when it says something. */
+function complementOf(raw: string | undefined): string | undefined {
+  const trimmed = raw?.trim();
+  return trimmed === undefined || trimmed.length === 0 ? undefined : trimmed;
 }

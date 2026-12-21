@@ -1,12 +1,14 @@
+import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
 import { CatalogName } from './catalog-name.js';
+import { kindOf } from './testing/results.js';
 
 describe('CatalogName', () => {
   it.each(['bnf', 'stub', 'offline', 'google-books'])('accepts %s', (raw) => {
     const name = CatalogName.of(raw);
 
-    expect(name.ok && name.value.value).toBe(raw);
+    expect(unwrap(name).value).toBe(raw);
   });
 
   it.each([
@@ -17,6 +19,6 @@ describe('CatalogName', () => {
   ])('refuses %s', (_case, raw) => {
     const name = CatalogName.of(raw);
 
-    expect(name.ok || name.error.kind).toBe('invalid-value');
+    expect(kindOf(name)).toBe('invalid-value');
   });
 });

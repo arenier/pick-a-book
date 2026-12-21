@@ -1,6 +1,7 @@
 {
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
+    "lib": ["es2023"],
     "outDir": "./out-tsc/vitest",
     "types": ["node"],
     "forceConsistentCasingInFileNames": true

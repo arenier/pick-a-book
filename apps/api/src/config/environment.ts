@@ -1,7 +1,12 @@
 import { OwnerId } from '@pick-a-book/recognition-domain';
 import { unwrap } from '@pick-a-book/shared-result';
 
+import {
+  readBibliographicCatalog,
+  type BibliographicCatalogConfiguration,
+} from './bibliographic-catalog';
 import { readDailyLimits } from './daily-limits';
+import { readWebOrigin } from './web-origin';
 
 /**
  * Configuration validation at startup.
@@ -89,29 +94,9 @@ const PROVIDER_KEY_VARIABLES = {
   qwen: 'OPENROUTER_API_KEY',
 } as const;
 
-/**
- * Catalogue selection (ADR 0014). `bnf` is the general catalogue of the BnF, which needs no key;
- * `stub` answers from memory, so the API boots and reconciles with no network; `offline` never
- * answers, to see « non vérifié » and the relaunch locally (research.md §12).
- */
-export type BibliographicCatalogProvider = 'bnf' | 'stub' | 'offline';
-
-export interface BibliographicCatalogConfiguration {
-  readonly provider: BibliographicCatalogProvider;
-}
-
-const BIBLIOGRAPHIC_CATALOG_PROVIDERS: readonly BibliographicCatalogProvider[] = [
-  'bnf',
-  'stub',
-  'offline',
-];
-
 const NODE_ENVIRONMENTS: readonly NodeEnvironment[] = ['development', 'test', 'production'];
 
 const DEFAULT_OWNER_ID = 'default';
-
-/** The port of `yarn web`: the frontend a fresh checkout talks to. */
-const DEFAULT_WEB_ORIGIN = 'http://localhost:4200';
 
 export class InvalidEnvironment extends Error {
   constructor(problems: readonly string[]) {
@@ -155,11 +140,11 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
   }
 
   const shelfScanner = readShelfScanner(source, problems);
-  const bibliographicCatalog = readBibliographicCatalog(source, problems);
+  const bibliographicCatalog = readBibliographicCatalog((name) => optional(source, name), problems);
 
   const photoStorage = readPhotoStorage(source, problems);
   const dailyLimits = readDailyLimits((name) => optional(source, name), problems);
-  const webOrigin = readWebOrigin(source, nodeEnv, problems);
+  const webOrigin = readWebOrigin(optional(source, 'WEB_ORIGIN'), nodeEnv, problems);
 
   if (problems.length > 0) {
     throw new InvalidEnvironment(problems);
@@ -220,24 +205,6 @@ function readOwnerId(source: NodeJS.ProcessEnv, problems: string[]): OwnerId {
  * service on its own origin (ADR 0004) — and a browser front without it is unusable, so its
  * absence fails the boot, like any other required variable.
  */
-function readWebOrigin(
-  source: NodeJS.ProcessEnv,
-  nodeEnv: NodeEnvironment,
-  problems: string[],
-): string {
-  const configured = optional(source, 'WEB_ORIGIN');
-  if (configured === undefined && nodeEnv === 'production') {
-    problems.push('WEB_ORIGIN is required in production and is not set');
-  }
-
-  const webOrigin = configured ?? DEFAULT_WEB_ORIGIN;
-  if (!isHttpOrigin(webOrigin)) {
-    problems.push(`WEB_ORIGIN is "${webOrigin}" — expected an http:// or https:// origin`);
-  }
-
-  return webOrigin;
-}
-
 function readShelfScanner(
   source: NodeJS.ProcessEnv,
   problems: string[],
@@ -263,22 +230,6 @@ function readShelfScanner(
   }
 
   return { provider: raw, apiKey };
-}
-
-function readBibliographicCatalog(
-  source: NodeJS.ProcessEnv,
-  problems: string[],
-): BibliographicCatalogConfiguration {
-  const raw = source.BIBLIOGRAPHIC_CATALOG_PROVIDER ?? 'stub';
-  const provider = BIBLIOGRAPHIC_CATALOG_PROVIDERS.find((candidate) => candidate === raw);
-  if (provider === undefined) {
-    problems.push(
-      `BIBLIOGRAPHIC_CATALOG_PROVIDER is "${raw}" — expected one of ${BIBLIOGRAPHIC_CATALOG_PROVIDERS.join(', ')}`,
-    );
-    // The fallback never escapes: a non-empty `problems` throws before the caller returns.
-    return { provider: 'stub' };
-  }
-  return { provider };
 }
 
 function isShelfScannerProvider(value: string): value is ShelfScannerProvider {
@@ -321,12 +272,6 @@ function isPostgresUrl(value: string): boolean {
  * CORS compares the `Origin` header byte for byte: `localhost:4200` without a scheme would
  * never match, and the frontend would get opaque CORS errors instead of a failed boot.
  */
-function isHttpOrigin(value: string): boolean {
-  const parsed = URL.parse(value);
-
-  return parsed !== null && (parsed.protocol === 'http:' || parsed.protocol === 'https:');
-}
-
 function isNodeEnvironment(value: string): value is NodeEnvironment {
   return NODE_ENVIRONMENTS.some((candidate) => candidate === value);
 }

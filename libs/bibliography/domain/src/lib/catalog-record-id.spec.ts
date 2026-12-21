@@ -1,12 +1,14 @@
+import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
 import { CatalogRecordId } from './catalog-record-id.js';
+import { kindOf } from './testing/results.js';
 
 describe('CatalogRecordId', () => {
   it('keeps the identifier as the catalogue gives it, trimmed', () => {
     const id = CatalogRecordId.of('  ark:/12148/cb35487063b ');
 
-    expect(id.ok && id.value.value).toBe('ark:/12148/cb35487063b');
+    expect(unwrap(id).value).toBe('ark:/12148/cb35487063b');
   });
 
   it.each([
@@ -16,7 +18,7 @@ describe('CatalogRecordId', () => {
   ])('refuses %s', (_case, raw) => {
     const id = CatalogRecordId.of(raw);
 
-    expect(id.ok || id.error.kind).toBe('invalid-value');
+    expect(kindOf(id)).toBe('invalid-value');
   });
 
   it('equals the same identifier, and no other', () => {
@@ -24,7 +26,7 @@ describe('CatalogRecordId', () => {
     const same = CatalogRecordId.of('ark:/12148/cb35487063b');
     const other = CatalogRecordId.of('ark:/12148/cb00000000x');
 
-    expect(id.ok && same.ok && id.value.equals(same.value)).toBe(true);
-    expect(id.ok && other.ok && id.value.equals(other.value)).toBe(false);
+    expect(unwrap(id).equals(unwrap(same))).toBe(true);
+    expect(unwrap(id).equals(unwrap(other))).toBe(false);
   });
 });

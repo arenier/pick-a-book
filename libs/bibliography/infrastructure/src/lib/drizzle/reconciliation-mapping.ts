@@ -124,7 +124,10 @@ export function toAttempt(
     bookRef: unwrap(ShelfBookRef.of({ scanRef: row.scanRef, position: row.position })),
     read: unwrap(ReadBook.of(row.queryTitle, row.queryAuthor ?? undefined)),
     catalog: unwrap(CatalogName.of(row.catalog)),
-    result: toResult(row, candidates.map(toScoredRecord)),
+    result: toResult(
+      row,
+      candidates.map((candidate) => toScoredRecord(candidate)),
+    ),
   };
 }
 
@@ -163,7 +166,7 @@ function toOutcome(row: AttemptRow, scored: readonly ScoredRecord[]): MatchOutco
   // Which records the application still had to check against authorities is no fact about the
   // book: it is settled before an attempt is kept, so nothing of it is stored.
   const rest = { examined, needsAuthorityCheck: [] };
-  const [first] = retained;
+  const first = retained.at(0);
 
   if (row.verdict === 'confirmed' && first !== undefined && retained.length === 1) {
     return { ...rest, verdict: 'confirmed', retained: first };

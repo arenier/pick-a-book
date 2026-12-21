@@ -19,54 +19,64 @@ const beta = {
   migrationsTable: '__drizzle_migrations_probe_beta',
 };
 
-/** Runs against the Postgres of docker-compose (CLAUDE.md: adapters meet the real technology). */
-describe('migrateDatabase', () => {
+async function dropProbes(pool: Pool): Promise<void> {
+  await pool.query(`
+    drop table if exists sql_migrations_probe_alpha;
+    drop table if exists sql_migrations_probe_beta;
+    drop table if exists drizzle.__drizzle_migrations_probe_alpha;
+    drop table if exists drizzle.__drizzle_migrations_probe_beta;
+  `);
+}
+
+/**
+ * A pool on the Postgres of docker-compose (adapters meet the real technology), with no probe
+ * table before each spec of the calling `describe`, nor after them.
+ */
+function aProbedPool(): Pool {
   const pool = new Pool({ connectionString: testDatabaseUrl });
 
-  async function dropProbes(): Promise<void> {
-    await pool.query(`
-      drop table if exists sql_migrations_probe_alpha;
-      drop table if exists sql_migrations_probe_beta;
-      drop table if exists drizzle.__drizzle_migrations_probe_alpha;
-      drop table if exists drizzle.__drizzle_migrations_probe_beta;
-    `);
-  }
-
-  beforeEach(dropProbes);
+  beforeEach(async () => {
+    await dropProbes(pool);
+  });
 
   afterAll(async () => {
-    await dropProbes();
+    await dropProbes(pool);
     await pool.end();
   });
 
-  async function probeTables(): Promise<string[]> {
-    const { rows } = await pool.query<{ table_name: string }>(
-      `select table_name from information_schema.tables
-       where table_schema = 'public' and table_name like 'sql_migrations_probe_%'
-       order by table_name`,
-    );
-    return rows.map((row) => row.table_name);
-  }
+  return pool;
+}
 
-  async function journalLength(table: string): Promise<number> {
-    const { rows } = await pool.query<{ count: number }>(
-      `select count(*)::int as count from drizzle.${table}`,
-    );
-    return rows[0]?.count ?? 0;
-  }
+async function probeTables(pool: Pool): Promise<string[]> {
+  const { rows } = await pool.query<{ table_name: string }>(
+    `select table_name from information_schema.tables
+     where table_schema = 'public' and table_name like 'sql_migrations_probe_%'
+     order by table_name`,
+  );
+  return rows.map((row) => row.table_name);
+}
 
-  /** Resolves once a session waits on an advisory lock: the causal anchor of a queued run. */
-  async function advisoryLockRequestQueued(): Promise<void> {
-    for (;;) {
-      const { rows } = await pool.query<{ waiting: number }>(
-        `select count(*)::int as waiting from pg_locks where locktype = 'advisory' and not granted`,
-      );
-      if ((rows[0]?.waiting ?? 0) > 0) {
-        return;
-      }
-      await delay(10);
-    }
+async function journalLength(pool: Pool, table: string): Promise<number> {
+  const { rows } = await pool.query<{ count: number }>(
+    `select count(*)::int as count from drizzle.${table}`,
+  );
+  return rows.at(0)?.count ?? 0;
+}
+
+/** Resolves once a session waits on an advisory lock: the causal anchor of a queued run. */
+async function advisoryLockRequestQueued(pool: Pool): Promise<void> {
+  const { rows } = await pool.query<{ waiting: number }>(
+    `select count(*)::int as waiting from pg_locks where locktype = 'advisory' and not granted`,
+  );
+  if ((rows.at(0)?.waiting ?? 0) > 0) {
+    return;
   }
+  await delay(10);
+  await advisoryLockRequestQueued(pool);
+}
+
+describe('migrateDatabase, the journals', () => {
+  const pool = aProbedPool();
 
   // Each context keeps its own journal: sharing one, the second folder's first migration would
   // read as already applied by the first's.
@@ -74,12 +84,12 @@ describe('migrateDatabase', () => {
     await migrateDatabase(pool, alpha);
     await migrateDatabase(pool, beta);
 
-    expect(await probeTables()).toStrictEqual([
+    await expect(probeTables(pool)).resolves.toStrictEqual([
       'sql_migrations_probe_alpha',
       'sql_migrations_probe_beta',
     ]);
-    expect(await journalLength(alpha.migrationsTable)).toBe(1);
-    expect(await journalLength(beta.migrationsTable)).toBe(1);
+    await expect(journalLength(pool, alpha.migrationsTable)).resolves.toBe(1);
+    await expect(journalLength(pool, beta.migrationsTable)).resolves.toBe(1);
   });
 
   // Every boot runs it: a second run must be a no-op, not a failure.
@@ -87,8 +97,12 @@ describe('migrateDatabase', () => {
     await migrateDatabase(pool, alpha);
 
     await expect(migrateDatabase(pool, alpha)).resolves.toBeUndefined();
-    expect(await journalLength(alpha.migrationsTable)).toBe(1);
+    await expect(journalLength(pool, alpha.migrationsTable)).resolves.toBe(1);
   });
+});
+
+describe('migrateDatabase, the lock', () => {
+  const pool = aProbedPool();
 
   // Several instances may boot at once: they queue on the lock instead of racing.
   it('lets concurrent runs through one at a time', async () => {
@@ -104,12 +118,12 @@ describe('migrateDatabase', () => {
       await holder.query('select pg_advisory_lock(hashtext($1))', [MIGRATION_LOCK_NAME]);
 
       const run = migrateDatabase(pool, beta);
-      await advisoryLockRequestQueued();
-      expect(await probeTables()).toStrictEqual([]);
+      await advisoryLockRequestQueued(pool);
+      await expect(probeTables(pool)).resolves.toStrictEqual([]);
 
       await holder.query('select pg_advisory_unlock(hashtext($1))', [MIGRATION_LOCK_NAME]);
       await run;
-      expect(await probeTables()).toStrictEqual(['sql_migrations_probe_beta']);
+      await expect(probeTables(pool)).resolves.toStrictEqual(['sql_migrations_probe_beta']);
     } finally {
       holder.release();
     }

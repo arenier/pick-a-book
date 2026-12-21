@@ -70,7 +70,9 @@ describe('toBookReconciliationDto', () => {
       ...expected,
     });
   });
+});
 
+describe('toBookReconciliationDto, a confirmation', () => {
   it('says a candidate chosen by the user is confirmed by the user', () => {
     const dto = toBookReconciliationDto(
       laPeste,
@@ -80,10 +82,14 @@ describe('toBookReconciliationDto', () => {
       }),
     );
 
-    expect(dto.status === 'confirmed' && [dto.confirmedBy, dto.reference.recordId]).toStrictEqual([
-      'user',
-      'ark:/2',
-    ]);
+    expect(dto).toStrictEqual({
+      position: 0,
+      read: { title: 'La Peste', author: 'Albert Camus' },
+      status: 'confirmed',
+      reference: { recordId: 'ark:/2', title: 'La peste', authors: ['Camus, Albert'] },
+      confirmedBy: 'user',
+      titleOnly: false,
+    });
   });
 
   // FR-022: a confirmation on the title alone says so.
@@ -95,10 +101,18 @@ describe('toBookReconciliationDto', () => {
       ]),
     );
 
-    expect(dto.read).toStrictEqual({ title: 'La Peste' });
-    expect(dto.status === 'confirmed' && dto.titleOnly).toBe(true);
+    expect(dto).toStrictEqual({
+      position: 0,
+      read: { title: 'La Peste' },
+      status: 'confirmed',
+      reference: { recordId: 'ark:/1', title: 'La peste', authors: ['Camus, Albert'] },
+      confirmedBy: 'automatic',
+      titleOnly: true,
+    });
   });
+});
 
+describe('toBookReconciliationDto, the reference form', () => {
   it('names the main authors before the secondary ones', () => {
     const record = unwrap(
       CatalogRecord.of({
@@ -123,9 +137,17 @@ describe('toBookReconciliationDto', () => {
 
     const dto = toBookReconciliationDto(laPeste, reconciliationOf([anAttempt(confirmed)]));
 
-    expect(dto.status === 'confirmed' && dto.reference.authors).toStrictEqual([
-      'Leblanc, Maurice',
-      'Chauvel, David',
-    ]);
+    expect(dto).toStrictEqual({
+      position: 0,
+      read: { title: 'La Peste', author: 'Albert Camus' },
+      status: 'confirmed',
+      reference: {
+        recordId: 'ark:/9',
+        title: 'Le Mystère des pavots blancs',
+        authors: ['Leblanc, Maurice', 'Chauvel, David'],
+      },
+      confirmedBy: 'automatic',
+      titleOnly: false,
+    });
   });
 });

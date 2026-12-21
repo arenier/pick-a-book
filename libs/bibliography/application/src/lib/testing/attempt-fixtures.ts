@@ -9,7 +9,7 @@ import {
   type ReconciliationAttempt,
   type ScoredRecord,
 } from '@pick-a-book/bibliography-domain';
-import { unwrap } from '@pick-a-book/shared-result';
+import { unwrap, type Result } from '@pick-a-book/shared-result';
 
 /**
  * Builders for the specs of this lib: a reconciliation attempt in each verdict, filled with what
@@ -84,4 +84,9 @@ export function anAttempt(
     catalog: unwrap(CatalogName.of('stub')),
     result,
   };
+}
+
+/** The kind of a result's error, or `ok`: one value to assert on, with no condition in the test. */
+export function kindOf(result: Result<unknown, { readonly kind: string }>): string {
+  return result.ok ? 'ok' : result.error.kind;
 }

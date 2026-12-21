@@ -29,8 +29,8 @@ export class CatalogQuery {
     maxRecords: number;
     format: CatalogFormat;
   }): Result<CatalogQuery, InvalidValue> {
-    const title = raw.title?.trim() || undefined;
-    const author = raw.author?.trim() || undefined;
+    const title = presentOrUndefined(raw.title);
+    const author = presentOrUndefined(raw.author);
     if (title === undefined && author === undefined) {
       return err(new InvalidValue('CatalogQuery: needs a title, an author, or both'));
     }
@@ -44,4 +44,10 @@ export class CatalogQuery {
 
     return ok(new CatalogQuery(title, author, raw.maxRecords, raw.format));
   }
+}
+
+/** A trimmed value, or `undefined` when it is absent or blank. */
+function presentOrUndefined(raw: string | undefined): string | undefined {
+  const trimmed = raw?.trim();
+  return trimmed === undefined || trimmed.length === 0 ? undefined : trimmed;
 }
