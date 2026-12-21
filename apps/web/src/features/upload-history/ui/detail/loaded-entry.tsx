@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
 import { FallbackImage } from '@pick-a-book/shared-ui';
 
@@ -14,9 +14,20 @@ export interface LoadedEntryProps {
   readonly books: readonly DetectedBook[] | undefined;
   readonly rescan: RescanState;
   readonly onRescan: () => void;
+  /** Shows the books of an upload that has some, in place of the plain list. */
+  readonly renderBooks?: RenderBooks;
 }
 
-export function LoadedEntry({ entry, books, rescan, onRescan }: LoadedEntryProps) {
+/**
+ * Shows the books of an upload whose analysis found some: the shell puts their reconciliation
+ * there (specs/003-bibliographic-reconciliation). An upload with none keeps its own message.
+ */
+export type RenderBooks = (entry: {
+  readonly id: string;
+  readonly books: readonly DetectedBook[];
+}) => ReactNode;
+
+export function LoadedEntry({ entry, books, rescan, onRescan, renderBooks }: LoadedEntryProps) {
   const { t } = useMessages('upload-history');
   // The photo first; then its thumbnail, which still shows the shelf, if there is one; then the
   // neutral indicator. A HEIC a browser cannot draw, or a photo the bucket lost, never leaves a
@@ -43,8 +54,10 @@ export function LoadedEntry({ entry, books, rescan, onRescan }: LoadedEntryProps
           <NoBooks entry={entry} />
           <RescanControls state={rescan} onRescan={onRescan} />
         </>
-      ) : (
+      ) : renderBooks === undefined || books.length === 0 ? (
         <DetectedBooksList books={books} />
+      ) : (
+        renderBooks({ id: entry.id, books })
       )}
     </>
   );

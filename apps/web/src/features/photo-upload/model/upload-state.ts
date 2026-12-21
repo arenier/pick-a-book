@@ -1,6 +1,13 @@
 import type { DetectedBook } from './detected-book';
 import type { UploadFailure } from './upload-failure';
 
+/** What a photo sent and analysed comes back with. */
+export interface SucceededScan {
+  /** The id `POST /shelf-photos` gave the photo: what its books are reconciled by. */
+  readonly scanId: string;
+  readonly books: readonly DetectedBook[];
+}
+
 /**
  * What the upload screen shows — one state at a time, never two true at once
  * (specs/001-photo-upload, data-model.md#UploadState).
@@ -11,5 +18,5 @@ import type { UploadFailure } from './upload-failure';
 export type UploadState =
   | { readonly status: 'idle' }
   | { readonly status: 'uploading' }
-  | { readonly status: 'success'; readonly books: readonly DetectedBook[] }
+  | ({ readonly status: 'success' } & SucceededScan)
   | { readonly status: 'error'; readonly failure: UploadFailure };

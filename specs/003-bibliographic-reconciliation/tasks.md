@@ -356,16 +356,16 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 
 ### Écrans (`apps/web/src/`)
 
-- [ ] T041 [US1] `features/photo-upload/api/` et `model/upload-state.ts` : l'état `success` porte
+- [X] T041 [US1] `features/photo-upload/api/` et `model/upload-state.ts` : l'état `success` porte
       `scanId` (l'`id` rendu par `POST /shelf-photos`) — **rouge** dans la spec de l'API, puis mettre
       à jour les specs qui construisent un `success`
-- [ ] T042 [US1] `features/photo-upload/ui/photo-upload-screen.tsx` : prop optionnelle
+- [X] T042 [US1] `features/photo-upload/ui/photo-upload-screen.tsx` : prop optionnelle
       `renderResult?: (result: { scanId: string; books: readonly DetectedBook[] }) => ReactNode`,
       `ScanResult` par défaut. **Rouge** dans `photo-upload-screen.spec.tsx` : la prop reçoit
       `scanId` et les livres, et remplace la liste par défaut ; elle **n'est pas appelée** pour une
       analyse sans livre, qui garde le message « aucun livre détecté » de `ScanResult` (spec 001,
       US1 scénario 3)
-- [ ] T043 [US1] `features/upload-history/ui/detail/loaded-entry.tsx` et `entry-detail-screen.tsx` :
+- [X] T043 [US1] `features/upload-history/ui/detail/loaded-entry.tsx` et `entry-detail-screen.tsx` :
       prop optionnelle `renderBooks?: (entry: { id: string; books: readonly DetectedBook[] }) => ReactNode`,
       `DetectedBooksList` par défaut. **Rouge** dans les specs du détail : la prop reçoit l'`id` et
       les livres d'un envoi abouti, y compris juste après une relance d'analyse qui aboutit ; elle

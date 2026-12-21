@@ -1,9 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
 import { Button, Spinner } from '@pick-a-book/shared-ui';
 
 import { submitShelfPhoto } from '../api/scan-shelf-photo';
-import type { UploadState } from '../model/upload-state';
+import type { SucceededScan, UploadState } from '../model/upload-state';
 import { FailureMessage } from './failure-message';
 import { PhotoPicker } from './photo-picker';
 import { PhotoPreview } from './photo-preview';
@@ -13,13 +13,22 @@ import { usePhotoUpload } from './use-photo-upload';
 export interface PhotoUploadScreenProps {
   /** Sends the photo; injected by the specs, the real API client otherwise. */
   readonly submit?: (photo: File) => Promise<UploadState>;
+  /**
+   * Shows the books of a scan that found some, in place of the plain list: the shell puts their
+   * reconciliation there (specs/003-bibliographic-reconciliation). A scan that found none keeps its
+   * own message.
+   */
+  readonly renderResult?: (result: SucceededScan) => ReactNode;
 }
 
 /**
  * The upload screen: choose a shelf photo, send it, read the books found on it
  * (specs/001-photo-upload, US1, US2, US4, US5).
  */
-export function PhotoUploadScreen({ submit = submitShelfPhoto }: PhotoUploadScreenProps) {
+export function PhotoUploadScreen({
+  submit = submitShelfPhoto,
+  renderResult,
+}: PhotoUploadScreenProps) {
   const { t } = useMessages('photo-upload');
   const { photo, state, pickerKey, uploading, canSend, settled, pick, send, startOver } =
     usePhotoUpload(submit);
@@ -46,7 +55,12 @@ export function PhotoUploadScreen({ submit = submitShelfPhoto }: PhotoUploadScre
           {t('uploading')}
         </output>
       )}
-      {state.status === 'success' && <ScanResult books={state.books} />}
+      {state.status === 'success' &&
+        (renderResult === undefined || state.books.length === 0 ? (
+          <ScanResult books={state.books} />
+        ) : (
+          renderResult({ scanId: state.scanId, books: state.books })
+        ))}
       {state.status === 'error' && <FailureMessage failure={state.failure} />}
       {settled && (
         <Button variant="outline" className="w-full" onClick={startOver}>
