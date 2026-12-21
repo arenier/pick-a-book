@@ -50,7 +50,9 @@ describe('matchBook, the records examined and not retained', () => {
       'peste',
     ]);
   });
+});
 
+describe('matchBook, the ranks and editions of the records examined', () => {
   it('marks them not retained and numbers them after the retained records', () => {
     const outcome = match('La Peste', 'Albert Camus', records);
 

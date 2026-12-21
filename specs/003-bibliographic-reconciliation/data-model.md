@@ -147,14 +147,15 @@ promesse est rejetée et le filtre global répond 500 (`error-policy.md`).
 
 | Use case | Entrée | Sortie |
 |---|---|---|
-| `ReconcileDetectedBooksUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<ShelfReconciliationDto>` — un catalogue en panne donne des `not_verified`, jamais un `Err` |
-| `GetShelfReconciliationUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<ShelfReconciliationDto>` — l'état conservé, sans appel au catalogue ; `pending` pour un livre jamais tenté |
+| `ReconcileDetectedBooksUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<Result<ShelfReconciliationDto, InvalidValue>>` — un catalogue en panne donne des `not_verified`, jamais un `Err` ; seule une entrée que la reconnaissance ne peut produire (identifiant d'analyse qui n'est pas un UUID, titre vide) rend `Err` |
+| `GetShelfReconciliationUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<Result<ShelfReconciliationDto, InvalidValue>>` — l'état conservé, sans appel au catalogue ; `pending` pour un livre jamais tenté |
 | `DecideAmbiguityUseCase` | `{ scanRef, position, decision }` | `Promise<Result<BookReconciliationDto, BookReconciliationNotFound \| BookNotAmbiguous \| UnknownCandidate>>` |
 
 `ReconcileDetectedBooksUseCase` : charge les réconciliations de l'analyse et, pour chaque livre qui
 `needsAttempt()`, déroule la **cascade** (research §5) — titre et auteur (20 notices, `full`), auteur
 seul (100 notices, `light`, puis appariement local du titre), titre seul (20 notices, `full`), puis
-chaque segment —, les deux premières étapes seulement si un auteur a été lu ; s'arrête à la
+chaque segment d'un titre qui en a plusieurs —, les deux premières étapes seulement si un auteur a été lu, en
+demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferrandez ») ; s'arrête à la
 première étape qui rend `confirmed` ou `ambiguous` ; demande les formes rejetées des autorités quand
 `needsAuthorityCheck` n'est pas vide ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
 8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;

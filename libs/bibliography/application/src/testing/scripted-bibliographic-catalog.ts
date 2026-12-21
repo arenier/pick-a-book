@@ -48,8 +48,12 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
   private inFlight = 0;
   private highestInFlight = 0;
 
-  constructor(name = 'scripted') {
+  private readonly latencyMs: number;
+
+  /** `latencyMs`: how long each answer takes, for the specs that measure a budget on fake timers. */
+  constructor({ name = 'scripted', latencyMs = 0 }: { name?: string; latencyMs?: number } = {}) {
     this.name = unwrap(CatalogName.of(name));
+    this.latencyMs = latencyMs;
   }
 
   answers(terms: QueryTerms, records: readonly CatalogRecord[]): this {
@@ -92,7 +96,7 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
         await aborted(signal);
         return err(new CatalogUnavailable('unavailable'));
       }
-      await nextTurn();
+      await delay(this.latencyMs);
       if (signal.aborted) {
         return err(new CatalogUnavailable('unavailable'));
       }
@@ -135,9 +139,9 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
   }
 }
 
-async function nextTurn(): Promise<void> {
+async function delay(ms: number): Promise<void> {
   await new Promise((resolve) => {
-    setTimeout(resolve, 0);
+    setTimeout(resolve, ms);
   });
 }
 

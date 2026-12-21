@@ -255,7 +255,7 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       tentative** sur `Err` `unavailable` s'il reste du budget, et une **échéance globale de 18 s**
       au-delà de laquelle rien n'est plus lancé ; rend, par requête, `ok`, `failed` (avec la cause)
       ou `timed_out`. Sans dépendance (research §7)
-- [ ] T027 [US1] `reconcile-detected-books.use-case.ts` (+ spec avec T019) :
+- [X] T027 [US1] `reconcile-detected-books.use-case.ts` (+ spec avec T019) :
       `ReconcileDetectedBooksUseCase(catalog, authorities, repository, settings, limits)`.
       **Rouge** : cascade — titre et auteur (20, `full`), auteur seul (100, `light`), titre seul
       (20, `full`), segments — les deux premières étapes seulement si un auteur est lu, arrêt à la

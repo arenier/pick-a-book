@@ -9,6 +9,9 @@ import { err, ok, type Result } from '@pick-a-book/shared-result';
 /**
  * Authority records a spec writes in advance: the rejected forms of an author, or a failure. An
  * authority it was not told about has no rejected form.
+ *
+ * It answers on a later turn of the event loop, as the real catalogue does: two books that need
+ * the same authority at once are then really asking together.
  */
 export class ScriptedAuthorities implements AuthorityPort {
   private readonly forms = new Map<string, readonly string[] | CatalogUnavailableCause>();
@@ -33,6 +36,9 @@ export class ScriptedAuthorities implements AuthorityPort {
     _signal: AbortSignal,
   ): Promise<Result<readonly string[], CatalogUnavailable>> {
     this.asked.push(id.value);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 0);
+    });
     const known = this.forms.get(id.value) ?? [];
     return typeof known === 'string' ? err(new CatalogUnavailable(known)) : ok(known);
   }
