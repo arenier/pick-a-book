@@ -204,6 +204,9 @@ apps/web/                        # React : feature-slice ; le shell (`src/app/`)
 libs/recognition/domain/         # entités, value objects, ports — zéro dépendance technique
 libs/recognition/application/    # use cases, parlent aux ports
 libs/recognition/infrastructure/ # adapters (Gemini, Qwen, stub) derrière ShelfScannerPort
+libs/bibliography/domain/        # appariement, verdict, regroupement par œuvre, ports du catalogue — zéro dépendance technique
+libs/bibliography/application/   # cascade de requêtes et use cases de la réconciliation
+libs/bibliography/infrastructure/ # adapters du catalogue (BnF SRU, stub, offline) et dépôt Drizzle des réconciliations
 libs/shared/result/              # contenu partagé, une lib par sujet nommé
 libs/shared/text-match/          # normalisation + comparaison floue de chaînes (bench, réconciliation)
 libs/shared/i18n/                # façade i18next du front (useMessages, createI18n) — seule à importer i18next
@@ -221,10 +224,10 @@ infra/                           # infrastructure GCP en Terraform — voir infr
 specs/                           # une spec par feature, gardée durablement (Spec Kit)
 ```
 
-`recognition` est le seul bounded context fondé en code ; `bibliography` et `curation` arrivent
-avec leur première implémentation. Les trois se croisent uniquement dans l'orchestrateur
-d'`apps/api`, via des DTO de frontière. Les règles de dépendance, appliquées par les tags Nx et
-`@nx/enforce-module-boundaries`, sont dans [`module-boundaries.md`](.claude/rules/module-boundaries.md).
+`recognition` et `bibliography` sont fondés en code ; `curation` arrive avec sa première
+implémentation. Les contextes se croisent uniquement dans l'orchestrateur d'`apps/api`
+(`src/orchestration/`), via des DTO de frontière. Les règles de dépendance, appliquées par les
+tags Nx et `@nx/enforce-module-boundaries`, sont dans [`module-boundaries.md`](.claude/rules/module-boundaries.md).
 
 ## Spec-driven development (GitHub Spec Kit)
 

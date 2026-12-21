@@ -31,10 +31,11 @@ the Nx `tags` and `@nx/enforce-module-boundaries` in `eslint.config.mjs`: a forb
 
 ## Bounded contexts
 
-- `recognition` is the only context founded in code.
-- `bibliography` (reconciliation + enrichment) and `curation` (matching with the user's library,
-  wish list and preferences) have their boundary decided but **no lib yet**: each arrives with its
-  first implementation. Do not create one on a hunch before then.
+- `recognition` and `bibliography` (reconciliation + enrichment) are founded in code; they meet in
+  `apps/api/src/orchestration/`.
+- `curation` (matching with the user's library, wish list and preferences) has its boundary
+  decided but **no lib yet**: it arrives with its first implementation. Do not create it on a
+  hunch before then.
 
 ## New Nx project
 

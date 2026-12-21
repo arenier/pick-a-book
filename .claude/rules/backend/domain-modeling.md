@@ -63,7 +63,7 @@ export class BookTitle {
 
 ## New bounded context
 
-`bibliography` and `curation` have no lib yet. When the first code arrives, reproduce
-`recognition`: `libs/<context>/{domain,application,infrastructure}`, the three Nx tags
+`curation` has no lib yet. When its first code arrives, reproduce `recognition`:
+`libs/<context>/{domain,application,infrastructure}`, the three Nx tags
 ([`module-boundaries.md`](../module-boundaries.md)), a `README.md` per lib, and the wiring in a
 module `apps/api/src/<context>/`.
