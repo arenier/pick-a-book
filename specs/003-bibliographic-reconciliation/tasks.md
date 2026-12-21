@@ -285,13 +285,13 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       respecte `maxRecords` ; une autorité stub rend une forme rejetée
 - [X] T030 [P] [US1] `offline-bibliographic-catalog.adapter.ts` (+ spec) : `name` = `offline`, rend
       toujours `Err(CatalogUnavailable('unavailable'))`, pour la recherche comme pour les autorités
-- [ ] T031 [US1] Enregistrer les réponses SRU de la BnF dans `bnf/fixtures/` pour les cas de
+- [X] T031 [US1] Enregistrer les réponses SRU de la BnF dans `bnf/fixtures/` pour les cas de
       l'ADR 0014 (« Percy Jackson - La Mer des Monstres », « 17 lunes », « 18 lunes », « Éternels
       (tome 3) », « Alaa El Aswany » et sa notice d'autorité, « Le Mystère des pavots blancs »,
       « D. Pennac - J. Ferrandez », « Exercices de style », un titre fauté, un témoin permuté, un
       témoin fabriqué), en UNIMARC et, pour une requête « auteur seul », en Dublin Core ; chaque
       fixture avec sa provenance (URL de la requête, date) — `adapters.md`
-- [ ] T032 [US1] `bnf/sru-response.ts` et `bnf/bnf-sru-catalog.adapter.ts` (+ spec sur T031) :
+- [X] T032 [US1] `bnf/sru-response.ts` et `bnf/bnf-sru-catalog.adapter.ts` (+ spec sur T031) :
       `fetch` injecté ; requête CQL sur `catalogue.bnf.fr/api/SRU`, filtrée `bib.doctype any "a"`,
       par titre et/ou auteur, `maximumRecords` et `recordSchema` (`unimarcXchange` ou `dublincore`)
       selon `CatalogQuery` ; `User-Agent` qui identifie le projet ; `signal` transmis à `fetch` ;
@@ -299,10 +299,10 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       réseau ou 5xx → `Err('unavailable')` ; UNIMARC lu en `CatalogRecord` (200 titre, 700–702
       auteurs avec rôle et identifiant d'autorité, 225/410 collection et numéro, 461 série, 210/214
       éditeur), `raw` et `format` gardés. **Rouge** : chaque fixture lue en notices attendues
-- [ ] T033 [US1] `bnf/bnf-authority.adapter.ts` (+ spec sur T031) : formes rejetées (4xx UNIMARC
+- [X] T033 [US1] `bnf/bnf-authority.adapter.ts` (+ spec sur T031) : formes rejetées (4xx UNIMARC
       d'autorité) d'une `AuthorityId`, `zod`, mêmes erreurs que T032 ; cache en mémoire par
       instance — **rouge** : un second appel pour la même autorité ne rappelle pas `fetch`
-- [ ] T034 [US1] `bnf/bnf-matching.spec.ts` : de bout en bout sur les fixtures de T031, adapter puis
+- [X] T034 [US1] `bnf/bnf-matching.spec.ts` : de bout en bout sur les fixtures de T031, adapter puis
       `matchBook` avec les réglages par défaut — chaque cas de l'ADR 0014 rend le verdict attendu,
       et aucun témoin n'est confirmé. Protège les réglages de research §5
 

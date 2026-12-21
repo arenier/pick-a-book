@@ -1,0 +1,203 @@
+import type { CatalogRecord } from '@pick-a-book/bibliography-domain';
+import { unwrap } from '@pick-a-book/shared-result';
+import { describe, expect, it } from 'vitest';
+
+import { recorded } from '../testing/bnf-recordings.js';
+import { causeOf } from '../testing/causes.js';
+import { readAuthorityResponse, readSearchResponse } from './sru-response.js';
+
+/** What a spec compares of a record: everything but its raw form. */
+const summaryOf = (record: CatalogRecord) => ({
+  id: record.id.value,
+  title: record.title,
+  titleComplement: record.titleComplement,
+  authors: record.authors.map((author) => ({ ...author, authorityId: author.authorityId?.value })),
+  context: record.context,
+});
+
+const unimarc = async (name: Parameters<typeof recorded>[0]) =>
+  readSearchResponse(await recorded(name), 'full');
+
+describe('readSearchResponse, a UNIMARC record read whole (research.md §5.2)', () => {
+  it('reads the title, the authors with their role and authority, and the series with its volume', async () => {
+    const result = await unimarc('percy-segment');
+
+    expect(
+      unwrap(result)
+        .slice(0, 1)
+        .map((record) => summaryOf(record)),
+    ).toStrictEqual([
+      {
+        id: 'ark:/12148/cb43412440m',
+        title: 'La mer des monstres',
+        titleComplement: undefined,
+        authors: [
+          { name: 'Venditti, Robert', role: 'main', authorityId: '16156175' },
+          { name: 'Futaki, Attila', role: 'secondary', authorityId: '15839330' },
+          { name: 'Riordan, Rick', role: 'secondary', authorityId: '15554874' },
+        ],
+        context: {
+          series: 'Percy Jackson',
+          volume: 2,
+          collection: 'Percy Jackson',
+          publisher: '12 bis',
+        },
+      },
+    ]);
+  });
+
+  it('reads the volume and the series from the title when no series zone names them', async () => {
+    const result = await unimarc('percy-title-and-author');
+
+    expect(
+      unwrap(result)
+        .filter((record) => record.id.value === 'ark:/12148/cb48697059t')
+        .map((record) => record.context),
+    ).toStrictEqual([
+      {
+        series: 'Percy Jackson et les Olympiens',
+        volume: 2,
+        publisher: 'le Livre de poche jeunesse',
+      },
+    ]);
+  });
+});
+
+describe('readSearchResponse, the authors of a UNIMARC record', () => {
+  it('reads a co-author as a main author, and a complement of title', async () => {
+    const result = await unimarc('aswany-title-only');
+
+    expect(
+      unwrap(result)
+        .slice(1, 2)
+        .map((record) => summaryOf(record)),
+    ).toStrictEqual([
+      {
+        id: 'ark:/12148/cb442235048',
+        title: "L'immeuble Yacoubian",
+        titleComplement: 'roman',
+        authors: [
+          { name: 'Aswānī, ʿAlāʾ al-', role: 'main', authorityId: '14623756' },
+          { name: 'Gauthier, Gilles', role: 'secondary', authorityId: '15049935' },
+        ],
+        context: { collection: 'Babel', publisher: 'Actes Sud' },
+      },
+    ]);
+  });
+
+  it('reads 701 as a main author', async () => {
+    const result = await unimarc('lunes-17');
+
+    expect(
+      unwrap(result)
+        .at(0)
+        ?.authors.map((author) => [author.name, author.role]),
+    ).toStrictEqual([
+      ['Garcia, Kami', 'main'],
+      ['Stohl, Margaret', 'main'],
+      ['Rigoureau, Luc', 'secondary'],
+    ]);
+  });
+});
+
+describe('readSearchResponse, a whole page', () => {
+  it('keeps each record in the form the catalogue sent it', async () => {
+    const result = await unimarc('lunes-18');
+
+    expect(unwrap(result).map((record) => [record.format, record.raw.slice(0, 11)])).toStrictEqual([
+      ['unimarc', '<mxc:record'],
+      ['unimarc', '<mxc:record'],
+      ['unimarc', '<mxc:record'],
+      ['unimarc', '<mxc:record'],
+    ]);
+  });
+
+  it.each([
+    ['percy-title-and-author', 12],
+    ['eternels', 20],
+    ['exercices-de-style', 20],
+    ['pavots', 6],
+    ['pennac-ferrandez', 12],
+    ['permuted-title-only', 20],
+  ] as const)('reads every record of %s', async (name, count) => {
+    const result = await unimarc(name);
+
+    expect(unwrap(result)).toHaveLength(count);
+  });
+
+  it('reads an empty answer as no record', async () => {
+    await expect(unimarc('fabricated-title-only')).resolves.toStrictEqual({ ok: true, value: [] });
+  });
+});
+
+describe('readSearchResponse, a Dublin Core record (the light format)', () => {
+  it('reads the title before its statement of responsibility, creators as main authors', async () => {
+    const result = readSearchResponse(await recorded('misspelt-author-only'), 'light');
+
+    expect(
+      unwrap(result)
+        .filter((record) => record.id.value === 'ark:/12148/cb436951159')
+        .map((record) => summaryOf(record)),
+    ).toStrictEqual([
+      {
+        id: 'ark:/12148/cb436951159',
+        title: 'Le Petit Prince pour les bébés',
+        titleComplement: undefined,
+        authors: [{ name: 'Saint-Exupéry, Antoine de', role: 'main', authorityId: undefined }],
+        context: { collection: 'Premiers cubes pour les bébés', publisher: 'Fleurus' },
+      },
+    ]);
+  });
+
+  it('reads contributors as secondary authors, and every record of the page', async () => {
+    const result = readSearchResponse(await recorded('misspelt-author-only'), 'light');
+
+    expect(unwrap(result)).toHaveLength(100);
+    expect(
+      unwrap(result)
+        .filter((record) => record.id.value === 'ark:/12148/cb347500663')
+        .map((record) => [record.format, record.authors.map((author) => author.role)]),
+    ).toStrictEqual([['dublin-core', ['secondary']]]);
+  });
+});
+
+describe('readSearchResponse, an answer that does not prove itself (all or nothing)', () => {
+  it.each([
+    ['not XML at all', 'Service Unavailable'],
+    [
+      'an SRU diagnostic',
+      '<searchRetrieveResponse><diagnostics><diagnostic><message>Syntax error</message></diagnostic></diagnostics></searchRetrieveResponse>',
+    ],
+  ])('refuses %s', (_case, xml) => {
+    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+  });
+
+  it('refuses a page whose records it cannot keep as the catalogue wrote them', async () => {
+    const xml = (await recorded('lunes-17')).replaceAll('mxc:', 'marc:');
+
+    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+  });
+
+  it('refuses the whole page when one record has no title', async () => {
+    const xml = (await recorded('lunes-17')).replace(
+      /<mxc:datafield tag="200"[\s\S]*?<\/mxc:datafield>/u,
+      '',
+    );
+
+    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+  });
+});
+
+describe('readAuthorityResponse', () => {
+  it('reads the rejected forms of an authority record', async () => {
+    const result = readAuthorityResponse(await recorded('aswany-authority'));
+
+    expect(unwrap(result)).toContain('Aswany, Alaa el-');
+  });
+
+  it('refuses an answer that is not an SRU response', () => {
+    const result = readAuthorityResponse('<html/>');
+
+    expect(causeOf(result)).toBe('invalid_response');
+  });
+});

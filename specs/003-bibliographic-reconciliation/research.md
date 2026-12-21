@@ -259,6 +259,12 @@ interface AuthorityPort {
   BnF, il rend la valeur. Une liste vide n'est pas une erreur : c'est « rien trouvé ».
 - La réponse SRU est validée par un schéma **`zod`**, tout ou rien (`adapters.md`) : une notice
   malformée rend toute la page `invalid_response`.
+- **Lire la réponse** : le XML est lu par `fast-xml-parser`, puis l'objet obtenu est validé par
+  `zod`. Les notices brutes sont gardées telles que la BnF les a écrites. Les enregistrements du
+  2026-12-21 ont appris trois choses à l'adapter : l'index auteur exige chaque mot demandé, donc
+  les initiales (« D. Pennac ») sont retirées du terme ; le tome se lit en `461$v` et, à défaut, en
+  `200$h` (la série en `200$i`) ; l'autorité d'un auteur se demande par le numéro de son `$3`
+  (`aut.recordid`).
 - `format: light` est le Dublin Core, pour l'étape « auteur seul » sur 100 notices : en UNIMARC,
   la même requête renvoie 322 Ko et prend 2,5 s en médiane, contre 91 Ko et 0,26 s.
 

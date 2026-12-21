@@ -1,0 +1,52 @@
+# Réponses enregistrées de la BnF
+
+Réponses de l'API SRU du catalogue général de la BnF, rejouées par les specs des adapters `bnf`
+et par la spec d'appariement de bout en bout (`bnf-matching.spec.ts`). Aucun appel réseau en CI
+([`adapters.md`](../../../../../../../.claude/rules/backend/adapters.md)).
+
+## Provenance
+
+**Appels réels**, faits une fois le **2026-12-21** sur `https://catalogue.bnf.fr/api/SRU`, avec un
+`User-Agent` qui nomme le projet. Chaque fichier est la réponse entière, telle que reçue, sans
+retouche ; elle ne contient ni clé ni donnée personnelle (l'API est publique et anonyme). Les cas
+sont ceux de l'[ADR 0014](../../../../../../../docs/adr/0014-referentiel-bibliographique-bnf.md).
+
+L'URL de chaque fichier est celle que construisent les adapters pour la requête de la cascade
+qu'il rejoue ; `testing/bnf-recordings.ts` la répète, et un adapter qui en construirait une autre
+ne trouverait pas d'enregistrement.
+
+| Fichier | Cas | Requête (CQL) |
+|---|---|---|
+| `percy-title-and-author.xml` | série et tome, titre et auteur | `bib.title all "Percy Jackson La Mer des Monstres" and bib.author all "Rick Riordan" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `percy-segment.xml` | série et tome, un segment seul | `bib.title all "La Mer des Monstres" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `lunes-17.xml` | un nombre qui distingue deux œuvres | `bib.title all "17 lunes" and bib.author all "Kami Garcia" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `lunes-18.xml` | un nombre qui distingue deux œuvres | `bib.title all "18 lunes" and bib.author all "Kami Garcia" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `eternels.xml` | une mention de tome lue | `bib.title all "Éternels" and bib.author all "Alyson Noël" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `aswany-title-and-author.xml` | auteur translittéré, titre et auteur | `bib.title all "L'Immeuble Yacoubian" and bib.author all "Alaa El Aswany" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `aswany-title-only.xml` | auteur translittéré, titre seul | `bib.title all "L'Immeuble Yacoubian" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `aswany-authority.xml` | la notice d'autorité d'Alaa El Aswany | `aut.recordid any "14623756"` · `unimarcXchange` · 1 |
+| `pavots.xml` | roman et adaptation en BD de même titre | `bib.title all "Le Mystère des pavots blancs" and bib.author all "Nancy Springer" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `pennac-ferrandez.xml` | illustrateur cosignataire | `bib.title all "L'Œil du loup" and bib.author all "Pennac" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `exercices-de-style.xml` | fausse ambiguïté d'éditions (20 notices sur 52) | `bib.title all "Exercices de style" and bib.author all "Raymond Queneau" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `misspelt-title-and-author.xml` | titre fauté, titre et auteur | `bib.title all "Le Petit Prinse" and bib.author all "Antoine de Saint-Exupéry" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `misspelt-author-only.xml` | titre fauté, auteur seul en Dublin Core (100 notices sur 525) | `bib.author all "Antoine de Saint-Exupéry" and bib.doctype any "a"` · `dublincore` · 100 |
+| `permuted-title-and-author.xml` | témoin permuté, titre et auteur | `bib.title all "Les Misérables" and bib.author all "Gustave Flaubert" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `permuted-title-only.xml` | témoin permuté, titre seul (20 notices sur 641) | `bib.title all "Les Misérables" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `fabricated-title-and-author.xml` | témoin fabriqué, titre et auteur | `bib.title all "Le Jardin des horloges muettes" and bib.author all "Claire Vauthier" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `fabricated-title-only.xml` | témoin fabriqué, titre seul | `bib.title all "Le Jardin des horloges muettes" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+
+## Ce que les enregistrements ont appris
+
+- L'index auteur de la BnF exige chaque mot demandé : « D. Pennac » ne trouve que les notices
+  où figure un mot « d ». L'adapter retire donc les initiales du terme auteur.
+- Le numéro de tome est en `461$v` ; la série y est en `461$t`, souvent répétée en `225`
+  (collection) avec « tome 4 » en `$v`.
+- Le numéro d'une notice d'autorité est en `$3` des zones `700`–`702`, et se demande par
+  `aut.recordid`.
+- Les titres portent la ligature « œ » écrite « oe ».
+
+## Les renouveler
+
+Rejouer chaque URL du tableau (à la main ou par un script jetable), en gardant le `User-Agent` du
+projet, et remplacer les fichiers. Les attentes de `bnf-matching.spec.ts` peuvent changer avec le
+catalogue : c'est ce que le renouvellement sert à voir.
