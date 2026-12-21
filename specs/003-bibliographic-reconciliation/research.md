@@ -180,9 +180,12 @@ ramène les titres fabriqués confirmés de 7,5 % à 0 %.
 ### 5.6 Regroupement par œuvre et verdict
 
 - **Regroupement par notre règle**, jamais d'après un identifiant du catalogue : deux notices
-  décrivent la même œuvre si leurs titres appariés et leurs auteurs principaux se ressemblent à
-  0,85 près, **et** si les nombres de leurs titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans
-  cette condition, 16 à 19 lunes fusionnent à 0,875) et leurs numéros de tome aussi.
+  décrivent la même œuvre si leurs titres appariés se ressemblent à 0,85 près, si un auteur
+  principal de l'une figure, à 0,85 près et quel que soit son rôle, parmi les auteurs de l'autre
+  (une adaptation cosigne l'original : la BD de Serena Blasco porte Nancy Springer en `702` ; deux
+  œuvres qui ne partagent qu'un traducteur restent distinctes), **et** si les nombres de leurs
+  titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans cette condition, 16 à 19 lunes fusionnent
+  à 0,875) et leurs numéros de tome aussi.
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
   (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30.

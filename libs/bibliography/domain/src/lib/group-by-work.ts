@@ -46,7 +46,8 @@ export function withoutSeriesAlone<T extends Ranked>(
 
 /**
  * Records grouped by work, by our rule and never by the catalogue's work identifier (FR-007): the
- * same title, a main author in common, the same numbers and the same volume.
+ * same title, a main author of one among the authors of the other, the same numbers and the same
+ * volume.
  */
 export function groupByWork<T extends Ranked>(
   matching: readonly T[],
@@ -88,18 +89,29 @@ function sameTitle(left: CatalogRecord, right: CatalogRecord, threshold: number)
   );
 }
 
-/** A main author in common — every author when a record names no main one. */
+/**
+ * A main author of one record is an author, in any role, of the other: two editions share their
+ * author, and an adaptation names the original's author among its own (« Le Mystère des pavots
+ * blancs », research.md §5.7). Two works that share only a translator stay apart.
+ */
 function sameAuthor(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
-  const leftAuthors = principalAuthors(left);
-  const rightAuthors = principalAuthors(right);
-  if (leftAuthors.length === 0 || rightAuthors.length === 0) {
-    return leftAuthors.length === rightAuthors.length;
+  if (principalAuthors(left).length === 0 || principalAuthors(right).length === 0) {
+    return left.authors.length === right.authors.length;
   }
+  return (
+    namesOneOf(principalAuthors(left), right.authors, threshold) ||
+    namesOneOf(principalAuthors(right), left.authors, threshold)
+  );
+}
+
+function namesOneOf(
+  authors: readonly RecordAuthor[],
+  others: readonly RecordAuthor[],
+  threshold: number,
+): boolean {
   // The full name, not the surname alone: two Camus are not one author.
-  return leftAuthors.some((leftAuthor) =>
-    rightAuthors.some(
-      (rightAuthor) => similarity(fullName(leftAuthor), fullName(rightAuthor)) >= threshold,
-    ),
+  return authors.some((author) =>
+    others.some((other) => similarity(fullName(author), fullName(other)) >= threshold),
   );
 }
 

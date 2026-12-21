@@ -52,6 +52,44 @@ describe('matchBook, the representative record of a work (FR-020)', () => {
     });
   });
 
+  it('groups an adaptation with the original it names, and retains the original', () => {
+    const title = 'Le mystère des pavots blancs';
+    const springer = by('Springer, Nancy');
+    const comic = aRecord({
+      id: 'ark:/12148/cb0001',
+      title,
+      authors: [by('Blasco, Serena'), by('Springer, Nancy', 'secondary')],
+    });
+    const novel = aRecord({ id: 'ark:/12148/cb0002', title, authors: [springer] });
+
+    expect(verdictOf(match(title, 'Nancy Springer', [comic, novel]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['ark:/12148/cb0002'],
+    });
+  });
+});
+
+describe('matchBook, the authors two records of one work share', () => {
+  it('keeps apart two works that share only a translator', () => {
+    const translator = by('Vassallo, Rose-Marie', 'secondary');
+    const one = aRecord({
+      id: 'ark:/12148/cb0001',
+      title: 'Le secret',
+      authors: [by('Martin, Ann'), translator],
+    });
+    const other = aRecord({
+      id: 'ark:/12148/cb0002',
+      title: 'Le secret',
+      authors: [by('Dubois, Paul'), translator],
+    });
+
+    expect(verdictOf(match('Le Secret', undefined, [one, other]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['ark:/12148/cb0001', 'ark:/12148/cb0002'],
+      partial: false,
+    });
+  });
+
   it('breaks a tie by the smallest ARK, never by the order of the answer', () => {
     const perec = by('Perec, Georges');
     const later = aRecord({ id: 'ark:/12148/cb0009', title: 'Les choses', authors: [perec] });
