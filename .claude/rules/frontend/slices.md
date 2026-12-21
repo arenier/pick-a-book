@@ -13,7 +13,7 @@ front). Boundaries between projects are in [`module-boundaries.md`](../module-bo
 ```
 apps/web/src/
   app/              the shell: routes (hash fragment), frame (<main>, <h1>, <nav>), its catalogue
-  features/<slice>/ one capability the user has (photo-upload, upload-history)
+  features/<slice>/ one capability the user has (photo-upload, upload-history, reconciliation)
     api/            calls to the API: transport, guards of the responses, failure kinds
     model/          readonly types, pure functions, type guards, state unions — no React
     ui/             screens, components and hooks of the slice; a subfolder per screen when there are several (list/, detail/)

@@ -371,16 +371,16 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       les livres d'un envoi abouti, y compris juste après une relance d'analyse qui aboutit ; elle
       n'est pas appelée pour un envoi sans livre, en échec ou non lancé, qui garde ses messages
       (spec 002, US2)
-- [ ] T044 [P] [US1] `features/reconciliation/model/` : `reconciled-book.ts` (copie locale du DTO,
+- [X] T044 [P] [US1] `features/reconciliation/model/` : `reconciled-book.ts` (copie locale du DTO,
       `pending` compris, plus le statut d'affichage `checking`), `reconciliation-state.ts`
       (`checking` | `ready { books }` | `failed { failure }`), `reconciliation-failure.ts` (`offline` |
       `rate_limited` | `unexpected`, un type jamais une phrase — ADR 0011)
-- [ ] T045 [P] [US1] `features/reconciliation/api/reconciliation-api.ts` (+ spec, `fetch` injecté) :
+- [X] T045 [P] [US1] `features/reconciliation/api/reconciliation-api.ts` (+ spec, `fetch` injecté) :
       `reconcile(id)` → `POST …/reconciliation`, `read(id)` → `GET …/reconciliation` ; ne rejettent
       jamais ; valident chaque élément selon son `status` (`reference`, `confirmedBy`, `titleOnly`
       pour `confirmed` ; 1 à 5 `candidates` pour `ambiguous`), tout ou rien ; absence de réponse →
       `offline`, 429 → `rate_limited`, tout autre statut ou corps invalide → `unexpected`
-- [ ] T046 [US1] `features/reconciliation/ui/use-reconciliation.ts` et `ui/reconciled-book-list.tsx`
+- [X] T046 [US1] `features/reconciliation/ui/use-reconciliation.ts` et `ui/reconciled-book-list.tsx`
       (+ specs, français) : deux modes — **après analyse** (`reconcile`) et **à l'ouverture d'un
       détail** (`read`, puis `reconcile` s'il reste des `pending`) ; **un seul appel par `scanId` et
       par mode**, même si le composant est monté deux fois (`StrictMode`) ; les livres détectés
@@ -401,10 +401,15 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       `@pick-a-book/shared-ui` et classes Tailwind sur les tokens — l'étiquette de statut (icône +
       texte, sans chaîne en dur) y entre d'abord, par sa spec de contrat ; mise en page qui tient à 360 px
       (SC-006) ; `translations-auditor` vert
-- [ ] T047 [US1] `apps/web/src/app/app.tsx` : branche `ReconciledBookList` dans `renderResult` de
+- [X] T047 [US1] `apps/web/src/app/app.tsx` : branche `ReconciledBookList` dans `renderResult` de
       `PhotoUploadScreen` (mode après analyse) et dans `renderBooks` du détail d'un envoi (mode
       détail, et mode après analyse juste après une relance) ; `app.spec.tsx` et
       `app.history.spec.tsx` couvrent les deux parcours avec des `fetch` factices
+      *Fait* : les deux parcours sont couverts par une spec à part, `app.reconciliation.spec.tsx`,
+      découpée par comportement. Après une relance d'analyse, le détail ne sait plus que
+      l'analyse vient d'avoir lieu (son état revient à `idle`) : il garde le mode détail, qui lit
+      l'état conservé — tous les livres `pending` — puis réconcilie. Même résultat, une lecture de
+      plus, qui n'appelle aucune source.
 
 **Checkpoint** : quickstart scénarios 1, 3 (sans la relance) et 5 passent ; MVP livrable.
 
