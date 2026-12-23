@@ -15,8 +15,8 @@ export interface EntryDetailScreenProps {
   readonly load?: LoadDetail;
   /** Runs its analysis again; injected by the specs, the real API client otherwise. */
   readonly rescan?: RescanShelfScan;
-  /** Told what the upload now is once its analysis ran again, to keep the list in step. */
-  readonly onRescanned?: (id: string, outcome: HistoryOutcome) => void;
+  /** Told what the upload now is, once loaded or analysed again, to keep the list in step. */
+  readonly onOutcomeKnown?: (id: string, outcome: HistoryOutcome) => void;
   /** Shows the books of an upload that has some, in place of the plain list. */
   readonly renderBooks?: RenderBooks;
 }
@@ -35,11 +35,11 @@ export function EntryDetailScreen({
   id,
   load = loadFromApi,
   rescan = rescanFromApi,
-  onRescanned,
+  onOutcomeKnown,
   renderBooks,
 }: EntryDetailScreenProps) {
   const { t } = useMessages('upload-history');
-  const { state, reload, runAgain } = useEntryDetail(id, load, rescan, onRescanned);
+  const { state, reload, runAgain } = useEntryDetail(id, load, rescan, onOutcomeKnown);
   const onRetry = useCallback(() => {
     void reload();
   }, [reload]);

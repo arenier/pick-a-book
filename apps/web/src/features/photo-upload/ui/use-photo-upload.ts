@@ -14,6 +14,10 @@ export function usePhotoUpload(submit: (photo: File) => Promise<UploadState>) {
   const [pickerKey, setPickerKey] = useState(0);
 
   const uploading = state.status === 'uploading';
+  // A result is final for that photo, and an overdue analysis may still end on the server: sending
+  // the photo again would pay for a second VLM call.
+  const sentForGood =
+    state.status === 'success' || (state.status === 'error' && state.failure === 'overdue');
 
   // Checked on pick, before any request: a refused file never reaches the network (FR-003).
   const pick = useCallback((file: File | undefined) => {
@@ -45,8 +49,7 @@ export function usePhotoUpload(submit: (photo: File) => Promise<UploadState>) {
     state,
     pickerKey,
     uploading,
-    // A result is final for that photo: sending it again would pay for a second VLM call.
-    canSend: photo !== undefined && !uploading && state.status !== 'success',
+    canSend: photo !== undefined && !uploading && !sentForGood,
     settled: state.status === 'success' || state.status === 'error',
     pick,
     send,

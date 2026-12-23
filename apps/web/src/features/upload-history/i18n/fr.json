@@ -47,6 +47,7 @@
       "dailyQuota": "Limite d’analyses du jour atteinte : réessayez demain.",
       "inProgress": "Une analyse de cette photo est déjà en cours.",
       "rateLimited": "Trop de demandes en peu de temps. Patientez une minute puis réessayez.",
+      "overdue": "L’analyse prend plus de temps que prévu. Revenez voir cet envoi dans quelques minutes.",
       "offline": "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
       "unexpected": "Une erreur inattendue est survenue. Réessayez dans quelques instants."
     }

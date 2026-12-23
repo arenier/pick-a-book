@@ -22,6 +22,7 @@
     "dailyQuota": "Limite d’analyses du jour atteinte. Votre photo est conservée : vous pourrez relancer l’analyse demain depuis l’historique.",
     "dailyUploadQuota": "Limite d’envois du jour atteinte. Votre photo n’a pas été conservée : renvoyez-la demain.",
     "rateLimited": "Trop de demandes en peu de temps. Patientez une minute puis réessayez.",
+    "overdue": "L’analyse prend plus de temps que prévu. Votre photo est conservée : retrouvez-la dans l’historique dans quelques minutes.",
     "offline": "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
     "unexpected": "Une erreur inattendue est survenue. Réessayez dans quelques instants."
   }

@@ -117,7 +117,12 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
 - Un envoi dont l'identifiant n'existe pas (lien obsolète ou erroné vers un détail) : un message
   indique que l'envoi est introuvable et propose de revenir à l'historique.
 - Coupure réseau pendant le chargement de l'historique ou d'un détail : un message d'erreur
-  s'affiche plutôt qu'une liste vide, qui laisserait croire qu'aucun envoi n'existe.
+  s'affiche plutôt qu'une liste vide, qui laisserait croire qu'aucun envoi n'existe. Un serveur qui
+  ne répond pas en 30 secondes se présente de la même façon *(ajouté le 23/12/2026)*.
+- Une relance (US3) sans réponse en 2 minutes : un message propre à ce cas dit que l'analyse prend
+  plus de temps que prévu et invite à revenir voir l'envoi, car elle peut encore aboutir côté
+  serveur. L'écran ne dit alors plus que l'analyse a échoué ou n'a pas été lancée, et la liste suit
+  ce que le détail apprend en se rechargeant *(ajouté le 23/12/2026)*.
 - Un historique volumineux (plusieurs centaines d'envois, soit quelques mois d'usage) reste
   navigable sans ralentissement perceptible (SC-002).
 

@@ -10,8 +10,11 @@ component through a seam the specs can fill, and what comes back is proven befor
 
 ## The seam
 
-- **Only `api/` calls `fetch`**, and it takes it as an option (`{ fetch?, baseUrl? }`, default the
-  global `fetch` and the configured base URL): a spec replays without a network.
+- **Only `api/` calls `fetch`**, and it takes it as an option (`{ fetch?, baseUrl?, timeout? }`,
+  default the global `fetch`, the configured base URL and `AbortSignal.timeout`): a spec replays
+  without a network nor a wait.
+- **Every request has a deadline**, its body included, sized for that request. A spec checks the
+  wait each one asks for.
 - **A screen receives the function it calls as a prop with the real one as default**
   (`list = listFromApi`, `load`, `rescan`, `submit`): the shell renders the screen bare, a spec
   passes a double. A component below the screen receives callbacks, never the API module.
@@ -27,7 +30,7 @@ component through a seam the specs can fill, and what comes back is proven befor
   object. No `as`, no `zod` on the web side for now — guards, as `scan-shelf-photo.ts` and
   `history-entry.ts` do.
 - **No answer at all is its own case**: `fetch` rejects only when nothing came back (a cut
-  connection), which is not a server that answered an error.
+  connection, a deadline passed), which is not a server that answered an error.
 - **Each status the contract names maps to a failure kind.** When one status covers several
   failures (three `429`: analyses of the day, uploads of the day, rate limit), they are told apart
   by the body's `code`, **never by its `message`**; a code the front does not know is

@@ -15,7 +15,6 @@ dette, jamais avant.
 | Fiche | Sujet |
 |---|---|
 | [`analyses-sans-delai.md`](analyses-sans-delai.md) | L'appel au scanner n'a pas de délai propre, et une base qui rejette `markCompleted` verrouille l'envoi |
-| [`appels-du-front-sans-delai.md`](appels-du-front-sans-delai.md) | L'envoi d'une photo, son analyse et l'historique attendent l'API sans délai côté front |
 | [`tome-absent-de-la-page.md`](tome-absent-de-la-page.md) | Le tome lu, ou les homonymes d'un titre, peuvent manquer parmi les notices que rend la BnF |
 | [`autorite-en-panne-et-non-trouve.md`](autorite-en-panne-et-non-trouve.md) | Une autorité de la BnF qui ne répond pas peut donner un « non trouvé » définitif |
 | [`edition-numerotee-par-sa-collection.md`](edition-numerotee-par-sa-collection.md) | Une édition numérotée dans sa collection rend ambigu un livre bien lu |

@@ -46,6 +46,13 @@ describe('FailureMessage', () => {
     );
   });
 
+  // The photo is kept and its analysis may still end: sending it again would pay for a second one.
+  it('tells an overdue analysis apart: the photo is kept, look in the history', () => {
+    expect(wordingOf('overdue')).toBe(
+      'L’analyse prend plus de temps que prévu. Votre photo est conservée\u00A0: retrouvez-la dans l’historique dans quelques minutes.',
+    );
+  });
+
   it('tells the limit by source apart: wait a minute', () => {
     expect(wordingOf('rateLimited')).toBe(
       'Trop de demandes en peu de temps. Patientez une minute puis réessayez.',

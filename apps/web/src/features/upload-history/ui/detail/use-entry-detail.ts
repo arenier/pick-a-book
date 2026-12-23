@@ -15,13 +15,14 @@ export type RescanShelfScan = (id: string) => Promise<RescanAnswer>;
  * (specs/002-upload-history, US3). An answer that arrives after a newer request was made is
  * dropped — the last request wins, so a slow answer never overwrites a fresher one.
  *
- * `onRescanned` says what the upload now is, for whoever shows the list to keep it in step.
+ * `onOutcomeKnown` says what the upload now is, once loaded or analysed again, for whoever shows the list
+ * to keep it in step: an overdue analysis may have ended since the list was read.
  */
 export function useEntryDetail(
   id: string,
   load: LoadDetail,
   rescan: RescanShelfScan,
-  onRescanned?: (id: string, outcome: HistoryOutcome) => void,
+  onOutcomeKnown?: (id: string, outcome: HistoryOutcome) => void,
 ) {
   const [state, setState] = useState<EntryDetailState>({ status: 'loading' });
   const latest = useRef(0);
@@ -34,8 +35,11 @@ export function useEntryDetail(
     const answer = await load(id);
     if (request === latest.current) {
       setState(stateOf(answer));
+      if (answer.status === 'found') {
+        onOutcomeKnown?.(id, answer.entry.outcome);
+      }
     }
-  }, [id, load]);
+  }, [id, load, onOutcomeKnown]);
 
   // Once per upload, not once per run of the effect: in development React runs it twice to flush
   // out the ones that are not safe to repeat. A move to another upload, or another loader, is
@@ -48,7 +52,7 @@ export function useEntryDetail(
     }
   }, [id, load, reload]);
 
-  const runAgain = useRescan({ id, rescan, reload, setState, onRescanned });
+  const runAgain = useRescan({ id, rescan, reload, setState, onOutcomeKnown });
 
   return { state, reload, runAgain };
 }

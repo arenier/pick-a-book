@@ -7,39 +7,50 @@ import type { HistoryFailure } from '../model/history-state';
  */
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
+/** How long a read is waited for: a cold start of the API and a slow network, with room to spare. */
+const READ_TIMEOUT_MS = 30_000;
+
 export interface ApiOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
+  /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
+  readonly timeout?: (ms: number) => AbortSignal;
 }
 
 /** One request, told apart from no answer at all. A body that is not JSON reads as `null`. */
 export type Answer =
-  | { readonly reached: false }
+  | { readonly reached: false; readonly cause: 'cut' | 'timeout' }
   | { readonly reached: true; readonly status: number; readonly body: unknown };
 
 export const baseUrlOf = (options: ApiOptions): string => options.baseUrl ?? API_BASE_URL;
 
 /**
- * `fetch` rejects only when nothing came back — a cut connection, a server out of reach — and a
- * response that is not JSON is not an error of the transport: it is a body no guard accepts.
+ * `fetch` rejects only when nothing came back — a cut connection, a server out of reach, or one
+ * that took longer than `timeoutMs`, its body included — and a response that is not JSON is not an
+ * error of the transport: it is a body no guard accepts.
  */
 export async function ask(
   options: ApiOptions,
   path: string,
   init: RequestInit = {},
+  timeoutMs: number = READ_TIMEOUT_MS,
 ): Promise<Answer> {
   const send = options.fetch ?? fetch;
+  const signal = options.timeout?.(timeoutMs) ?? AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
-    response = await send(`${baseUrlOf(options)}${path}`, init);
+    response = await send(`${baseUrlOf(options)}${path}`, { ...init, signal });
   } catch {
-    return { reached: false };
+    return { reached: false, cause: signal.aborted ? 'timeout' : 'cut' };
   }
 
   let body: unknown = null;
   try {
     body = await response.json();
   } catch {
+    if (signal.aborted) {
+      return { reached: false, cause: 'timeout' };
+    }
     // Not JSON: left as null.
   }
 

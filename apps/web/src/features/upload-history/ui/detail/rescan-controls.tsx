@@ -45,6 +45,7 @@ function RescanFailureMessage({ failure }: { readonly failure: RescanFailure }) 
     dailyQuota: () => t('rescan.failure.dailyQuota'),
     inProgress: () => t('rescan.failure.inProgress'),
     rateLimited: () => t('rescan.failure.rateLimited'),
+    overdue: () => t('rescan.failure.overdue'),
     offline: () => t('rescan.failure.offline'),
     unexpected: () => t('rescan.failure.unexpected'),
   };

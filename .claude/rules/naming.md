@@ -33,8 +33,8 @@ does in the words of the domain, so that the call site reads without opening the
 - **Acts are verbs, facts are nouns or questions**: `scanStoredShelfPhoto()`, `uploadQuota`,
   `isExpired`, `hasThumbnail`. A use case is an explicit verb
   ([`domain-modeling.md`](backend/domain-modeling.md)).
-- **A callback prop asks or reports**: `onRescan` (asks the parent to act), `onRescanned` (reports
-  it happened). Never `handleX` as a prop name.
+- **A callback prop asks or reports**: `onRescan` (asks the parent to act), `onOutcomeKnown`
+  (reports what happened). Never `handleX` as a prop name.
 
 ## Banned suffixes
 

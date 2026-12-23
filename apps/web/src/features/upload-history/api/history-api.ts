@@ -8,6 +8,13 @@ import { ask, baseUrlOf, codeOf, failureOf, type Answer, type ApiOptions } from 
 const PAGE_SIZE = 20;
 
 /**
+ * How long an analysis run again is waited for: over four times its median (27 s,
+ * docs/decisions/0001). The same wait as the first analysis, in the `photo-upload` slice, which
+ * this one may not import. The analysis may still end on the server after that.
+ */
+const RESCAN_TIMEOUT_MS = 120_000;
+
+/**
  * One page of the history, newest first (`GET /shelf-photos`, specs/002-upload-history, contracts
  * §1). Resolves with the entries or the kind of failure — never rejects, and never a sentence: the
  * screen words it (ADR 0011). The cursor is handed back as it came, opaque.
@@ -57,9 +64,12 @@ export async function getShelfScan(id: string, options: ApiOptions = {}): Promis
  * sentence.
  */
 export async function rescanShelfScan(id: string, options: ApiOptions = {}): Promise<RescanAnswer> {
-  const answer = await ask(options, `/shelf-photos/${encodeURIComponent(id)}/scan`, {
-    method: 'POST',
-  });
+  const answer = await ask(
+    options,
+    `/shelf-photos/${encodeURIComponent(id)}/scan`,
+    { method: 'POST' },
+    RESCAN_TIMEOUT_MS,
+  );
   if (answer.reached && answer.status === 200 && isWireBooks(answer.body)) {
     return { status: 'completed', books: answer.body.books.map((book) => toDetectedBook(book)) };
   }
@@ -73,7 +83,7 @@ export async function rescanShelfScan(id: string, options: ApiOptions = {}): Pro
 /** Told apart by status and by `code`, never by the message (research.md §10). */
 function rescanFailureOf(answer: Answer): RescanFailure {
   if (!answer.reached) {
-    return 'offline';
+    return answer.cause === 'timeout' ? 'overdue' : 'offline';
   }
   const code = codeOf(answer.body);
   if (answer.status === 502) {
