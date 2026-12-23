@@ -129,7 +129,7 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 ### 5.1 Décomposer la lecture (`ReadBook`, domaine)
 
 - **Titre** : mentions entre parenthèses retirées (« (Robert Laffont) », « (J2690) ») ; découpé en
-  **segments** sur ` - `, ` : ` et ` / ` (« Percy Jackson - La Mer des Monstres » → deux segments).
+  **segments** sur ` - ` (ou un tiret typographique, ` – ` et ` — `), ` : ` et ` / ` (« Percy Jackson - La Mer des Monstres » → deux segments).
 - **Mention de tome** (« tome 3 », « T2 », « 2e », un nombre isolé) : extraite et **conservée**,
   comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a montré :
   la retirer fait pointer « Éternels (tome 3) » vers le tome 1.
@@ -139,7 +139,7 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
   le titre est aussi demandé seul, à l'étape « segment ».
 - **Auteurs** : un nom par nom lu, sur les séparateurs ` - `, `/`, ` et `, `&` et `,`
   (« D. Pennac - J. Ferrandez » → deux noms). Le tiret ne sépare que entouré d'espaces :
-  « Jean-Paul Sartre » reste un seul nom.
+  « Jean-Paul Sartre » reste un seul nom. Les tirets typographiques valent le trait d'union.
 - **Normalisation** : `normalizeText` de `libs/shared/text-match` des deux côtés, plus le retrait
   de l'article initial (le, la, les, l', un, une, des, the, a, an) — « Cuisine évasion » contre
   « La Cuisine évasion » tombait à 0,83, sous le seuil.

@@ -9,14 +9,14 @@ const TITLE_MAX_LENGTH = 500;
 /** Mentions in parentheses: a publisher, a collection, an edition code — or a volume. */
 const PARENTHESISED = /\(([^)]*)\)/gu;
 
-/** Where a read title splits into segments (research.md §5.1). */
-const SEGMENT_SEPARATOR = /\s+[-:/]\s+/u;
+/** Where a read title splits into segments, a typographic dash included (research.md §5.1). */
+const SEGMENT_SEPARATOR = /\s+[-–—:/]\s+/u;
 
 /**
  * Where a read author splits into names. The dash only when spaced: « D. Pennac - J. Ferrandez »
  * names two people, « Jean-Paul Sartre » one.
  */
-const NAME_SEPARATOR = /\s+-\s+|\s*\/\s*|\s+et\s+|\s*&\s*|\s*,\s*/u;
+const NAME_SEPARATOR = /\s+[-–—]\s+|\s*\/\s*|\s+et\s+|\s*&\s*|\s*,\s*/u;
 
 /** « tome 3 », « T2 », « vol. 4 », « n° 5 ». */
 const VOLUME_MARKER = /(?:^|\s)(?:tome|t\.?|vol\.?|volume|n°|no\.?)\s*(\d+)(?=\s|$)/iu;

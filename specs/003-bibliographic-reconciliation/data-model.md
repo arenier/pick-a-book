@@ -64,7 +64,7 @@ l'application les a obtenues.
 `MatchingSettings` (valeurs de l'étude de l'issue #20, objet construit validé — seuils dans [0, 1],
 entiers ≥ 1) : seuil titre 0,85 ; seuil auteur 0,85 ; poids titre 0,7 ; marge 0,1 ; candidats max 5 ;
 écartés conservés max 3 ; poids des étapes et pénalité sans auteur du score de réconciliation
-(research §5.8). Les séparateurs (segments ` - `, ` : `, ` / ` ; noms ` - `, `/`, ` et `, `&`, `,`)
+(research §5.8). Les séparateurs (segments ` - `, ` : `, ` / ` ; noms ` - `, tirets ` – ` et ` — ` compris, `/`, ` et `, `&`, `,`)
 et les articles initiaux sont des règles fixes de la lecture (`ReadBook`, formes de titre), pas des
 réglages : le bench mesure des seuils, pas une grammaire.
 

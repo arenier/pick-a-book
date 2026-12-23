@@ -53,6 +53,13 @@ describe('ReadBook, the title decomposed', () => {
         ['Percy Jackson', 'La Mer des Monstres'],
         undefined,
       ],
+      [
+        'segments on an en dash',
+        'Percy Jackson – La Mer des Monstres',
+        ['Percy Jackson', 'La Mer des Monstres'],
+        undefined,
+      ],
+      ['segments on an em dash', 'Dune — Le Messie', ['Dune', 'Le Messie'], undefined],
       ['segments on a colon', 'Dune : Le Messie', ['Dune', 'Le Messie'], undefined],
       [
         'segments on a slash',
@@ -110,6 +117,8 @@ describe('ReadBook, the author decomposed', () => {
     it.each([
       ['one name', 'Albert Camus', ['Albert Camus']],
       ['two names on a spaced dash', 'D. Pennac - J. Ferrandez', ['D. Pennac', 'J. Ferrandez']],
+      ['two names on an en dash', 'D. Pennac – J. Ferrandez', ['D. Pennac', 'J. Ferrandez']],
+      ['two names on an em dash', 'D. Pennac — J. Ferrandez', ['D. Pennac', 'J. Ferrandez']],
       ['a hyphenated first name, kept whole', 'Jean-Paul Sartre', ['Jean-Paul Sartre']],
       ['two names on a slash', 'Goscinny/Uderzo', ['Goscinny', 'Uderzo']],
       ['two names on « et »', 'Goscinny et Uderzo', ['Goscinny', 'Uderzo']],
