@@ -31,7 +31,7 @@ time, and a provider bills or throttles by call.
   of the input decide.
 - **Every external call has a deadline**, set in the adapter, with a default and an override by
   configuration ([`adapters.md`](adapters.md)). A call without one is debt
-  ([`docs/tech-debt/analyses-sans-delai.md`](../../../docs/tech-debt/analyses-sans-delai.md)).
+  ([`tech-debt.md`](../tech-debt.md)).
 - **A result already obtained is not fetched again**: what a provider answered is stored, and the
   history or the display reads the store ([`bibliography.md`](bibliography.md)).
 - **No network call inside a transaction** ([`transactions.md`](transactions.md)).

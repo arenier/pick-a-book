@@ -127,7 +127,8 @@ traité comme une erreur générique, pas comme un succès silencieux.
 ### 502 — échec en amont
 
 Corps : `{ "message": string, "statusCode": 502 }`. Le service de reconnaissance (VLM) est en
-panne ou hors contrat (`ShelfScanFailed`). Le `message` est **générique** — il ne reprend jamais la
+panne, hors contrat, ou n'a pas répondu en entier en 90 s *(ajouté le 23/12/2026)*
+(`ShelfScanFailed`). Le `message` est **générique** — il ne reprend jamais la
 réponse du fournisseur, qui peut parler de clé d'API, de quota ou de modèle — et le détail est
 journalisé côté serveur *(amendé le 27/09/2026)*. Distinct du 400 de l'étape 1 : ce n'est pas la photo qui
 est en cause (FR-006, US2 scénario 3). **Effet de bord serveur (US3)** : le `ShelfScanRecord` passe
