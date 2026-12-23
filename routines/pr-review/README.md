@@ -2,8 +2,8 @@
 
 Routine cloud (agent claude.ai **événementiel**) qui relit **une** pull request de
 `arenier/pick-a-book`, applique le skill `pr-review` (publié dans `arenier/claude-skills`, plugin
-`adri-plugin`), et poste le commentaire de review sous l'identité de la GitHub App de review
-(`<app>[bot]`).
+`adri-plugin`), et poste le commentaire de review sous l'identité `arenier`,
+avec une mention « review automatique » en tête.
 
 Un **seul** prompt couvre les deux déclenchements possibles — l'**ouverture / mise à jour** d'une PR
 et l'**ajout du label `claude`** — parce que la seule chose qui change entre eux (la déduplication)
@@ -70,24 +70,14 @@ La session cloud lit GitHub via la **GitHub App de Claude**, pas via SSH. Cette 
 dans les `sources` de la routine (clone + allowlist de `get_file_contents`). Sans l'un ou l'autre, la
 routine s'arrête proprement (fail-closed) sans rien poster.
 
-### La GitHub App de review
+L'environnement cloud de la routine doit porter **`PR_REVIEW_ALLOW_USER_TOKEN=1`**. Une session cloud
+ne reçoit plus de token d'installation : `GITHUB_TOKEN` y vaut `proxy-injected`, et le proxy GitHub
+d'Anthropic le remplace par les accès du propriétaire de la routine. Sans cette variable,
+`post-auto.py` refuse de poster sous l'identité d'une personne (code 11).
 
-La session cloud **n'a plus de token utilisable** : `GITHUB_TOKEN` y vaut `proxy-injected`, et ce qui
-passe par le proxy GitHub est signé par le propriétaire de la routine. La review est donc postée par
-une GitHub App à part, dont `post-auto.py` crée le token au moment de poster (une heure, limité à ce
-dépôt et à `pull_requests: write`).
-
-| Réglage | Valeur |
-|---|---|
-| Permission en écriture de l'app | `Pull requests: write`, **aucune autre** |
-| Installation | `arenier/pick-a-book` seulement |
-| `REVIEW_APP_ID` (environnement cloud) | l'App ID |
-| `REVIEW_APP_PRIVATE_KEY_B64` (environnement cloud) | le `.pem` en base64, sur une ligne : `base64 -i cle.pem \| tr -d '\n'` |
-
-> **La clé est lisible par toute session de l'environnement** : il est réservé à cette routine. La
-> session lit du code de PR et peut subir une injection de prompt ; les droits réduits de l'app bornent
-> ce qu'une clé volée permettrait. Ne pas poser le label `claude` sur une PR externe sans l'avoir
-> parcourue. En cas de doute, révoquer la clé dans les réglages de l'app et en générer une autre.
+> **Une GitHub App dédiée ne marche pas ici** (testé le 2026-12-23 dans une session cloud) : le proxy
+> remplace tout token envoyé à l'API, et refuse par un 403 l'appel qui crée un token d'installation.
+> Une signature de bot demanderait de poster depuis GitHub Actions.
 
 ## Déployer
 
@@ -112,12 +102,10 @@ Instancier `routine.template.json` en substituant :
 
 ## Vérifier
 
-Faire un **run manuel** (« Run now ») et contrôler : commentaire posté, **auteur = `<app>[bot]`**,
-une seule PR traitée. Une autre identité d'auteur = mauvais canal d'écriture (l'écriture doit passer
-par `post-auto.py`, pas par un outil MCP). Rien de posté : le rapport donne le code de `post-auto.py`,
-11 (app non configurée) ou 12 (token refusé, avec la réponse de GitHub). Pour couvrir les deux modes,
-valider une PR **sans** label (dédup stricte par SHA) puis une PR **labellisée** (ré-étiquetage →
-nouvelle review).
+Faire un **run manuel** (« Run now ») et contrôler : commentaire posté, **auteur = `arenier`**,
+mention « review automatique » en tête, une seule PR traitée. Rien de posté et code 11 au rapport =
+`PR_REVIEW_ALLOW_USER_TOKEN=1` manque dans l'environnement. Pour couvrir les deux modes, valider une PR **sans** label (dédup
+stricte par SHA) puis une PR **labellisée** (ré-étiquetage → nouvelle review).
 
 ## Composition
 
