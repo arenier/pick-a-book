@@ -35,7 +35,12 @@ const parser = new XMLParser({
 const subfield = z.object({ code: z.string(), '#text': z.string().optional() });
 const datafield = z.object({ tag: z.string(), subfield: z.array(subfield).default([]) });
 const marcRecord = z.object({ id: z.string(), datafield: z.array(datafield).default([]) });
-const texts = z.array(z.string()).default([]);
+/** A bare text, or one marked with its language: a multilingual record writes `xml:lang`. */
+const text = z.union([
+  z.string(),
+  z.object({ '#text': z.string().default('') }).transform((marked) => marked['#text']),
+]);
+const texts = z.array(text).default([]);
 const dublinCore = z.object({
   title: texts,
   creator: texts,
@@ -48,6 +53,8 @@ const sruResponse = <Data extends z.ZodType>(data: Data) =>
   z.object({
     searchRetrieveResponse: z.object({
       numberOfRecords: z.string(),
+      // A refused request answers 200 with zero records and this block: no proof of an absence.
+      diagnostics: z.never().optional(),
       records: z
         .union([
           z.literal(''),

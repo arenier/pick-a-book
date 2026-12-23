@@ -43,6 +43,10 @@ export const RECORDINGS = {
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22La+Peste%22+and+bib.author+all+%22Albert+Camus%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
   'odyssee-2001':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22l%27odyss%C3%A9e+de+l%27espace%22+and+bib.author+all+%22Arthur+Clarke%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
+  'multilingual-author-only':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22Jean-Paul+Sartre%22+and+bib.doctype+any+%22a%22&recordSchema=dublincore&maximumRecords=100',
+  'empty-term-diagnostic':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
 } as const;
 
 export type RecordingName = keyof typeof RECORDINGS;

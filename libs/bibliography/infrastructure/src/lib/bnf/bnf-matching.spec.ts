@@ -114,6 +114,12 @@ const CONFIRMED = [
     { title: 'Le Petit Prinse', author: 'Antoine de Saint-Exupéry' },
     ['confirmed', 'ark:/12148/cb32597564p'],
   ],
+  [
+    'a misspelt title, by an author whose page holds multilingual records',
+    { author: 'Jean-Paul Sartre', format: 'light' },
+    { title: 'La Nauzée', author: 'Jean-Paul Sartre' },
+    ['confirmed', 'ark:/12148/cb32604863r'],
+  ],
 ] as const;
 
 describe('the BnF and the matching rule, on the cases of ADR 0014', () => {

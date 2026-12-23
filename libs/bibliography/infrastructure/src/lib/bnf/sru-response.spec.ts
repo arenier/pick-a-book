@@ -161,15 +161,33 @@ describe('readSearchResponse, a Dublin Core record (the light format)', () => {
   });
 });
 
+describe('readSearchResponse, a multilingual Dublin Core page', () => {
+  it('reads every record, a title marked with its language by its text', async () => {
+    const result = readSearchResponse(await recorded('multilingual-author-only'), 'light');
+
+    expect(unwrap(result)).toHaveLength(100);
+    expect(
+      unwrap(result)
+        .filter((record) => record.id.value === 'ark:/12148/cb46120939d')
+        .map((record) => [record.title, record.context.publisher]),
+    ).toStrictEqual([['Holokratía...', '[s.n.]']]);
+  });
+});
+
 describe('readSearchResponse, an answer that does not prove itself (all or nothing)', () => {
   it.each([
     ['not XML at all', 'Service Unavailable'],
-    [
-      'an SRU diagnostic',
-      '<searchRetrieveResponse><diagnostics><diagnostic><message>Syntax error</message></diagnostic></diagnostics></searchRetrieveResponse>',
-    ],
+    ['XML that is no SRU answer', '<html/>'],
   ])('refuses %s', (_case, xml) => {
     expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+  });
+
+  // Read as an empty page, a refused request would prove an absence: a definitive « non trouvé ».
+  it('refuses a diagnostic, which comes with zero records', async () => {
+    const xml = await recorded('empty-term-diagnostic');
+
+    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, 'light'))).toBe('invalid_response');
   });
 
   it('refuses a page whose records it cannot keep as the catalogue wrote them', async () => {
@@ -189,6 +207,12 @@ describe('readSearchResponse, an answer that does not prove itself (all or nothi
 });
 
 describe('readAuthorityResponse', () => {
+  it('refuses a diagnostic', async () => {
+    const result = readAuthorityResponse(await recorded('empty-term-diagnostic'));
+
+    expect(causeOf(result)).toBe('invalid_response');
+  });
+
   it('reads the rejected forms of an authority record', async () => {
     const result = readAuthorityResponse(await recorded('aswany-authority'));
 

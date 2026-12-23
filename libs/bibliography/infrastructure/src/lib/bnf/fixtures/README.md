@@ -6,10 +6,12 @@ et par la spec d'appariement de bout en bout (`bnf-matching.spec.ts`). Aucun app
 
 ## Provenance
 
-**Appels réels**, faits une fois le **2026-12-21** — le **2026-12-23** pour les cas marqués † — sur `https://catalogue.bnf.fr/api/SRU`, avec un
-`User-Agent` qui nomme le projet. Chaque fichier est la réponse entière, telle que reçue, sans
-retouche ; elle ne contient ni clé ni donnée personnelle (l'API est publique et anonyme). Les cas
-sont ceux de l'[ADR 0014](../../../../../../../docs/adr/0014-referentiel-bibliographique-bnf.md).
+**Appels réels**, faits une fois le **2026-12-21**, ou le **2026-12-23** pour les cas marqués †, sur
+`https://catalogue.bnf.fr/api/SRU`, avec un `User-Agent` qui nomme le projet. Chaque fichier est la
+réponse entière, telle que reçue, sans retouche ; elle ne contient ni clé ni donnée personnelle
+(l'API est publique et anonyme). Les cas sont ceux de
+l'[ADR 0014](../../../../../../../docs/adr/0014-referentiel-bibliographique-bnf.md) ; ceux marqués †
+viennent de la revue de la PR qui a fondé le contexte.
 
 L'URL de chaque fichier est celle que construisent les adapters pour la requête de la cascade
 qu'il rejoue ; `testing/bnf-recordings.ts` la répète, et un adapter qui en construirait une autre
@@ -36,6 +38,8 @@ ne trouverait pas d'enregistrement.
 | `fabricated-title-only.xml` | témoin fabriqué, titre seul | `bib.title all "Le Jardin des horloges muettes" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `peste-novel-and-manga.xml` | † roman et adaptation en manga de quatre tomes sous le même titre (20 notices sur 58) | `bib.title all "La Peste" and bib.author all "Albert Camus" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `odyssee-2001.xml` | † un nombre qui appartient au titre, lu comme une mention de tome | `bib.title all "l'odyssée de l'espace" and bib.author all "Arthur Clarke" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `multilingual-author-only.xml` | † notices multilingues, titres et éditeurs marqués `xml:lang` (100 notices sur 624) | `bib.author all "Jean-Paul Sartre" and bib.doctype any "a"` · `dublincore` · 100 |
+| `empty-term-diagnostic.xml` | † un diagnostic SRU (« Termes vides non supportés ») rendu en HTTP 200 avec 0 notice | `bib.title all "" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 
 ## Ce que les enregistrements ont appris
 
@@ -46,6 +50,9 @@ ne trouverait pas d'enregistrement.
 - Le numéro d'une notice d'autorité est en `$3` des zones `700`–`702`, et se demande par
   `aut.recordid`.
 - Les titres portent la ligature « œ » écrite « oe ».
+- En Dublin Core, une notice multilingue répète ses champs avec un attribut `xml:lang`, la
+  translittération d'abord.
+- Une requête que la BnF refuse revient en HTTP 200, avec 0 notice et un bloc `diagnostics`.
 
 ## Les renouveler
 
