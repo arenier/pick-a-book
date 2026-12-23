@@ -33,7 +33,7 @@ Une notice telle que le catalogue la décrit (research §5.2) :
 - `title` (titre propre, non vide), `titleComplement?` ;
 - `authors: readonly RecordAuthor[]` — `name`, `role` (`main` \| `secondary`), `authorityId?` ;
   éventuellement vide ;
-- `context` — `series?`, `volume?`, `collection?`, `publisher?` ;
+- `context` — `series?`, `isSeriesFromTitle?` (série lue en `200$i`, research §5.6), `volume?`, `collection?`, `publisher?` ;
 - `raw` (la notice telle que reçue, texte) et `format` (`unimarc` \| `dublin-core`), conservés au
   stockage, jamais lus par le domaine.
 
@@ -161,7 +161,8 @@ chaque segment d'un titre qui en a plusieurs —, les deux premières étapes se
 demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferrandez ») ; une étape
 demande deux fois un titre dont le tome n'est que supposé, tel qu'écrit puis sans le nombre ; s'arrête à la
 première étape qui rend `confirmed` ou `ambiguous` ; demande les formes rejetées des autorités quand
-`needsAuthorityCheck` n'est pas vide ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
+`needsAuthorityCheck` n'est pas vide, et rend `not_verified` un livre que rien ne trouve quand l'une
+d'elles n'a pas répondu (research §5.4) ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
 toutes réconciliations d'une instance confondues, 8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;
 enregistre une tentative par livre, avec l'étape et le score ; puis rend l'état de **tous** les
 livres dans l'ordre des positions.
@@ -257,7 +258,7 @@ Index `(scan_ref, position)` ; **index unique partiel** `(scan_ref, position) wh
 | `title` | text | not null |
 | `title_complement` | text | nullable |
 | `authors` | jsonb | not null — `[{ name, role, authorityId? }]`, validé par `zod` à la lecture |
-| `context` | jsonb | not null — `{ series?, volume?, collection?, publisher? }` |
+| `context` | jsonb | not null — `{ series?, isSeriesFromTitle?, volume?, collection?, publisher? }` |
 | `raw` | text | not null — la notice telle que reçue |
 | `format` | text | `in ('unimarc','dublin-core')` |
 | `title_score` | double precision | [0, 1] |

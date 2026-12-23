@@ -42,6 +42,7 @@ const storedAuthors = z.array(
 );
 const storedContext = z.object({
   series: z.string().optional(),
+  isSeriesFromTitle: z.literal(true).optional(),
   volume: z.number().int().optional(),
   collection: z.string().optional(),
   publisher: z.string().optional(),

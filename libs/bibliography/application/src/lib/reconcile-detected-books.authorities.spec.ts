@@ -60,16 +60,6 @@ describe('ReconcileDetectedBooksUseCase, an authority asked once', () => {
     expect(authorities.callsFor(ASWANY_AUTHORITY)).toBe(1);
   });
 
-  it('keeps the record set aside when the authority fails, without making the book « non vérifié »', async () => {
-    const catalog = new ScriptedBibliographicCatalog().answers(TITLE_AND_AUTHOR, [yacoubian]);
-    const authorities = new ScriptedAuthorities().fails(ASWANY_AUTHORITY, 'invalid_response');
-    const { useCase } = aReconciliation({ catalog, authorities });
-
-    const reconciliation = await reconcile(useCase, [YACOUBIAN]);
-
-    expect(statusesOf(reconciliation)).toStrictEqual(['not_found']);
-  });
-
   it('asks a failed authority once for all the steps of the cascade', async () => {
     const catalog = new ScriptedBibliographicCatalog()
       .answers(TITLE_AND_AUTHOR, [yacoubian])
@@ -80,6 +70,67 @@ describe('ReconcileDetectedBooksUseCase, an authority asked once', () => {
     await reconcile(useCase, [YACOUBIAN]);
 
     expect(authorities.callsFor(ASWANY_AUTHORITY)).toBe(1);
+  });
+});
+
+const failingWith = (cause: 'unavailable' | 'invalid_response') =>
+  new ScriptedAuthorities().fails(ASWANY_AUTHORITY, cause);
+
+describe('ReconcileDetectedBooksUseCase, an authority that fails (FR-008)', () => {
+  it.each(['unavailable', 'invalid_response'] as const)(
+    'makes a book nothing else finds « non vérifié », with the cause %s',
+    async (cause) => {
+      const catalog = new ScriptedBibliographicCatalog().answers(TITLE_AND_AUTHOR, [yacoubian]);
+      const { useCase, repository } = aReconciliation({ catalog, authorities: failingWith(cause) });
+
+      const reconciliation = await reconcile(useCase, [YACOUBIAN]);
+
+      expect(statusesOf(reconciliation)).toStrictEqual(['not_verified']);
+      expect(summariesOf(repository)).toStrictEqual([{ position: 0, notVerified: cause }]);
+    },
+  );
+
+  it('confirms the book on a later run, once the authority answers', async () => {
+    const catalog = new ScriptedBibliographicCatalog().answers(TITLE_AND_AUTHOR, [yacoubian]);
+    const authorities = failingWith('invalid_response');
+    const { useCase } = aReconciliation({ catalog, authorities });
+    await reconcile(useCase, [YACOUBIAN]);
+    authorities.knows(ASWANY_AUTHORITY, ['Aswany, Alaa el-']);
+
+    const reconciliation = await reconcile(useCase, [YACOUBIAN]);
+
+    expect(statusesOf(reconciliation)).toStrictEqual(['confirmed']);
+  });
+});
+
+describe('ReconcileDetectedBooksUseCase, a verdict no failed authority can change', () => {
+  it('is kept when a later step finds the book', async () => {
+    const readable = aCatalogRecord('ark:/12148/cbreadable', "L'immeuble Yacoubian", [
+      'El Aswany, Alaa',
+    ]);
+    const catalog = new ScriptedBibliographicCatalog()
+      .answers(TITLE_AND_AUTHOR, [yacoubian])
+      .answers({ title: "L'Immeuble Yacoubian" }, [readable]);
+    const { useCase, repository } = aReconciliation({
+      catalog,
+      authorities: failingWith('unavailable'),
+    });
+
+    await reconcile(useCase, [YACOUBIAN]);
+
+    expect(summariesOf(repository)).toMatchObject([
+      { position: 0, verdict: 'confirmed', step: 'title_only' },
+    ]);
+  });
+
+  it('is « non trouvé » when every authority answered and none knows the author', async () => {
+    const catalog = new ScriptedBibliographicCatalog().answers(TITLE_AND_AUTHOR, [yacoubian]);
+    const authorities = new ScriptedAuthorities().knows(ASWANY_AUTHORITY, ['Un Autre']);
+    const { useCase } = aReconciliation({ catalog, authorities });
+
+    const reconciliation = await reconcile(useCase, [YACOUBIAN]);
+
+    expect(statusesOf(reconciliation)).toStrictEqual(['not_found']);
   });
 });
 
@@ -110,9 +161,9 @@ describe('ReconcileDetectedBooksUseCase, an authority that does not answer in ti
     ]);
   });
 
-  it('keeps the record set aside when only the request ran out of time (research.md §5.4)', async () => {
-    await expect(reconcileWith(18_000)).resolves.toMatchObject([
-      { position: 0, verdict: 'not_found' },
+  it('makes the book « non vérifié » when only the request ran out of time (research.md §5.4)', async () => {
+    await expect(reconcileWith(18_000)).resolves.toStrictEqual([
+      { position: 0, notVerified: 'timeout' },
     ]);
   });
 });

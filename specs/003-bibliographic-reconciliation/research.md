@@ -137,6 +137,9 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
   **conservée**, comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a
   montré : la retirer fait pointer « Éternels (tome 3) » vers le tome 1. Un nombre seul entre
   parenthèses n'est un tome que jusqu'à deux chiffres : au-delà, c'est le numéro d'une collection.
+  À côté d'un titre qui n'est qu'un nombre, « n° » l'est aussi : « 1984 (Folio n° 822) » n'a pas de
+  tome, « 1984 (tome 2) » en a un. Une mention qui contient « n° » est écartée en entier : « 1984
+  (tome 2, Folio n° 822) » n'a donc pas de tome non plus.
 - **Un tome peut être écrit sans le dire** (« Olivier Rameau 6 », « Night World 4 - Ange Noir »,
   « Gus - 1. Nathalie ») : faute de mention, un nombre d'un ou deux chiffres qui finit un segment, ou
   l'ouvre suivi d'un point, est **supposé** être un tome. Le titre est alors demandé tel qu'écrit, puis
@@ -184,10 +187,15 @@ Quand le titre d'une notice passe le seuil mais pas l'auteur lu, l'application d
 par l'identifiant d'autorité porté par la notice. Ces formes (translittérations, pseudonymes,
 variantes de prénom) sont comparées à l'auteur lu, au même seuil. La notice n'est écartée
 qu'ensuite. L'appel n'a lieu que dans ce cas, et il est **mis en cache** (en mémoire, par instance :
-une autorité change rarement, et une réponse perdue au redémarrage se redemande). Un échec de cet
-appel n'est pas « non vérifié » : la notice est simplement écartée, comme avant l'ADR. L'échéance
-globale (§7) n'est pas un échec de l'appel : si elle coupe cette vérification et que rien d'autre
-n'est trouvé, la cascade n'a pas abouti, et le livre est « non vérifié » (`timeout`).
+une autorité change rarement, et une réponse perdue au redémarrage se redemande ; un échec n'est pas
+gardé d'une réconciliation à l'autre).
+
+Une autorité **sans réponse** — panne, réponse illisible, délai de la requête ou échéance globale
+(§7) — ne prouve rien : la notice est écartée pour cette étape, et la cascade continue. Si une étape
+trouve le livre sans cette autorité, son verdict vaut. Si aucune ne trouve, le livre est « non
+vérifié », donc relançable, jamais « non trouvé » : la forme manquante pouvait être celle qui
+confirme. Sa cause est celle de l'appel (`unavailable`, `invalid_response`, `timeout` pour un délai),
+la première rencontrée s'il y en a plusieurs.
 
 ### 5.5 Rapprochement partiel : le segment expliqué
 
@@ -208,7 +216,32 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   (une adaptation cosigne l'original : la BD de Serena Blasco porte Nancy Springer en `702` ; deux
   œuvres qui ne partagent qu'un traducteur restent distinctes), **et** si les nombres de leurs
   titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans cette condition, 16 à 19 lunes fusionnent
-  à 0,875) et leurs numéros de tome aussi.
+  à 0,875).
+- **Numéro de tome** : la BnF met dans un même champ le tome d'une série et le rang d'un livre dans une
+  collection. Deux notices de même titre dont les numéros diffèrent — un numéro absent compte comme
+  différent — restent **deux œuvres**, donc un livre ambigu, sauf dans deux cas.
+  1. **Mêmes auteurs principaux, et rien n'annonce des tomes** : elles sont la même œuvre.
+  2. **La lecture désigne l'une et pas l'autre** : l'autre n'est plus candidate. Les noms lus
+     sont exactement les auteurs principaux de la première, ceux de l'autre ne sont pas tous lus, et le
+     numéro lu n'est pas celui de l'autre.
+- **Ce qui annonce des tomes** interdit les deux cas :
+  - le titre est aussi le nom de la série (« Éternels » tome 1 et tome 3, « La Peste » et les quatre
+    tomes de son manga) ;
+  - la série n'est pas sûre : la notice n'en nomme pas, ou seulement dans son titre (`200$i`, qui peut
+    être le titre du tome : « Les Misérables. 1, Fantine ») ;
+  - les deux notices sont de la même série, même si une seule porte un numéro ;
+  - l'une n'a pas de numéro, et la page montre deux tomes de ce titre. Un tome écarté par le numéro lu
+    compte : « Les Misérables (tome 3) » reste ambigu entre le n° 3 et une édition sans numéro s'il
+    existe un n° 4.
+- **Ce que ces deux cas donnent** :
+  - « 2001, l'odyssée de l'espace » / Clarke est confirmé sur le roman, par le cas 2. L'autre notice
+    (`cb399591986`), n° 26 de la « Collection Science-fiction », est le DVD du film. C'est la seule
+    notice enregistrée dont le numéro soit un rang de collection : que de vraies éditions soient
+    numérotées ainsi en `461$v` n'est pas vérifié.
+  - Un titre lu sans auteur reste ambigu entre le roman et sa bande dessinée numérotée (FR-005).
+  - Il le reste aussi quand le dessinateur est lu avec l'auteur, ou Kubrick avec Clarke : ce nom n'est pas celui
+    d'un auteur principal du roman.
+  - Deux livres sans auteur principal, de même titre et de numéros différents, restent deux œuvres.
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
   (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30. Il faut que la
@@ -228,7 +261,8 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
 
 Pour une œuvre, la notice représentative est, dans l'ordre : celle dont les **auteurs principaux**
 sont ceux qui ont été lus (jamais une adaptation cosignée par un dessinateur quand la lecture
-désigne l'original — « Le Mystère des pavots blancs ») ; puis la mieux notée ; à score égal, celle
+désigne l'original — « Le Mystère des pavots blancs ») ; puis celle qui porte le **numéro de tome
+lu**, quand une autre édition n'en porte pas ; puis la mieux notée ; à score égal, celle
 qui explique toute la lecture (« 17 lunes - Le livre de poche » désigne l'édition de cette
 collection) ; puis le plus petit ARK, pour un ordre stable. Jamais l'ordre de la réponse (FR-020).
 
@@ -291,7 +325,7 @@ interface AuthorityPort {
   2026-12-21 ont appris trois choses à l'adapter : l'index auteur exige chaque mot demandé, donc
   les initiales (« D. Pennac », « J.-P. Sartre ») sont retirées du terme, et un auteur lu en
   initiales seules n'est pas demandé ; le tome se lit en `461$v` et, à défaut, en
-  `200$h` (la série en `200$i`) ; l'autorité d'un auteur se demande par le numéro de son `$3`
+  `200$h` (la série en `200$i`, marquée comme venue du titre : §5.6) ; l'autorité d'un auteur se demande par le numéro de son `$3`
   (`aut.recordid`).
 - `format: light` est le Dublin Core, pour l'étape « auteur seul » sur 100 notices : en UNIMARC,
   la même requête renvoie 322 Ko et prend 2,5 s en médiane, contre 91 Ko et 0,26 s.
@@ -324,7 +358,8 @@ signal d'annulation laisse l'application imposer son délai (§7) sans que l'ada
   « non vérifié » (`timeout`) sans nouvelle requête ;
 - un livre dont une requête de la cascade reste en échec après sa nouvelle tentative est « non
   vérifié » (`unavailable` ou `invalid_response`), jamais « non trouvé » : une étape manquée pourrait
-  être celle qui trouve.
+  être celle qui trouve ;
+- un livre pour lequel une autorité n'a pas répondu l'est aussi, si rien d'autre n'est trouvé (§5.4).
 
 Un petit utilitaire local borne le parallélisme — pas de dépendance (`type:application` n'autorise
 que `tslib`). Réglages dans un objet (`ReconciliationLimits`) injecté par la composition root.

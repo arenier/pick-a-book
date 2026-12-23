@@ -20,6 +20,11 @@ export interface RecordAuthor {
 /** What explains a read segment the title does not hold (research.md §5.5). */
 export interface RecordContext {
   readonly series?: string;
+  /**
+   * Set when the record names its series within its title only: that field may as well hold the
+   * volume's own title, so the series explains a reading but never joins two numbers.
+   */
+  readonly isSeriesFromTitle?: true;
   readonly volume?: number;
   readonly collection?: string;
   readonly publisher?: string;

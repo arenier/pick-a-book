@@ -209,6 +209,7 @@ function fromUnimarc(record: MarcRecord): Read {
     context: contextOf({
       // A volume of a series is linked in 461; some records name it in the title instead.
       series: first('461', 't') ?? first('200', 'i'),
+      isSeriesFromTitle: first('461', 't') === undefined ? true : undefined,
       volume: integerIn(first('461', 'v') ?? first('200', 'h')),
       collection: first('225', 'a') ?? first('410', 't'),
       publisher: first('210', 'c') ?? first('214', 'c'),
@@ -285,14 +286,12 @@ function integerIn(text: string | undefined): number | undefined {
 
 /** A context without the keys the record does not fill. */
 function contextOf(read: {
-  series?: string | undefined;
-  volume?: number | undefined;
-  collection?: string | undefined;
-  publisher?: string | undefined;
+  [Key in keyof RecordContext]: RecordContext[Key] | undefined;
 }): RecordContext {
-  const { series, volume, collection, publisher } = read;
+  const { series, isSeriesFromTitle, volume, collection, publisher } = read;
   return {
     ...(series === undefined ? {} : { series }),
+    ...(series === undefined || isSeriesFromTitle === undefined ? {} : { isSeriesFromTitle }),
     ...(volume === undefined ? {} : { volume }),
     ...(collection === undefined ? {} : { collection }),
     ...(publisher === undefined ? {} : { publisher }),

@@ -1,11 +1,12 @@
 import type { AuthorityId } from './authority-id.js';
-import { authorScore, nameScore, type RejectedForms } from './author-forms.js';
+import { authorScore, type RejectedForms } from './author-forms.js';
 import type { CatalogRecord } from './catalog-record.js';
-import { byScoreThenArk, groupByWork, withoutSeriesAlone } from './group-by-work.js';
+import { byScoreThenArk, groupByWork, volumeGuardOf, withoutSeriesAlone } from './group-by-work.js';
 import type { AuthorityCheck, MatchOutcome, ScoredRecord } from './match-outcome.js';
 import { MatchScore } from './match-score.js';
 import type { MatchingSettings } from './matching-settings.js';
 import type { ReadBook, TitleReading } from './read-book.js';
+import { readingRules, type ReadingRules } from './reading-rules.js';
 import { titleMatchOf, type TitleMatch } from './title-match.js';
 
 /** Why a record whose title matched is not retained. */
@@ -40,19 +41,21 @@ export function matchBook(
     (assessment) => assessment.titleMatch !== 'none' && assessment.setAside === undefined,
   );
 
-  const namesMainAuthors = (assessment: Assessment) =>
-    areMainAuthorsRead(assessment.record, read, settings, rejectedForms);
-  const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings).map((work) =>
-    representative(work, namesMainAuthors),
-  );
-  const ranked = rankedWorks(works, namesMainAuthors);
+  const page = assessed
+    .filter((assessment) => assessment.titleMatch !== 'none')
+    .map((assessment) => assessment.record);
+  const guard = volumeGuardOf(page, settings);
+  const reading = readingRules(read, settings, rejectedForms, guard);
+  const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings, guard);
+  const ranked = rankedWorks(withoutUnreadAdaptations(works, reading), reading);
   const best = ranked.at(0);
   const candidates =
     best === undefined
       ? []
       : ranked
           .filter((work) => work.score >= best.score - fields.margin)
-          .slice(0, fields.maxCandidates);
+          .slice(0, fields.maxCandidates)
+          .map((work) => work.chosen);
 
   const retained = candidates.map((candidate, index) => scored(candidate, index + 1, true));
   const examined = assessed
@@ -146,34 +149,51 @@ function setAsideBy(
 }
 
 /**
+ * A work, by the record that stands for it. Its score is its best record's (research.md §5.6),
+ * whichever edition stands for it.
+ */
+interface RankedWork {
+  readonly chosen: Assessment;
+  readonly score: number;
+}
+
+/**
  * The best scored first; among equals, the original before its adaptations: a long series must not
  * push it out of the candidates.
  */
 function rankedWorks(
-  works: readonly Assessment[],
-  namesMainAuthors: (assessment: Assessment) => boolean,
-): Assessment[] {
-  return works.toSorted(
-    (left, right) =>
-      right.score - left.score ||
-      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
-      byScoreThenArk(left, right),
-  );
+  works: readonly (readonly Assessment[])[],
+  reading: ReadingRules,
+): RankedWork[] {
+  const { namesMainAuthors } = reading;
+  return works
+    .map((work) => ({
+      chosen: representative(work, reading),
+      score: Math.max(...work.map((assessment) => assessment.score)),
+    }))
+    .toSorted(
+      (left, right) =>
+        right.score - left.score ||
+        Number(namesMainAuthors(right.chosen.record)) -
+          Number(namesMainAuthors(left.chosen.record)) ||
+        byScoreThenArk(left.chosen, right.chosen),
+    );
 }
 
 /**
  * The record that stands for a work (research.md §5.7): the one whose main authors are the ones
  * read — never an adaptation co-signed by an illustrator when the reading names the original —,
- * then the best scored, then the edition that explains the whole reading, then the smallest ARK.
- * Never the order of the answer (FR-020).
+ * then the one that carries the volume read, then the best scored, then the edition that explains
+ * the whole reading, then the smallest ARK. Never the order of the answer (FR-020).
  */
 function representative(
   work: readonly Assessment[],
-  namesMainAuthors: (assessment: Assessment) => boolean,
+  { namesMainAuthors, carriesVolumeRead }: ReadingRules,
 ): Assessment {
   const [chosen] = work.toSorted(
     (left, right) =>
-      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
+      Number(namesMainAuthors(right.record)) - Number(namesMainAuthors(left.record)) ||
+      Number(carriesVolumeRead(right.record)) - Number(carriesVolumeRead(left.record)) ||
       right.score - left.score ||
       Number(right.titleMatch === 'full') - Number(left.titleMatch === 'full') ||
       byScoreThenArk(left, right),
@@ -181,21 +201,21 @@ function representative(
   return chosen;
 }
 
-/** Whether the reading names every main author of a record, which has at least one. */
-function areMainAuthorsRead(
-  record: CatalogRecord,
-  read: ReadBook,
-  settings: MatchingSettings,
-  rejectedForms: RejectedForms,
-): boolean {
-  const main = record.authors.filter((author) => author.role === 'main');
-  return (
-    main.length > 0 &&
-    main.every((author) =>
-      read.names.some(
-        (name) => nameScore(name, author, rejectedForms) >= settings.fields.authorThreshold,
+/**
+ * The works left once the reading has named one alone: « Marcel Proust » is the novel, not the comic
+ * numbered in its own series. A work goes only if one record stands against all of its own.
+ */
+function withoutUnreadAdaptations(
+  works: readonly Assessment[][],
+  { designates }: ReadingRules,
+): Assessment[][] {
+  return works.filter(
+    (work) =>
+      !works.some((other) =>
+        other.some((designated) =>
+          work.every(({ record }) => designates(designated.record, record)),
+        ),
       ),
-    )
   );
 }
 

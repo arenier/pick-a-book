@@ -60,6 +60,7 @@ describe('readSearchResponse, a UNIMARC record read whole (research.md §5.2)', 
     ).toStrictEqual([
       {
         series: 'Percy Jackson et les Olympiens',
+        isSeriesFromTitle: true,
         volume: 2,
         publisher: 'le Livre de poche jeunesse',
       },

@@ -37,6 +37,11 @@ export function withoutArticle(title: string): string {
   return normalizeText(title).replace(INITIAL_ARTICLE, '');
 }
 
+/** A title cut before its first « : » or « / ». */
+export function withoutSubtitle(title: string): string {
+  return title.split(SUBTITLE_SEPARATOR)[0] ?? title;
+}
+
 /**
  * The titles a record can be recognised by (research.md §5.2): the title proper, the title with
  * its complement, and each of them cut before its first « : » or « / ».
@@ -49,7 +54,7 @@ export function recordTitles(record: CatalogRecord): string[] {
   const titles = new Set<string>();
   for (const title of whole) {
     titles.add(title);
-    titles.add(title.split(SUBTITLE_SEPARATOR)[0] ?? title);
+    titles.add(withoutSubtitle(title));
   }
   return [...titles];
 }

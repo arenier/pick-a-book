@@ -55,7 +55,7 @@ export class RequestLimiter {
   }
 
   /** Whether the deadline has passed: nothing more is launched. */
-  get expired(): boolean {
+  private get expired(): boolean {
     return this.deadline.signal.aborted;
   }
 

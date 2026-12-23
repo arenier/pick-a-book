@@ -176,6 +176,19 @@ describe('ReadBook, what parentheses hold', () => {
   ])('reads %s', (_case, title, segments, volume) => {
     expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
   });
+
+  it('keeps the volume beside a title that is only a number (FR-019)', () => {
+    const read = unwrap(ReadBook.of('1984 (tome 2)'));
+
+    expect([read.segments, read.volume]).toStrictEqual([['1984'], 2]);
+  });
+
+  it.each([
+    ['1984 (Folio n° 822)', ['1984']],
+    ['(14)', ['14']],
+  ])('finds no volume in « %s », a title that is only a number (FR-003)', (title, segments) => {
+    expect(decompose(title)).toStrictEqual({ segments, volume: undefined, names: [] });
+  });
 });
 
 describe('ReadBook, the author decomposed', () => {

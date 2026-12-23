@@ -207,13 +207,24 @@ describe('the BnF and the matching rule, a volume read and no record that carrie
 });
 
 describe('the BnF and the matching rule, a number that belongs to the title', () => {
-  it('finds « 2001 : l’odyssée de l’espace », whose number reads like a volume', async () => {
+  it.each(["2001 : l'odyssée de l'espace", "2001, l'odyssée de l'espace"])(
+    'confirms « %s », although its collection numbers one edition 26 (FR-007)',
+    async (title) => {
+      const outcome = await judged(
+        { title: "l'odyssée de l'espace", author: 'Arthur C. Clarke' },
+        { title, author: 'Arthur C. Clarke' },
+      );
+
+      expect(verdictOf(outcome)).toStrictEqual(['confirmed', 'ark:/12148/cb34699859v']);
+    },
+  );
+
+  it('still offers the edition whose number in its collection was read', async () => {
     const outcome = await judged(
       { title: "l'odyssée de l'espace", author: 'Arthur C. Clarke' },
-      { title: "2001 : l'odyssée de l'espace", author: 'Arthur C. Clarke' },
+      { title: "2001, l'odyssée de l'espace T26", author: 'Arthur C. Clarke' },
     );
 
-    // The novel, then an edition its collection numbers 26: two works by research.md §5.6.
     expect(retainedBy(outcome)).toStrictEqual([
       'ambiguous',
       'ark:/12148/cb34699859v',

@@ -7,8 +7,8 @@ export const AUTHORITY_PORT = 'AuthorityPort';
 
 /**
  * The authority records of the catalogue's authors, asked only when a record's title matches and
- * its author does not (research.md §5.4). A failure is no « non vérifié »: the record is set
- * aside, as it would have been without the check.
+ * its author does not (research.md §5.4). A failure proves nothing about the record: a book that
+ * nothing else finds is then « non vérifié », never « non trouvé » (FR-008).
  */
 export interface AuthorityPort {
   /** The other names an author is known by: transliterations, pseudonyms, first-name variants. */

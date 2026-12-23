@@ -10,6 +10,7 @@ import {
   recordTitles,
   titleScore,
   withoutArticle,
+  withoutSubtitle,
 } from './title-forms.js';
 
 /** What the grouping needs of a record the matching rule kept. */
@@ -66,19 +67,55 @@ function isVolumeRead(record: CatalogRecord, read: ReadBook, threshold: number):
   );
 }
 
+/** Whether two records of one title must stay two works, whatever the authors. */
+export type VolumeGuard = (left: CatalogRecord, right: CatalogRecord) => boolean;
+
+/**
+ * The guard of a page: the numbers that tell two volumes apart, and a record with no number beside
+ * two volumes of its title — it is one of them, and must not hide it. `page` holds every record
+ * whose title answers the reading, a volume the number read set aside included: it still shows that
+ * the title has several.
+ */
+export function volumeGuardOf(
+  page: readonly CatalogRecord[],
+  settings: MatchingSettings,
+): VolumeGuard {
+  const { titleThreshold } = settings.fields;
+  const volumes = new Set(
+    page.filter((record) => page.some((other) => areTwoVolumes(record, other, settings))),
+  );
+  const isBareBesideVolume = (left: CatalogRecord, right: CatalogRecord) =>
+    left.context.volume === undefined && volumes.has(right);
+  return (left, right) =>
+    areVolumesApart(left, right, titleThreshold) ||
+    isBareBesideVolume(left, right) ||
+    isBareBesideVolume(right, left);
+}
+
 /**
  * Records grouped by work, by our rule and never by the catalogue's work identifier (FR-007): the
- * same title, a main author of one among the authors of the other, the same numbers and the same
- * volume.
+ * same title, a main author of one among the authors of the other, the same numbers, and no volume
+ * that tells them apart — nor from any record already in the work: an edition that resembles two
+ * volumes of a series must not join them. Two records numbered otherwise need the same main
+ * authors: the number may be all that tells an adaptation, or an anonymous homonym, from the work.
  */
 export function groupByWork<T extends Ranked>(
   matching: readonly T[],
   settings: MatchingSettings,
+  guard: VolumeGuard,
 ): T[][] {
+  const { authorThreshold } = settings.fields;
   const works: T[][] = [];
   for (const ranked of matching.toSorted(byScoreThenArk)) {
-    const work = works.find((members) =>
-      members.some((member) => sameWork(member.record, ranked.record, settings)),
+    const work = works.find(
+      (members) =>
+        members.some((member) => sameWork(member.record, ranked.record, settings)) &&
+        members.every(
+          (member) =>
+            !guard(member.record, ranked.record) &&
+            (haveSameVolume(member.record, ranked.record) ||
+              haveSameMainAuthors(member.record, ranked.record, authorThreshold)),
+        ),
     );
     if (work === undefined) {
       works.push([ranked]);
@@ -89,13 +126,75 @@ export function groupByWork<T extends Ranked>(
   return works;
 }
 
-function sameWork(left: CatalogRecord, right: CatalogRecord, settings: MatchingSettings): boolean {
+/** Whether two records carry one number, or neither carries any. */
+export function haveSameVolume(left: CatalogRecord, right: CatalogRecord): boolean {
+  return left.context.volume === right.context.volume;
+}
+
+/** Whether two records have the same title and an author in common, whatever their numbers. */
+export function sameWork(
+  left: CatalogRecord,
+  right: CatalogRecord,
+  settings: MatchingSettings,
+): boolean {
   const { titleThreshold, authorThreshold } = settings.fields;
+  return sameTitle(left, right, titleThreshold) && sameAuthor(left, right, authorThreshold);
+}
+
+/** Whether two numbered records would be one work, were it not for their numbers. */
+function areTwoVolumes(
+  left: CatalogRecord,
+  right: CatalogRecord,
+  settings: MatchingSettings,
+): boolean {
   return (
-    left.context.volume === right.context.volume &&
-    sameTitle(left, right, titleThreshold) &&
-    sameAuthor(left, right, authorThreshold)
+    left.context.volume !== undefined &&
+    right.context.volume !== undefined &&
+    areVolumesApart(left, right, settings.fields.titleThreshold) &&
+    sameWork(left, right, settings)
   );
+}
+
+/**
+ * Whether their numbers make two records two works (research.md §5.6). The catalogue numbers the
+ * volumes of a series and the books of a collection in one field: a number tells apart two volumes
+ * that share the name of their series, not two editions of a book that has a title of its own.
+ */
+function areVolumesApart(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  if (haveSameVolume(left, right)) {
+    return false;
+  }
+  return (
+    isNamedAfterSeries(left, threshold) ||
+    isNamedAfterSeries(right, threshold) ||
+    areInOneSeries(left, right, threshold)
+  );
+}
+
+/** Whether a numbered record has only the name of its series for a title, or may have. */
+function isNamedAfterSeries(record: CatalogRecord, threshold: number): boolean {
+  const { series, isSeriesFromTitle = false, volume } = record.context;
+  if (volume === undefined) {
+    return false;
+  }
+  return (
+    series === undefined ||
+    isSeriesFromTitle ||
+    recordTitles(record).some((title) => isSameSeries(title, series, threshold))
+  );
+}
+
+function areInOneSeries(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  return (
+    left.context.series !== undefined &&
+    right.context.series !== undefined &&
+    isSameSeries(left.context.series, right.context.series, threshold)
+  );
+}
+
+/** A series may carry its statement of responsibility: « Œuvres complètes / d'Albert Camus ». */
+function isSameSeries(left: string, right: string, threshold: number): boolean {
+  return formsSimilarity(withoutSubtitle(left), withoutSubtitle(right)) >= threshold;
 }
 
 /**
@@ -129,6 +228,21 @@ function sameAuthor(left: CatalogRecord, right: CatalogRecord, threshold: number
   );
 }
 
+/** Whether two records name the same main authors: all of them, and one at least. */
+function haveSameMainAuthors(
+  left: CatalogRecord,
+  right: CatalogRecord,
+  threshold: number,
+): boolean {
+  const [leftMain, rightMain] = [mainAuthors(left), mainAuthors(right)];
+  return (
+    leftMain.length > 0 &&
+    rightMain.length > 0 &&
+    leftMain.every((author) => namesOneOf([author], rightMain, threshold)) &&
+    rightMain.every((author) => namesOneOf([author], leftMain, threshold))
+  );
+}
+
 function namesOneOf(
   authors: readonly RecordAuthor[],
   others: readonly RecordAuthor[],
@@ -145,6 +259,11 @@ function fullName(author: RecordAuthor): string {
 }
 
 function principalAuthors(record: CatalogRecord): readonly RecordAuthor[] {
-  const main = record.authors.filter((author) => author.role === 'main');
+  const main = mainAuthors(record);
   return main.length > 0 ? main : record.authors;
+}
+
+/** The main authors a record names, if any. */
+export function mainAuthors(record: CatalogRecord): readonly RecordAuthor[] {
+  return record.authors.filter((author) => author.role === 'main');
 }
