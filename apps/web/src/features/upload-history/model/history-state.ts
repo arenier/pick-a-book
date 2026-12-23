@@ -37,13 +37,15 @@ export type DetailAnswer =
  * Why an analysis run again did not happen (specs/002-upload-history, US3). A kind, never a
  * sentence (ADR 0011). `upstream`: the recognition service is down. `dailyQuota`: the day's
  * analyses are used up. `rateLimited`: too many requests from this source. `inProgress`: an
- * analysis of this upload is already running.
+ * analysis of this upload is already running. `overdue`: the analysis outlasted the wait, and may
+ * still end on the server.
  */
 export const RESCAN_FAILURES = [
   'upstream',
   'dailyQuota',
   'rateLimited',
   'inProgress',
+  'overdue',
   'offline',
   'unexpected',
 ] as const;

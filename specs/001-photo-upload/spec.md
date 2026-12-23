@@ -152,6 +152,10 @@ avec le résultat.
   cours ? (une seule analyse à la fois : le nouvel envoi remplace ou est bloqué tant que la
   précédente n'est pas terminée — voir FR-007)
 - Que se passe-t-il si la connexion réseau est interrompue pendant l'envoi ou l'analyse ?
+- Que se passe-t-il si l'analyse dépasse le délai d'attente (FR-004) ? *(Ajouté le 23/12/2026.)* Un
+  message propre à ce cas dit que la photo est conservée et renvoie à l'historique, sans inviter à
+  réessayer : l'analyse peut encore aboutir côté serveur, et renvoyer la photo en paierait une
+  seconde. Un envoi qui dépasse le sien se présente comme une coupure réseau.
 - Que se passe-t-il si l'utilisateur quitte l'écran (navigation, mise en veille du téléphone)
   pendant l'analyse ?
 - Que se passe-t-il si l'appareil de l'utilisateur ne dispose pas d'appareil photo (ordinateur de
@@ -175,7 +179,9 @@ avec le résultat.
 - **FR-003**: Le système DOIT valider côté interface le type de fichier (image) avant envoi, pour
   éviter un aller-retour réseau inutile sur un fichier manifestement non conforme.
 - **FR-004**: Le système DOIT afficher un état de chargement visible pendant toute la durée de
-  l'analyse, l'utilisateur étant informé qu'un traitement est en cours.
+  l'analyse, l'utilisateur étant informé qu'un traitement est en cours. *(Amendé le 23/12/2026)* :
+  cette attente DOIT avoir une fin — au plus **3 minutes** pour l'envoi de la photo, **2 minutes**
+  pour son analyse.
 - **FR-005**: Le système DOIT afficher, à l'issue d'une analyse réussie, la liste des livres
   détectés avec leur titre et, quand il est connu, leur auteur.
 - **FR-006**: Le système DOIT distinguer clairement trois issues à l'utilisateur : livres détectés,

@@ -106,7 +106,18 @@ describe('the reconciliation API, failing', () => {
     });
   });
 
-  // Every wait has an exit (`loading-states.md`): a server that holds the request is given up on.
+  it('answers rate_limited to the limit by source', async () => {
+    const server = aServer(async () => json(429, { statusCode: 429, code: 'TOO_MANY_REQUESTS' }));
+
+    await expect(reconcileBooks(anId, server.options)).resolves.toStrictEqual({
+      status: 'error',
+      failure: 'rate_limited',
+    });
+  });
+});
+
+// Every wait has an exit (`loading-states.md`): a server that holds the request is given up on.
+describe('the reconciliation API, facing a server that never answers', () => {
   it.each([
     ['reconcileBooks', reconcileBooks],
     ['readReconciliation', readReconciliation],
@@ -125,13 +136,21 @@ describe('the reconciliation API, failing', () => {
     ).resolves.toStrictEqual({ status: 'error', failure: 'offline' });
   });
 
-  it('answers rate_limited to the limit by source', async () => {
-    const server = aServer(async () => json(429, { statusCode: 429, code: 'TOO_MANY_REQUESTS' }));
-
-    await expect(reconcileBooks(anId, server.options)).resolves.toStrictEqual({
-      status: 'error',
-      failure: 'rate_limited',
+  it('gives up on a server that holds the body of its answer back', async () => {
+    const stalled = vi.fn<typeof globalThis.fetch>(async (_url, init) => {
+      const response = new Response(null, { status: 200 });
+      response.json = async () =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new DOMException('The operation timed out.', 'TimeoutError'));
+          });
+        });
+      return response;
     });
+
+    await expect(
+      reconcileBooks(anId, { baseUrl: 'http://api.test', fetch: stalled, timeoutMs: 1 }),
+    ).resolves.toStrictEqual({ status: 'error', failure: 'offline' });
   });
 });
 

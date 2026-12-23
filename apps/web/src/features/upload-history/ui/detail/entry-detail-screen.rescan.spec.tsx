@@ -176,6 +176,10 @@ const WORDINGS: readonly (readonly [RescanFailure, string])[] = [
   ['upstream', 'Le service de reconnaissance ne répond pas pour le moment. Réessayez plus tard.'],
   ['dailyQuota', 'Limite d’analyses du jour atteinte\u00A0: réessayez demain.'],
   ['inProgress', 'Une analyse de cette photo est déjà en cours.'],
+  [
+    'overdue',
+    'L’analyse prend plus de temps que prévu. Revenez voir cet envoi dans quelques minutes.',
+  ],
   ['rateLimited', 'Trop de demandes en peu de temps. Patientez une minute puis réessayez.'],
   ['offline', 'Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.'],
   ['unexpected', 'Une erreur inattendue est survenue. Réessayez dans quelques instants.'],

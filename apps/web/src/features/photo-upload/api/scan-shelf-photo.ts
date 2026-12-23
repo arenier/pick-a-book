@@ -9,15 +9,29 @@ import type { UploadState } from '../model/upload-state';
  */
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
+/**
+ * How long the upload is waited for: 20 MB, the heaviest photo accepted, at about 1 Mbit/s. A photo
+ * from a phone weighs far less, and goes through a much weaker network in that time.
+ */
+const STORE_TIMEOUT_MS = 180_000;
+
+/**
+ * How long the analysis is waited for: over four times its median (27 s, docs/decisions/0001).
+ * Giving up does not cancel it: the photo is kept, and the history shows how it ended.
+ */
+const SCAN_TIMEOUT_MS = 120_000;
+
 export interface SubmitOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
+  /** Replaces the wait of both requests, for a spec. */
+  readonly timeoutMs?: number;
   /** Makes the smaller image sent along with the photo; the browser's, unless a spec hands one in. */
   readonly makeThumbnail?: (photo: File) => Promise<Blob | undefined>;
 }
 
 type Answer =
-  | { readonly reached: false }
+  | { readonly reached: false; readonly cause: 'cut' | 'timeout' }
   | { readonly reached: true; readonly status: number; readonly body: unknown };
 
 /**
@@ -44,7 +58,12 @@ export async function submitShelfPhoto(
     form.append('thumbnail', thumbnail, 'thumbnail.jpg');
   }
 
-  const stored = await ask(send, `${baseUrl}/shelf-photos`, { method: 'POST', body: form });
+  const stored = await ask(
+    send,
+    `${baseUrl}/shelf-photos`,
+    { method: 'POST', body: form },
+    options.timeoutMs ?? STORE_TIMEOUT_MS,
+  );
   if (!stored.reached) {
     return failure('offline');
   }
@@ -58,10 +77,25 @@ export async function submitShelfPhoto(
     return failure('unexpected');
   }
 
-  const scanUrl = `${baseUrl}/shelf-photos/${encodeURIComponent(stored.body.id)}/scan`;
-  const scanned = await ask(send, scanUrl, { method: 'POST' });
+  return scanStoredPhoto(stored.body.id, baseUrl, options);
+}
+
+/** The second request: reads the photo kept under `id`. */
+async function scanStoredPhoto(
+  id: string,
+  baseUrl: string,
+  options: SubmitOptions,
+): Promise<UploadState> {
+  const send = options.fetch ?? fetch;
+  const scanUrl = `${baseUrl}/shelf-photos/${encodeURIComponent(id)}/scan`;
+  const scanned = await ask(
+    send,
+    scanUrl,
+    { method: 'POST' },
+    options.timeoutMs ?? SCAN_TIMEOUT_MS,
+  );
   if (!scanned.reached) {
-    return failure('offline');
+    return failure(scanned.cause === 'timeout' ? 'overdue' : 'offline');
   }
   if (scanned.status === 502) {
     return failure('upstream');
@@ -73,26 +107,35 @@ export async function submitShelfPhoto(
     return failure('unexpected');
   }
 
-  return succeeded(stored.body.id, scanned.body.books);
+  return succeeded(id, scanned.body.books);
 }
 
 /**
  * One request, told apart from no answer at all: `fetch` rejects only when nothing came
- * back — a cut connection, a server out of reach. A body that is not JSON reads as `null`,
- * which no guard below accepts.
+ * back — a cut connection, a server out of reach, or one that took longer than `timeoutMs`, its
+ * body included. A body that is not JSON reads as `null`, which no guard below accepts.
  */
-async function ask(send: typeof fetch, url: string, init: RequestInit): Promise<Answer> {
+async function ask(
+  send: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Answer> {
+  const signal = AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
-    response = await send(url, init);
+    response = await send(url, { ...init, signal });
   } catch {
-    return { reached: false };
+    return { reached: false, cause: signal.aborted ? 'timeout' : 'cut' };
   }
 
   let body: unknown = null;
   try {
     body = await response.json();
   } catch {
+    if (signal.aborted) {
+      return { reached: false, cause: 'timeout' };
+    }
     // Not JSON: left as null.
   }
 

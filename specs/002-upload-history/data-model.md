@@ -253,7 +253,7 @@ Union discriminée, comme `UploadState` de la spec 001 :
 | `notFound` | Lien obsolète ou erroné (Edge Cases). |
 | `error` | `failure: HistoryFailure` : échec réseau ou serveur. |
 
-`RescanFailure` = `'upstream' | 'dailyQuota' | 'rateLimited' | 'inProgress' | 'offline' | 'unexpected'`.
+`RescanFailure` = `'upstream' | 'dailyQuota' | 'rateLimited' | 'inProgress' | 'overdue' | 'offline' | 'unexpected'`.
 `alreadyCompleted` n'est pas un échec affiché : le détail se recharge.
 
 **Photo non affichable** (FR-008) : le détail se replie sur la vignette si `hasThumbnail`, puis sur

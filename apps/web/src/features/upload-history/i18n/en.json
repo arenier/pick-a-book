@@ -46,6 +46,7 @@
       "dailyQuota": "Daily analysis limit reached: try again tomorrow.",
       "inProgress": "An analysis of this photo is already running.",
       "rateLimited": "Too many requests in a short time. Wait a minute, then try again.",
+      "overdue": "The analysis is taking longer than expected. Come back to this upload in a few minutes.",
       "offline": "Cannot reach the server. Check your connection and try again.",
       "unexpected": "Something unexpected went wrong. Try again in a few moments."
     }

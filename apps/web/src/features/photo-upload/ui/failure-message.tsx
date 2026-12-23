@@ -24,6 +24,7 @@ export function FailureMessage({ failure }: FailureMessageProps) {
     dailyQuota: () => t('failure.dailyQuota'),
     dailyUploadQuota: () => t('failure.dailyUploadQuota'),
     rateLimited: () => t('failure.rateLimited'),
+    overdue: () => t('failure.overdue'),
     offline: () => t('failure.offline'),
     unexpected: () => t('failure.unexpected'),
   };

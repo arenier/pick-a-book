@@ -24,7 +24,7 @@ configuration — hors de ce que cette PR avait à faire.
 ## Ce qu'il faudrait faire
 
 1. Un délai sur l'appel de chaque adapter VLM (`AbortSignal.timeout`), **strictement inférieur** au
-   bail, configurable comme le modèle et le `baseUrl` ([`adapters.md`](../../.claude/rules/backend/adapters.md)).
+   bail et aux 2 minutes que le front attend (`SCAN_TIMEOUT_MS`, `RESCAN_TIMEOUT_MS`), configurable comme le modèle et le `baseUrl` ([`adapters.md`](../../.claude/rules/backend/adapters.md)).
 2. Sur un rejet de `markCompleted`, décider ce que le use case fait des livres déjà payés. C'est un
    échec que le port ne nomme pas (ADR 0013) : le nommer demande un ADR.
 

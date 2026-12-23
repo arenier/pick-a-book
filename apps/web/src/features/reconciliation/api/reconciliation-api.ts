@@ -55,12 +55,10 @@ export async function readReconciliation(
 async function ask(options: ApiOptions, scanId: string, method: 'GET' | 'POST'): Promise<Answer> {
   const send = options.fetch ?? fetch;
   const url = `${options.baseUrl ?? API_BASE_URL}/shelf-photos/${encodeURIComponent(scanId)}/reconciliation`;
+  const signal = AbortSignal.timeout(options.timeoutMs ?? ANSWER_TIMEOUT_MS);
   let response: Response;
   try {
-    response = await send(url, {
-      method,
-      signal: AbortSignal.timeout(options.timeoutMs ?? ANSWER_TIMEOUT_MS),
-    });
+    response = await send(url, { method, signal });
   } catch {
     return { reached: false };
   }
@@ -69,6 +67,9 @@ async function ask(options: ApiOptions, scanId: string, method: 'GET' | 'POST'):
   try {
     body = await response.json();
   } catch {
+    if (signal.aborted) {
+      return { reached: false };
+    }
     // Not JSON: left as null.
   }
 

@@ -22,6 +22,9 @@ export const UPLOAD_FAILURES = [
   'dailyUploadQuota',
   // Too many requests from this source in a short time: a minute's wait (FR-014).
   'rateLimited',
+  // The analysis outlasted the wait: the photo is kept, and the analysis may still end on the
+  // server. Told apart from `offline`, whose « try again » would pay for a second one.
+  'overdue',
   'offline',
   'unexpected',
 ] as const;

@@ -141,6 +141,10 @@ son propre message (Edge case de `spec.md` : coupure réseau) — que la coupure
 1 (rien n'est alors conservé, comme un 400) ou sur l'étape 2 (la photo, elle, est déjà conservée en
 `pending` depuis l'étape 1 précédente réussie — FR-014, `data-model.md#ShelfScanRecord`).
 
+*(Amendé le 23/12/2026.)* Le front abandonne l'étape 1 après 3 minutes et l'étape 2 après 2 minutes.
+Un délai dépassé à l'étape 2 a son propre message (`overdue`), qui renvoie à l'historique :
+l'analyse peut encore aboutir côté serveur.
+
 ## Ce que le frontend n'utilise pas
 
 - Le champ `confidence` n'est pas affiché (voir `data-model.md#DetectedBook`), seulement transporté.
