@@ -36,18 +36,19 @@ function aServer(response: () => Promise<Response>) {
   return { fetch, options };
 }
 
+/** What a server was asked: each URL, with its method. */
+const requestsOf = (fetch: ReturnType<typeof aServer>['fetch']) =>
+  fetch.mock.calls.map(([url, init]) => [url, init?.method]);
+
 describe('reconcileBooks', () => {
   it('asks the API to reconcile the books of the scan', async () => {
     const server = aServer(async () => json(200, { books: [] }));
 
     await reconcileBooks(anId, server.options);
 
-    expect(server.fetch).toHaveBeenCalledWith(
-      `http://api.test/shelf-photos/${anId}/reconciliation`,
-      {
-        method: 'POST',
-      },
-    );
+    expect(requestsOf(server.fetch)).toStrictEqual([
+      [`http://api.test/shelf-photos/${anId}/reconciliation`, 'POST'],
+    ]);
   });
 
   it('answers the books, each with the fields of its status', async () => {
@@ -85,12 +86,9 @@ describe('readReconciliation', () => {
 
     const answer = await readReconciliation(anId, server.options);
 
-    expect(server.fetch).toHaveBeenCalledWith(
-      `http://api.test/shelf-photos/${anId}/reconciliation`,
-      {
-        method: 'GET',
-      },
-    );
+    expect(requestsOf(server.fetch)).toStrictEqual([
+      [`http://api.test/shelf-photos/${anId}/reconciliation`, 'GET'],
+    ]);
     expect(answer).toStrictEqual({ status: 'answered', books: [pending] });
   });
 });
@@ -106,6 +104,25 @@ describe('the reconciliation API, failing', () => {
       status: 'error',
       failure: 'offline',
     });
+  });
+
+  // Every wait has an exit (`loading-states.md`): a server that holds the request is given up on.
+  it.each([
+    ['reconcileBooks', reconcileBooks],
+    ['readReconciliation', readReconciliation],
+  ])('gives up on a server that never answers: %s', async (_name, call) => {
+    const silent = vi.fn<typeof globalThis.fetch>(
+      async (_url, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new DOMException('The operation timed out.', 'TimeoutError'));
+          });
+        }),
+    );
+
+    await expect(
+      call(anId, { baseUrl: 'http://api.test', fetch: silent, timeoutMs: 1 }),
+    ).resolves.toStrictEqual({ status: 'error', failure: 'offline' });
   });
 
   it('answers rate_limited to the limit by source', async () => {

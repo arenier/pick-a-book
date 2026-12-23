@@ -7,9 +7,17 @@ import type { ReconciliationAnswer } from '../model/reconciliation-state';
  */
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
 
+/**
+ * How long an answer is waited for. The API takes up to 20 s for 30 books
+ * (contracts/reconciliation-api.md §1): the rest is for a cold start and a slow network, so that a
+ * verdict on its way is not given up on.
+ */
+const ANSWER_TIMEOUT_MS = 30_000;
+
 export interface ApiOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
+  readonly timeoutMs?: number;
 }
 
 /** One request, told apart from no answer at all. A body that is not JSON reads as `null`. */
@@ -41,15 +49,18 @@ export async function readReconciliation(
 }
 
 /**
- * `fetch` rejects only when nothing came back — a cut connection, a server out of reach — and a
- * response that is not JSON is not an error of the transport: it is a body no guard accepts.
+ * `fetch` rejects only when nothing came back — a cut connection, a server out of reach, one that
+ * held the request too long — and a response that is not JSON is not an error of the transport: it is a body no guard accepts.
  */
 async function ask(options: ApiOptions, scanId: string, method: 'GET' | 'POST'): Promise<Answer> {
   const send = options.fetch ?? fetch;
   const url = `${options.baseUrl ?? API_BASE_URL}/shelf-photos/${encodeURIComponent(scanId)}/reconciliation`;
   let response: Response;
   try {
-    response = await send(url, { method });
+    response = await send(url, {
+      method,
+      signal: AbortSignal.timeout(options.timeoutMs ?? ANSWER_TIMEOUT_MS),
+    });
   } catch {
     return { reached: false };
   }
