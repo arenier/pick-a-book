@@ -267,12 +267,17 @@ describe('loadEnvironment, the bibliographic catalogue in production', () => {
   const production = { NODE_ENV: 'production', WEB_ORIGIN: 'https://front.run.app' };
 
   it.each([
-    ['unset', {}],
     ['stub', { BIBLIOGRAPHIC_CATALOG_PROVIDER: 'stub' }],
     ['offline', { BIBLIOGRAPHIC_CATALOG_PROVIDER: 'offline' }],
   ])('refuses to start with the catalogue %s', (_case, catalogue) => {
     expect(() => load({ ...production, ...catalogue })).toThrow(
       /BIBLIOGRAPHIC_CATALOG_PROVIDER must be "bnf" in production/u,
+    );
+  });
+
+  it('refuses to start without a catalogue, saying that none is set', () => {
+    expect(() => load(production)).toThrow(
+      /BIBLIOGRAPHIC_CATALOG_PROVIDER is required in production and is not set/u,
     );
   });
 

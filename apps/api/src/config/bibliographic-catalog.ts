@@ -25,7 +25,14 @@ export function readBibliographicCatalog(
   nodeEnv: 'development' | 'test' | 'production',
   problems: string[],
 ): BibliographicCatalogConfiguration {
-  const raw = read('BIBLIOGRAPHIC_CATALOG_PROVIDER') ?? 'stub';
+  const configured = read('BIBLIOGRAPHIC_CATALOG_PROVIDER');
+  if (configured === undefined && nodeEnv === 'production') {
+    problems.push('BIBLIOGRAPHIC_CATALOG_PROVIDER is required in production and is not set');
+    // The fallback never escapes: a non-empty `problems` throws before the caller returns.
+    return { provider: 'stub' };
+  }
+
+  const raw = configured ?? 'stub';
   const provider = BIBLIOGRAPHIC_CATALOG_PROVIDERS.find((candidate) => candidate === raw);
   if (provider === undefined) {
     problems.push(
