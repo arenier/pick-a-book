@@ -88,7 +88,9 @@ aboutie a des livres » est déjà portée par `recognition` : le détail n'a de
 Deux appels simultanés sur la même analyse (l'écran monté deux fois par `StrictMode` en
 développement, un double appui sur « relancer ») ne sont pas une erreur : l'index unique partiel
 (§8) refuse la seconde tentative définitive, et le use case relit alors l'état et le rend — les deux
-appels répondent 200. L'écran, de son côté, n'envoie qu'un appel par analyse.
+appels répondent 200. Il le relit aussi pour un livre que le catalogue n'a pas pu juger : l'autre
+appel a pu, lui, obtenir un verdict, et un verdict conservé l'emporte sur un « non vérifié » même
+plus récent. L'écran, de son côté, n'envoie qu'un appel par analyse.
 
 **Alternatives écartées** :
 - *Réconcilier dans la même requête que l'analyse* — voir ci-dessus ; et un échec du catalogue se
@@ -312,7 +314,10 @@ signal d'annulation laisse l'application imposer son délai (§7) sans que l'ada
 
 **Décision** : dans `ReconcileDetectedBooksUseCase` :
 - **4 requêtes en parallèle** au plus vers la BnF, toutes requêtes confondues (cascade et
-  autorités) — un limiteur de requêtes, pas de livres ;
+  autorités, toutes les réconciliations d'une instance de l'API) — un limiteur de requêtes, pas de
+  livres. Deux étagères réconciliées en même temps se partagent donc le budget ; entre instances,
+  rien ne le borne
+  ([dette](../../docs/tech-debt/plafond-bnf-par-instance.md)) ;
 - **8 s par requête** ; **une nouvelle tentative** sur `unavailable` s'il reste du budget (l'appel à
   la BnF est critique, ADR 0014) ; jamais sur `invalid_response` ;
 - **échéance globale de 18 s** : au-delà, les livres dont la cascade n'a pas abouti sont marqués
@@ -479,9 +484,11 @@ partagée et garde `upload-history` ignorant de `bibliography`, comme son backen
 
 **Décision** : `BIBLIOGRAPHIC_CATALOG_PROVIDER`, validée au démarrage comme
 `SHELF_SCANNER_PROVIDER` : `bnf`, `stub` ou `offline`. Défaut `stub` en local (`.env.example`),
-`bnf` en production, posé par `infra/envs/prod` (Terraform, test `plan` d'abord, `infra.md`).
+`bnf` en production, posé par `infra/envs/prod` (Terraform, test `plan` d'abord, `infra.md`). Toute
+autre valeur, ou son absence, y fait échouer le démarrage : un verdict ne se rejoue pas (FR-014), et
+celui d'un catalogue de test resterait servi une fois la configuration corrigée.
 - `bnf` : `BnfSruCatalogAdapter` et `BnfAuthorityAdapter`, `fetch` injecté, `User-Agent` qui
-  identifie le projet (`pick-a-book (+https://github.com/arenier/pick-a-book)`), sans donnée
+  identifie le projet (`pick-a-book (open source)`), sans donnée
   personnelle. Aucune clé : la BnF n'en demande pas.
 - `stub` : un petit catalogue en mémoire qui couvre tous les verdicts avec les livres du scanner
   stub — confirmés (Duras, Perec, Ernaux), non trouvé (« Titre peu lisible »), et un ambigu, pour

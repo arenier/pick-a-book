@@ -114,6 +114,7 @@ export class InvalidEnvironment extends Error {
 
 export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Environment {
   const problems: string[] = [];
+  const readOptional = (name: string) => optional(source, name);
 
   // Every value is read through a narrowing helper rather than asserted with `as` at the
   // end: the placeholders below never escape, since a non-empty `problems` throws first.
@@ -133,18 +134,14 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     problems.push(`NODE_ENV is "${rawNodeEnv}" — expected one of ${NODE_ENVIRONMENTS.join(', ')}`);
   }
 
-  const rawPort = source.PORT ?? '3000';
-  const port = Number(rawPort);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    problems.push(`PORT is "${rawPort}" — expected an integer between 1 and 65535`);
-  }
+  const port = readPort(source, problems);
 
   const shelfScanner = readShelfScanner(source, problems);
-  const bibliographicCatalog = readBibliographicCatalog((name) => optional(source, name), problems);
+  const bibliographicCatalog = readBibliographicCatalog(readOptional, nodeEnv, problems);
 
   const photoStorage = readPhotoStorage(source, problems);
-  const dailyLimits = readDailyLimits((name) => optional(source, name), problems);
-  const webOrigin = readWebOrigin(optional(source, 'WEB_ORIGIN'), nodeEnv, problems);
+  const dailyLimits = readDailyLimits(readOptional, problems);
+  const webOrigin = readWebOrigin(readOptional('WEB_ORIGIN'), nodeEnv, problems);
 
   if (problems.length > 0) {
     throw new InvalidEnvironment(problems);
@@ -159,8 +156,17 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     ...photoStorage,
     ...dailyLimits,
     webOrigin,
-    googleCloudProject: optional(source, 'GOOGLE_CLOUD_PROJECT'),
+    googleCloudProject: readOptional('GOOGLE_CLOUD_PROJECT'),
   };
+}
+
+function readPort(source: NodeJS.ProcessEnv, problems: string[]): number {
+  const rawPort = source.PORT ?? '3000';
+  const port = Number(rawPort);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    problems.push(`PORT is "${rawPort}" — expected an integer between 1 and 65535`);
+  }
+  return port;
 }
 
 function readPhotoStorage(

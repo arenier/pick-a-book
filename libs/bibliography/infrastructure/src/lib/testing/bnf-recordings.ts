@@ -68,6 +68,10 @@ export async function recorded(name: RecordingName): Promise<string> {
   return readFile(new URL(`../bnf/fixtures/${name}.xml`, import.meta.url), 'utf8');
 }
 
+/** A recording without its records, the count it announces left as it was. */
+export const withoutRecords = (xml: string) =>
+  xml.replace(/<srw:records>[\s\S]*<\/srw:records>/u, '<srw:records/>');
+
 /**
  * A `fetch` that answers each recorded URL with its recording, and anything else with a 404 the
  * adapter cannot read as records. It keeps every request it received.

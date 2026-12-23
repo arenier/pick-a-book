@@ -1,9 +1,11 @@
 import type { CatalogUnavailable, CatalogUnavailableCause } from '@pick-a-book/bibliography-domain';
 import type { Result } from '@pick-a-book/shared-result';
 
+import type { RequestSlots } from './request-slots.js';
+
 /** The budget of one reconciliation (specs/003-bibliographic-reconciliation/research.md §7). */
 export interface ReconciliationLimits {
-  /** Requests to the catalogue at once, cascade and authorities together. */
+  /** Requests to the catalogue at once: cascade and authorities, all reconciliations together. */
   readonly maxInFlight: number;
   /** How long one request may run before it is aborted. */
   readonly requestTimeoutMs: number;
@@ -32,21 +34,23 @@ export type CatalogRequest<T> = (signal: AbortSignal) => Promise<Result<T, Catal
 
 /**
  * Runs the catalogue requests of one reconciliation within its limits: a bounded number at once,
- * each with its timeout, one more try for a catalogue that did not answer, and a deadline for the
- * whole. Its deadline starts with it: one limiter per reconciliation, closed once it is done.
+ * all reconciliations together (`slots`), each with its timeout, one more try for a catalogue that
+ * did not answer, and a deadline for the whole. Its deadline starts with it: one limiter per
+ * reconciliation, closed once it is done.
  *
  * It reads no clock: the timers are the only measure of time, which the specs fake.
  */
 export class RequestLimiter {
   private isClosed = false;
-  private inFlight = 0;
-  private waiting: ((granted: boolean) => void)[] = [];
   private readonly deadline = new AbortController();
   private readonly deadlineTimer: ReturnType<typeof setTimeout>;
 
-  constructor(private readonly limits: ReconciliationLimits) {
+  constructor(
+    private readonly limits: ReconciliationLimits,
+    private readonly slots: RequestSlots,
+  ) {
     this.deadlineTimer = setTimeout(() => {
-      this.stop();
+      this.deadline.abort();
     }, limits.deadlineMs);
   }
 
@@ -71,16 +75,7 @@ export class RequestLimiter {
   close(): void {
     this.isClosed = true;
     clearTimeout(this.deadlineTimer);
-    this.stop();
-  }
-
-  private stop(): void {
     this.deadline.abort();
-    const refused = this.waiting;
-    this.waiting = [];
-    for (const wake of refused) {
-      wake(false);
-    }
   }
 
   private async tryRequest<T>(
@@ -100,7 +95,7 @@ export class RequestLimiter {
   }
 
   private async runOnce<T>(request: CatalogRequest<T>): Promise<LimitedOutcome<T>> {
-    if (!(await this.acquire())) {
+    if (!(await this.slots.acquire(this.deadline.signal))) {
       return { kind: 'timed_out' };
     }
     const timeout = new AbortController();
@@ -113,7 +108,7 @@ export class RequestLimiter {
     // not honour its signal still counts against the requests at once.
     const settled = request(signal).finally(() => {
       clearTimeout(timer);
-      this.release();
+      this.slots.release();
     });
     // Cut, a request may still reject later: nobody waits for it any more.
     settled.catch(() => null);
@@ -130,29 +125,5 @@ export class RequestLimiter {
     return result.ok
       ? { kind: 'ok', value: result.value }
       : { kind: 'failed', cause: result.error.cause };
-  }
-
-  /** A slot for one request, or `false` once the deadline has passed. */
-  private async acquire(): Promise<boolean> {
-    if (this.expired) {
-      return false;
-    }
-    if (this.inFlight < this.limits.maxInFlight) {
-      this.inFlight += 1;
-      return true;
-    }
-    return new Promise<boolean>((resolve) => {
-      this.waiting.push(resolve);
-    });
-  }
-
-  /** Hands the slot to the next request waiting, or frees it. */
-  private release(): void {
-    const next = this.waiting.shift();
-    if (next === undefined) {
-      this.inFlight -= 1;
-    } else {
-      next(true);
-    }
   }
 }

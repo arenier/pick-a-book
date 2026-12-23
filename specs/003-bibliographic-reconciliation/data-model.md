@@ -162,7 +162,7 @@ demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferran
 demande deux fois un titre dont le tome n'est que supposé, tel qu'écrit puis sans le nombre ; s'arrête à la
 première étape qui rend `confirmed` ou `ambiguous` ; demande les formes rejetées des autorités quand
 `needsAuthorityCheck` n'est pas vide ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
-8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;
+toutes réconciliations d'une instance confondues, 8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;
 enregistre une tentative par livre, avec l'étape et le score ; puis rend l'état de **tous** les
 livres dans l'ordre des positions.
 
@@ -170,13 +170,19 @@ livres dans l'ordre des positions.
 
 | Use case | Lit | Sortie |
 |---|---|---|
-| `ReconcileShelfPhotoUseCase` | `GetShelfScanUseCase` (recognition), puis `ReconcileDetectedBooksUseCase` | `Result<ShelfReconciliationDto, ShelfScanNotFound \| ShelfScanNotCompleted>` |
+| `ReconcileShelfPhotoUseCase` | `GetShelfScanUseCase` (recognition), puis `ReconcileDetectedBooksUseCase` | `Result<ShelfReconciliationDto, ShelfScanNotFound \| ShelfScanNotCompleted \| InvalidValue>` |
 | `GetShelfPhotoReconciliationUseCase` | `GetShelfScanUseCase`, puis `GetShelfReconciliationUseCase` | idem |
 | `DecideShelfBookAmbiguityUseCase` | `GetShelfScanUseCase` (propriétaire), puis `DecideAmbiguityUseCase` | `Result<BookReconciliationDto, ShelfScanNotFound \| BookReconciliationNotFound \| BookNotAmbiguous \| UnknownCandidate>` |
 
 `ShelfScanNotCompleted` (`kind: 'shelf-scan-not-completed'`) est une erreur de l'orchestrateur :
 le détail existe mais son `outcome` n'est pas `completed`. `recognition` ne change pas : ni nouveau
 use case, ni nouvelle erreur, ni changement de schéma.
+
+`InvalidValue` est celle des use cases de `bibliography`, que l'orchestrateur laisse passer : un
+livre que `recognition` a validé selon les mêmes règles (titre non vide, 500 caractères au plus)
+ne la produit pas, et elle se traduit en 500 générique, sa raison journalisée. L'orchestrateur ne
+nomme les erreurs des contextes que par la signature de leurs use cases (`FailureOf`), sans
+importer leur `domain`.
 
 ## DTO de frontière
 

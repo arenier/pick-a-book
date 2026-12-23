@@ -2,9 +2,13 @@ import type { CatalogRecord } from '@pick-a-book/bibliography-domain';
 import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
-import { recorded } from '../testing/bnf-recordings.js';
+import { recorded, withoutRecords } from '../testing/bnf-recordings.js';
 import { causeOf } from '../testing/causes.js';
-import { readAuthorityResponse, readSearchResponse } from './sru-response.js';
+import { readSearchResponse } from './sru-response.js';
+
+/** The pages the recordings were asked for (fixtures/README.md). */
+const FULL_PAGE = { format: 'full', maxRecords: 20 } as const;
+const LIGHT_PAGE = { format: 'light', maxRecords: 100 } as const;
 
 /** What a spec compares of a record: everything but its raw form. */
 const summaryOf = (record: CatalogRecord) => ({
@@ -16,7 +20,7 @@ const summaryOf = (record: CatalogRecord) => ({
 });
 
 const unimarc = async (name: Parameters<typeof recorded>[0]) =>
-  readSearchResponse(await recorded(name), 'full');
+  readSearchResponse(await recorded(name), FULL_PAGE);
 
 describe('readSearchResponse, a UNIMARC record read whole (research.md §5.2)', () => {
   it('reads the title, the authors with their role and authority, and the series with its volume', async () => {
@@ -102,8 +106,8 @@ describe('readSearchResponse, the authors of a UNIMARC record', () => {
 
 describe('readSearchResponse, a whole page', () => {
   it.each([
-    ['lunes-18', 'full', 'unimarc', /^<mxc:record\b[\s\S]*<\/mxc:record>$/u],
-    ['misspelt-author-only', 'light', 'dublin-core', /^<oai_dc:dc\b[\s\S]*<\/oai_dc:dc>$/u],
+    ['lunes-18', FULL_PAGE, 'unimarc', /^<mxc:record\b[\s\S]*<\/mxc:record>$/u],
+    ['misspelt-author-only', LIGHT_PAGE, 'dublin-core', /^<oai_dc:dc\b[\s\S]*<\/oai_dc:dc>$/u],
   ] as const)(
     'keeps each record of %s as the catalogue wrote it',
     async (name, asked, format, whole) => {
@@ -136,7 +140,7 @@ describe('readSearchResponse, a whole page', () => {
 
 describe('readSearchResponse, a Dublin Core record (the light format)', () => {
   it('reads the title before its statement of responsibility, creators as main authors', async () => {
-    const result = readSearchResponse(await recorded('misspelt-author-only'), 'light');
+    const result = readSearchResponse(await recorded('misspelt-author-only'), LIGHT_PAGE);
 
     expect(
       unwrap(result)
@@ -154,7 +158,7 @@ describe('readSearchResponse, a Dublin Core record (the light format)', () => {
   });
 
   it('reads contributors as secondary authors, and every record of the page', async () => {
-    const result = readSearchResponse(await recorded('misspelt-author-only'), 'light');
+    const result = readSearchResponse(await recorded('misspelt-author-only'), LIGHT_PAGE);
 
     expect(unwrap(result)).toHaveLength(100);
     expect(
@@ -168,7 +172,7 @@ describe('readSearchResponse, a Dublin Core record (the light format)', () => {
 /** The titles of a page that start with some words, each once. */
 const titlesStarting = async (name: Parameters<typeof recorded>[0], start: string) => [
   ...new Set(
-    unwrap(readSearchResponse(await recorded(name), 'light'))
+    unwrap(readSearchResponse(await recorded(name), LIGHT_PAGE))
       .map((record) => record.title)
       .filter((title) => title.startsWith(start)),
   ),
@@ -188,7 +192,7 @@ describe('readSearchResponse, the statements a Dublin Core record joins to its f
   });
 
   it('keeps the initials of an author, and leaves out the role', async () => {
-    const page = unwrap(readSearchResponse(await recorded('initials-author-only'), 'light'));
+    const page = unwrap(readSearchResponse(await recorded('initials-author-only'), LIGHT_PAGE));
     const names = page.flatMap((record) => record.authors.map((author) => author.name));
 
     expect([...new Set(names.filter((name) => name.startsWith('Rowling')))]).toStrictEqual([
@@ -199,7 +203,7 @@ describe('readSearchResponse, the statements a Dublin Core record joins to its f
 
 describe('readSearchResponse, a multilingual Dublin Core page', () => {
   it('reads every record, a title marked with its language by its text', async () => {
-    const result = readSearchResponse(await recorded('multilingual-author-only'), 'light');
+    const result = readSearchResponse(await recorded('multilingual-author-only'), LIGHT_PAGE);
 
     expect(unwrap(result)).toHaveLength(100);
     expect(
@@ -215,21 +219,21 @@ describe('readSearchResponse, an answer that does not prove itself (all or nothi
     ['not XML at all', 'Service Unavailable'],
     ['XML that is no SRU answer', '<html/>'],
   ])('refuses %s', (_case, xml) => {
-    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
   });
 
   // Read as an empty page, a refused request would prove an absence: a definitive « non trouvé ».
   it('refuses a diagnostic, which comes with zero records', async () => {
     const xml = await recorded('empty-term-diagnostic');
 
-    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
-    expect(causeOf(readSearchResponse(xml, 'light'))).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, LIGHT_PAGE))).toBe('invalid_response');
   });
 
   it('refuses a page whose records it cannot keep as the catalogue wrote them', async () => {
     const xml = (await recorded('lunes-17')).replaceAll('mxc:', 'marc:');
 
-    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
   });
 
   it('refuses the whole page when one record has no title', async () => {
@@ -238,26 +242,30 @@ describe('readSearchResponse, an answer that does not prove itself (all or nothi
       '',
     );
 
-    expect(causeOf(readSearchResponse(xml, 'full'))).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
   });
 });
 
-describe('readAuthorityResponse', () => {
-  it('refuses a diagnostic', async () => {
-    const result = readAuthorityResponse(await recorded('empty-term-diagnostic'));
+// A page short of what it announces would pass for a proof of absence: a definitive « non trouvé ».
+describe('readSearchResponse, a page short of the records it announces', () => {
+  it('refuses a page that announces records and holds none', async () => {
+    const xml = withoutRecords(await recorded('lunes-17'));
 
-    expect(causeOf(result)).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
   });
 
-  it('reads the rejected forms of an authority record', async () => {
-    const result = readAuthorityResponse(await recorded('aswany-authority'));
+  it('refuses a page that lost one of its records', async () => {
+    const xml = (await recorded('lunes-17')).replace(/<srw:record>[\s\S]*?<\/srw:record>/u, '');
 
-    expect(unwrap(result)).toContain('Aswany, Alaa el-');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
   });
 
-  it('refuses an answer that is not an SRU response', () => {
-    const result = readAuthorityResponse('<html/>');
+  it('refuses a count that is not a number', async () => {
+    const xml = (await recorded('fabricated-title-only')).replace(
+      '<srw:numberOfRecords>0<',
+      '<srw:numberOfRecords>none<',
+    );
 
-    expect(causeOf(result)).toBe('invalid_response');
+    expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
   });
 });

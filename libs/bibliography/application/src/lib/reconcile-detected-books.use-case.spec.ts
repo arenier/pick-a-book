@@ -72,7 +72,9 @@ describe('ReconcileDetectedBooksUseCase, the books already tried (FR-014)', () =
     expect(statusesOf(reconciliation)).toStrictEqual(['confirmed']);
     expect(repository.attempts).toHaveLength(2);
   });
+});
 
+describe('ReconcileDetectedBooksUseCase, two runs on the same shelf (research.md §3)', () => {
   it('answers the state the other run kept when two runs reconcile the same shelf', async () => {
     // The first run finds the book at once; the second, told nothing, settles it later.
     const catalog = new ScriptedBibliographicCatalog()
@@ -88,6 +90,46 @@ describe('ReconcileDetectedBooksUseCase, the books already tried (FR-014)', () =
     expect(statusesOf(first)).toStrictEqual(['confirmed']);
     expect(second).toStrictEqual(first);
     expect(repository.attempts).toHaveLength(1);
+  });
+
+  it('answers the verdict the other run kept when the catalogue fails this one', async () => {
+    // The first run finds the book at once; the second gets no usable answer.
+    const catalog = new ScriptedBibliographicCatalog()
+      .answers(TITLE_AND_AUTHOR, [laPeste])
+      .fails(TITLE_AND_AUTHOR, 'invalid_response');
+    const { useCase, repository } = aReconciliation({ catalog });
+
+    const [first, second] = await Promise.all([
+      reconcile(useCase, [PESTE]),
+      reconcile(useCase, [PESTE]),
+    ]);
+
+    expect(statusesOf(first)).toStrictEqual(['confirmed']);
+    expect(second).toStrictEqual(first);
+    expect(repository.attempts.map((attempt) => attempt.result.kind)).toStrictEqual([
+      'judged',
+      'not_verified',
+    ]);
+  });
+});
+
+describe('ReconcileDetectedBooksUseCase, two shelves at once (research.md §7)', () => {
+  onFakeTimers();
+
+  it('keeps to four requests at once, both shelves together', async () => {
+    const catalog = new ScriptedBibliographicCatalog({ latencyMs: 1000 });
+    const { useCase } = aReconciliation({ catalog });
+    const books = ['Un', 'Deux', 'Trois', 'Quatre'].map((title, position) => ({ position, title }));
+
+    const pending = Promise.all([
+      useCase.execute({ scanRef: SCAN, books }),
+      useCase.execute({ scanRef: 'c3f1f0a2-7f0e-4c52-9b0a-5f4f7c1d2e3b', books }),
+    ]);
+    await vi.runAllTimersAsync();
+    await pending;
+
+    expect(catalog.queries).toHaveLength(8);
+    expect(catalog.maxInFlight).toBe(4);
   });
 });
 

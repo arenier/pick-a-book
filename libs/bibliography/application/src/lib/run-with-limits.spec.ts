@@ -2,6 +2,7 @@ import { CatalogUnavailable, type CatalogUnavailableCause } from '@pick-a-book/b
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { RequestSlots } from './request-slots.js';
 import {
   DEFAULT_RECONCILIATION_LIMITS,
   RequestLimiter,
@@ -61,7 +62,7 @@ function aLimiter(): () => RequestLimiter {
   let limiter: RequestLimiter | undefined;
   beforeEach(() => {
     vi.useFakeTimers();
-    limiter = new RequestLimiter(limits);
+    limiter = new RequestLimiter(limits, new RequestSlots(limits.maxInFlight));
   });
   afterEach(() => {
     limiter?.close();
@@ -217,6 +218,36 @@ describe('RequestLimiter, once closed', () => {
     const late = await limiter().run(requests.request);
     expect(new Set([...kinds, late.kind])).toStrictEqual(new Set(['timed_out']));
     expect(requests.calls).toBe(4);
+  });
+});
+
+describe('RequestLimiter, once closed with other reconciliations on the same slots', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  // The slots outlive the run: one it kept would slow every later reconciliation of the instance.
+  it('gives back every slot, those its waiting requests would have had included', async () => {
+    const slots = new RequestSlots(4);
+    const failed = new RequestLimiter(limits, slots);
+    const abandoned = new TimedRequests([ok('found')]);
+    const cut = Promise.all(Array.from({ length: 6 }, async () => failed.run(abandoned.request)));
+    await vi.advanceTimersByTimeAsync(500);
+    failed.close();
+    await cut;
+
+    const next = new RequestLimiter(limits, slots);
+    const requests = new TimedRequests([ok('found')]);
+    const outcomes = Promise.all(Array.from({ length: 4 }, async () => next.run(requests.request)));
+    await vi.advanceTimersByTimeAsync(1000);
+    next.close();
+
+    const kinds = (await outcomes).map((outcome) => outcome.kind);
+    expect(kinds).toStrictEqual(['ok', 'ok', 'ok', 'ok']);
+    expect(requests.maxInFlight).toBe(4);
   });
 });
 

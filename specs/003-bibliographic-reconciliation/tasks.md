@@ -308,9 +308,9 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 
 ### Composition root et orchestration (`apps/api/src/`)
 
-- [ ] T035 [US1] `bibliography/bibliographic-catalog.factory.ts` (+ spec) : `bnf` → adapters BnF
+- [X] T035 [US1] `bibliography/bibliographic-catalog.factory.ts` (+ spec) : `bnf` → adapters BnF
       (`fetch` global), `stub` → stubs, `offline` → offline
-- [ ] T036 [US1] `bibliography/bibliography.module.ts` (+ spec) : lie
+- [X] T036 [US1] `bibliography/bibliography.module.ts` (+ spec) : lie
       `BOOK_RECONCILIATION_REPOSITORY_PORT` à l'adapter Drizzle sur le pool de `DatabaseModule`,
       `BIBLIOGRAPHIC_CATALOG_PORT` et `AUTHORITY_PORT` à la fabrique, construit
       `ReconcileDetectedBooksUseCase` et `GetShelfReconciliationUseCase` avec les réglages et
@@ -318,10 +318,11 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       `toHttpException`, `switch` exhaustif sur `kind` terminé par `const unhandled: never`, codes
       stables de `contracts/reconciliation-api.md` §Correspondance ; ajouter
       `@pick-a-book/bibliography-domain`, `-application`, `-infrastructure` (`workspace:*`) et `zod`
-      à `apps/api/package.json`
-- [ ] T037 [US1] `recognition/recognition.module.ts` : **exporter** `GetShelfScanUseCase` s'il ne
+      à `apps/api/package.json`. *Fait* sans `zod` : rien ne l'utilise dans `apps/api` avant le corps
+      de la route de décision (US2), qui l'ajoutera
+- [X] T037 [US1] `recognition/recognition.module.ts` : **exporter** `GetShelfScanUseCase` s'il ne
       l'est pas (spec du module)
-- [ ] T038 [US1] `orchestration/shelf-scan-not-completed.error.ts`,
+- [X] T038 [US1] `orchestration/shelf-scan-not-completed.error.ts`,
       `orchestration/reconcile-shelf-photo.use-case.ts` et
       `orchestration/get-shelf-photo-reconciliation.use-case.ts` (+ specs avec doubles des use
       cases) : lisent le détail par `GetShelfScanUseCase` ; `Err(ShelfScanNotFound)` passé tel quel
@@ -329,15 +330,17 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       `Err(ShelfScanNotCompleted)` ; livres traduits en `DetectedBookInput` (`position` = index,
       `title`, `author` seulement s'il est présent, **jamais** la confiance) ; DTO de `bibliography`
       rendu tel quel. **N'importent aucun `*-domain`** : DTO seulement (ADR 0003)
-- [ ] T039 [US1] `orchestration/orchestration-http-error.ts` (+ spec) : `switch` exhaustif —
+- [X] T039 [US1] `orchestration/orchestration-http-error.ts` (+ spec) : `switch` exhaustif —
       `shelf-scan-not-found` → 404, `shelf-scan-not-completed` → 409 `SCAN_NOT_COMPLETED` ;
       `orchestration/shelf-photo-reconciliation.controller.ts` (+ spec) :
       `POST /shelf-photos/:id/reconciliation` (`@HttpCode(200)`) et
       `GET /shelf-photos/:id/reconciliation` ; `orchestration.module.ts` importe
       `RecognitionModule` et `BibliographyModule` ; `app/app.module.ts` importe `DatabaseModule`,
       `BibliographyModule`, `OrchestrationModule` ; journaliser par le `Logger` de Nest, jamais
-      `console.*`
-- [ ] T040 [US1] `orchestration/reconciliation.http.spec.ts` (de bout en bout sur l'app Nest, scanner
+      `console.*`. *Fait* : `OrchestrationModule.withEnvironment` construit les modules de
+      `recognition` et de `bibliography` et les importe ; `AppModule` n'importe que lui (un module
+      de contexte construit deux fois enregistrerait ses contrôleurs deux fois)
+- [X] T040 [US1] `orchestration/reconciliation.http.spec.ts` (de bout en bout sur l'app Nest, scanner
       et catalogue stub, Postgres du compose, comme `shelf-photos.http.spec.ts`) : envoi → analyse
       → `POST …/reconciliation` rend un élément par livre, trié, aux statuts attendus, `read` intact ;
       `GET` rend le même état sans appel au catalogue ; `GET` avant tout `POST` rend des `pending` ;
@@ -345,7 +348,11 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       une analyse `pending` ou `failed` ; avec le catalogue `offline`, **200** et tous les livres
       `not_verified` (FR-008, SC-004) ; deux `POST` simultanés sur la même analyse rendent tous deux
       200 et le même état, sans doublon de tentative en base ; la réconciliation ne consomme pas le
-      plafond d'analyses du jour (FR-025)
+      plafond d'analyses du jour (FR-025). *Fait* sur l'`AppModule` réel avec des doubles derrière les ports
+      (`api-tests.md`), et non sur le Postgres du compose : l'unicité d'une tentative par livre est
+      prouvée contre Postgres par la spec de l'adapter Drizzle, et le double la porte aussi ; la
+      course est provoquée par un catalogue qui retient sa première réponse jusqu'à la même question
+      posée deux fois
 
 ### Écrans (`apps/web/src/`)
 
@@ -545,7 +552,7 @@ retenues et écartées, cause d'un « non vérifié », et résultat automatique
 
 ## Phase 8: Production et mesure
 
-- [ ] T065 `infra/envs/prod` : **rouge** d'abord dans `tests/*.tftest.hcl` (`command = plan`,
+- [X] T065 `infra/envs/prod` : **rouge** d'abord dans `tests/*.tftest.hcl` (`command = plan`,
       `mock_provider`) — `api_env` porte `BIBLIOGRAPHIC_CATALOG_PROVIDER = "bnf"`, avec un
       `error_message` qui dit pourquoi (sans lui, la prod réconcilie contre le stub) ; puis
       l'ajouter à `api_env` dans `main.tf`. Aucun secret : la BnF n'a pas de clé. `infra-checker`

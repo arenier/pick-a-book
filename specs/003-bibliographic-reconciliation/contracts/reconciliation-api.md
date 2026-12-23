@@ -161,5 +161,6 @@ Traduction par un `switch` exhaustif sur `kind`, qui se termine par `const unhan
 | `book-reconciliation-not-found` | bibliography | 404 | — | `bibliography-http-error.ts` |
 | `book-not-ambiguous` | bibliography | 409 | `BOOK_NOT_AMBIGUOUS` | `bibliography-http-error.ts` |
 | `unknown-candidate` | bibliography | 400 | `UNKNOWN_CANDIDATE` | `bibliography-http-error.ts` |
+| `invalid-value` | bibliography | 500 | — | `bibliography-http-error.ts` : un livre détecté que `bibliography` refuse est une dérive entre contextes, jamais l'erreur de l'appelant ; message générique, raison journalisée |
 | `catalog-unavailable` | bibliography | — | — | jamais propagé : converti en `not_verified` par le use case |
 | `book-already-reconciled` | bibliography | — | — | jamais propagé : deux réconciliations simultanées de la même analyse (double montage de l'écran, double relance) — le use case relit l'état et le rend, les deux appels répondent 200 |

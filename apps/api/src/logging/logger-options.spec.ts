@@ -1,11 +1,12 @@
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';
 
+import type { NodeEnvironment } from '../config/environment';
 import { buildLoggerOptions } from './logger-options';
 import { aCapturedLog } from './testing/captured-log';
 
 /** A logger built from the options, writing to memory. */
-function aLogger(nodeEnv: 'development' | 'test' | 'production' = 'production') {
+function aLogger(nodeEnv: NodeEnvironment = 'production') {
   const log = aCapturedLog();
   const logger = pino(buildLoggerOptions({ nodeEnv, googleCloudProject: undefined }), log.stream);
 

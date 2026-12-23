@@ -1,7 +1,8 @@
 # Vérifications que la CI ne peut pas faire
 
-Ouverte par la revue de la PR #82 (spec 002, historique des envois). Aucune ne bloque le merge : les
-deux demandent un matériel ou un déploiement que la session de développement n'a pas.
+Ouverte par la revue de la PR #82 (spec 002, historique des envois). Aucune ne bloque le merge :
+elles demandent un matériel, un déploiement ou des données de production que la session de
+développement n'a pas.
 
 ## T076 — vignette d'une photo HEIC portrait sur iPhone
 
@@ -25,6 +26,19 @@ seul, pas contre le front de Cloud Run.
 source réelle, pas celle qu'on écrit. Noter le résultat dans `specs/002-upload-history/research.md`
 §9.
 
+## Une page de la BnF plus courte que son annonce
+
+Une page SRU qui ne contient pas le nombre de notices annoncé, borné par le nombre demandé, est refusée
+(`wholePageOf`, `sru-response.ts`) : lue telle quelle, elle prouverait une absence. Les 25 réponses
+enregistrées respectent cette égalité. Si la BnF annonçait durablement plus de notices qu'elle n'en
+rend pour une requête, le livre resterait « non vérifié » à chaque relance. Ouverte par la revue de la
+PR #103 (spec 003).
+
+**À faire** : en production, chercher dans `reconciliation_attempts` un livre dont plusieurs tentatives
+finissent en `invalid_response`, et rejouer sa requête. Si la BnF annonce bien trop, ne refuser que la
+page vide, ou lue comme une preuve d'absence.
+
 ## À reprendre quand
 
-La première révision de production porte la spec 002 (prérequis de déploiement : #68).
+La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
+BnF, quand elle porte la spec 003.

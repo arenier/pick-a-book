@@ -1,3 +1,5 @@
+import type { NodeEnvironment } from './environment';
+
 /** The port of `yarn web`: the frontend a fresh checkout talks to. */
 const DEFAULT_WEB_ORIGIN = 'http://localhost:4200';
 
@@ -9,7 +11,7 @@ const DEFAULT_WEB_ORIGIN = 'http://localhost:4200';
  */
 export function readWebOrigin(
   configured: string | undefined,
-  nodeEnv: 'development' | 'test' | 'production',
+  nodeEnv: NodeEnvironment,
   problems: string[],
 ): string {
   if (configured === undefined && nodeEnv === 'production') {
