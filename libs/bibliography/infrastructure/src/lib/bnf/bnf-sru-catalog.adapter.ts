@@ -33,6 +33,6 @@ export class BnfSruCatalogAdapter implements BibliographicCatalogPort {
     if (!body.ok) {
       return body;
     }
-    return map(readSearchResponse(body.value, query.format), (records) => ({ records }));
+    return map(readSearchResponse(body.value, query), (records) => ({ records }));
   }
 }

@@ -2,6 +2,7 @@ import {
   CatalogRecord,
   CatalogUnavailable,
   type CatalogFormat,
+  type CatalogQuery,
   type CatalogRecordFields,
   type AuthorRole,
   type RecordContext,
@@ -52,7 +53,7 @@ const dublinCore = z.object({
 const sruResponse = <Data extends z.ZodType>(data: Data) =>
   z.object({
     searchRetrieveResponse: z.object({
-      numberOfRecords: z.string(),
+      numberOfRecords: z.string().regex(/^\d+$/u).transform(Number),
       // A refused request answers 200 with zero records and this block: no proof of an absence.
       diagnostics: z.never().optional(),
       records: z
@@ -83,13 +84,15 @@ const invalid = () => err(new CatalogUnavailable('invalid_response'));
 /**
  * The records of an SRU answer, in UNIMARC (`full`) or Dublin Core (`light`). All or nothing: an
  * answer that does not parse, or one record the domain refuses, makes the whole page
- * `invalid_response` — keeping the rest would deliver a truncated page as if it were whole.
+ * `invalid_response` — keeping the rest would deliver a truncated page as if it were whole. So does
+ * a page short of the records it announces: read as an empty one, it would prove an absence.
  */
 export function readSearchResponse(
   xml: string,
-  format: CatalogFormat,
+  { format, maxRecords }: Pick<CatalogQuery, 'format' | 'maxRecords'>,
 ): Result<CatalogRecord[], CatalogUnavailable> {
-  const fields = format === 'full' ? unimarcFields(xml) : dublinCoreFields(xml);
+  const fields =
+    format === 'full' ? unimarcFields(xml, maxRecords) : dublinCoreFields(xml, maxRecords);
   if (fields === undefined) {
     return invalid();
   }
@@ -115,7 +118,11 @@ export function readAuthorityResponse(xml: string): Result<string[], CatalogUnav
   if (!parsed.success) {
     return invalid();
   }
-  const records = recordsOf(parsed.data).map(({ recordData }) => recordData.record[0]);
+  const found = wholePageOf(parsed.data, 1);
+  if (found === undefined) {
+    return invalid();
+  }
+  const records = found.map(({ recordData }) => recordData.record[0]);
   return ok(
     records.flatMap((record) =>
       record.datafield
@@ -127,20 +134,22 @@ export function readAuthorityResponse(xml: string): Result<string[], CatalogUnav
 
 type Read = Omit<CatalogRecordFields, 'raw'>;
 
-function unimarcFields(xml: string): Read[] | undefined {
+function unimarcFields(xml: string, maxRecords: number): Read[] | undefined {
   const parsed = unimarcResponse.safeParse(parsedXml(xml));
   if (!parsed.success) {
     return undefined;
   }
-  return recordsOf(parsed.data).map(({ recordData }) => fromUnimarc(recordData.record[0]));
+  return wholePageOf(parsed.data, maxRecords)?.map(({ recordData }) =>
+    fromUnimarc(recordData.record[0]),
+  );
 }
 
-function dublinCoreFields(xml: string): Read[] | undefined {
+function dublinCoreFields(xml: string, maxRecords: number): Read[] | undefined {
   const parsed = dublinCoreResponse.safeParse(parsedXml(xml));
   if (!parsed.success) {
     return undefined;
   }
-  return recordsOf(parsed.data).map(({ recordIdentifier, recordData }) =>
+  return wholePageOf(parsed.data, maxRecords)?.map(({ recordIdentifier, recordData }) =>
     fromDublinCore(recordIdentifier, recordData.dc),
   );
 }
@@ -155,11 +164,19 @@ function parsedXml(xml: string): unknown {
   }
 }
 
-function recordsOf<Item>(response: {
-  searchRetrieveResponse: { records?: '' | { record: Item[] } | undefined };
-}): Item[] {
-  const records = response.searchRetrieveResponse.records;
-  return records === undefined || records === '' ? [] : records.record;
+/** The records of a page, or `undefined` when it holds fewer or more than its count calls for. */
+function wholePageOf<Item>(
+  response: {
+    searchRetrieveResponse: {
+      numberOfRecords: number;
+      records?: '' | { record: Item[] } | undefined;
+    };
+  },
+  maxRecords: number,
+): Item[] | undefined {
+  const { numberOfRecords, records } = response.searchRetrieveResponse;
+  const held = records === undefined || records === '' ? [] : records.record;
+  return held.length === Math.min(numberOfRecords, maxRecords) ? held : undefined;
 }
 
 /** The authors' zones: 700 and 701 name the main authors, 702 the others (UNIMARC). */
