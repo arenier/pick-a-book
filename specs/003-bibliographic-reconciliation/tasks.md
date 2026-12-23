@@ -388,8 +388,9 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       (`<output>`, « vérification en cours »), que remplace ensuite une ligne de synthèse des
       statuts présents (pluriels i18next), puis le statut de chaque livre, écrit en toutes lettres
       avec son icône, en neutre (`design-brief.md` §3, §5) — confirmé : forme de référence
-      (titre — auteurs) et, si elle diffère, la lecture en second, mention « confirmé sur le titre
-      seul » si `titleOnly` (FR-022) ; ambigu : « ambigu » (le choix arrive en US2) ; non trouvé :
+      (titre — auteurs) et, si elle diffère par le titre ou un auteur, la lecture en second,
+      mention « confirmé sur le titre seul » si `titleOnly` (FR-022) ; ambigu : « ambigu » (le
+      choix arrive en US2) ; non trouvé :
       « inconnu du catalogue », jamais « inexistant » (FR-009) ; non vérifié ;
       en `failed`, tous les livres « non vérifiés » (FR-008), avec le message de la spec 002 pour
       `rate_limited` ; dès qu'au moins un livre est non vérifié ou que l'appel a échoué (`offline`,

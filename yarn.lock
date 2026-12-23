@@ -4423,6 +4423,7 @@ __metadata:
   resolution: "@pick-a-book/web@workspace:apps/web"
   dependencies:
     "@pick-a-book/shared-i18n": "workspace:*"
+    "@pick-a-book/shared-text-match": "workspace:*"
     "@pick-a-book/shared-ui": "workspace:*"
   languageName: unknown
   linkType: soft

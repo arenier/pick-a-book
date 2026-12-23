@@ -1,6 +1,7 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
 import { BookTitle } from '@pick-a-book/shared-ui';
 
+import { readsAsReference } from '../model/read-as-reference';
 import type { ReadBook, ReconciledBook, Reference } from '../model/reconciled-book';
 import { BookStatus } from './book-status';
 
@@ -15,7 +16,7 @@ export function ReconciledBookRow({ book }: { readonly book: ReconciledBook }) {
         <>
           <ReferenceLine reference={book.reference} />
           <BookStatus book={book} />
-          {readsAs(book.read, book.reference) ? null : <ReadOnSpine read={book.read} />}
+          {readsAsReference(book.read, book.reference) ? null : <ReadOnSpine read={book.read} />}
         </>
       ) : (
         <>
@@ -58,18 +59,5 @@ function ReadOnSpine({ read }: { readonly read: ReadBook }) {
         ? t('book.readOnSpine', { title: read.title })
         : t('book.readOnSpineByAuthor', { title: read.title, author: read.author })}
     </p>
-  );
-}
-
-/**
- * Whether the spine reads as the reference title, case, accents and punctuation aside: the line
- * « Lu sur la tranche » would then only repeat it.
- */
-function readsAs(read: ReadBook, reference: Reference): boolean {
-  return (
-    read.title.localeCompare(reference.title, 'fr', {
-      sensitivity: 'base',
-      ignorePunctuation: true,
-    }) === 0
   );
 }

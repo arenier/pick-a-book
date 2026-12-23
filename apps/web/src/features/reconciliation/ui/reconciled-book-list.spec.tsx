@@ -98,6 +98,27 @@ describe('ReconciledBookList, showing a confirmed book', () => {
     expect(rows()).toStrictEqual(['La peste — Camus, AlbertConfirmé']);
   });
 
+  it('shows the author read on the spine when the record names another', async () => {
+    const penName: ReconciledBook = {
+      ...CONFIRMED,
+      read: { title: 'La Vie devant soi', author: 'Émile Ajar' },
+      reference: {
+        recordId: 'ark:/12148/cb2',
+        title: 'La vie devant soi',
+        authors: ['Gary, Romain'],
+      },
+    };
+
+    showAfterScan(answering({ status: 'answered', books: [penName] }));
+
+    await screen.findByText('Confirmé');
+    expect(rows()).toStrictEqual([
+      'La vie devant soi — Gary, RomainConfirméLu sur la tranche\u00A0: La Vie devant soi — Émile Ajar',
+    ]);
+  });
+});
+
+describe('ReconciledBookList, showing the form of the catalogue', () => {
   it('joins the authors of the record as a list, in the reader’s language', async () => {
     const twoAuthors = { ...LA_PESTE, authors: ['Camus, Albert', 'Grenier, Jean'] };
 
