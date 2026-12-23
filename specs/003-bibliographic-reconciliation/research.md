@@ -149,7 +149,8 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 - **Titre** : le titre propre, le titre avec son complément, et les formes coupées avant ` : ` ou
   ` / ` ; le score titre est le maximum sur ces formes. Une forme dont les nombres diffèrent de
   ceux de la lecture ne compte pas : « 17 lunes » contre « 18 lunes » vaut 0,875 en distance
-  d'édition. L'article initial est retiré **en plus** de la forme entière, pas à sa place : « pest »
+  d'édition, « Louis XVI » contre « Louis XVII » 0,9. Un nombre s'écrit en chiffres arabes ou en
+  chiffres romains (I, V, X, deux lettres au moins, une seule après « tome »). L'article initial est retiré **en plus** de la forme entière, pas à sa place : « pest »
   contre « peste » tombe à 0,8, « la pest » contre « la peste » reste à 0,875.
 - **Auteurs** : tous, principaux et secondaires (illustrateurs, traducteurs : 700–702 en UNIMARC),
   dans les deux ordres du nom ; le **nom de famille seul** vaut correspondance ; une forme abrégée

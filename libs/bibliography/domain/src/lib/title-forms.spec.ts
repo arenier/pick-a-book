@@ -43,7 +43,18 @@ describe('titleScore', () => {
     ['La Peste', "L'Étranger"],
     ['Les Choses', 'La Place'],
     ['17 lunes', '18 lunes'],
+    ['Louis XVII', 'Louis XVI'],
+    ['Les Bourbons, de Henri IV à Louis XIV', 'Les Bourbons, de Henri IV à Louis XVI'],
+    ['Histoire de France XIX', 'Histoire de France XX'],
   ])('tells « %s » from « %s »', (read, recorded) => {
     expect(titleScore(read, aRecord({ title: recorded }))).toBeLessThan(0.85);
+  });
+
+  // Only the numerals of I, V and X: « dix », « mi » or « cd » are words before they are numbers.
+  it.each([
+    ['Dis petits nègres', 'Dix petits nègres'],
+    ['Paris à mi-chemin', 'Paris à my-chemin'],
+  ])('forgives a letter misread in « %s », which holds no numeral', (read, recorded) => {
+    expect(titleScore(read, aRecord({ title: recorded }))).toBeGreaterThanOrEqual(0.85);
   });
 });

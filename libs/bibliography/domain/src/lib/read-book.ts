@@ -1,6 +1,7 @@
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 
 import { InvalidValue } from './invalid-value.error.js';
+import { romanValue } from './roman-numeral.js';
 
 /** The same bound as recognition's `BookTitle`: a read title never exceeds it. */
 const TITLE_MAX_LENGTH = 500;
@@ -19,6 +20,9 @@ const NAME_SEPARATOR = /\s+-\s+|\s*\/\s*|\s+et\s+|\s*&\s*|\s*,\s*/u;
 
 /** « tome 3 », « T2 », « vol. 4 », « n° 5 ». */
 const VOLUME_MARKER = /(?:^|\s)(?:tome|t\.?|vol\.?|volume|n°|no\.?)\s*(\d+)(?=\s|$)/iu;
+
+/** « tome IV », « T. II »: a word of its own, or « Ti Jean » would be a volume 1. */
+const ROMAN_VOLUME_MARKER = /(?:^|\s)(?:tome|t|vol|volume)(?:\.\s*|\s+)([ivx]+)(?=\s|$)/iu;
 
 /** « 2e », « 3ème », « 1er » — at the end of a segment, where a volume is written. */
 const VOLUME_ORDINAL = /(?:^|\s)(\d+)\s*(?:e|ème|eme|er|nd|nde)$/iu;
@@ -132,10 +136,11 @@ function volumeMention(segment: string): { volume: number; rest: string } | unde
   if (LONE_NUMBER.test(segment)) {
     return { volume: Number(segment), rest: '' };
   }
-  for (const pattern of [VOLUME_MARKER, VOLUME_ORDINAL]) {
-    const match = pattern.exec(segment);
-    if (match?.[1] !== undefined) {
-      return { volume: Number(match[1]), rest: spacesNormalised(segment.replace(match[0], ' ')) };
+  for (const pattern of [VOLUME_MARKER, ROMAN_VOLUME_MARKER, VOLUME_ORDINAL]) {
+    const [mention, written = ''] = pattern.exec(segment) ?? [];
+    const volume = LONE_NUMBER.test(written) ? Number(written) : romanValue(written);
+    if (mention !== undefined && volume !== undefined) {
+      return { volume, rest: spacesNormalised(segment.replace(mention, ' ')) };
     }
   }
   return undefined;

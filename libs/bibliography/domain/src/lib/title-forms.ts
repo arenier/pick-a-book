@@ -1,6 +1,7 @@
 import { normalizeText, similarity } from '@pick-a-book/shared-text-match';
 
 import type { CatalogRecord } from './catalog-record.js';
+import { romanValue } from './roman-numeral.js';
 
 /**
  * Initial articles, after `normalizeText` has turned « L' » into « l ». A fixed rule of reading,
@@ -12,6 +13,9 @@ const INITIAL_ARTICLE = /^(?:le|la|les|l|un|une|des|the|a|an) (?=\S)/u;
 const SUBTITLE_SEPARATOR = /\s+[:/]\s+/u;
 
 const NUMBER = /\d+/gu;
+
+/** A word that may be a Roman numeral. One letter alone is not enough: « Malcolm X », « V ». */
+const ROMAN_WORD = /(?<=^| )[ivx]{2,}(?= |$)/gu;
 
 /**
  * The forms a title is compared under: as written, and without its initial article — « Cuisine
@@ -47,7 +51,8 @@ export function recordTitles(record: CatalogRecord): string[] {
  * `similarity` over the forms of both sides.
  *
  * A form whose numbers differ from the reading's never matches: « 17 lunes » and « 18 lunes »
- * are 0.875 alike by edit distance, and are two books (ADR 0014, research.md §5.6).
+ * are 0.875 alike by edit distance, « Louis XVI » and « Louis XVII » 0.9, and are two books
+ * (ADR 0014, research.md §5.6).
  */
 export function titleScore(segment: string, record: CatalogRecord): number {
   const readForms = comparableForms(segment);
@@ -72,7 +77,7 @@ export function isNumberInTitle(number: number, record: CatalogRecord): boolean 
   return recordTitles(record).some((title) => numbersIn(normalizeText(title)).includes(number));
 }
 
-/** The numbers of a title, as a key: equal keys, equal numbers, whatever their place. */
+/** The numbers of a title, Arabic or Roman, as a key: equal keys, equal numbers, whatever their place. */
 export function numbersOf(normalizedTitle: string): string {
   return numbersIn(normalizedTitle)
     .toSorted((left, right) => left - right)
@@ -80,5 +85,8 @@ export function numbersOf(normalizedTitle: string): string {
 }
 
 function numbersIn(normalizedTitle: string): number[] {
-  return (normalizedTitle.match(NUMBER) ?? []).map(Number);
+  const roman = (normalizedTitle.match(ROMAN_WORD) ?? [])
+    .map((word) => romanValue(word))
+    .filter((value) => value !== undefined);
+  return [...(normalizedTitle.match(NUMBER) ?? []).map(Number), ...roman];
 }
