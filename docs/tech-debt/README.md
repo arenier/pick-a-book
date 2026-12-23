@@ -27,3 +27,4 @@ dette, jamais avant.
 | [`reconciliations-simultanees-d-une-analyse.md`](reconciliations-simultanees-d-une-analyse.md) | Deux réconciliations simultanées de la même analyse posent deux fois les mêmes questions à la BnF |
 | [`scanner-de-test-en-production.md`](scanner-de-test-en-production.md) | Rien n'empêche la production de démarrer sur le scanner `stub`, et Terraform n'en pose pas d'autre |
 | [`contrat-shelf-photos-par-appel-direct.md`](contrat-shelf-photos-par-appel-direct.md) | Une spec de `ShelfPhotosController` prouve le contrat en appelant ses méthodes, pas en HTTP |
+| [`libelle-catalogue-sans-reponse.md`](libelle-catalogue-sans-reponse.md) | Le libellé « le catalogue n'a pas répondu » est provisoire, et sert aussi quand le réseau est coupé |

@@ -132,5 +132,6 @@ de zéro à tous les livres non vérifiés.
   même pas utilisée) ; l'attente dans un `<output>`, jamais `role="alert"` ; l'erreur de décision
   dans l'`Alert` de la ligne ; chaque option du choix est une cible de 44 px.
 - **Ouvert, à ne pas trancher en codant** : le libellé exact de la phrase « le catalogue n'a pas
-  répondu » et de la légende du choix (passe `/impeccable clarify` sur les catalogues) ; l'endroit
+  répondu » ([dette](../../docs/tech-debt/libelle-catalogue-sans-reponse.md)) et de la légende du
+  choix (passe `/impeccable clarify` sur les catalogues) ; l'endroit
   où se place le focus si la ligne décidée sort de l'écran (à vérifier à l'audit).
