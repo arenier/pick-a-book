@@ -17,6 +17,7 @@ dette, jamais avant.
 | [`analyses-sans-delai.md`](analyses-sans-delai.md) | L'appel au scanner n'a pas de délai propre, et une base qui rejette `markCompleted` verrouille l'envoi |
 | [`appels-du-front-sans-delai.md`](appels-du-front-sans-delai.md) | L'envoi d'une photo, son analyse et l'historique attendent l'API sans délai côté front |
 | [`tome-absent-de-la-page.md`](tome-absent-de-la-page.md) | Le tome lu, ou les homonymes d'un titre, peuvent manquer parmi les notices que rend la BnF |
+| [`tome-perdu-quand-la-collection-est-numerotee.md`](tome-perdu-quand-la-collection-est-numerotee.md) | Une notice qui numérote son tome et sa collection perd son tome : deux tomes peuvent être réunis |
 | [`non-trouves-par-une-autorite-en-panne.md`](non-trouves-par-une-autorite-en-panne.md) | Les « non trouvés » déjà enregistrés à cause d'une autorité de la BnF en panne restent définitifs |
 | [`reponses-http-non-reconstruites.md`](reponses-http-non-reconstruites.md) | Trois routes de l'API renvoient le DTO du use case tel quel |
 | [`type-de-photo-declare-non-verifie.md`](type-de-photo-declare-non-verifie.md) | Le type d'une photo envoyée est cru sur parole |
