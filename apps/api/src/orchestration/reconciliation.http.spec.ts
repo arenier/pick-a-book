@@ -40,15 +40,19 @@ async function booksOf(response: Response): Promise<unknown[]> {
   return books;
 }
 
-/** An upload of someone else than the owner the API serves, and its id. */
-async function someoneElsesUpload(api: ReturnType<typeof aRunningReconciliation>) {
+/**
+ * An analysed upload of someone else than the owner the API serves, and its id: it has the books
+ * of `READ`, which a route that forgot the owner would reconcile.
+ */
+async function someoneElsesAnalysedUpload(api: ReturnType<typeof aRunningReconciliation>) {
   const id = await api.upload();
+  await api.scan(id);
   const record = api.scans.records.get(id);
   if (record === undefined) {
     throw new Error(`no record for ${id}`);
   }
   const someoneElses = ShelfScanId.generate();
-  await api.scans.createPending({
+  api.scans.records.set(someoneElses.value, {
     ...record,
     id: someoneElses,
     ownerId: unwrap(OwnerId.of('someone-else')),
@@ -161,7 +165,7 @@ describe('the reconciliation routes, refusing a scan', () => {
   it.each(['reconcile', 'read'] as const)(
     "%s: answers 404 to another owner's upload, and reconciles nothing",
     async (route) => {
-      const someoneElses = await someoneElsesUpload(api);
+      const someoneElses = await someoneElsesAnalysedUpload(api);
       const attemptsBefore = api.reconciliations.attempts.length;
 
       const response = await api[route](someoneElses);
