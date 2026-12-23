@@ -162,7 +162,7 @@ demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferran
 demande deux fois un titre dont le tome n'est que supposé, tel qu'écrit puis sans le nombre ; s'arrête à la
 première étape qui rend `confirmed` ou `ambiguous` ; demande les formes rejetées des autorités quand
 `needsAuthorityCheck` n'est pas vide ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
-8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;
+toutes réconciliations d'une instance confondues, 8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;
 enregistre une tentative par livre, avec l'étape et le score ; puis rend l'état de **tous** les
 livres dans l'ordre des positions.
 

@@ -2,6 +2,7 @@ import { CatalogUnavailable, type CatalogUnavailableCause } from '@pick-a-book/b
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { RequestSlots } from './request-slots.js';
 import {
   DEFAULT_RECONCILIATION_LIMITS,
   RequestLimiter,
@@ -61,7 +62,7 @@ function aLimiter(): () => RequestLimiter {
   let limiter: RequestLimiter | undefined;
   beforeEach(() => {
     vi.useFakeTimers();
-    limiter = new RequestLimiter(limits);
+    limiter = new RequestLimiter(limits, new RequestSlots(limits.maxInFlight));
   });
   afterEach(() => {
     limiter?.close();
