@@ -38,6 +38,7 @@ export type CatalogRequest<T> = (signal: AbortSignal) => Promise<Result<T, Catal
  * It reads no clock: the timers are the only measure of time, which the specs fake.
  */
 export class RequestLimiter {
+  private isClosed = false;
   private inFlight = 0;
   private waiting: ((granted: boolean) => void)[] = [];
   private readonly deadline = new AbortController();
@@ -45,12 +46,7 @@ export class RequestLimiter {
 
   constructor(private readonly limits: ReconciliationLimits) {
     this.deadlineTimer = setTimeout(() => {
-      this.deadline.abort();
-      const refused = this.waiting;
-      this.waiting = [];
-      for (const wake of refused) {
-        wake(false);
-      }
+      this.stop();
     }, limits.deadlineMs);
   }
 
@@ -63,9 +59,28 @@ export class RequestLimiter {
     return this.tryRequest(request, this.limits.retriesOnUnavailable);
   }
 
-  /** Stops the deadline's timer, so that it outlives no reconciliation. */
+  /** Whether the reconciliation is over: what a request left behind finds matters to nobody. */
+  get closed(): boolean {
+    return this.isClosed;
+  }
+
+  /**
+   * Ends with the reconciliation, failed or not: no timer outlives it, and the requests a failure
+   * left behind are cut as the deadline would cut them.
+   */
   close(): void {
+    this.isClosed = true;
     clearTimeout(this.deadlineTimer);
+    this.stop();
+  }
+
+  private stop(): void {
+    this.deadline.abort();
+    const refused = this.waiting;
+    this.waiting = [];
+    for (const wake of refused) {
+      wake(false);
+    }
   }
 
   private async tryRequest<T>(

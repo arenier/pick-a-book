@@ -1,6 +1,10 @@
+import type { ReconciliationAttempt } from '@pick-a-book/bibliography-domain';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ScriptedBibliographicCatalog } from '../testing/index.js';
+import {
+  InMemoryBookReconciliationRepository,
+  ScriptedBibliographicCatalog,
+} from '../testing/index.js';
 import { SCAN } from './testing/attempt-fixtures.js';
 import {
   aCatalogRecord,
@@ -111,5 +115,37 @@ describe('ReconcileDetectedBooksUseCase, the books past the deadline (research.m
       position: 3,
       notVerified: 'timeout',
     });
+  });
+});
+
+/** Refuses the attempt of the first book, as a database that is down would. */
+class FailingRepository extends InMemoryBookReconciliationRepository {
+  override async saveAttempt(attempt: ReconciliationAttempt) {
+    if (attempt.bookRef.position === 0) {
+      throw new Error('the database is down');
+    }
+    return super.saveAttempt(attempt);
+  }
+}
+
+describe('ReconcileDetectedBooksUseCase, a storage that refuses a write', () => {
+  onFakeTimers();
+
+  it('fails, and records nothing more for the books still searched', async () => {
+    const catalog = new ScriptedBibliographicCatalog()
+      .answers(TITLE_AND_AUTHOR, [laPeste])
+      .staysSilent(silent('Deux'));
+    const repository = new FailingRepository();
+    const { useCase } = aReconciliation({ catalog, repository });
+
+    const failure = reconcile(useCase, [
+      PESTE,
+      { position: 1, title: 'Deux', author: 'Auteur' },
+    ]).catch((error: unknown) => error);
+    await vi.runAllTimersAsync();
+
+    await expect(failure).resolves.toStrictEqual(new Error('the database is down'));
+    expect(catalog.queries).toHaveLength(2);
+    expect(repository.attempts).toStrictEqual([]);
   });
 });

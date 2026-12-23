@@ -68,7 +68,7 @@ export class ReconcileDetectedBooksUseCase {
     );
     try {
       const outcomes = await Promise.all(
-        books.map(async (book) => this.reconcile(book, storedFor(book, stored), cascade)),
+        books.map(async (book) => this.reconcile(book, storedFor(book, stored), cascade, limiter)),
       );
       return ok({ books: await this.settledBooks(scanRef, outcomes) });
     } finally {
@@ -80,15 +80,21 @@ export class ReconcileDetectedBooksUseCase {
     book: ParsedBook,
     reconciliation: BookReconciliation,
     cascade: ReconciliationCascade,
+    limiter: RequestLimiter,
   ): Promise<BookOutcome> {
     if (!reconciliation.needsAttempt()) {
       return { kind: 'settled', book, reconciliation };
+    }
+    const result = await cascade.judge(book.read);
+    if (limiter.closed) {
+      // Another book failed the run: a cascade it cut has judged nothing worth recording.
+      return { kind: 'raced', book };
     }
     const attempt = {
       bookRef: book.ref,
       read: book.read,
       catalog: this.catalog.name,
-      result: await cascade.judge(book.read),
+      result,
     };
     const recorded = reconciliation.recordAttempt(attempt);
     const saved = await this.repository.saveAttempt(attempt);

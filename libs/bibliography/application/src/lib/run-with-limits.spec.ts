@@ -2,7 +2,11 @@ import { CatalogUnavailable, type CatalogUnavailableCause } from '@pick-a-book/b
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RequestLimiter, type ReconciliationLimits } from './run-with-limits.js';
+import {
+  DEFAULT_RECONCILIATION_LIMITS,
+  RequestLimiter,
+  type ReconciliationLimits,
+} from './run-with-limits.js';
 
 const limits = {
   maxInFlight: 4,
@@ -192,5 +196,37 @@ describe('RequestLimiter, the deadline', () => {
 
     await expect(outcome).resolves.toStrictEqual({ kind: 'timed_out' });
     expect(requests.calls).toBe(2);
+  });
+});
+
+describe('RequestLimiter, once closed', () => {
+  const limiter = aLimiter();
+
+  // A run that failed leaves its other cascades behind: they must not go on asking the BnF.
+  it('cuts what runs, wakes what waits, and launches nothing more', async () => {
+    const requests = new TimedRequests([ok('found')]);
+    const outcomes = Promise.all(
+      Array.from({ length: 6 }, async () => limiter().run(requests.request)),
+    );
+
+    await vi.advanceTimersByTimeAsync(500);
+
+    limiter().close();
+
+    const kinds = (await outcomes).map((outcome) => outcome.kind);
+    const late = await limiter().run(requests.request);
+    expect(new Set([...kinds, late.kind])).toStrictEqual(new Set(['timed_out']));
+    expect(requests.calls).toBe(4);
+  });
+});
+
+describe('DEFAULT_RECONCILIATION_LIMITS', () => {
+  it('holds the values research.md §7 measured, within the 20 s of SC-003', () => {
+    expect(DEFAULT_RECONCILIATION_LIMITS).toStrictEqual({
+      maxInFlight: 4,
+      requestTimeoutMs: 8000,
+      retriesOnUnavailable: 1,
+      deadlineMs: 18_000,
+    });
   });
 });
