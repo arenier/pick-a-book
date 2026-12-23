@@ -11,6 +11,7 @@ import {
   type CatalogRecord,
   type MatchingSettings,
   type MatchOutcome,
+  type NotVerifiedCause,
   type ReadBook,
 } from '@pick-a-book/bibliography-domain';
 
@@ -31,8 +32,9 @@ const AUTHOR_PAGE = { maxRecords: 100, format: 'light' } as const;
  * shelf's limiter; the rejected forms of an authority are asked once for the whole shelf.
  */
 export class ReconciliationCascade {
-  /** The rejected forms already known, an authority that failed counting as having none. */
   private readonly knownForms = new Map<string, readonly string[]>();
+  /** The authorities asked in vain, and why: what they would have said stays unknown. */
+  private readonly silentAuthorities = new Map<string, NotVerifiedCause>();
   private readonly askedForms = new Map<string, Promise<void>>();
 
   constructor(
@@ -54,12 +56,7 @@ export class ReconciliationCascade {
   ): Promise<AttemptResult> {
     const current = steps.at(index);
     if (current === undefined) {
-      const outcome = lastOutcome ?? matchBook(read, [], this.settings);
-      if (outcome.needsAuthorityCheck.length > 0) {
-        // The deadline cut the check that could have found the book: nothing is proven.
-        return { kind: 'not_verified', cause: 'timeout' };
-      }
-      return { kind: 'judged', outcome, step: null, score: this.scoreOf(outcome, null) };
+      return this.foundNowhere(lastOutcome ?? matchBook(read, [], this.settings));
     }
 
     const page = await this.limiter.run(async (signal) =>
@@ -85,6 +82,10 @@ export class ReconciliationCascade {
       return this.fromStep(read, steps, index + 1, {
         ...outcome,
         examined: bestExamined(examined, this.settings),
+        needsAuthorityCheck: [
+          ...(lastOutcome?.needsAuthorityCheck ?? []),
+          ...outcome.needsAuthorityCheck,
+        ],
       });
     }
     return {
@@ -93,6 +94,16 @@ export class ReconciliationCascade {
       step: current.step,
       score: this.scoreOf(outcome, current.step),
     };
+  }
+
+  /** What a cascade that found nothing proves about the book. */
+  private foundNowhere(outcome: MatchOutcome): AttemptResult {
+    const cause = this.causeOfSilence(outcome);
+    if (cause !== undefined) {
+      // The authority that did not answer could have found the book: never « non trouvé » (FR-008).
+      return { kind: 'not_verified', cause };
+    }
+    return { kind: 'judged', outcome, step: null, score: this.scoreOf(outcome, null) };
   }
 
   /** The verdict on a page, once the authorities of the records set aside by author are known. */
@@ -120,12 +131,29 @@ export class ReconciliationCascade {
     const answer = await this.limiter.run(async (signal) =>
       this.authorities.rejectedForms(authority, signal),
     );
-    if (answer.kind === 'timed_out' && this.limiter.expired) {
-      // Left unknown: the cascade did not run to its end (research.md §7).
-      return;
+    switch (answer.kind) {
+      case 'ok':
+        this.knownForms.set(authority.value, answer.value);
+        return;
+      case 'failed':
+        this.silentAuthorities.set(authority.value, answer.cause);
+        return;
+      case 'timed_out':
+        this.silentAuthorities.set(authority.value, 'timeout');
+        return;
+      default: {
+        const unhandled: never = answer;
+        return unhandled;
+      }
     }
-    // A failure is no « non vérifié »: the record stays set aside, as without the check.
-    this.knownForms.set(authority.value, answer.kind === 'ok' ? answer.value : []);
+  }
+
+  /** Why an authority the outcome still needs did not answer; `undefined` when it needs none. */
+  private causeOfSilence(outcome: MatchOutcome): NotVerifiedCause | undefined {
+    return outcome.needsAuthorityCheck
+      .flatMap((check) => check.authorities)
+      .map((authority) => this.silentAuthorities.get(authority.value))
+      .find((cause) => cause !== undefined);
   }
 
   private scoreOf(outcome: MatchOutcome, step: CascadeStep | null) {

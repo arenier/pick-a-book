@@ -35,7 +35,8 @@ reconciliation spec, not here.
 - **Compare with `libs/shared/text-match`**, on both sides, without reimplementing normalisation.
 - **Before discarding a record whose title matches but not the author**, compare the read author
   with the rejected forms of the BnF authority record of its authors. The call is made only in
-  that case, and it is cached.
+  that case, and it is cached. An authority that did not answer leaves a book nothing else finds
+  **unverified**, never **not found**.
 - **A number tells two titles apart**, and a read volume mention is compared with the record's
   number.
 - **The VLM's confidence never enters the verdict.**

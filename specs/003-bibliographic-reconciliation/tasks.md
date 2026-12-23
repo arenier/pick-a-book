@@ -261,7 +261,8 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       (20, `full`), segments — les deux premières étapes seulement si un auteur est lu, arrêt à la
       première étape qui rend `confirmed` ou `ambiguous`, étape enregistrée ; formes rejetées
       demandées seulement quand `needsAuthorityCheck` n'est pas vide, et une seule fois par autorité
-      (compteur) ; échec des autorités → la notice reste écartée, pas de « non vérifié » ;
+      (compteur) ; autorité sans réponse et rien d'autre trouvé →
+      `not_verified` avec sa cause (research §5.4) ;
       `catalog.name` et score enregistrés ; `Err(CatalogUnavailable)` après la nouvelle tentative →
       `not_verified` avec sa cause, **jamais** `not_found` ; requête au-delà de 8 s → `not_verified`
       / `timeout` ; livres au-delà de l'échéance → `not_verified` / `timeout` sans appel ; réponse =

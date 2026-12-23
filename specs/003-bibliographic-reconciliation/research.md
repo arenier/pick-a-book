@@ -184,10 +184,15 @@ Quand le titre d'une notice passe le seuil mais pas l'auteur lu, l'application d
 par l'identifiant d'autorité porté par la notice. Ces formes (translittérations, pseudonymes,
 variantes de prénom) sont comparées à l'auteur lu, au même seuil. La notice n'est écartée
 qu'ensuite. L'appel n'a lieu que dans ce cas, et il est **mis en cache** (en mémoire, par instance :
-une autorité change rarement, et une réponse perdue au redémarrage se redemande). Un échec de cet
-appel n'est pas « non vérifié » : la notice est simplement écartée, comme avant l'ADR. L'échéance
-globale (§7) n'est pas un échec de l'appel : si elle coupe cette vérification et que rien d'autre
-n'est trouvé, la cascade n'a pas abouti, et le livre est « non vérifié » (`timeout`).
+une autorité change rarement, et une réponse perdue au redémarrage se redemande ; un échec n'est pas
+gardé d'une réconciliation à l'autre).
+
+Une autorité **sans réponse** — panne, réponse illisible, délai de la requête ou échéance globale
+(§7) — ne prouve rien : la notice est écartée pour cette étape, et la cascade continue. Si une étape
+trouve le livre sans cette autorité, son verdict vaut. Si aucune ne trouve, le livre est « non
+vérifié », donc relançable, jamais « non trouvé » : la forme manquante pouvait être celle qui
+confirme. Sa cause est celle de l'appel (`unavailable`, `invalid_response`, `timeout` pour un délai),
+la première rencontrée s'il y en a plusieurs.
 
 ### 5.5 Rapprochement partiel : le segment expliqué
 
@@ -324,7 +329,8 @@ signal d'annulation laisse l'application imposer son délai (§7) sans que l'ada
   « non vérifié » (`timeout`) sans nouvelle requête ;
 - un livre dont une requête de la cascade reste en échec après sa nouvelle tentative est « non
   vérifié » (`unavailable` ou `invalid_response`), jamais « non trouvé » : une étape manquée pourrait
-  être celle qui trouve.
+  être celle qui trouve ;
+- un livre pour lequel une autorité n'a pas répondu l'est aussi, si rien d'autre n'est trouvé (§5.4).
 
 Un petit utilitaire local borne le parallélisme — pas de dépendance (`type:application` n'autorise
 que `tslib`). Réglages dans un objet (`ReconciliationLimits`) injecté par la composition root.
