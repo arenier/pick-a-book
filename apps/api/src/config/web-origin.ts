@@ -2,8 +2,10 @@
 const DEFAULT_WEB_ORIGIN = 'http://localhost:4200';
 
 /**
- * The origin CORS lets in: required in production, `yarn web` otherwise. A wrong value is added
- * to `problems`.
+ * The origin CORS lets in: required in production, `yarn web` otherwise, so that the stack starts
+ * with no configuration. In production there is no sensible default — the front is served from its
+ * own origin (ADR 0004) — and a browser front without it is unusable. A wrong value is added to
+ * `problems`.
  */
 export function readWebOrigin(
   configured: string | undefined,
@@ -22,6 +24,10 @@ export function readWebOrigin(
   return webOrigin;
 }
 
+/**
+ * CORS compares the `Origin` header byte for byte: `localhost:4200` without a scheme would
+ * never match, and the frontend would get opaque CORS errors instead of a failed boot.
+ */
 function isHttpOrigin(value: string): boolean {
   const parsed = URL.parse(value);
 

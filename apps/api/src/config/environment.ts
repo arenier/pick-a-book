@@ -199,12 +199,6 @@ function readOwnerId(source: NodeJS.ProcessEnv, problems: string[]): OwnerId {
   return unwrap(OwnerId.of(DEFAULT_OWNER_ID));
 }
 
-/**
- * Defaults to the port of `yarn web` in development, so the stack starts with no
- * configuration. In production there is no sensible default — the front is another Cloud Run
- * service on its own origin (ADR 0004) — and a browser front without it is unusable, so its
- * absence fails the boot, like any other required variable.
- */
 function readShelfScanner(
   source: NodeJS.ProcessEnv,
   problems: string[],
@@ -268,10 +262,6 @@ function isPostgresUrl(value: string): boolean {
   return parsed !== null && (parsed.protocol === 'postgres:' || parsed.protocol === 'postgresql:');
 }
 
-/**
- * CORS compares the `Origin` header byte for byte: `localhost:4200` without a scheme would
- * never match, and the frontend would get opaque CORS errors instead of a failed boot.
- */
 function isNodeEnvironment(value: string): value is NodeEnvironment {
   return NODE_ENVIRONMENTS.some((candidate) => candidate === value);
 }

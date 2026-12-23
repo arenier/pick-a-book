@@ -163,7 +163,8 @@ Avant de démarrer l'API : `cp .env.example .env`. Une variable requise manquant
 démarrage avec la liste de ce qui manque — c'est voulu, ne pas la contourner. `yarn api` a besoin
 du Postgres et de l'émulateur de bucket de la stack (`docker compose up db bucket`) : l'API applique
 les migrations au démarrage, et les specs des adapters de `recognition-infrastructure` et de
-`tools/db-backup` tournent contre ces deux mêmes services (la CI les démarre aussi). Celles de
+`tools/db-backup` tournent contre ces deux mêmes services (la CI les démarre aussi) ; celles de
+`bibliography-infrastructure` et de `shared-sql-migrations` n'ont besoin que du Postgres. Celles de
 `tools/db-backup` appellent aussi `pg_dump`, `pg_restore` et `psql` du `PATH`, en **version 18 ou
 plus** (la majeure de la prod) : sans eux, `yarn check` échoue sur ce projet.
 
@@ -208,6 +209,7 @@ libs/bibliography/domain/        # appariement, verdict, regroupement par œuvre
 libs/bibliography/application/   # cascade de requêtes et use cases de la réconciliation
 libs/bibliography/infrastructure/ # adapters du catalogue (BnF SRU, stub, offline) et dépôt Drizzle des réconciliations
 libs/shared/result/              # contenu partagé, une lib par sujet nommé
+libs/shared/sql-migrations/      # applique les migrations d'un contexte sous un verrou consultatif — sans connaître aucune table
 libs/shared/text-match/          # normalisation + comparaison floue de chaînes (bench, réconciliation)
 libs/shared/i18n/                # façade i18next du front (useMessages, createI18n) — seule à importer i18next
 libs/shared/ui/                  # design system du front : composants shadcn/ui, Tailwind, tokens — seule autorisée à importer Radix
