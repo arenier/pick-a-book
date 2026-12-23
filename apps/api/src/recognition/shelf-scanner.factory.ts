@@ -14,20 +14,26 @@ import type { ShelfScannerConfiguration } from '../config/environment';
  * `recognition-infrastructure` (ADR 0002). The use case never sees any of this: it is handed
  * a `ShelfScannerPort` and cannot tell which provider is behind it.
  *
- * Written as guards ending on the stub rather than as an exhaustive `switch`: the rule set
- * asks a switch to list every case *and* asks every function to return on every path, and
- * the two cannot both be satisfied here. The cost is that a new provider left out of this
- * function falls back to the stub instead of failing to compile — which is why
- * `shelf-scanner.factory.spec.ts` asserts the binding of each provider by name.
+ * The `switch` is exhaustive: a provider left out fails the build rather than fall back to the
+ * stub, which would answer invented books.
  */
 export function createShelfScanner(configuration: ShelfScannerConfiguration): ShelfScannerPort {
-  if (configuration.provider === 'gemini') {
-    return new GeminiShelfScannerAdapter({ apiKey: configuration.apiKey });
-  }
+  switch (configuration.provider) {
+    case 'gemini': {
+      return new GeminiShelfScannerAdapter({ apiKey: configuration.apiKey });
+    }
+    case 'qwen': {
+      return new QwenShelfScannerAdapter({ apiKey: configuration.apiKey });
+    }
+    case 'stub': {
+      return new StubShelfScannerAdapter();
+    }
+    default: {
+      // Reached only when a provider was added without a case above: the assignment to `never` is
+      // what fails the build, not a runtime check.
+      const unhandled: never = configuration;
 
-  if (configuration.provider === 'qwen') {
-    return new QwenShelfScannerAdapter({ apiKey: configuration.apiKey });
+      return unhandled;
+    }
   }
-
-  return new StubShelfScannerAdapter();
 }
