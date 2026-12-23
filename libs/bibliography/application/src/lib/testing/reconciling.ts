@@ -110,3 +110,11 @@ export function summaryOf(attempt: ReconciliationAttempt) {
 
 export const summariesOf = (repository: InMemoryBookReconciliationRepository) =>
   repository.attempts.map(summaryOf);
+
+/** The records each judged attempt examined without retaining them: identifier and rank. */
+export const examinedOf = (repository: InMemoryBookReconciliationRepository) =>
+  repository.attempts.flatMap(({ result }) =>
+    result.kind === 'judged'
+      ? result.outcome.examined.map(({ record, rank }) => [record.id.value, rank])
+      : [],
+  );

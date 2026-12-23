@@ -1,4 +1,5 @@
 import {
+  bestExamined,
   CatalogQuery,
   matchBook,
   reconciliationScore,
@@ -80,7 +81,11 @@ export class ReconciliationCascade {
 
     const outcome = await this.matched(read, page.value.records);
     if (outcome.verdict === 'not_found') {
-      return this.fromStep(read, steps, index + 1, outcome);
+      const examined = [...(lastOutcome?.examined ?? []), ...outcome.examined];
+      return this.fromStep(read, steps, index + 1, {
+        ...outcome,
+        examined: bestExamined(examined, this.settings),
+      });
     }
     return {
       kind: 'judged',

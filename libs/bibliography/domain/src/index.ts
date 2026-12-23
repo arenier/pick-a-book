@@ -1,5 +1,6 @@
 export * from './lib/authority-id.js';
 export * from './lib/authority.port.js';
+export * from './lib/best-examined.js';
 export * from './lib/bibliographic-catalog.port.js';
 export * from './lib/book-already-reconciled.error.js';
 export * from './lib/book-not-ambiguous.error.js';

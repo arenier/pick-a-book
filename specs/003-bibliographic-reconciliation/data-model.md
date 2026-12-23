@@ -54,7 +54,8 @@ Union discriminée :
 | `not_found` | — | aucune retenue |
 
 Chaque issue porte aussi `examined` : les notices examinées **non retenues**, 3 au plus, les mieux
-notées (analyse des erreurs, research §9), et `needsAuthorityCheck` : les notices écartées
+notées (analyse des erreurs, research §9) — sur toute la cascade pour un livre non trouvé
+(`bestExamined`) —, et `needsAuthorityCheck` : les notices écartées
 seulement par l'auteur, avec les autorités de leurs auteurs (research §5.4).
 
 `matchBook(read: ReadBook, records: readonly CatalogRecord[], settings: MatchingSettings, rejectedForms?): MatchOutcome`

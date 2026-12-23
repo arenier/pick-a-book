@@ -4,6 +4,7 @@ import { ScriptedBibliographicCatalog } from '../testing/index.js';
 import {
   aCatalogRecord,
   aReconciliation,
+  examinedOf,
   queriesOf,
   reconcile,
   statusesOf,
@@ -199,6 +200,29 @@ describe('ReconcileDetectedBooksUseCase, where the cascade stops', () => {
 
     expect(summariesOf(repository)).toStrictEqual([
       { position: 0, verdict: 'confirmed', step: 'author_only', score: 0.95, catalog: 'bnf' },
+    ]);
+  });
+});
+
+describe('ReconcileDetectedBooksUseCase, the records kept of a book not found (SC-007)', () => {
+  it('keeps the best three of the whole cascade, each once', async () => {
+    const camus = ['Camus, Albert'];
+    const chute = aCatalogRecord('ark:/12148/cbchute', 'La chute', camus);
+    const reste = aCatalogRecord('ark:/12148/cbreste', 'Le reste', camus);
+    const loin = aCatalogRecord('ark:/12148/cbloin', 'Loin de tout', ['Martin, Paul']);
+    const autre = aCatalogRecord('ark:/12148/cbautre', 'Autre chose', ['Martin, Paul']);
+    const catalog = new ScriptedBibliographicCatalog()
+      .answers(TITLE_AND_AUTHOR, [reste])
+      .answers(AUTHOR_ONLY, [chute, reste])
+      .answers(TITLE_ONLY, [autre, loin]);
+    const { useCase, repository } = aReconciliation({ catalog });
+
+    await reconcile(useCase, [PESTE]);
+
+    expect(examinedOf(repository)).toStrictEqual([
+      ['ark:/12148/cbreste', 1],
+      ['ark:/12148/cbchute', 2],
+      ['ark:/12148/cbloin', 3],
     ]);
   });
 });
