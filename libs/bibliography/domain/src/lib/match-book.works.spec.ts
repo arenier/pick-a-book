@@ -183,4 +183,23 @@ describe('matchBook, a volume read (FR-019)', () => {
 
     expect(verdictOf(match('Éternels (tome 3)', undefined, [third]))).toStrictEqual(confirmedThird);
   });
+
+  it('does not confirm a record that carries no volume when one was read', () => {
+    const dune = aRecord({ id: 'dune', title: 'Dune', authors: [by('Herbert, Frank')] });
+
+    expect(verdictOf(match('Dune T2', 'Frank Herbert', [dune]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['dune'],
+      partial: true,
+    });
+  });
+
+  it('confirms the volume a record writes in its title only', () => {
+    const second = aRecord({ id: 'dune-2', title: 'Dune', titleComplement: 'tome 2' });
+
+    expect(verdictOf(match('Dune T2', undefined, [second]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['dune-2'],
+    });
+  });
 });

@@ -117,7 +117,8 @@ function setAsideBy(
   author: number | undefined,
   authorThreshold: number,
 ): SetAside | undefined {
-  // A volume read is compared with the record's number, never dropped (FR-019).
+  // Another volume than the one read (FR-019). A record with no number is no contradiction: its
+  // title match is partial instead (`titleMatchOf`).
   const volume = record.context.volume;
   if (read.volume !== undefined && volume !== undefined && volume !== read.volume) {
     return 'volume';

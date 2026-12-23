@@ -141,6 +141,17 @@ describe('the BnF and the matching rule, a novel and its manga in four volumes (
   });
 });
 
+describe('the BnF and the matching rule, a volume read and no record that carries it', () => {
+  it('leaves the edition without a number to the user', async () => {
+    const outcome = await judged(
+      { title: 'Les Misérables' },
+      { title: 'Les Misérables (tome 2)', author: 'Victor Hugo' },
+    );
+
+    expect(retainedBy(outcome)).toStrictEqual(['ambiguous', 'ark:/12148/cb33046369v']);
+  });
+});
+
 describe('the BnF and the matching rule, two works a number tells apart', () => {
   it('never takes « 18 lunes » for « 17 lunes »', async () => {
     const outcome = await judged(

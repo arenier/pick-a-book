@@ -2,12 +2,12 @@ import { similarity } from '@pick-a-book/shared-text-match';
 
 import type { CatalogRecord } from './catalog-record.js';
 import type { ReadBook } from './read-book.js';
-import { comparableForms, titleScore } from './title-forms.js';
+import { comparableForms, isNumberInTitle, titleScore } from './title-forms.js';
 
 /**
  * How a record's title answers the reading: `full` when the whole title, or every segment of it,
- * is found in the record; `partial` when a segment is found and another one is explained neither
- * by the title nor by the context (research.md §5.5).
+ * is found in the record; `partial` when a segment is found and something else read — another
+ * segment, the volume — is explained neither by the title nor by the context (research.md §5.5).
  */
 export type TitleMatch = 'none' | 'full' | 'partial';
 
@@ -16,6 +16,27 @@ export type TitleMatch = 'none' | 'full' | 'partial';
  * then — for a volume read with its number — the record's series.
  */
 export function titleMatchOf(
+  read: ReadBook,
+  record: CatalogRecord,
+  threshold: number,
+): { score: number; match: TitleMatch } {
+  const found = textMatchOf(read, record, threshold);
+  return found.match === 'full' && !isVolumeExplained(read, record)
+    ? { score: found.score, match: 'partial' }
+    : found;
+}
+
+/** Whether the record carries the volume read, when one was: in its number or in its title. */
+function isVolumeExplained(read: ReadBook, record: CatalogRecord): boolean {
+  return (
+    read.volume === undefined ||
+    read.volume === record.context.volume ||
+    isNumberInTitle(read.volume, record)
+  );
+}
+
+/** How the text read matches, the volume left out of its segments. */
+function textMatchOf(
   read: ReadBook,
   record: CatalogRecord,
   threshold: number,
