@@ -1,16 +1,12 @@
 import type { AuthorityId } from './authority-id.js';
-import { authorScore, nameScore, type RejectedForms } from './author-forms.js';
+import { authorScore, type RejectedForms } from './author-forms.js';
 import type { CatalogRecord } from './catalog-record.js';
-import {
-  byScoreThenArk,
-  groupByWork,
-  haveSameMainAuthors,
-  withoutSeriesAlone,
-} from './group-by-work.js';
+import { byScoreThenArk, groupByWork, volumeGuardOf, withoutSeriesAlone } from './group-by-work.js';
 import type { AuthorityCheck, MatchOutcome, ScoredRecord } from './match-outcome.js';
 import { MatchScore } from './match-score.js';
 import type { MatchingSettings } from './matching-settings.js';
 import type { ReadBook, TitleReading } from './read-book.js';
+import { readingRules, type ReadingRules } from './reading-rules.js';
 import { titleMatchOf, type TitleMatch } from './title-match.js';
 
 /** Why a record whose title matched is not retained. */
@@ -45,13 +41,13 @@ export function matchBook(
     (assessment) => assessment.titleMatch !== 'none' && assessment.setAside === undefined,
   );
 
-  const reading = readingRules(read, matching, settings, rejectedForms);
-  const works = groupByWork(
-    withoutSeriesAlone(matching, read, settings),
-    settings,
-    reading.tellsApart,
-  );
-  const ranked = rankedWorks(works, reading);
+  const page = assessed
+    .filter((assessment) => assessment.titleMatch !== 'none')
+    .map((assessment) => assessment.record);
+  const guard = volumeGuardOf(page, settings);
+  const reading = readingRules(read, settings, rejectedForms, guard);
+  const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings, guard);
+  const ranked = rankedWorks(withoutUnreadAdaptations(works, reading), reading);
   const best = ranked.at(0);
   const candidates =
     best === undefined
@@ -178,7 +174,8 @@ function rankedWorks(
     .toSorted(
       (left, right) =>
         right.score - left.score ||
-        Number(namesMainAuthors(right.chosen)) - Number(namesMainAuthors(left.chosen)) ||
+        Number(namesMainAuthors(right.chosen.record)) -
+          Number(namesMainAuthors(left.chosen.record)) ||
         byScoreThenArk(left.chosen, right.chosen),
     );
 }
@@ -195,8 +192,8 @@ function representative(
 ): Assessment {
   const [chosen] = work.toSorted(
     (left, right) =>
-      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
-      Number(carriesVolumeRead(right)) - Number(carriesVolumeRead(left)) ||
+      Number(namesMainAuthors(right.record)) - Number(namesMainAuthors(left.record)) ||
+      Number(carriesVolumeRead(right.record)) - Number(carriesVolumeRead(left.record)) ||
       right.score - left.score ||
       Number(right.titleMatch === 'full') - Number(left.titleMatch === 'full') ||
       byScoreThenArk(left, right),
@@ -204,63 +201,21 @@ function representative(
   return chosen;
 }
 
-/** What the reading says of a record beyond its score. */
-interface ReadingRules {
-  readonly namesMainAuthors: (assessment: Assessment) => boolean;
-  readonly carriesVolumeRead: (assessment: Assessment) => boolean;
-  /**
-   * Whether two records numbered otherwise must both reach the user (research.md §5.6): an original
-   * and its adaptation, unless the reading names the main authors of one alone — and not the number
-   * of the other.
-   */
-  readonly tellsApart: (left: Assessment, right: Assessment) => boolean;
-}
-
-function readingRules(
-  read: ReadBook,
-  matching: readonly Assessment[],
-  settings: MatchingSettings,
-  rejectedForms: RejectedForms,
-): ReadingRules {
-  const namesMainAuthors = ({ record }: Assessment) =>
-    areMainAuthorsRead(record, read, settings, rejectedForms);
-  const carriesVolumeRead = ({ record }: Assessment) =>
-    read.volume !== undefined && record.context.volume === read.volume;
-  const isOriginalKnown = matching.some((assessment) => namesMainAuthors(assessment));
-  return {
-    namesMainAuthors,
-    carriesVolumeRead,
-    tellsApart: (left, right) => {
-      if (left.record.context.volume === right.record.context.volume) {
-        return false;
-      }
-      if (namesMainAuthors(left) !== namesMainAuthors(right)) {
-        return carriesVolumeRead(left) !== carriesVolumeRead(right);
-      }
-      // Neither is the one the reading names, but another record is, and stands for their work.
-      if (isOriginalKnown && !namesMainAuthors(left)) {
-        return false;
-      }
-      return !haveSameMainAuthors(left.record, right.record, settings.fields.authorThreshold);
-    },
-  };
-}
-
-/** Whether the reading names every main author of a record, which has at least one. */
-function areMainAuthorsRead(
-  record: CatalogRecord,
-  read: ReadBook,
-  settings: MatchingSettings,
-  rejectedForms: RejectedForms,
-): boolean {
-  const main = record.authors.filter((author) => author.role === 'main');
-  return (
-    main.length > 0 &&
-    main.every((author) =>
-      read.names.some(
-        (name) => nameScore(name, author, rejectedForms) >= settings.fields.authorThreshold,
+/**
+ * The works left once the reading has named one alone: « Marcel Proust » is the novel, not the comic
+ * numbered in its own series. A work goes only if one record stands against all of its own.
+ */
+function withoutUnreadAdaptations(
+  works: readonly Assessment[][],
+  { designates }: ReadingRules,
+): Assessment[][] {
+  return works.filter(
+    (work) =>
+      !works.some((other) =>
+        other.some((designated) =>
+          work.every(({ record }) => designates(designated.record, record)),
+        ),
       ),
-    )
   );
 }
 

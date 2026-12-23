@@ -138,7 +138,8 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
   montré : la retirer fait pointer « Éternels (tome 3) » vers le tome 1. Un nombre seul entre
   parenthèses n'est un tome que jusqu'à deux chiffres : au-delà, c'est le numéro d'une collection.
   À côté d'un titre qui n'est qu'un nombre, « n° » l'est aussi : « 1984 (Folio n° 822) » n'a pas de
-  tome, « 1984 (tome 2) » en a un.
+  tome, « 1984 (tome 2) » en a un. Une mention qui contient « n° » est écartée en entier : « 1984
+  (tome 2, Folio n° 822) » n'a donc pas de tome non plus.
 - **Un tome peut être écrit sans le dire** (« Olivier Rameau 6 », « Night World 4 - Ange Noir »,
   « Gus - 1. Nathalie ») : faute de mention, un nombre d'un ou deux chiffres qui finit un segment, ou
   l'ouvre suivi d'un point, est **supposé** être un tome. Le titre est alors demandé tel qu'écrit, puis
@@ -217,25 +218,30 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans cette condition, 16 à 19 lunes fusionnent
   à 0,875).
 - **Numéro de tome** : la BnF met dans un même champ le tome d'une série et le rang d'un livre dans une
-  collection. Deux notices aux numéros différents, ou dont une seule en porte un, sont :
-  - **deux œuvres** quand le titre du tome est aussi le nom de la série (« Éternels » tome 1 et
-    tome 3, « La Peste » et les quatre tomes de son manga), ou quand la série n'est pas sûre : la
-    notice n'en nomme pas, ou seulement dans son titre (`200$i`, qui peut être le titre du tome :
-    « Les Misérables. 1, Fantine ») ;
-  - **deux œuvres** quand elles sont de la même série, même sous un titre propre : deux tomes si les
-    deux numéros diffèrent, un doute laissé à l'utilisateur si une seule en porte un ;
-  - **la même œuvre** sinon : le tome a son propre titre (« Du côté de chez Swann »), et « 2001,
-    l'odyssée de l'espace » n'est pas ambigu parce qu'une notice de même titre porte le n° 26 de la
-    « Collection Science-fiction ». Cette notice (`cb399591986`), la seule enregistrée dont le numéro
-    soit un rang de collection, est le DVD du film, pas une édition du roman : que de vraies éditions
-    soient numérotées ainsi en `461$v` n'est pas vérifié.
-- **Un numéro ne cache pas une œuvre** : une œuvre ne réunit jamais deux notices que leur numéro
-  sépare, même par une troisième qui ressemble aux deux. Une notice sans numéro reste alors à part,
-  pour que chaque tome soit proposé.
-- **Original et adaptation numérotée** : deux notices aux numéros différents dont les auteurs
-  principaux diffèrent restent deux candidates, sauf si la lecture désigne les auteurs de l'original :
-  il représente alors l'œuvre, à moins que le numéro lu ne soit celui de l'adaptation. Un titre lu sans
-  auteur reste donc ambigu entre le roman et sa bande dessinée (FR-005).
+  collection. Deux notices de même titre dont les numéros diffèrent — un numéro absent compte comme
+  différent — restent **deux œuvres**, donc un livre ambigu, sauf dans deux cas.
+  1. **Mêmes auteurs principaux, et rien n'annonce des tomes** : elles sont la même œuvre.
+  2. **La lecture désigne l'une et pas l'autre** : l'autre n'est plus candidate. Les noms lus
+     sont exactement les auteurs principaux de la première, ceux de l'autre ne sont pas tous lus, et le
+     numéro lu n'est pas celui de l'autre.
+- **Ce qui annonce des tomes** interdit les deux cas :
+  - le titre est aussi le nom de la série (« Éternels » tome 1 et tome 3, « La Peste » et les quatre
+    tomes de son manga) ;
+  - la série n'est pas sûre : la notice n'en nomme pas, ou seulement dans son titre (`200$i`, qui peut
+    être le titre du tome : « Les Misérables. 1, Fantine ») ;
+  - les deux notices sont de la même série, même si une seule porte un numéro ;
+  - l'une n'a pas de numéro, et la page montre deux tomes de ce titre. Un tome écarté par le numéro lu
+    compte : « Les Misérables (tome 3) » reste ambigu entre le n° 3 et une édition sans numéro s'il
+    existe un n° 4.
+- **Ce que ces deux cas donnent** :
+  - « 2001, l'odyssée de l'espace » / Clarke est confirmé sur le roman, par le cas 2. L'autre notice
+    (`cb399591986`), n° 26 de la « Collection Science-fiction », est le DVD du film. C'est la seule
+    notice enregistrée dont le numéro soit un rang de collection : que de vraies éditions soient
+    numérotées ainsi en `461$v` n'est pas vérifié.
+  - Un titre lu sans auteur reste ambigu entre le roman et sa bande dessinée numérotée (FR-005).
+  - Il le reste aussi quand le dessinateur est lu avec l'auteur, ou Kubrick avec Clarke : ce nom n'est pas celui
+    d'un auteur principal du roman.
+  - Deux livres sans auteur principal, de même titre et de numéros différents, restent deux œuvres.
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
   (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30. Il faut que la
