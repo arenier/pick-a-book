@@ -11,10 +11,15 @@ export type ReconciliationAnswer =
 
 /**
  * Where the reconciliation of a list stands, one state at a time (`loading-states.md`): the
- * catalogue being asked, the books with their verdict, or a failure — after which every book reads
- * « non vérifié » (FR-008).
+ * catalogue being asked, the books with their verdict, or a failure — after which every book without
+ * a verdict reads « non vérifié » (FR-008).
  */
 export type ReconciliationState =
   | { readonly status: 'checking' }
   | { readonly status: 'ready'; readonly books: readonly ReconciledBook[] }
-  | { readonly status: 'failed'; readonly failure: ReconciliationFailure };
+  | {
+      readonly status: 'failed';
+      readonly failure: ReconciliationFailure;
+      /** The books as last read before the failure; none when nothing could be read of them. */
+      readonly kept?: readonly ReconciledBook[];
+    };

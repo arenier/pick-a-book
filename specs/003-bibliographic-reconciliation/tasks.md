@@ -392,7 +392,8 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       mention « confirmé sur le titre seul » si `titleOnly` (FR-022) ; ambigu : « ambigu » (le
       choix arrive en US2) ; non trouvé :
       « inconnu du catalogue », jamais « inexistant » (FR-009) ; non vérifié ;
-      en `failed`, tous les livres « non vérifiés » (FR-008), avec le message de la spec 002 pour
+      en `failed`, tous les livres « non vérifiés » (FR-008), sauf les statuts lus juste
+      avant, avec le message de la spec 002 pour
       `rate_limited` ; dès qu'au moins un livre est non vérifié ou que l'appel a échoué (`offline`,
       `unexpected`), une phrase sous la synthèse dit que le catalogue n'a pas répondu, distincte
       d'« inconnu du catalogue » et d'un échec de l'analyse (FR-008, `design-brief.md` §5), clé

@@ -108,6 +108,55 @@ describe('ReconciledBookList, on opening an upload whose state cannot be read', 
   });
 });
 
+const halfway: ReconciliationAnswer = {
+  status: 'answered',
+  books: [
+    {
+      position: 0,
+      read: { title: 'La Peste' },
+      status: 'confirmed',
+      reference: { recordId: 'ark:/12148/cb1', title: 'La peste', authors: [] },
+      confirmedBy: 'automatic',
+      titleOnly: false,
+    },
+    { position: 1, read: { title: 'La Chute' }, status: 'pending' },
+    { position: 2, read: { title: 'Illisible' }, status: 'not_found' },
+  ],
+};
+
+const readHalfway: AskReconciliation = async () => halfway;
+const READ_HALFWAY = [{ title: 'La Peste' }, { title: 'La Chute' }, { title: 'Illisible' }];
+
+// The API keeps the books one by one: an upload left halfway mixes the verdicts it has with books
+// still to search, and a failure of the call that searches the rest takes no verdict back.
+describe('ReconciledBookList, on opening an upload reconciled halfway', () => {
+  it.each(['offline', 'rate_limited', 'unexpected'] as const)(
+    'keeps the verdicts it read, and shows only the rest « non vérifié », when the rest fails: %s',
+    async (failure) => {
+      const reconcile = vi.fn<AskReconciliation>(async () => ({ status: 'error', failure }));
+
+      render(
+        <ReconciledBookList
+          scanId="scan-1"
+          books={READ_HALFWAY}
+          mode="on-open"
+          reconcile={reconcile}
+          read={readHalfway}
+        />,
+      );
+
+      await expect(
+        screen.findByText('1 confirmé · 1 inconnu du catalogue · 1 non vérifié'),
+      ).resolves.not.toBeNull();
+      expect(screen.getAllByRole('listitem').map((row) => row.textContent)).toStrictEqual([
+        'La pesteConfirmé',
+        'La ChuteNon vérifié',
+        'IllisibleInconnu du catalogue',
+      ]);
+    },
+  );
+});
+
 const reconcileSettled = async () => settled;
 
 /** A reconciliation the spec answers when it chooses, to order its answer after another one. */

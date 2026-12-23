@@ -94,7 +94,7 @@ de zéro à tous les livres non vérifiés.
 | Décision refusée | Un `Alert` dans la ligne, sous le choix, qui reste sélectionné, et « Valider » de nouveau disponible ; le message dit que la décision **n'a pas été enregistrée** : réseau coupé (`offline`, vérifier la connexion) ; limite de requêtes (`rate_limited`, message de la spec 002, réessayer un peu plus tard) ; toute autre réponse — 5xx, 400, 404 (`unexpected`, réessayer dans quelques instants). Seul le 409 (`conflict`) fait autrement : « Ce livre a déjà été tranché », et la ligne se recharge sur son statut conservé. |
 | Non vérifié (un ou plusieurs) | Ligne avec le statut « Non vérifié », titre et auteur tels que lus. Sous la synthèse, une phrase qui dit que le catalogue n'a pas répondu, distincte de « inconnu du catalogue » et d'un échec de l'analyse (FR-008), et **un** bouton « Relancer la vérification » (contour, pleine largeur). Absent quand aucun livre n'est non vérifié (US4, scénario 2). |
 | Relance en cours | Le bouton est occupé ; la liste reste à l'écran, avec ses statuts (« un rafraîchissement garde le contenu »). |
-| Échec de l'appel (réseau, 5xx) | Comme si tous les livres étaient non vérifiés : la liste reste, avec la relance (research §11). Limite de requêtes : message de la spec 002, rien n'est perdu. |
+| Échec de l'appel (réseau, 5xx) | Comme si tous les livres étaient non vérifiés, sauf ceux dont l'état conservé vient d'être lu : leur statut reste. La liste reste, avec la relance (research §11). Limite de requêtes : message de la spec 002, rien n'est perdu. |
 | Détail d'un envoi jamais réconcilié | La vérification se lance à l'ouverture (FR-024) : même état « en cours ». |
 
 ## 6. Interaction et mise en page

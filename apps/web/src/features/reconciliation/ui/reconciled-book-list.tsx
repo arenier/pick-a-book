@@ -58,14 +58,21 @@ export function ReconciledBookList({
   );
 }
 
-/** While the catalogue is asked, the books as read; if it could not be, all « non vérifiés ». */
+/**
+ * While the catalogue is asked, the books as read; if it could not be, « non vérifiés » — but for
+ * the verdicts read before the failure, which it does not take back.
+ */
 function booksOf(state: ReconciliationState, read: readonly ReadBook[]): readonly ReconciledBook[] {
   switch (state.status) {
     case 'checking': {
       return read.map((book, position) => ({ position, read: book, status: 'checking' }));
     }
     case 'failed': {
-      return read.map((book, position) => ({ position, read: book, status: 'not_verified' }));
+      return state.kept === undefined
+        ? read.map((book, position) => ({ position, read: book, status: 'not_verified' }))
+        : state.kept.map((book) =>
+            book.status === 'pending' ? { ...book, status: 'not_verified' } : book,
+          );
     }
     case 'ready': {
       return state.books;

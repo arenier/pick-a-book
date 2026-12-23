@@ -47,9 +47,9 @@ export function useReconciliation(request: ReconciliationRequest): Reconciliatio
     setState({ status: 'checking' });
 
     const settle = async () => {
-      const answer = await answerFor({ scanId, mode, reconcile, read });
+      const settled = await settledStateOf({ scanId, mode, reconcile, read });
       if (asked === latest.current) {
-        setState(stateOf(answer));
+        setState(settled);
       }
     };
     void settle();
@@ -58,17 +58,22 @@ export function useReconciliation(request: ReconciliationRequest): Reconciliatio
   return state;
 }
 
-async function answerFor({ scanId, mode, reconcile, read }: ReconciliationRequest) {
+async function settledStateOf(request: ReconciliationRequest): Promise<ReconciliationState> {
+  const { scanId, mode, reconcile, read } = request;
   switch (mode) {
     case 'after-scan': {
-      return reconcile(scanId);
+      return stateOf(await reconcile(scanId));
     }
     case 'on-open': {
       const kept = await read(scanId);
-      const neverSearched =
-        kept.status === 'answered' && kept.books.some((book) => book.status === 'pending');
+      if (kept.status === 'error' || kept.books.every((book) => book.status !== 'pending')) {
+        return stateOf(kept);
+      }
+      const answer = await reconcile(scanId);
 
-      return neverSearched ? reconcile(scanId) : kept;
+      return answer.status === 'error'
+        ? { status: 'failed', failure: answer.failure, kept: kept.books }
+        : stateOf(answer);
     }
     default: {
       const unhandled: never = mode;
