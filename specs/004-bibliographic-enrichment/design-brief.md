@@ -1,8 +1,7 @@
 # Design Brief : la fiche d'un livre confirmé
 
 > Brief issu de `/impeccable shape` (skill épinglé `skill-v4.8.0`), pour la
-> [spec 004](spec.md) (US1 à US4). Les trois choix du § 3 ont été confirmés par l'auteur le
-> 2026-12-24 ; **le reste attend sa confirmation**. Il prolonge le
+> [spec 004](spec.md) (US1 à US4). Confirmé par l'auteur le 2026-12-24. Il prolonge le
 > [brief de la spec 003](../003-bibliographic-reconciliation/design-brief.md), dont il garde la
 > liste, les statuts et les mots. Contexte produit : [`PRODUCT.md`](../../apps/web/PRODUCT.md) ;
 > système visuel : [`DESIGN.md`](../../apps/web/DESIGN.md) ; autorité sur les tokens :
