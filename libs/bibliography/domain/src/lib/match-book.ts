@@ -40,10 +40,18 @@ export function matchBook(
     (assessment) => assessment.titleMatch !== 'none' && assessment.setAside === undefined,
   );
 
+  const namesMainAuthors = (assessment: Assessment) =>
+    areMainAuthorsRead(assessment.record, read, settings, rejectedForms);
   const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings).map((work) =>
-    representative(work, read, settings, rejectedForms),
+    representative(work, namesMainAuthors),
   );
-  const ranked = works.toSorted(byScoreThenArk);
+  // Among equals, the original before its adaptations: a long series must not push it out.
+  const ranked = works.toSorted(
+    (left, right) =>
+      right.score - left.score ||
+      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
+      byScoreThenArk(left, right),
+  );
   const best = ranked.at(0);
   const candidates =
     best === undefined
@@ -127,25 +135,32 @@ function setAsideBy(
  */
 function representative(
   work: readonly Assessment[],
+  namesMainAuthors: (assessment: Assessment) => boolean,
+): Assessment {
+  const [chosen] = work.toSorted(
+    (left, right) =>
+      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
+      byScoreThenArk(left, right),
+  );
+  return chosen;
+}
+
+/** Whether the reading names every main author of a record, which has at least one. */
+function areMainAuthorsRead(
+  record: CatalogRecord,
   read: ReadBook,
   settings: MatchingSettings,
   rejectedForms: RejectedForms,
-): Assessment {
-  const threshold = settings.fields.authorThreshold;
-  const mainAuthorsRead = (assessment: Assessment) => {
-    const main = assessment.record.authors.filter((author) => author.role === 'main');
-    return (
-      main.length > 0 &&
-      main.every((author) =>
-        read.names.some((name) => nameScore(name, author, rejectedForms) >= threshold),
-      )
-    );
-  };
-  const [chosen] = work.toSorted(
-    (left, right) =>
-      Number(mainAuthorsRead(right)) - Number(mainAuthorsRead(left)) || byScoreThenArk(left, right),
+): boolean {
+  const main = record.authors.filter((author) => author.role === 'main');
+  return (
+    main.length > 0 &&
+    main.every((author) =>
+      read.names.some(
+        (name) => nameScore(name, author, rejectedForms) >= settings.fields.authorThreshold,
+      ),
+    )
   );
-  return chosen;
 }
 
 /** The authorities to ask about the records set aside by their author alone (research.md §5.4). */

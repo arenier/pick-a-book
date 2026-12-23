@@ -134,6 +134,34 @@ describe('matchBook, series and segments (FR-004, FR-019)', () => {
   });
 });
 
+describe('matchBook, a title that is also the name of a series (FR-019, FR-020)', () => {
+  const camus = by('Camus, Albert');
+  const adapted = [by('Kurumado, Ryōta'), by('Camus, Albert', 'secondary')];
+  const novel = aRecord({ id: 'ark:/12148/cb9999', title: 'La peste', authors: [camus] });
+  const mangas = [1, 2, 3, 4, 5].map((volume) =>
+    aRecord({
+      id: `ark:/12148/cb000${volume}`,
+      title: 'La peste',
+      authors: adapted,
+      context: { series: 'La peste', volume },
+    }),
+  );
+
+  it('offers the novel before the volumes of its adaptation, whatever their number', () => {
+    expect(verdictOf(match('La Peste', 'Albert Camus', [...mangas, novel]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['ark:/12148/cb9999', ...mangas.slice(0, 4).map((manga) => manga.id.value)],
+      partial: false,
+    });
+  });
+
+  it('takes the volume of the adaptation when its number is read', () => {
+    expect(verdictOf(match('La Peste (tome 2)', 'Albert Camus', [novel, ...mangas]))).toStrictEqual(
+      { verdict: 'confirmed', retained: ['ark:/12148/cb0002'] },
+    );
+  });
+});
+
 describe('matchBook, a volume read (FR-019)', () => {
   const confirmedThird = { verdict: 'confirmed', retained: ['eternels-3'] };
 

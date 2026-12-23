@@ -6,7 +6,7 @@ et par la spec d'appariement de bout en bout (`bnf-matching.spec.ts`). Aucun app
 
 ## Provenance
 
-**Appels réels**, faits une fois le **2026-12-21** sur `https://catalogue.bnf.fr/api/SRU`, avec un
+**Appels réels**, faits une fois le **2026-12-21** — le **2026-12-23** pour les cas marqués † — sur `https://catalogue.bnf.fr/api/SRU`, avec un
 `User-Agent` qui nomme le projet. Chaque fichier est la réponse entière, telle que reçue, sans
 retouche ; elle ne contient ni clé ni donnée personnelle (l'API est publique et anonyme). Les cas
 sont ceux de l'[ADR 0014](../../../../../../../docs/adr/0014-referentiel-bibliographique-bnf.md).
@@ -34,6 +34,7 @@ ne trouverait pas d'enregistrement.
 | `permuted-title-only.xml` | témoin permuté, titre seul (20 notices sur 641) | `bib.title all "Les Misérables" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `fabricated-title-and-author.xml` | témoin fabriqué, titre et auteur | `bib.title all "Le Jardin des horloges muettes" and bib.author all "Claire Vauthier" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `fabricated-title-only.xml` | témoin fabriqué, titre seul | `bib.title all "Le Jardin des horloges muettes" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `peste-novel-and-manga.xml` | † roman et adaptation en manga de quatre tomes sous le même titre (20 notices sur 58) | `bib.title all "La Peste" and bib.author all "Albert Camus" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 
 ## Ce que les enregistrements ont appris
 

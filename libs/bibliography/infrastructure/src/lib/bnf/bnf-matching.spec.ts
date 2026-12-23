@@ -116,6 +116,31 @@ describe('the BnF and the matching rule, on the cases of ADR 0014', () => {
   });
 });
 
+/** The verdict, and every record it retains, best first. */
+const retainedBy = (outcome: MatchOutcome) =>
+  outcome.verdict === 'ambiguous'
+    ? [outcome.verdict, ...outcome.candidates.map((candidate) => candidate.record.id.value)]
+    : verdictOf(outcome);
+
+describe('the BnF and the matching rule, a novel and its manga in four volumes (FR-020)', () => {
+  it('offers the novel first when the reading names no volume', async () => {
+    const outcome = await judged(
+      { title: 'La Peste', author: 'Albert Camus' },
+      { title: 'La Peste', author: 'Albert Camus' },
+    );
+
+    // The novel, then the four volumes: they stay distinct works (research.md §5.6).
+    expect(retainedBy(outcome)).toStrictEqual([
+      'ambiguous',
+      'ark:/12148/cb319029408',
+      'ark:/12148/cb46900168r',
+      'ark:/12148/cb46900180m',
+      'ark:/12148/cb469755942',
+      'ark:/12148/cb470109155',
+    ]);
+  });
+});
+
 describe('the BnF and the matching rule, two works a number tells apart', () => {
   it('never takes « 18 lunes » for « 17 lunes »', async () => {
     const outcome = await judged(

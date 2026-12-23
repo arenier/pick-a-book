@@ -22,8 +22,9 @@ export function byScoreThenArk(left: Ranked, right: Ranked): number {
 }
 
 /**
- * The records left once a series alone is set aside for one of its volumes that names the series
- * read (FR-019): the volume answers the reading, the series is not one more candidate.
+ * The records left once a series alone is set aside for one of its volumes (FR-019): the volume
+ * answers the reading, the series is not one more candidate. Only when the reading says more than
+ * the series — « La Peste » is also the name of a manga's series, and must not lose the novel.
  */
 export function withoutSeriesAlone<T extends Ranked>(
   matching: readonly T[],
@@ -32,15 +33,29 @@ export function withoutSeriesAlone<T extends Ranked>(
 ): T[] {
   const threshold = settings.fields.titleThreshold;
   const seriesRead = matching
+    .filter((ranked) => isVolumeRead(ranked.record, read, threshold))
     .map((ranked) => ranked.record.context.series)
-    .filter((series) => series !== undefined)
-    .filter((series) =>
-      read.segments.some((segment) => contextScore(segment, series) >= threshold),
-    );
+    .filter((series) => series !== undefined);
   return matching.filter(
     (ranked) =>
       ranked.record.context.volume !== undefined ||
       !seriesRead.some((series) => titleScore(series, ranked.record) >= threshold),
+  );
+}
+
+/** Whether the reading names the record's series, and the volume by its number or its own title. */
+function isVolumeRead(record: CatalogRecord, read: ReadBook, threshold: number): boolean {
+  const { series, volume } = record.context;
+  if (series === undefined) {
+    return false;
+  }
+  const beyondSeries = read.segments.filter((segment) => contextScore(segment, series) < threshold);
+  if (beyondSeries.length === read.segments.length) {
+    return false;
+  }
+  return (
+    (volume !== undefined && volume === read.volume) ||
+    beyondSeries.some((segment) => titleScore(segment, record) >= threshold)
   );
 }
 

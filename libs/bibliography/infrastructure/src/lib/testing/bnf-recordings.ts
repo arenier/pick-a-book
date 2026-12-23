@@ -39,6 +39,8 @@ export const RECORDINGS = {
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Le+Jardin+des+horloges+muettes%22+and+bib.author+all+%22Claire+Vauthier%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
   'fabricated-title-only':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Le+Jardin+des+horloges+muettes%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
+  'peste-novel-and-manga':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22La+Peste%22+and+bib.author+all+%22Albert+Camus%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
 } as const;
 
 export type RecordingName = keyof typeof RECORDINGS;

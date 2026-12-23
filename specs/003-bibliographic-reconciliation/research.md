@@ -188,7 +188,9 @@ ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   à 0,875) et leurs numéros de tome aussi.
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
-  (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30.
+  (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30. Il faut que la
+  lecture dise plus que la série — un numéro de tome, ou un segment qui est le titre du tome : « La
+  Peste » est aussi le nom de la série d'un manga, et ne doit pas perdre le roman (FR-020).
 - **Score combiné** d'une notice : score titre seul si aucun auteur n'a été lu, sinon
   0,7 × titre + 0,3 × auteur (le titre est l'identifiant irréductible, ADR 0005). Le score d'une
   œuvre est celui de sa meilleure notice.
@@ -196,7 +198,8 @@ ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   la meilleure.
 - **Verdict** : 0 œuvre → non trouvé ; 1 → confirmé, sauf rapprochement partiel (5.5) : ambigu,
   avec cette seule candidate, que l'utilisateur retient ou écarte ; ≥ 2 → ambigu, candidats classés
-  par score décroissant, **5 au plus** (FR-010, écran de téléphone).
+  par score décroissant — à score égal, d'abord l'œuvre dont les auteurs principaux ont été lus —,
+  **5 au plus** (FR-010, écran de téléphone).
 
 ### 5.7 Notice représentative
 
