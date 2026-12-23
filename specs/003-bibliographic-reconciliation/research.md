@@ -181,10 +181,11 @@ n'est trouvé, la cascade n'a pas abouti, et le livre est « non vérifié » (`
 
 Quand seul un segment du titre lu correspond, les autres segments lus doivent se retrouver dans la
 notice — série, collection, tome, éditeur. Sinon, le livre est **ambigu**, jamais confirmé
-(FR-004). Il en va de même d'un numéro de tome lu que la notice ne porte ni dans son numéro ni dans
-son titre : « Dune T2 » face à la notice « Dune » est ambigu. L'étape « auteur seul » le montre
-souvent, le Dublin Core n'ayant pas de champ de tome. La règle coûte des fausses ambiguïtés (9 sur
-30 au contrôle manuel), mais c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
+(FR-004). Il en va de même d'un numéro de tome lu que la notice ne porte ni dans son numéro ni à la
+suite du titre lu : « Dune T2 » face à la notice « Dune » est ambigu, comme « Naruto T5 » face à
+« Naruto : l'intégrale. Tome 5 ». L'étape « auteur seul » le montre souvent, le Dublin Core n'ayant
+pas de champ de tome. La règle coûte des fausses ambiguïtés (9 sur 30 au contrôle manuel), mais
+c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
 
 ### 5.6 Regroupement par œuvre et verdict
 

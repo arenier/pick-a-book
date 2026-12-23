@@ -2,7 +2,7 @@ import { similarity } from '@pick-a-book/shared-text-match';
 
 import type { CatalogRecord } from './catalog-record.js';
 import type { TitleReading } from './read-book.js';
-import { comparableForms, isNumberInTitle, titleScore } from './title-forms.js';
+import { comparableForms, titleScore } from './title-forms.js';
 
 /**
  * How a record's title answers the reading: `full` when the whole title, or every segment of it,
@@ -21,18 +21,23 @@ export function titleMatchOf(
   threshold: number,
 ): { score: number; match: TitleMatch } {
   const found = textMatchOf(read, record, threshold);
-  return found.match === 'full' && !isVolumeExplained(read, record)
+  return found.match === 'full' && !isVolumeExplained(read, record, threshold)
     ? { score: found.score, match: 'partial' }
     : found;
 }
 
-/** Whether the record carries the volume read, when one was: in its number or in its title. */
-function isVolumeExplained(read: TitleReading, record: CatalogRecord): boolean {
-  return (
-    read.volume === undefined ||
-    read.volume === record.context.volume ||
-    isNumberInTitle(read.volume, record)
-  );
+/**
+ * Whether the record carries the volume read, when one was: as its number, or written after the
+ * title read — « Dune : tome 2 », not « Naruto : l'intégrale. Tome 5 », a volume of another series.
+ */
+function isVolumeExplained(read: TitleReading, record: CatalogRecord, threshold: number): boolean {
+  const { segments, volume } = read;
+  if (volume === undefined || volume === record.context.volume) {
+    return true;
+  }
+  return [segments.join(' '), ...segments]
+    .flatMap((title) => [`${title} ${volume}`, `${title} tome ${volume}`])
+    .some((title) => titleScore(title, record) >= threshold);
 }
 
 /** How the text read matches, the volume left out of its segments. */

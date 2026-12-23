@@ -72,11 +72,6 @@ export function titleScore(segment: string, record: CatalogRecord): number {
   return best;
 }
 
-/** Whether one of the record's titles writes this number. */
-export function isNumberInTitle(number: number, record: CatalogRecord): boolean {
-  return recordTitles(record).some((title) => numbersIn(normalizeText(title)).includes(number));
-}
-
 /** The numbers of a title, Arabic or Roman, as a key: equal keys, equal numbers, whatever their place. */
 export function numbersOf(normalizedTitle: string): string {
   return numbersIn(normalizedTitle)

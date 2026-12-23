@@ -223,6 +223,23 @@ describe('matchBook, a volume read (FR-019)', () => {
   });
 });
 
+describe('matchBook, a volume of another series (FR-004)', () => {
+  // The fifth volume of the collected edition holds other chapters than « Naruto T5 ».
+  it('does not take its number for the volume read', () => {
+    const collected = aRecord({
+      id: 'integrale-5',
+      title: 'Naruto',
+      titleComplement: "l'intégrale. Tome 5",
+    });
+
+    expect(verdictOf(match('Naruto T5', undefined, [collected]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['integrale-5'],
+      partial: true,
+    });
+  });
+});
+
 describe('matchBook, a number that belongs to the title (FR-003)', () => {
   it.each([
     ["2001 : l'odyssée de l'espace", { title: "2001, l'odyssée de l'espace" }],
