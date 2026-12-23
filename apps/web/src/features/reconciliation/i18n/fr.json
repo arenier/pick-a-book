@@ -23,7 +23,8 @@
     "notVerified": "Non vérifié"
   },
   "book": {
-    "byAuthors": " — {{authors, list}}",
+    "byAuthors": " — {{authors}}",
+    "authorSeparator": " ; ",
     "byAuthor": " — {{author}}",
     "readOnSpine": "Lu sur la tranche : {{title}}",
     "readOnSpineByAuthor": "Lu sur la tranche : {{title}} — {{author}}"

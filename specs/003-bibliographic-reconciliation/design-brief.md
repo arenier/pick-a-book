@@ -85,7 +85,7 @@ de zéro à tous les livres non vérifiés.
 |---|---|
 | Vérification en cours | La liste s'affiche dès la reconnaissance, titres et auteurs **tels que lus**, sans statut. Au-dessus, **un seul** `<output>` avec le `Spinner` : « Vérification auprès du catalogue de la BnF… ». Pas d'indicateur par ligne : trente spinners seraient du bruit. |
 | Vérification terminée | Chaque ligne reçoit son statut ; le même `<output>` remplace la phrase d'attente par la synthèse, que les lecteurs d'écran entendent une fois. |
-| Confirmé | Forme de référence : titre en Literata, puis les auteurs de la notice. Si la lecture diffère, par le titre ou par un auteur, une ligne secondaire « Lu sur la tranche : … », toujours visible (FR-009) ; l'ordre du nom, la casse, les accents, un prénom abrégé ou omis ne sont pas une différence. |
+| Confirmé | Forme de référence : titre en Literata, puis les auteurs de la notice, tels que le catalogue les écrit et séparés par « ; ». Si la lecture diffère, par le titre ou par un auteur, une ligne secondaire « Lu sur la tranche : … », toujours visible (FR-009) ; l'ordre du nom, la casse, les accents, un prénom abrégé ou omis ne sont pas une différence. |
 | Confirmé sur le titre seul | Comme confirmé, avec ce mot comme statut. |
 | Ambigu | Le titre et l'auteur lus, le statut « Ambigu », le bouton « Choisir l'œuvre » (contour, pleine largeur, 44 px, `aria-expanded`). |
 | Ambigu déplié | Un groupe de choix unique, légendé (« Quelle œuvre est sur l'étagère ? ») : candidats classés du plus au moins vraisemblable, sans rang ni score affiché, chacun « titre en Literata — auteurs » sur toute la largeur de la ligne ; puis, séparé, « Aucun ne correspond » ; puis « Valider », désactivé tant que rien n'est choisi. |

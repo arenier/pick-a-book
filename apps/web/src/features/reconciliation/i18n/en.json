@@ -19,7 +19,8 @@
     "notVerified": "Not verified"
   },
   "book": {
-    "byAuthors": " — {{authors, list}}",
+    "byAuthors": " — {{authors}}",
+    "authorSeparator": "; ",
     "byAuthor": " — {{author}}",
     "readOnSpine": "Read on the spine: {{title}}",
     "readOnSpineByAuthor": "Read on the spine: {{title}} — {{author}}"

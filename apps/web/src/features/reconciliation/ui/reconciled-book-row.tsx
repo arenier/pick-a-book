@@ -34,7 +34,9 @@ function ReferenceLine({ reference }: { readonly reference: Reference }) {
   return (
     <p>
       <BookTitle>{reference.title}</BookTitle>
-      {reference.authors.length === 0 ? null : t('book.byAuthors', { authors: reference.authors })}
+      {reference.authors.length === 0
+        ? null
+        : t('book.byAuthors', { authors: reference.authors.join(t('book.authorSeparator')) })}
     </p>
   );
 }

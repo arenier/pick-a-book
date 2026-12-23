@@ -119,15 +119,19 @@ describe('ReconciledBookList, showing a confirmed book', () => {
 });
 
 describe('ReconciledBookList, showing the form of the catalogue', () => {
-  it('joins the authors of the record as a list, in the reader’s language', async () => {
-    const twoAuthors = { ...LA_PESTE, authors: ['Camus, Albert', 'Grenier, Jean'] };
+  // The catalogue writes a name « Nom, Prénom »: a comma between two names would run them together.
+  it('tells the authors of the record apart, whose names hold a comma', async () => {
+    const authors = ['Venditti, Robert', 'Futaki, Attila', 'Riordan, Rick'];
 
     showAfterScan(
-      answering({ status: 'answered', books: [{ ...CONFIRMED, reference: twoAuthors }] }),
+      answering({
+        status: 'answered',
+        books: [{ ...CONFIRMED, reference: { ...LA_PESTE, authors } }],
+      }),
     );
 
     await expect(
-      screen.findByText('Camus, Albert et Grenier, Jean', { exact: false }),
+      screen.findByText('Venditti, Robert ; Futaki, Attila ; Riordan, Rick', { exact: false }),
     ).resolves.not.toBeNull();
   });
 
