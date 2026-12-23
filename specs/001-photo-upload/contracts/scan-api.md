@@ -143,7 +143,7 @@ son propre message (Edge case de `spec.md` : coupure réseau) — que la coupure
 
 ## Ce que le frontend n'utilise pas
 
-- Le champ `confidence` n'est pas affiché (voir `data-model.md#DetectedBook`), seulement transporté.
+- Le champ `confidence` n'est pas affiché (FR-018, voir `data-model.md#DetectedBook`), seulement transporté.
 - Aucune UX de reprise manuelle sur un `ShelfScanRecord` resté `pending` ou passé `failed` — cette
   feature ne relance jamais l'étape 2 de son propre chef (research.md §7, alternative rejetée).
 

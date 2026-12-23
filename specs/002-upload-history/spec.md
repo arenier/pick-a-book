@@ -243,7 +243,7 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
   enrichissement (contexte `bibliography`, à venir), ni correspondance avec la bibliothèque ou la
   liste de souhaits (contexte `curation`, à venir). Ces features viendront s'appuyer sur
   l'historique, pas l'inverse.
-- Le score de confiance des livres détectés reste non affiché, comme dans la spec 001.
+- Le score de confiance des livres détectés reste non affiché, comme dans la spec 001 (FR-018).
 - La date affichée est celle de l'envoi de la photo, pas celle de l'issue de l'analyse — cohérent
   avec l'horodatage conservé par la spec 001.
 - Le volume attendu (20 à 200 photos par mois) ne justifie ni recherche plein texte ni regroupement

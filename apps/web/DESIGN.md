@@ -170,8 +170,8 @@ couleur existe en clair et en sombre (clé suffixée `-dark` dans l'en-tête) ; 
   échec » dans l'historique. Toujours accompagné d'un texte qui dit l'échec.
 - **Confiance élevée, moyenne, faible** (`confidence-high`, `confidence-medium`,
   `confidence-low`, avec leurs fonds doux `-soft`) : vert, ambre et rouge atténués, réservés au
-  badge de confiance d'un livre détecté. Déclarés et mesurés, **pas encore affichés** : ils
-  attendent la spec qui montrera la confiance.
+  badge de confiance d'un livre détecté. Déclarés et mesurés, **mais affichés nulle part** : la
+  confiance de lecture reste masquée, par décision (spec 001, FR-018).
 
 ### Neutral
 
