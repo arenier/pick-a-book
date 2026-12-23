@@ -145,7 +145,8 @@ function setAsideBy(
 /**
  * The record that stands for a work (research.md §5.7): the one whose main authors are the ones
  * read — never an adaptation co-signed by an illustrator when the reading names the original —,
- * then the best scored, then the smallest ARK. Never the order of the answer (FR-020).
+ * then the best scored, then the edition that explains the whole reading, then the smallest ARK.
+ * Never the order of the answer (FR-020).
  */
 function representative(
   work: readonly Assessment[],
@@ -154,6 +155,8 @@ function representative(
   const [chosen] = work.toSorted(
     (left, right) =>
       Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
+      right.score - left.score ||
+      Number(right.titleMatch === 'full') - Number(left.titleMatch === 'full') ||
       byScoreThenArk(left, right),
   );
   return chosen;

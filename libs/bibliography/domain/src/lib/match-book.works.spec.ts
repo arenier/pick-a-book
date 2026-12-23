@@ -69,6 +69,25 @@ describe('matchBook, the representative record of a work (FR-020)', () => {
   });
 });
 
+describe('matchBook, the edition that explains the whole reading (FR-007)', () => {
+  const camus = by('Camus, Albert');
+  const other = aRecord({ id: 'ark:/12148/cb0001', title: 'La peste', authors: [camus] });
+
+  it('takes it among equal editions, whatever their ARK', () => {
+    const folio = aRecord({
+      id: 'ark:/12148/cb0002',
+      title: 'La peste',
+      authors: [camus],
+      context: { collection: 'Folio' },
+    });
+
+    expect(verdictOf(match('La Peste - Folio', 'Albert Camus', [other, folio]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['ark:/12148/cb0002'],
+    });
+  });
+});
+
 describe('matchBook, the authors two records of one work share', () => {
   it('keeps apart two works that share only a translator', () => {
     const translator = by('Vassallo, Rose-Marie', 'secondary');

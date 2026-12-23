@@ -73,6 +73,12 @@ const CONFIRMED = [
     ['confirmed', 'ark:/12148/cb423302113'],
   ],
   [
+    'the edition whose collection was read, among editions of one work',
+    { title: '17 lunes', author: 'Kami Garcia' },
+    { title: '17 lunes - Le livre de poche', author: 'Kami Garcia' },
+    ['confirmed', 'ark:/12148/cb42678043f'],
+  ],
+  [
     'the other number of the pair',
     { title: '18 lunes', author: 'Kami Garcia' },
     { title: '18 lunes', author: 'Kami Garcia' },

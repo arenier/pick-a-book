@@ -211,8 +211,9 @@ souvent, le Dublin Core n'ayant pas de champ de tome. La règle coûte des fauss
 
 Pour une œuvre, la notice représentative est, dans l'ordre : celle dont les **auteurs principaux**
 sont ceux qui ont été lus (jamais une adaptation cosignée par un dessinateur quand la lecture
-désigne l'original — « Le Mystère des pavots blancs ») ; puis la mieux notée ; puis le plus petit
-ARK, pour un ordre stable. Jamais l'ordre de la réponse (FR-020).
+désigne l'original — « Le Mystère des pavots blancs ») ; puis la mieux notée ; à score égal, celle
+qui explique toute la lecture (« 17 lunes - Le livre de poche » désigne l'édition de cette
+collection) ; puis le plus petit ARK, pour un ordre stable. Jamais l'ordre de la réponse (FR-020).
 
 ### 5.8 Score de réconciliation (FR-021)
 
