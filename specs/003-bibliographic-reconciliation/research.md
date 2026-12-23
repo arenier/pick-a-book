@@ -488,7 +488,7 @@ partagée et garde `upload-history` ignorant de `bibliography`, comme son backen
 autre valeur, ou son absence, y fait échouer le démarrage : un verdict ne se rejoue pas (FR-014), et
 celui d'un catalogue de test resterait servi une fois la configuration corrigée.
 - `bnf` : `BnfSruCatalogAdapter` et `BnfAuthorityAdapter`, `fetch` injecté, `User-Agent` qui
-  identifie le projet (`pick-a-book (+https://github.com/arenier/pick-a-book)`), sans donnée
+  identifie le projet (`pick-a-book (open source)`), sans donnée
   personnelle. Aucune clé : la BnF n'en demande pas.
 - `stub` : un petit catalogue en mémoire qui couvre tous les verdicts avec les livres du scanner
   stub — confirmés (Duras, Perec, Ernaux), non trouvé (« Titre peu lisible »), et un ambigu, pour

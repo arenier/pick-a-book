@@ -318,7 +318,8 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       `toHttpException`, `switch` exhaustif sur `kind` terminé par `const unhandled: never`, codes
       stables de `contracts/reconciliation-api.md` §Correspondance ; ajouter
       `@pick-a-book/bibliography-domain`, `-application`, `-infrastructure` (`workspace:*`) et `zod`
-      à `apps/api/package.json`
+      à `apps/api/package.json`. *Fait* sans `zod` : rien ne l'utilise dans `apps/api` avant le corps
+      de la route de décision (US2), qui l'ajoutera
 - [X] T037 [US1] `recognition/recognition.module.ts` : **exporter** `GetShelfScanUseCase` s'il ne
       l'est pas (spec du module)
 - [X] T038 [US1] `orchestration/shelf-scan-not-completed.error.ts`,
@@ -350,8 +351,8 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       plafond d'analyses du jour (FR-025). *Fait* sur l'`AppModule` réel avec des doubles derrière les ports
       (`api-tests.md`), et non sur le Postgres du compose : l'unicité d'une tentative par livre est
       prouvée contre Postgres par la spec de l'adapter Drizzle, et le double la porte aussi ; la
-      course est provoquée par un catalogue qui retient ses réponses jusqu'à la même question posée
-      deux fois
+      course est provoquée par un catalogue qui retient sa première réponse jusqu'à la même question
+      posée deux fois
 
 ### Écrans (`apps/web/src/`)
 
