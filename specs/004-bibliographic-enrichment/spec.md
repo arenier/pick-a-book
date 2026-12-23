@@ -235,8 +235,9 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   rapprocher un livre des préférences de l'utilisateur. `curation` s'appuiera sur les données de la
   BnF, dont le genre (85 % des livres).
 - **La liste ne change pas**, sinon qu'un livre confirmé s'ouvre : l'écran de résultat sert à parcourir
-  vite une étagère, et la fiche porte le détail. La forme de l'ouverture (dépliage dans la liste ou
-  écran à part) relève du brief d'écran (`/impeccable shape`), avant le plan.
+  vite une étagère, et la fiche porte le détail. Elle se déplie
+  dans la liste, sous sa ligne — choix de l'auteur du 24/12/2026, détaillé dans le
+  [brief d'écran](design-brief.md).
 - **Les notices retenues sont déjà conservées** (spec 003, FR-012), complètes ou allégées : aucun
   rattrapage en masse.
   La question laissée ouverte par l'ADR 0014, quand compléter un enrichissement incomplet, est tranchée

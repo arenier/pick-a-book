@@ -73,9 +73,9 @@ détail d'un envoi et relance d'une analyse (spec 002).
 un statut : « confirmé », « ambigu », « non trouvé », ou « non vérifié » quand le catalogue ne
 répond pas.
 
-**À venir** : enrichissement (spec 004, à planifier) ; curation, encore sans spec, qui rapproche un livre de
-la bibliothèque, de la liste de souhaits et des préférences en texte libre de l'utilisateur
-(ADR 0010).
+**À venir** : enrichissement (spec 004, à planifier) ; curation, encore sans spec, qui rapproche un
+livre de la bibliothèque, de la liste de souhaits et des préférences en texte libre de
+l'utilisateur (ADR 0010).
 
 **Vocabulaire** :
 
