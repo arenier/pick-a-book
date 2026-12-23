@@ -1,3 +1,5 @@
+import type { NodeEnvironment } from './environment';
+
 /**
  * Catalogue selection (ADR 0014). `bnf` is the general catalogue of the BnF, which needs no key;
  * `stub` answers from memory, so the API boots and reconciles with no network; `offline` never
@@ -22,7 +24,7 @@ const BIBLIOGRAPHIC_CATALOG_PROVIDERS: readonly BibliographicCatalogProvider[] =
  */
 export function readBibliographicCatalog(
   read: (name: string) => string | undefined,
-  nodeEnv: 'development' | 'test' | 'production',
+  nodeEnv: NodeEnvironment,
   problems: string[],
 ): BibliographicCatalogConfiguration {
   const configured = read('BIBLIOGRAPHIC_CATALOG_PROVIDER');
