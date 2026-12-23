@@ -18,13 +18,20 @@ const beta = {
   migrationsFolder: new URL('fixtures/beta', import.meta.url).pathname,
   migrationsTable: '__drizzle_migrations_probe_beta',
 };
+/** A migration that records the state of the session that holds the lock while it runs. */
+const lockHolder = {
+  migrationsFolder: new URL('fixtures/lock-holder', import.meta.url).pathname,
+  migrationsTable: '__drizzle_migrations_probe_lock_holder',
+};
 
 async function dropProbes(pool: Pool): Promise<void> {
   await pool.query(`
     drop table if exists sql_migrations_probe_alpha;
     drop table if exists sql_migrations_probe_beta;
+    drop table if exists sql_migrations_probe_lock_holder;
     drop table if exists drizzle.__drizzle_migrations_probe_alpha;
     drop table if exists drizzle.__drizzle_migrations_probe_beta;
+    drop table if exists drizzle.__drizzle_migrations_probe_lock_holder;
   `);
 }
 
@@ -109,6 +116,25 @@ describe('migrateDatabase, the lock', () => {
     await expect(
       Promise.all([migrateDatabase(pool, alpha), migrateDatabase(pool, alpha)]),
     ).resolves.toStrictEqual([undefined, undefined]);
+  });
+
+  // Neon's PgBouncer keeps a server session for the length of a transaction only: a lock taken
+  // outside one could be released on another session, and stay held for good.
+  it('holds the lock by a transaction left open while the migrations run', async () => {
+    await migrateDatabase(pool, lockHolder);
+
+    const { rows } = await pool.query<{ state: string }>(
+      'select state from sql_migrations_probe_lock_holder',
+    );
+    expect(rows).toStrictEqual([{ state: 'idle in transaction' }]);
+  });
+
+  // A failed run must not keep the next boot waiting.
+  it('releases the lock when a migration fails', async () => {
+    await pool.query('create table sql_migrations_probe_alpha (id integer)');
+
+    await expect(migrateDatabase(pool, alpha)).rejects.toThrow('sql_migrations_probe_alpha');
+    await expect(migrateDatabase(pool, beta)).resolves.toBeUndefined();
   });
 
   // One lock for every folder: two contexts never migrate at the same time, whatever their table.

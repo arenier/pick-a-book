@@ -361,7 +361,9 @@ Côté exploitation :
   `libs/recognition/infrastructure/src/lib/persistence/migrate-database.ts`, qui reçoit déjà un
   `Pool`) sort de `recognition-infrastructure` vers une lib partagée, `libs/shared/sql-migrations`
   (tags `type:shared`, `context:none`, `scope:api`), avec la table de suivi en paramètre — même
-  verrou consultatif pour toutes, donc migrations sérialisées au démarrage.
+  verrou consultatif pour toutes, donc migrations sérialisées au démarrage. Le verrou appartient à une
+  transaction (`pg_advisory_xact_lock`) : l'API passe par l'URL poolée de Neon, dont le PgBouncer ne
+  garde une session que le temps d'une transaction.
 - **Pourquoi une lib partagée ne contredit pas « le SQL, le schéma et les migrations restent dans
   `infrastructure` »** (`adapters.md`) : ce qui reste dans chaque `infrastructure`, ce sont les
   fichiers de migration et le schéma — ce qui décrit les tables d'un contexte. Le lanceur ne

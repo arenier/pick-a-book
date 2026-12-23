@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import type { Pool } from 'pg';
@@ -24,22 +25,21 @@ export interface MigrationSource {
  *
  * Run by the API at boot, so the schema a revision expects is the schema it gets — locally,
  * in CI and on Cloud Run alike, with no manual step to forget. Cloud Run may start several
- * instances at once: a session-level advisory lock queues them, so the migrations run once
- * and the others find an up-to-date database.
+ * instances at once: an advisory lock queues them, so the migrations run once and the others
+ * find an up-to-date database.
+ *
+ * The lock belongs to a transaction, which Postgres releases with it. The API reaches Neon through
+ * a pooler in transaction mode (`infra/modules/neon`), where a session lock and its release may
+ * land on two server sessions and leave it held. That transaction stays open on a connection of its
+ * own while the migrations run on others: the pool needs two at least.
  */
 export async function migrateDatabase(pool: Pool, source: MigrationSource): Promise<void> {
-  const client = await pool.connect();
-  try {
-    await client.query('select pg_advisory_lock(hashtext($1))', [MIGRATION_LOCK_NAME]);
-    try {
-      await migrate(drizzle({ client }), {
-        migrationsFolder: source.migrationsFolder,
-        migrationsTable: source.migrationsTable,
-      });
-    } finally {
-      await client.query('select pg_advisory_unlock(hashtext($1))', [MIGRATION_LOCK_NAME]);
-    }
-  } finally {
-    client.release();
-  }
+  const db = drizzle({ client: pool });
+  await db.transaction(async (lock) => {
+    await lock.execute(sql`select pg_advisory_xact_lock(hashtext(${MIGRATION_LOCK_NAME}))`);
+    await migrate(db, {
+      migrationsFolder: source.migrationsFolder,
+      migrationsTable: source.migrationsTable,
+    });
+  });
 }
