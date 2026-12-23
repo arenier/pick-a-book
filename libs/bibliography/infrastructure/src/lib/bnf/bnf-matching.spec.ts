@@ -152,6 +152,22 @@ describe('the BnF and the matching rule, a volume read and no record that carrie
   });
 });
 
+describe('the BnF and the matching rule, a number that belongs to the title', () => {
+  it('finds « 2001 : l’odyssée de l’espace », whose number reads like a volume', async () => {
+    const outcome = await judged(
+      { title: "l'odyssée de l'espace", author: 'Arthur C. Clarke' },
+      { title: "2001 : l'odyssée de l'espace", author: 'Arthur C. Clarke' },
+    );
+
+    // The novel, then an edition its collection numbers 26: two works by research.md §5.6.
+    expect(retainedBy(outcome)).toStrictEqual([
+      'ambiguous',
+      'ark:/12148/cb34699859v',
+      'ark:/12148/cb399591986',
+    ]);
+  });
+});
+
 describe('the BnF and the matching rule, two works a number tells apart', () => {
   it('never takes « 18 lunes » for « 17 lunes »', async () => {
     const outcome = await judged(

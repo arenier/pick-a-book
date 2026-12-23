@@ -74,6 +74,32 @@ describe('ReadBook, the title decomposed', () => {
   });
 });
 
+describe('ReadBook, a volume mention that may belong to the title', () => {
+  const asTitle = (title: string) => unwrap(ReadBook.of(title)).numberKept;
+
+  it.each([
+    [
+      "2001 : l'odyssée de l'espace",
+      { segments: ['2001', "l'odyssée de l'espace"], volume: undefined },
+    ],
+    ['Vol 714 pour Sydney', { segments: ['Vol 714 pour Sydney'], volume: undefined }],
+    ['1984 - Folio', { segments: ['1984', 'Folio'], volume: undefined }],
+    [
+      "2001 : l'odyssée de l'espace (tome 3)",
+      { segments: ['2001', "l'odyssée de l'espace"], volume: 3 },
+    ],
+  ])('keeps the number of « %s » in a second reading', (title, reading) => {
+    expect(asTitle(title)).toStrictEqual(reading);
+  });
+
+  it.each(['La Peste', '1984', '17 lunes', 'Éternels (tome 3)'])(
+    'has no second reading for « %s »',
+    (title) => {
+      expect(asTitle(title)).toBeUndefined();
+    },
+  );
+});
+
 describe('ReadBook, the author decomposed', () => {
   describe('decomposes the author', () => {
     it.each([

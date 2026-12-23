@@ -133,6 +133,10 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 - **Mention de tome** (« tome 3 », « T2 », « 2e », un nombre isolé) : extraite et **conservée**,
   comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a montré :
   la retirer fait pointer « Éternels (tome 3) » vers le tome 1.
+- **Un nombre peut appartenir au titre** (« 2001 : l'odyssée de l'espace », « Vol 714 pour Sydney »,
+  « 1984 - Folio ») : hors parenthèses, la mention est aussi lue comme du titre, sans tome à comparer.
+  Cette seconde lecture ne l'emporte que si elle explique **toute** la lecture. Un nombre qui ouvre
+  le titre est aussi demandé seul, à l'étape « segment ».
 - **Auteurs** : un nom par nom lu, sur les séparateurs ` - `, `/`, ` et `, `&` et `,`
   (« D. Pennac - J. Ferrandez » → deux noms). Le tiret ne sépare que entouré d'espaces :
   « Jean-Paul Sartre » reste un seul nom.

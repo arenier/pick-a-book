@@ -203,3 +203,28 @@ describe('matchBook, a volume read (FR-019)', () => {
     });
   });
 });
+
+describe('matchBook, a number that belongs to the title (FR-003)', () => {
+  it.each([
+    ["2001 : l'odyssée de l'espace", { title: "2001, l'odyssée de l'espace" }],
+    ['Vol 714 pour Sydney', { title: 'Vol 714 pour Sydney', context: { volume: 22 } }],
+    ['1984 - Folio', { title: '1984', context: { collection: 'Folio' } }],
+    ['Dune T2', { title: 'Dune 2' }],
+  ])('confirms « %s »', (read, fields) => {
+    const record = aRecord({ id: 'numbered', ...fields });
+
+    expect(verdictOf(match(read, undefined, [record]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['numbered'],
+    });
+  });
+
+  it('never takes the volume for a segment left unexplained', () => {
+    const series = aRecord({ id: 'naruto', title: 'Naruto', context: { volume: 5 } });
+
+    expect(verdictOf(match('Naruto - 2', undefined, [series]))).toStrictEqual({
+      verdict: 'not_found',
+      retained: [],
+    });
+  });
+});

@@ -125,6 +125,33 @@ describe('ReconcileDetectedBooksUseCase, the segments of a title', () => {
   });
 });
 
+describe('ReconcileDetectedBooksUseCase, a title that opens with a number', () => {
+  it('asks the number too, which may be the title itself', async () => {
+    const orwell = aCatalogRecord('ark:/12148/cb1984', '1984', ['Orwell, George'], {
+      collection: 'Folio',
+    });
+    const catalog = new ScriptedBibliographicCatalog().answers({ title: '1984' }, [orwell]);
+    const { useCase } = aReconciliation({ catalog });
+
+    const reconciliation = await reconcile(useCase, [{ position: 0, title: '1984 - Folio' }]);
+
+    expect(statusesOf(reconciliation)).toStrictEqual(['confirmed']);
+    expect(queriesOf(catalog)).toStrictEqual([
+      ['full', 20, 'Folio', ''],
+      ['full', 20, '1984', ''],
+    ]);
+  });
+
+  it('asks nothing for a number that follows the title', async () => {
+    const catalog = new ScriptedBibliographicCatalog();
+    const { useCase } = aReconciliation({ catalog });
+
+    await reconcile(useCase, [{ position: 0, title: 'Percy Jackson - 2' }]);
+
+    expect(queriesOf(catalog)).toStrictEqual([['full', 20, 'Percy Jackson', '']]);
+  });
+});
+
 describe('ReconcileDetectedBooksUseCase, where the cascade stops', () => {
   const twoWorks = [
     aCatalogRecord('ark:/12148/cbplace1', 'La place', ['Ernaux, Annie']),

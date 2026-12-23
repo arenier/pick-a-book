@@ -1,7 +1,7 @@
 import { similarity } from '@pick-a-book/shared-text-match';
 
 import type { CatalogRecord } from './catalog-record.js';
-import type { ReadBook } from './read-book.js';
+import type { TitleReading } from './read-book.js';
 import { comparableForms, isNumberInTitle, titleScore } from './title-forms.js';
 
 /**
@@ -16,7 +16,7 @@ export type TitleMatch = 'none' | 'full' | 'partial';
  * then — for a volume read with its number — the record's series.
  */
 export function titleMatchOf(
-  read: ReadBook,
+  read: TitleReading,
   record: CatalogRecord,
   threshold: number,
 ): { score: number; match: TitleMatch } {
@@ -27,7 +27,7 @@ export function titleMatchOf(
 }
 
 /** Whether the record carries the volume read, when one was: in its number or in its title. */
-function isVolumeExplained(read: ReadBook, record: CatalogRecord): boolean {
+function isVolumeExplained(read: TitleReading, record: CatalogRecord): boolean {
   return (
     read.volume === undefined ||
     read.volume === record.context.volume ||
@@ -37,11 +37,11 @@ function isVolumeExplained(read: ReadBook, record: CatalogRecord): boolean {
 
 /** How the text read matches, the volume left out of its segments. */
 function textMatchOf(
-  read: ReadBook,
+  read: TitleReading,
   record: CatalogRecord,
   threshold: number,
 ): { score: number; match: TitleMatch } {
-  const whole = titleScore(read.titleWithoutMentions, record);
+  const whole = titleScore(read.segments.join(' '), record);
   if (whole >= threshold) {
     return { score: whole, match: 'full' };
   }

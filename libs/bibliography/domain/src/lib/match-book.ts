@@ -5,7 +5,7 @@ import { byScoreThenArk, groupByWork, withoutSeriesAlone } from './group-by-work
 import type { AuthorityCheck, MatchOutcome, ScoredRecord } from './match-outcome.js';
 import { MatchScore } from './match-score.js';
 import type { MatchingSettings } from './matching-settings.js';
-import type { ReadBook } from './read-book.js';
+import type { ReadBook, TitleReading } from './read-book.js';
 import { titleMatchOf, type TitleMatch } from './title-match.js';
 
 /** Why a record whose title matched is not retained. */
@@ -87,7 +87,7 @@ function assess(
   rejectedForms: RejectedForms,
 ): Assessment {
   const { titleThreshold, authorThreshold, titleWeight } = settings.fields;
-  const title = titleMatchOf(read, record, titleThreshold);
+  const { title, volume } = bestReading(read, record, titleThreshold);
 
   const authorRead = read.names.length > 0;
   const author = authorRead
@@ -107,12 +107,25 @@ function assess(
     authorScore: author,
     score,
     titleMatch: title.match,
-    setAside: setAsideBy(read, record, author, authorThreshold),
+    setAside: setAsideBy(volume, record, author, authorThreshold),
   };
 }
 
+/**
+ * How a record's title answers the reading, and the volume that leaves to compare. A number kept in
+ * the title wins only when it explains the whole reading: « Percy Jackson - 2 » stays a volume.
+ */
+function bestReading(read: ReadBook, record: CatalogRecord, threshold: number) {
+  const matchOf = (reading: TitleReading) => ({
+    title: titleMatchOf(reading, record, threshold),
+    volume: reading.volume,
+  });
+  const numberKept = read.numberKept === undefined ? undefined : matchOf(read.numberKept);
+  return numberKept?.title.match === 'full' ? numberKept : matchOf(read);
+}
+
 function setAsideBy(
-  read: ReadBook,
+  volumeRead: number | undefined,
   record: CatalogRecord,
   author: number | undefined,
   authorThreshold: number,
@@ -120,7 +133,7 @@ function setAsideBy(
   // Another volume than the one read (FR-019). A record with no number is no contradiction: its
   // title match is partial instead (`titleMatchOf`).
   const volume = record.context.volume;
-  if (read.volume !== undefined && volume !== undefined && volume !== read.volume) {
+  if (volumeRead !== undefined && volume !== undefined && volume !== volumeRead) {
     return 'volume';
   }
   if (author !== undefined && author < authorThreshold) {

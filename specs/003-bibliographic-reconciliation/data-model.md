@@ -16,7 +16,7 @@ Tout échec attendu est un `Err` de `Result` (`libs/shared/result`, ADR 0013), d
 | Type | Contenu | Validation à la construction |
 |---|---|---|
 | `ShelfBookRef` | `scanRef` (identifiant de l'analyse, opaque) + `position` | `scanRef` UUID ; `position` entier ≥ 0 |
-| `ReadBook` | ce que la reconnaissance a lu : `title`, `author?`, et leur décomposition (research §5.1) — `segments`, `volume?` (mention de tome), `names` | titre non vide après normalisation des espaces, ≤ 500 caractères (même borne que `BookTitle` de `recognition`) ; auteur absent ou non vide |
+| `ReadBook` | ce que la reconnaissance a lu : `title`, `author?`, et leur décomposition (research §5.1) — `segments`, `volume?` (mention de tome), `numberKept?` (l'autre lecture, quand le nombre peut appartenir au titre), `names` | titre non vide après normalisation des espaces, ≤ 500 caractères (même borne que `BookTitle` de `recognition`) ; auteur absent ou non vide |
 | `CatalogQuery` | `title?`, `author?`, `maxRecords`, `format` (`full` \| `light`) | au moins un de `title`, `author` ; `maxRecords` entier dans [1, 100] |
 | `CatalogName` | nom du catalogue interrogé (`bnf`, `stub`, `offline`) | non vide, `[a-z0-9-]+` |
 | `CatalogRecordId` | identifiant stable de la notice : l'ARK pour la BnF | non vide, ≤ 200 caractères |

@@ -136,15 +136,23 @@ function stepsFor(read: ReadBook): Step[] {
           { step: 'author_only' as const, fields: { author, ...AUTHOR_PAGE } },
         ]),
     { step: 'title_only', fields: { title, ...FULL_PAGE } },
-    ...(read.segments.length > 1
-      ? read.segments.map((segment) => ({
-          step: 'segment' as const,
-          fields: { title: segment, ...FULL_PAGE },
-        }))
-      : []),
+    ...segmentsToAsk(read).map((segment) => ({
+      step: 'segment' as const,
+      fields: { title: segment, ...FULL_PAGE },
+    })),
   ];
   return wanted.flatMap(({ step, fields }) => {
     const query = CatalogQuery.of(fields);
     return query.ok ? [{ step, query: query.value }] : [];
   });
+}
+
+/**
+ * The segments worth a request of their own, once the title found nothing. A number that opens the
+ * title may be the title itself: « 1984 - Folio » was asked as « Folio ».
+ */
+function segmentsToAsk(read: ReadBook): readonly string[] {
+  const [first = ''] = read.numberKept?.segments ?? [];
+  const opening = /^\d+$/u.test(first) ? [first] : [];
+  return [...opening, ...(read.segments.length > 1 ? read.segments : [])];
 }

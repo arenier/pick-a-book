@@ -35,6 +35,7 @@ ne trouverait pas d'enregistrement.
 | `fabricated-title-and-author.xml` | témoin fabriqué, titre et auteur | `bib.title all "Le Jardin des horloges muettes" and bib.author all "Claire Vauthier" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `fabricated-title-only.xml` | témoin fabriqué, titre seul | `bib.title all "Le Jardin des horloges muettes" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `peste-novel-and-manga.xml` | † roman et adaptation en manga de quatre tomes sous le même titre (20 notices sur 58) | `bib.title all "La Peste" and bib.author all "Albert Camus" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `odyssee-2001.xml` | † un nombre qui appartient au titre, lu comme une mention de tome | `bib.title all "l'odyssée de l'espace" and bib.author all "Arthur Clarke" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 
 ## Ce que les enregistrements ont appris
 

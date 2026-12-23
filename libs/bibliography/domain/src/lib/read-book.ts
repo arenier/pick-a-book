@@ -25,6 +25,12 @@ const VOLUME_ORDINAL = /(?:^|\s)(\d+)\s*(?:e|ème|eme|er|nd|nde)$/iu;
 
 const LONE_NUMBER = /^\d+$/u;
 
+/** One way to read a title: the segments to find in a record, and the volume to compare. */
+export interface TitleReading {
+  readonly segments: readonly string[];
+  readonly volume: number | undefined;
+}
+
 const spacesNormalised = (raw: string) => raw.trim().replaceAll(/\s+/gu, ' ');
 
 /**
@@ -43,6 +49,12 @@ export class ReadBook {
     /** The title without its mentions, split where a spine joins a series and a volume. */
     readonly segments: readonly string[],
     readonly volume: number | undefined,
+    /**
+     * The other reading of a title whose number may be its own, not a volume: « 2001 : l'odyssée de
+     * l'espace », « Vol 714 pour Sydney ». `undefined` when the title mentions no number outside
+     * parentheses.
+     */
+    readonly numberKept: TitleReading | undefined,
     /** One entry per person named in the author; empty when no author was read. */
     readonly names: readonly string[],
   ) {}
@@ -65,10 +77,10 @@ export class ReadBook {
       return err(new InvalidValue('ReadBook: an author read cannot be empty'));
     }
 
-    const { segments, volume } = decomposeTitle(title);
+    const { segments, volume, numberKept } = decomposeTitle(title);
     const names = author === undefined ? [] : author.split(NAME_SEPARATOR).filter(Boolean);
 
-    return ok(new ReadBook(title, author, segments, volume, names));
+    return ok(new ReadBook(title, author, segments, volume, numberKept, names));
   }
 
   /** The title without its mentions, its segments joined: what a whole-title query asks for. */
@@ -77,25 +89,25 @@ export class ReadBook {
   }
 }
 
-function decomposeTitle(title: string): { segments: string[]; volume: number | undefined } {
-  let volume: number | undefined;
+function decomposeTitle(
+  title: string,
+): TitleReading & { readonly numberKept: TitleReading | undefined } {
+  let volumeInParentheses: number | undefined;
   for (const [, inside = ''] of title.matchAll(PARENTHESISED)) {
-    volume ??= volumeMention(inside.trim())?.volume;
+    volumeInParentheses ??= volumeMention(inside.trim())?.volume;
   }
 
+  const written = spacesNormalised(title.replaceAll(PARENTHESISED, ' '))
+    .split(SEGMENT_SEPARATOR)
+    .map((segment) => segment.trim());
   const segments: string[] = [];
-  for (const raw of spacesNormalised(title.replaceAll(PARENTHESISED, ' ')).split(
-    SEGMENT_SEPARATOR,
-  )) {
-    const segment = raw.trim();
+  let volumeInTitle: number | undefined;
+  for (const segment of written) {
     const mention = volumeMention(segment);
-    if (mention === undefined) {
-      segments.push(segment);
-      continue;
-    }
-    volume ??= mention.volume;
-    if (mention.rest.length > 0) {
-      segments.push(mention.rest);
+    volumeInTitle ??= mention?.volume;
+    const rest = mention === undefined ? segment : mention.rest;
+    if (mention === undefined || rest.length > 0) {
+      segments.push(rest);
     }
   }
 
@@ -104,9 +116,15 @@ function decomposeTitle(title: string): { segments: string[]; volume: number | u
     return {
       segments: [spacesNormalised(title.replaceAll(PARENTHESISED, ' '))],
       volume: undefined,
+      numberKept: undefined,
     };
   }
-  return { segments, volume };
+  return {
+    segments,
+    volume: volumeInParentheses ?? volumeInTitle,
+    numberKept:
+      volumeInTitle === undefined ? undefined : { segments: written, volume: volumeInParentheses },
+  };
 }
 
 /** The volume a segment mentions, and what remains of the segment once the mention is out. */
