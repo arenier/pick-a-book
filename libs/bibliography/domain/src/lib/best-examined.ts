@@ -10,17 +10,20 @@ export function bestExamined(
   examined: readonly ScoredRecord[],
   settings: MatchingSettings,
 ): ScoredRecord[] {
-  const ranked = examined.toSorted((left, right) =>
-    byScoreThenArk(
-      { record: left.record, score: left.score.value },
-      { record: right.record, score: right.score.value },
-    ),
-  );
-  return ranked
-    .filter(
-      (scored, index) =>
-        ranked.findIndex((other) => other.record.id.equals(scored.record.id)) === index,
-    )
-    .slice(0, settings.fields.maxExamined)
-    .map((scored, index) => ({ ...scored, rank: index + 1 }));
+  const best: ScoredRecord[] = [];
+  for (const scored of examined.toSorted(byScore)) {
+    if (best.length === settings.fields.maxExamined) {
+      break;
+    }
+    if (!best.some((kept) => kept.record.id.equals(scored.record.id))) {
+      best.push({ ...scored, rank: best.length + 1 });
+    }
+  }
+  return best;
 }
+
+const byScore = (left: ScoredRecord, right: ScoredRecord) =>
+  byScoreThenArk(
+    { record: left.record, score: left.score.value },
+    { record: right.record, score: right.score.value },
+  );

@@ -45,13 +45,7 @@ export function matchBook(
   const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings).map((work) =>
     representative(work, namesMainAuthors),
   );
-  // Among equals, the original before its adaptations: a long series must not push it out.
-  const ranked = works.toSorted(
-    (left, right) =>
-      right.score - left.score ||
-      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
-      byScoreThenArk(left, right),
-  );
+  const ranked = rankedWorks(works, namesMainAuthors);
   const best = ranked.at(0);
   const candidates =
     best === undefined
@@ -138,6 +132,22 @@ function setAsideBy(
 }
 
 /**
+ * The best scored first; among equals, the original before its adaptations: a long series must not
+ * push it out of the candidates.
+ */
+function rankedWorks(
+  works: readonly Assessment[],
+  namesMainAuthors: (assessment: Assessment) => boolean,
+): Assessment[] {
+  return works.toSorted(
+    (left, right) =>
+      right.score - left.score ||
+      Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
+      byScoreThenArk(left, right),
+  );
+}
+
+/**
  * The record that stands for a work (research.md §5.7): the one whose main authors are the ones
  * read — never an adaptation co-signed by an illustrator when the reading names the original —,
  * then the best scored, then the edition that explains the whole reading, then the smallest ARK.
@@ -193,14 +203,14 @@ function authoritiesToCheck(
 }
 
 function scored(assessment: Assessment, rank: number, retained: boolean): ScoredRecord {
-  const authorScore =
+  const comparedAuthor =
     assessment.authorScore === undefined
       ? {}
       : { authorScore: MatchScore.computed(assessment.authorScore) };
   return {
     record: assessment.record,
     titleScore: MatchScore.computed(assessment.titleScore),
-    ...authorScore,
+    ...comparedAuthor,
     score: MatchScore.computed(assessment.score),
     rank,
     retained,

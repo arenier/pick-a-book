@@ -86,9 +86,9 @@ describe('ReadBook, the title decomposed', () => {
   });
 });
 
-describe('ReadBook, a volume mention that may belong to the title', () => {
-  const asTitle = (title: string) => unwrap(ReadBook.of(title)).numberKept;
+const asTitle = (title: string) => unwrap(ReadBook.of(title)).numberKept;
 
+describe('ReadBook, a volume mention that may belong to the title', () => {
   it.each([
     [
       "2001 : l'odyssée de l'espace",

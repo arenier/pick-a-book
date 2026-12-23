@@ -36,11 +36,11 @@ const subfield = z.object({ code: z.string(), '#text': z.string().optional() });
 const datafield = z.object({ tag: z.string(), subfield: z.array(subfield).default([]) });
 const marcRecord = z.object({ id: z.string(), datafield: z.array(datafield).default([]) });
 /** A bare text, or one marked with its language: a multilingual record writes `xml:lang`. */
-const text = z.union([
+const dublinCoreText = z.union([
   z.string(),
   z.object({ '#text': z.string().default('') }).transform((marked) => marked['#text']),
 ]);
-const texts = z.array(text).default([]);
+const texts = z.array(dublinCoreText).default([]);
 const dublinCore = z.object({
   title: texts,
   creator: texts,

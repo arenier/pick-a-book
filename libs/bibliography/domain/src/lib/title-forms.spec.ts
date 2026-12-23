@@ -38,7 +38,9 @@ describe('titleScore', () => {
   it('keeps an article that is the whole title', () => {
     expect(titleScore('Les', aRecord({ title: 'Les' }))).toBe(1);
   });
+});
 
+describe('titleScore, two titles or one misread', () => {
   it.each([
     ['La Peste', "L'Étranger"],
     ['Les Choses', 'La Place'],
