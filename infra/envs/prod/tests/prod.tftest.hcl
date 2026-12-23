@@ -168,9 +168,9 @@ run "the_api_names_its_project_so_log_lines_link_to_their_trace" {
 run "the_api_reconciles_against_the_bnf_catalogue" {
   command = plan
 
-  # ADR 0014: the BnF catalogue alone decides the reconciliation. The API
-  # refuses to start in production with any other catalogue, or none (apps/api/src/config/
-  # bibliographic-catalog.ts): left out here, the next revision would never serve.
+  # ADR 0014: the BnF catalogue alone decides the reconciliation. The API refuses to start in
+  # production with any other catalogue, or none (apps/api/src/config/bibliographic-catalog.ts):
+  # left out here, the next revision would never serve.
   assert {
     condition     = local.api_env["BIBLIOGRAPHIC_CATALOG_PROVIDER"] == "bnf"
     error_message = "The API must be given BIBLIOGRAPHIC_CATALOG_PROVIDER = bnf — without it, the API refuses to start in production"

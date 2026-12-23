@@ -192,7 +192,7 @@ apps/api/src/
 │   ├── shelf-photo-reconciliation.controller.ts  # les trois routes
 │   └── reconciliation.http.spec.ts               # de bout en bout sur l'app Nest
 ├── config/environment.ts                         # + BIBLIOGRAPHIC_CATALOG_PROVIDER
-└── app/app.module.ts                             # + DatabaseModule, BibliographyModule, orchestration
+└── app/app.module.ts                             # + DatabaseModule, OrchestrationModule (qui construit les deux contextes)
 
 apps/api/vite.config.mts                          # copie les migrations des deux contextes
 apps/web/src/
