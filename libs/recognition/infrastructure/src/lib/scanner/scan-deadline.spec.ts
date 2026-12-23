@@ -41,7 +41,7 @@ const gemini = (transport: typeof fetch) => new GeminiShelfScannerAdapter(config
 const qwen = (transport: typeof fetch) => new QwenShelfScannerAdapter(configuration, transport);
 
 // Every external call has a deadline (`performance.md`): past the lease of its attempt, a scan
-// still running would let a second one start, and both would be billed.
+// still awaited would let a second one start beside it.
 describe('a VLM adapter, facing a provider that never answers', () => {
   it.each([
     ['Gemini', 'holds the request', gemini(silent)],
@@ -63,5 +63,35 @@ describe('a VLM adapter, facing a provider that never answers', () => {
     expect(failureOf(await adapter.scan(photo))?.message).toContain(
       `${provider} did not answer within 1 ms`,
     );
+  });
+});
+
+/** A clock that gives up at once, and records the wait it was asked for. */
+function anImpatientClock() {
+  const waits: number[] = [];
+  const timeout = (ms: number) => {
+    waits.push(ms);
+    return AbortSignal.timeout(1);
+  };
+
+  return { waits, timeout };
+}
+
+// Under the 2 min the web waits, and the 5 min lease of an attempt.
+describe('a VLM adapter, configured with no deadline of its own', () => {
+  it('gives Gemini 90 s', async () => {
+    const clock = anImpatientClock();
+
+    await new GeminiShelfScannerAdapter({ apiKey: 'k' }, silent, clock.timeout).scan(photo);
+
+    expect(clock.waits).toStrictEqual([90_000]);
+  });
+
+  it('gives Qwen 90 s', async () => {
+    const clock = anImpatientClock();
+
+    await new QwenShelfScannerAdapter({ apiKey: 'k' }, silent, clock.timeout).scan(photo);
+
+    expect(clock.waits).toStrictEqual([90_000]);
   });
 });

@@ -15,6 +15,7 @@ dette, jamais avant.
 | Fiche | Sujet |
 |---|---|
 | [`analyses-sans-delai.md`](analyses-sans-delai.md) | Une base qui rejette `markCompleted` perd les livres payés et verrouille l'envoi 5 min |
+| [`bucket-et-base-sans-delai.md`](bucket-et-base-sans-delai.md) | La lecture du bucket et la base n'ont pas de délai explicite, alors que le bail d'une analyse les couvre |
 | [`tome-absent-de-la-page.md`](tome-absent-de-la-page.md) | Le tome lu, ou les homonymes d'un titre, peuvent manquer parmi les notices que rend la BnF |
 | [`autorite-en-panne-et-non-trouve.md`](autorite-en-panne-et-non-trouve.md) | Une autorité de la BnF qui ne répond pas peut donner un « non trouvé » définitif |
 | [`edition-numerotee-par-sa-collection.md`](edition-numerotee-par-sa-collection.md) | Une édition numérotée dans sa collection rend ambigu un livre bien lu |

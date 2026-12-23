@@ -25,8 +25,9 @@ const DEFAULT_MODELS: Partial<Record<string, string>> = {
 };
 
 // Far longer than production waits: a bench measures how slow a provider is, and a local model
-// (QWEN_BASE_URL) can take minutes on one photo.
-const BENCH_TIMEOUT_MS = 10 * 60 * 1000;
+// (QWEN_BASE_URL) can take minutes on one photo. Just under the 5 min after which Node's own
+// `fetch` gives up on the headers, so that the report names a deadline, not a network failure.
+const BENCH_TIMEOUT_MS = 290_000;
 
 const MEDIA_TYPES: Partial<Record<string, string>> = {
   '.jpg': 'image/jpeg',

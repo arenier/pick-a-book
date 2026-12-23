@@ -133,7 +133,7 @@ réponse du fournisseur, qui peut parler de clé d'API, de quota ou de modèle �
 journalisé côté serveur *(amendé le 27/09/2026)*. Distinct du 400 de l'étape 1 : ce n'est pas la photo qui
 est en cause (FR-006, US2 scénario 3). **Effet de bord serveur (US3)** : le `ShelfScanRecord` passe
 de `pending` à `failed` — la photo reste conservée, prête pour un traitement ultérieur (FR-011,
-scénario 2), même si aucune UX de nouvelle tentative n'est exposée par cette feature.
+scénario 2) : l'analyse se relance depuis l'historique (spec 002, US3).
 
 ## Échec réseau, sur l'une ou l'autre requête (pas de réponse HTTP)
 

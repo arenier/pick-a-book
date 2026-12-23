@@ -51,7 +51,7 @@ explicite.
 |---|---|---|
 | `unsupportedType`, `empty`, `tooLarge` | Validation locale (motif de `SelectedPhoto`) | propre à chaque motif |
 | `refused` | Réponse 400 ou 413 de `POST /shelf-photos` | photo refusée par le serveur |
-| `upstream` | Réponse 502 de l'analyse | service de reconnaissance indisponible |
+| `upstream` | Réponse 502 de l'analyse | service de reconnaissance indisponible, photo conservée, à relancer depuis l'historique |
 | `overdue` | Aucune réponse à l'analyse en 2 minutes *(ajouté le 23/12/2026)* | analyse plus longue que prévu, photo conservée, à retrouver dans l'historique |
 | `offline` | Aucune réponse (réseau coupé, serveur injoignable, envoi sans réponse en 3 minutes) | connexion impossible |
 | `unexpected` | Tout autre statut, ou un corps hors contrat | erreur générique |

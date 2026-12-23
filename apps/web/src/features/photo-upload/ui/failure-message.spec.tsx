@@ -15,7 +15,7 @@ function wordingOf(failure: (typeof UPLOAD_FAILURES)[number]) {
 describe('FailureMessage', () => {
   it('words a failure for the user', () => {
     expect(wordingOf('upstream')).toBe(
-      'Le service de reconnaissance ne répond pas pour le moment. Réessayez dans quelques instants.',
+      'Le service de reconnaissance ne répond pas pour le moment. Votre photo est conservée\u00A0: relancez l’analyse depuis l’historique dans quelques instants.',
     );
   });
 

@@ -3,7 +3,7 @@ import type { DetectedBook, ShelfPhoto, ShelfScannerPort } from '@pick-a-book/re
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 import { z } from 'zod';
 
-import { DEFAULT_SCAN_TIMEOUT_MS, scanTimedOut } from './scan-deadline.js';
+import { DEFAULT_SCAN_TIMEOUT_MS, scanTimedOut, signalAfter } from './scan-deadline.js';
 import { SHELF_SCAN_JSON_SCHEMA, SHELF_SCAN_PROMPT } from './shelf-scan-prompt.js';
 import { toDetectedBooks } from './shelf-scan-response.js';
 
@@ -57,6 +57,7 @@ export class QwenShelfScannerAdapter implements ShelfScannerPort {
   constructor(
     private readonly configuration: QwenConfiguration,
     private readonly transport: typeof globalThis.fetch = globalThis.fetch,
+    private readonly timeout: (ms: number) => AbortSignal = signalAfter,
   ) {
     this.model = configuration.model ?? DEFAULT_MODEL;
     this.baseUrl = configuration.baseUrl ?? DEFAULT_BASE_URL;
@@ -66,7 +67,7 @@ export class QwenShelfScannerAdapter implements ShelfScannerPort {
 
   async scan(photo: ShelfPhoto): Promise<Result<DetectedBook[], ShelfScanFailed>> {
     // One deadline for the whole exchange: the body is read under it too.
-    const signal = AbortSignal.timeout(this.timeoutMs);
+    const signal = this.timeout(this.timeoutMs);
     const posted = await this.post(photo, signal);
     if (!posted.ok) {
       return posted;
