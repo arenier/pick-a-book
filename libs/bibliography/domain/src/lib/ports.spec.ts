@@ -7,6 +7,7 @@ import {
   type BibliographicCatalogPort,
   type CatalogPage,
 } from './bibliographic-catalog.port.js';
+import { BOOK_DETAILS_READER_PORT } from './book-details-reader.port.js';
 import type { BookAlreadyReconciled } from './book-already-reconciled.error.js';
 import {
   BOOK_RECONCILIATION_REPOSITORY_PORT,
@@ -18,9 +19,13 @@ describe('the ports of the bibliography context', () => {
   // The domain depends on no container: apps/api binds each token to its adapter.
   it('are injected by plain string tokens, one each', () => {
     expect(
-      new Set([BIBLIOGRAPHIC_CATALOG_PORT, AUTHORITY_PORT, BOOK_RECONCILIATION_REPOSITORY_PORT])
-        .size,
-    ).toBe(3);
+      new Set([
+        BIBLIOGRAPHIC_CATALOG_PORT,
+        AUTHORITY_PORT,
+        BOOK_RECONCILIATION_REPOSITORY_PORT,
+        BOOK_DETAILS_READER_PORT,
+      ]).size,
+    ).toBe(4);
     expectTypeOf(BIBLIOGRAPHIC_CATALOG_PORT).toBeString();
   });
 

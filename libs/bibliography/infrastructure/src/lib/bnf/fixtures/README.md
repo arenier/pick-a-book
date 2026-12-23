@@ -6,12 +6,14 @@ et par la spec d'appariement de bout en bout (`bnf-matching.spec.ts`). Aucun app
 
 ## Provenance
 
-**Appels réels**, faits une fois le **2026-12-21**, ou le **2026-12-23** pour les cas marqués †, sur
+**Appels réels**, faits une fois le **2026-12-21**, le **2026-12-23** pour les cas marqués †, ou le
+**2026-12-24** pour les cas marqués ‡, sur
 `https://catalogue.bnf.fr/api/SRU`, avec un `User-Agent` qui nomme le projet. Chaque fichier est la
 réponse entière, telle que reçue, sans retouche ; elle ne contient ni clé ni donnée personnelle
 (l'API est publique et anonyme). Les cas sont ceux de
 l'[ADR 0014](../../../../../../../docs/adr/0014-referentiel-bibliographique-bnf.md) ; ceux marqués †
-viennent de la revue de la PR qui a fondé le contexte.
+viennent de la revue de la PR qui a fondé le contexte ; ceux marqués ‡, de la
+[spec 004](../../../../../../../specs/004-bibliographic-enrichment/spec.md).
 
 L'URL de chaque fichier est celle que construisent les adapters pour la requête de la cascade
 qu'il rejoue ; `testing/bnf-recordings.ts` la répète, et un adapter qui en construirait une autre
@@ -43,6 +45,7 @@ ne trouverait pas d'enregistrement.
 | `hollow-city.xml` | † un tome lu en chiffres romains entre parenthèses | `bib.title all "Hollow City" and bib.author all "Riggs" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `question-mark.xml` | † un titre qui porte un « ? », joker en CQL | `bib.title all "Qui es-tu Alaska ?" and bib.author all "John Green" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `initials-author-only.xml` | † un auteur que le catalogue écrit en initiales, « Rowling, J. K. (1965-....). Auteur du texte » (100 notices sur 192) | `bib.author all "Rowling" and bib.doctype any "a"` · `dublincore` · 100 |
+| `record-by-ark.xml` | ‡ la notice complète d'un ARK connu | `bib.persistentid any "ark:/12148/cb46889296x"` · `unimarcXchange` · 1 |
 | `empty-term-diagnostic.xml` | † un diagnostic SRU (« Termes vides non supportés ») rendu en HTTP 200 avec 0 notice | `bib.title all "" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 
 ## Ce que les enregistrements ont appris

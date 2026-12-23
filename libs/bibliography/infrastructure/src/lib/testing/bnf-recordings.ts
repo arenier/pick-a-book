@@ -53,6 +53,8 @@ export const RECORDINGS = {
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Qui+es-tu+Alaska+%3F%22+and+bib.author+all+%22John+Green%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
   'initials-author-only':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22Rowling%22+and+bib.doctype+any+%22a%22&recordSchema=dublincore&maximumRecords=100',
+  'record-by-ark':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.persistentid+any+%22ark%3A%2F12148%2Fcb46889296x%22&recordSchema=unimarcXchange&maximumRecords=1',
   'empty-term-diagnostic':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
 } as const;
