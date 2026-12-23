@@ -12,14 +12,14 @@ interface UseRescanOptions {
   /** Loads the upload again — for the one that turns out to have its books already. */
   readonly reload: () => Promise<void>;
   readonly setState: Dispatch<SetStateAction<EntryDetailState>>;
-  readonly onRescanned?: (id: string, outcome: HistoryOutcome) => void;
+  readonly onOutcomeKnown?: (id: string, outcome: HistoryOutcome) => void;
 }
 
 /**
  * Running the analysis of an upload again, from its detail (specs/002-upload-history, US3): one at
  * a time, with the result — its books, or why it did not run — written into the state of the detail.
  */
-export function useRescan({ id, rescan, reload, setState, onRescanned }: UseRescanOptions) {
+export function useRescan({ id, rescan, reload, setState, onOutcomeKnown }: UseRescanOptions) {
   const running = useRef(false);
 
   return useCallback(async () => {
@@ -40,9 +40,9 @@ export function useRescan({ id, rescan, reload, setState, onRescanned }: UseResc
     }
     setState((now) => (now.status === 'loaded' ? afterRescan(now, answer) : now));
     if (answer.status === 'completed') {
-      onRescanned?.(id, outcomeOfCount(answer.books.length));
+      onOutcomeKnown?.(id, outcomeOfCount(answer.books.length));
     }
-  }, [id, rescan, reload, setState, onRescanned]);
+  }, [id, rescan, reload, setState, onOutcomeKnown]);
 }
 
 /** The detail after its analysis ran again: with its books, or with why it did not. */

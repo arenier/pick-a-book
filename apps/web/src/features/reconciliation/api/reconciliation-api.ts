@@ -17,7 +17,8 @@ const ANSWER_TIMEOUT_MS = 30_000;
 export interface ApiOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
-  readonly timeoutMs?: number;
+  /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
+  readonly timeout?: (ms: number) => AbortSignal;
 }
 
 /** One request, told apart from no answer at all. A body that is not JSON reads as `null`. */
@@ -55,7 +56,7 @@ export async function readReconciliation(
 async function ask(options: ApiOptions, scanId: string, method: 'GET' | 'POST'): Promise<Answer> {
   const send = options.fetch ?? fetch;
   const url = `${options.baseUrl ?? API_BASE_URL}/shelf-photos/${encodeURIComponent(scanId)}/reconciliation`;
-  const signal = AbortSignal.timeout(options.timeoutMs ?? ANSWER_TIMEOUT_MS);
+  const signal = options.timeout?.(ANSWER_TIMEOUT_MS) ?? AbortSignal.timeout(ANSWER_TIMEOUT_MS);
   let response: Response;
   try {
     response = await send(url, { method, signal });

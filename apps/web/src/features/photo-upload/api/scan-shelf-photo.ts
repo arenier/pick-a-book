@@ -17,15 +17,15 @@ const STORE_TIMEOUT_MS = 180_000;
 
 /**
  * How long the analysis is waited for: over four times its median (27 s, docs/decisions/0001).
- * Giving up does not cancel it: the photo is kept, and the history shows how it ended.
+ * The photo is kept, and its analysis may still end on the server after that.
  */
 const SCAN_TIMEOUT_MS = 120_000;
 
 export interface SubmitOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
-  /** Replaces the wait of both requests, for a spec. */
-  readonly timeoutMs?: number;
+  /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
+  readonly timeout?: (ms: number) => AbortSignal;
   /** Makes the smaller image sent along with the photo; the browser's, unless a spec hands one in. */
   readonly makeThumbnail?: (photo: File) => Promise<Blob | undefined>;
 }
@@ -62,7 +62,7 @@ export async function submitShelfPhoto(
     send,
     `${baseUrl}/shelf-photos`,
     { method: 'POST', body: form },
-    options.timeoutMs ?? STORE_TIMEOUT_MS,
+    timeoutOf(options, STORE_TIMEOUT_MS),
   );
   if (!stored.reached) {
     return failure('offline');
@@ -88,12 +88,7 @@ async function scanStoredPhoto(
 ): Promise<UploadState> {
   const send = options.fetch ?? fetch;
   const scanUrl = `${baseUrl}/shelf-photos/${encodeURIComponent(id)}/scan`;
-  const scanned = await ask(
-    send,
-    scanUrl,
-    { method: 'POST' },
-    options.timeoutMs ?? SCAN_TIMEOUT_MS,
-  );
+  const scanned = await ask(send, scanUrl, { method: 'POST' }, timeoutOf(options, SCAN_TIMEOUT_MS));
   if (!scanned.reached) {
     return failure(scanned.cause === 'timeout' ? 'overdue' : 'offline');
   }
@@ -110,18 +105,20 @@ async function scanStoredPhoto(
   return succeeded(id, scanned.body.books);
 }
 
+const timeoutOf = (options: SubmitOptions, ms: number): AbortSignal =>
+  options.timeout?.(ms) ?? AbortSignal.timeout(ms);
+
 /**
  * One request, told apart from no answer at all: `fetch` rejects only when nothing came
- * back — a cut connection, a server out of reach, or one that took longer than `timeoutMs`, its
- * body included. A body that is not JSON reads as `null`, which no guard below accepts.
+ * back — a cut connection, a server out of reach, or one that had not answered, body
+ * included, when `signal` fired. A body that is not JSON reads as `null`, which no guard below accepts.
  */
 async function ask(
   send: typeof fetch,
   url: string,
   init: RequestInit,
-  timeoutMs: number,
+  signal: AbortSignal,
 ): Promise<Answer> {
-  const signal = AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
     response = await send(url, { ...init, signal });

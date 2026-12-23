@@ -10,7 +10,7 @@ const PAGE_SIZE = 20;
 /**
  * How long an analysis run again is waited for: over four times its median (27 s,
  * docs/decisions/0001). The same wait as the first analysis, in the `photo-upload` slice, which
- * this one may not import. Giving up does not cancel the analysis.
+ * this one may not import. The analysis may still end on the server after that.
  */
 const RESCAN_TIMEOUT_MS = 120_000;
 

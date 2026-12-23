@@ -21,10 +21,21 @@ const stalled: typeof fetch = async (_url, init) => {
   return response;
 };
 
-const from = (server: typeof fetch) => ({
+/** A clock that gives up at once, and records the wait each request asked for. */
+function anImpatientClock() {
+  const waits: number[] = [];
+  const timeout = (ms: number) => {
+    waits.push(ms);
+    return AbortSignal.timeout(1);
+  };
+
+  return { waits, timeout };
+}
+
+const from = (server: typeof fetch, clock = anImpatientClock()) => ({
   baseUrl: 'http://api.test',
   fetch: server,
-  timeoutMs: 1,
+  timeout: clock.timeout,
 });
 
 // Every wait has an exit (`loading-states.md`): a server that holds a request is given up on.
@@ -55,5 +66,16 @@ describe('the history API, facing a server that never answers', () => {
       status: 'error',
       failure: 'overdue',
     });
+  });
+
+  // specs/002-upload-history, Edge Cases: 30 s for a read, 2 min for an analysis.
+  it('waits longer for an analysis than for a read', async () => {
+    const clock = anImpatientClock();
+
+    await listShelfScans({}, from(silent, clock));
+    await getShelfScan(anId, from(silent, clock));
+    await rescanShelfScan(anId, from(silent, clock));
+
+    expect(clock.waits).toStrictEqual([30_000, 30_000, 120_000]);
   });
 });

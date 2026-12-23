@@ -51,7 +51,7 @@ export function LoadedEntry({ entry, books, rescan, onRescan, renderBooks }: Loa
       />
       {books === undefined ? (
         <>
-          <NoBooks entry={entry} />
+          {!mayBeRunning(rescan) && <NoBooks entry={entry} />}
           <RescanControls state={rescan} onRescan={onRescan} />
         </>
       ) : renderBooks === undefined || books.length === 0 ? (
@@ -62,6 +62,10 @@ export function LoadedEntry({ entry, books, rescan, onRescan, renderBooks }: Loa
     </>
   );
 }
+
+/** An analysis the server may still be running: what the upload was before no longer describes it. */
+const mayBeRunning = (rescan: RescanState): boolean =>
+  typeof rescan === 'object' && (rescan.failure === 'overdue' || rescan.failure === 'inProgress');
 
 /** Why an upload has no books to list: its analysis failed, or never started. */
 function NoBooks({ entry }: { readonly entry: HistoryEntry }) {

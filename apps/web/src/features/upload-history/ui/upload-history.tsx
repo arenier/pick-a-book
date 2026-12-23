@@ -57,7 +57,7 @@ export function UploadHistory({
           id={entryId}
           load={load}
           rescan={rescan}
-          onRescanned={updates.publish}
+          onOutcomeKnown={updates.publish}
           renderBooks={renderBooks}
         />
       )}

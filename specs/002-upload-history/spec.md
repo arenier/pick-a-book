@@ -121,7 +121,8 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
   ne répond pas en 30 secondes se présente de la même façon *(ajouté le 23/12/2026)*.
 - Une relance (US3) sans réponse en 2 minutes : un message propre à ce cas dit que l'analyse prend
   plus de temps que prévu et invite à revenir voir l'envoi, car elle peut encore aboutir côté
-  serveur *(ajouté le 23/12/2026)*.
+  serveur. L'écran ne dit alors plus que l'analyse a échoué ou n'a pas été lancée, et la liste suit
+  ce que le détail apprend en se rechargeant *(ajouté le 23/12/2026)*.
 - Un historique volumineux (plusieurs centaines d'envois, soit quelques mois d'usage) reste
   navigable sans ralentissement perceptible (SC-002).
 

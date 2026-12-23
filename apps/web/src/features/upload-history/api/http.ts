@@ -13,8 +13,8 @@ const READ_TIMEOUT_MS = 30_000;
 export interface ApiOptions {
   readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
-  /** Replaces the wait of the request, whatever it is, for a spec. */
-  readonly timeoutMs?: number;
+  /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
+  readonly timeout?: (ms: number) => AbortSignal;
 }
 
 /** One request, told apart from no answer at all. A body that is not JSON reads as `null`. */
@@ -36,7 +36,7 @@ export async function ask(
   timeoutMs: number = READ_TIMEOUT_MS,
 ): Promise<Answer> {
   const send = options.fetch ?? fetch;
-  const signal = AbortSignal.timeout(options.timeoutMs ?? timeoutMs);
+  const signal = options.timeout?.(timeoutMs) ?? AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
     response = await send(`${baseUrlOf(options)}${path}`, { ...init, signal });

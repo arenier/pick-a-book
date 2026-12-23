@@ -132,7 +132,11 @@ describe('the reconciliation API, facing a server that never answers', () => {
     );
 
     await expect(
-      call(anId, { baseUrl: 'http://api.test', fetch: silent, timeoutMs: 1 }),
+      call(anId, {
+        baseUrl: 'http://api.test',
+        fetch: silent,
+        timeout: () => AbortSignal.timeout(1),
+      }),
     ).resolves.toStrictEqual({ status: 'error', failure: 'offline' });
   });
 
@@ -149,7 +153,11 @@ describe('the reconciliation API, facing a server that never answers', () => {
     });
 
     await expect(
-      reconcileBooks(anId, { baseUrl: 'http://api.test', fetch: stalled, timeoutMs: 1 }),
+      reconcileBooks(anId, {
+        baseUrl: 'http://api.test',
+        fetch: stalled,
+        timeout: () => AbortSignal.timeout(1),
+      }),
     ).resolves.toStrictEqual({ status: 'error', failure: 'offline' });
   });
 });

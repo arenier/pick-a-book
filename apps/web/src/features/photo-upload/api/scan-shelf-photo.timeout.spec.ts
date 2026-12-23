@@ -34,8 +34,23 @@ function aServer(store: typeof fetch, scan: typeof fetch): typeof fetch {
   };
 }
 
-const submitTo = async (server: typeof fetch) =>
-  submitShelfPhoto(aPhoto(), { baseUrl: 'http://api.test', fetch: server, timeoutMs: 1 });
+/** A clock that gives up at once, and records the wait each request asked for. */
+function anImpatientClock() {
+  const waits: number[] = [];
+  const timeout = (ms: number) => {
+    waits.push(ms);
+    return AbortSignal.timeout(1);
+  };
+
+  return { waits, timeout };
+}
+
+const submitTo = async (server: typeof fetch, clock = anImpatientClock()) =>
+  submitShelfPhoto(aPhoto(), {
+    baseUrl: 'http://api.test',
+    fetch: server,
+    timeout: clock.timeout,
+  });
 
 // Every wait has an exit (`loading-states.md`): a server that holds a request is given up on.
 describe('submitShelfPhoto, to a server that never answers', () => {
@@ -58,5 +73,14 @@ describe('submitShelfPhoto, to a server that never answers', () => {
       status: 'error',
       failure: 'overdue',
     });
+  });
+
+  // FR-004: 3 min for the upload, 2 min for its analysis.
+  it('waits longer for the upload than for the analysis', async () => {
+    const clock = anImpatientClock();
+
+    await submitTo(aServer(stored, silent), clock);
+
+    expect(clock.waits).toStrictEqual([180_000, 120_000]);
   });
 });

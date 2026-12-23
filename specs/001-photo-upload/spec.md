@@ -155,7 +155,7 @@ avec le résultat.
 - Que se passe-t-il si l'analyse dépasse le délai d'attente (FR-004) ? *(Ajouté le 23/12/2026.)* Un
   message propre à ce cas dit que la photo est conservée et renvoie à l'historique, sans inviter à
   réessayer : l'analyse peut encore aboutir côté serveur, et renvoyer la photo en paierait une
-  seconde. Un envoi qui dépasse le sien se présente comme une coupure réseau.
+  seconde. La même photo ne peut donc pas être renvoyée ; « Recommencer » reste possible (US4). Un envoi qui dépasse le sien se présente comme une coupure réseau.
 - Que se passe-t-il si l'utilisateur quitte l'écran (navigation, mise en veille du téléphone)
   pendant l'analyse ?
 - Que se passe-t-il si l'appareil de l'utilisateur ne dispose pas d'appareil photo (ordinateur de

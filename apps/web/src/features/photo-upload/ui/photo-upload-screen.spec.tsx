@@ -78,6 +78,20 @@ describe('PhotoUploadScreen, once a photo is settled', () => {
     expect(sendButton()).toHaveProperty('disabled', true);
   });
 
+  // Its analysis may still end on the server: starting over with another photo stays possible.
+  it('cannot send the same photo again when its analysis is overdue', async () => {
+    const submission = aPendingSubmission();
+    render(<PhotoUploadScreen submit={submission.submit} />);
+    choose(aJpeg());
+    fireEvent.click(sendButton());
+    await act(async () => {
+      submission.settle({ status: 'error', failure: 'overdue' });
+    });
+
+    expect(sendButton()).toHaveProperty('disabled', true);
+    expect(screen.getByRole('button', { name: 'Recommencer' })).toHaveProperty('disabled', false);
+  });
+
   it('can try the same photo again after a failure', async () => {
     const submission = aPendingSubmission();
     render(<PhotoUploadScreen submit={submission.submit} />);

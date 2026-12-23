@@ -133,17 +133,36 @@ describe('EntryDetailScreen, once the analysis has run again', () => {
   });
 });
 
+describe('EntryDetailScreen, telling the list what it loaded', () => {
+  // An overdue analysis that ended since: the list still shows what it was before.
+  it('tells whoever shows the list what the upload is once loaded', async () => {
+    const onOutcomeKnown = vi.fn<(id: string, outcome: HistoryOutcome) => void>();
+    render(
+      <EntryDetailScreen
+        id={anId}
+        load={loadOf(found({ kind: 'books', count: 1 }, LA_PESTE))}
+        rescan={doesNotMatter}
+        onOutcomeKnown={onOutcomeKnown}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(onOutcomeKnown).toHaveBeenCalledWith(anId, { kind: 'books', count: 1 });
+    });
+  });
+});
+
 describe('EntryDetailScreen, telling the list what an upload became', () => {
   // The history behind the detail learns of it, with the new outcome of the entry (scenario 1).
   it('tells whoever shows the list what the upload now is', async () => {
     const rescan = vi.fn<RescanShelfScan>(async () => ({ status: 'completed', books: LA_PESTE }));
-    const onRescanned = vi.fn<(id: string, outcome: HistoryOutcome) => void>();
+    const onOutcomeKnown = vi.fn<(id: string, outcome: HistoryOutcome) => void>();
     render(
       <EntryDetailScreen
         id={anId}
         load={loadOf(failed())}
         rescan={rescan}
-        onRescanned={onRescanned}
+        onOutcomeKnown={onOutcomeKnown}
       />,
     );
     await waitFor(() => {
@@ -153,7 +172,7 @@ describe('EntryDetailScreen, telling the list what an upload became', () => {
     fireEvent.click(button());
 
     await waitFor(() => {
-      expect(onRescanned).toHaveBeenCalledWith(anId, { kind: 'books', count: 1 });
+      expect(onOutcomeKnown).toHaveBeenCalledWith(anId, { kind: 'books', count: 1 });
     });
   });
 
@@ -184,6 +203,27 @@ const WORDINGS: readonly (readonly [RescanFailure, string])[] = [
   ['offline', 'Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.'],
   ['unexpected', 'Une erreur inattendue est survenue. Réessayez dans quelques instants.'],
 ];
+
+describe('EntryDetailScreen, when the server may still be running the analysis', () => {
+  it.each(['overdue', 'inProgress'] as const)(
+    'no longer says the analysis was not started when it is %s',
+    async (failure) => {
+      const rescan = vi.fn<RescanShelfScan>(async () => ({ status: 'error', failure }));
+      const load = loadOf(found({ kind: 'notStarted' }));
+      render(<EntryDetailScreen id={anId} load={load} rescan={rescan} />);
+      await waitFor(() => {
+        expect(screen.getByText('L’analyse de cette photo n’a pas été lancée.')).toBeDefined();
+      });
+
+      fireEvent.click(button());
+
+      await waitFor(() => {
+        expect(screen.getByRole('alert')).toBeDefined();
+      });
+      expect(screen.queryByText('L’analyse de cette photo n’a pas été lancée.')).toBeNull();
+    },
+  );
+});
 
 // US3, scenario 3: a failure is told, in words of its own, and the button stays for another try.
 describe('EntryDetailScreen, when the analysis cannot run again', () => {
