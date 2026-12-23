@@ -34,7 +34,8 @@ Dire, devant une étagère, **quels livres valent d'être pris**. La chaîne pro
 
 1. **reconnaissance** : la photo donne des couples `(auteur, titre)` lus sur les tranches ;
 2. **réconciliation** : chaque livre lu est confronté au catalogue général de la BnF ;
-3. **enrichissement** : la notice est complétée (Google Books, champs vides seulement) ;
+3. **enrichissement** : la notice donne de quoi juger le livre ; Google Books complète un
+   résumé absent, sans être conservé (spec 004) ;
 4. **curation** : le livre est rapproché de la liste de souhaits et des préférences de
    l'utilisateur.
 
@@ -72,9 +73,9 @@ détail d'un envoi et relance d'une analyse (spec 002).
 un statut : « confirmé », « ambigu », « non trouvé », ou « non vérifié » quand le catalogue ne
 répond pas.
 
-**À venir, sans spec** : enrichissement (spec 004 à écrire) ; curation, qui rapproche un livre de
-la bibliothèque, de la liste de souhaits et des préférences en texte libre de l'utilisateur
-(ADR 0010).
+**À venir** : enrichissement (spec 004, à planifier) ; curation, encore sans spec, qui rapproche un
+livre de la bibliothèque, de la liste de souhaits et des préférences en texte libre de
+l'utilisateur (ADR 0010).
 
 **Vocabulaire** :
 
