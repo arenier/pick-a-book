@@ -2,17 +2,13 @@ import type { CatalogRecord } from '@pick-a-book/bibliography-domain';
 import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
-import { recorded } from '../testing/bnf-recordings.js';
+import { recorded, withoutRecords } from '../testing/bnf-recordings.js';
 import { causeOf } from '../testing/causes.js';
-import { readAuthorityResponse, readSearchResponse } from './sru-response.js';
+import { readSearchResponse } from './sru-response.js';
 
 /** The pages the recordings were asked for (fixtures/README.md). */
 const FULL_PAGE = { format: 'full', maxRecords: 20 } as const;
 const LIGHT_PAGE = { format: 'light', maxRecords: 100 } as const;
-
-/** A recording without its records, the count it announces left as it was. */
-const withoutRecords = (xml: string) =>
-  xml.replace(/<srw:records>[\s\S]*<\/srw:records>/u, '<srw:records/>');
 
 /** What a spec compares of a record: everything but its raw form. */
 const summaryOf = (record: CatalogRecord) => ({
@@ -271,31 +267,5 @@ describe('readSearchResponse, a page short of the records it announces', () => {
     );
 
     expect(causeOf(readSearchResponse(xml, FULL_PAGE))).toBe('invalid_response');
-  });
-});
-
-describe('readAuthorityResponse', () => {
-  it('refuses a diagnostic', async () => {
-    const result = readAuthorityResponse(await recorded('empty-term-diagnostic'));
-
-    expect(causeOf(result)).toBe('invalid_response');
-  });
-
-  it('refuses an answer that announces the record and does not hold it', async () => {
-    const xml = withoutRecords(await recorded('aswany-authority'));
-
-    expect(causeOf(readAuthorityResponse(xml))).toBe('invalid_response');
-  });
-
-  it('reads the rejected forms of an authority record', async () => {
-    const result = readAuthorityResponse(await recorded('aswany-authority'));
-
-    expect(unwrap(result)).toContain('Aswany, Alaa el-');
-  });
-
-  it('refuses an answer that is not an SRU response', () => {
-    const result = readAuthorityResponse('<html/>');
-
-    expect(causeOf(result)).toBe('invalid_response');
   });
 });
