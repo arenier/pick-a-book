@@ -24,12 +24,12 @@ resource "google_project_iam_member" "role" {
   role    = each.value.role
   member  = local.member
 
-  # Creating a bucket is checked against the project, so the first two terms let it through.
+  # Creating a bucket is checked against the project, so the first term lets it through.
   dynamic "condition" {
     for_each = each.value.only_buckets_named == null ? [] : [each.value.only_buckets_named]
     content {
       title      = "only_buckets_of_this_app"
-      expression = "(resource.type != \"storage.googleapis.com/Bucket\" && resource.type != \"storage.googleapis.com/Object\") || resource.name.startsWith(\"projects/_/buckets/${condition.value}\")"
+      expression = "!resource.type.startsWith(\"storage.googleapis.com/\") || resource.name.startsWith(\"projects/_/buckets/${condition.value}\")"
     }
   }
 }
@@ -47,7 +47,7 @@ resource "google_storage_bucket_iam_member" "objects" {
     content {
       title = "only_these_prefixes"
       expression = join(" || ", concat(
-        ["resource.type != \"storage.googleapis.com/Object\""],
+        ["resource.type == \"storage.googleapis.com/Bucket\""],
         [for prefix in condition.value : "resource.name.startsWith(\"projects/_/buckets/${each.value.bucket}/objects/${prefix}\")"],
       ))
     }

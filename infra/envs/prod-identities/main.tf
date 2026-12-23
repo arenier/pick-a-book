@@ -52,7 +52,8 @@ locals {
     }
 
     # Writes what envs/prod manages. Left out on purpose, and so done by hand: changing or deleting a
-    # service account, and running anything under a new one.
+    # service account, and running anything under a new one. Secrets are administered project-wide, so it
+    # can read them all: today they are all this app's. Limit the role before the project holds others.
     apply = {
       github_environment = "prod-apply"
       project_roles = {

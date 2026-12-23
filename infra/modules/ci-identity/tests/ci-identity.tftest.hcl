@@ -66,8 +66,8 @@ run "keeps_project_wide_storage_to_the_buckets_of_one_prefix" {
   }
 
   assert {
-    condition     = google_project_iam_member.role["storage"].condition[0].expression == "(resource.type != \"storage.googleapis.com/Bucket\" && resource.type != \"storage.googleapis.com/Object\") || resource.name.startsWith(\"projects/_/buckets/pick-a-book-test-\")"
-    error_message = "The project is shared, and the state bucket lives in it: storage.admin without this condition reaches both"
+    condition     = google_project_iam_member.role["storage"].condition[0].expression == "!resource.type.startsWith(\"storage.googleapis.com/\") || resource.name.startsWith(\"projects/_/buckets/pick-a-book-test-\")"
+    error_message = "The project is shared, and the state bucket lives in it: storage.admin without this condition reaches both. Every storage type is covered, managed folders included: through one of them, an identity could grant itself the objects of any bucket"
   }
 }
 
@@ -91,7 +91,7 @@ run "keeps_a_bucket_grant_to_its_prefixes" {
   }
 
   assert {
-    condition     = google_storage_bucket_iam_member.objects["state"].condition[0].expression == "resource.type != \"storage.googleapis.com/Object\" || resource.name.startsWith(\"projects/_/buckets/state-test/objects/prod/\") || resource.name.startsWith(\"projects/_/buckets/state-test/objects/plans/\")"
+    condition     = google_storage_bucket_iam_member.objects["state"].condition[0].expression == "resource.type == \"storage.googleapis.com/Bucket\" || resource.name.startsWith(\"projects/_/buckets/state-test/objects/prod/\") || resource.name.startsWith(\"projects/_/buckets/state-test/objects/plans/\")"
     error_message = "Objects outside the prefixes must stay unreadable. Listing is checked against the bucket itself, and Terraform's gcs backend lists at init: hence the first term"
   }
 }

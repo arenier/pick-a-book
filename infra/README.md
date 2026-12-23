@@ -154,7 +154,7 @@ gcloud storage cat gs://pick-a-book-tfstate/plans/<nom>/plan.txt   # 2. sinon, l
 gh workflow run deploy.yml -f apply_plan=<nom>          # 3. applique ce plan, puis déploie
 ```
 
-Le résumé du premier run donne `<nom>` (`<id du run>-<tentative>`). Un plan expire au bout de 7 jours,
+Le résumé du premier run donne `<nom>` (`<id du run>-<tentative>-<commit>`). Un plan expire au bout de 7 jours,
 et Terraform refuse celui dont l'état a changé depuis : relancer alors l'étape 1.
 
 ### Revenir en arrière
@@ -168,7 +168,9 @@ et Terraform refuse celui dont l'état a changé depuis : relancer alors l'étap
   ```
 
 - **API, job et front** : redéployer un commit plus ancien de `main`, dont l'image existe déjà.
-  L'infrastructure, elle, reste celle de `main`.
+  L'infrastructure, elle, reste celle de `main`. Si Terraform a des changements, le nom du plan porte
+  ce commit : le second lancement le déploie bien. Un commit antérieur à ce workflow est refusé, son
+  front serait une page blanche : revenir alors par le trafic.
 
   ```bash
   gh workflow run deploy.yml -f sha=<commit>
@@ -200,6 +202,7 @@ cd infra/envs/prod-identities && terraform init && terraform plan && terraform a
 gh variable set GCP_WORKLOAD_IDENTITY_PROVIDER --body "$(terraform output -raw workload_identity_provider)"
 gh variable set GCP_PROJECT_ID --body pick-a-book-505922
 gh variable set GCP_REGION --body europe-west1
+terraform -chdir=../prod init
 gh variable set PROD_API_URL --body "$(terraform -chdir=../prod output -raw api_url)"
 
 # 4. Environnements GitHub, ouverts à main seule

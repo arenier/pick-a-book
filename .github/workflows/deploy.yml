@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       sha:
-        description: Commit of main to deploy, full or short. Empty = main as it is now (with apply_plan, as it was planned).
+        description: Commit of main to deploy, full or short. Empty = main as it is now. Leave empty with apply_plan, whose name carries the commit.
         type: string
         required: false
         default: ''
@@ -84,9 +84,12 @@ jobs:
           set -euo pipefail
           infra_sha="$GITHUB_SHA"
 
-          # A plan is applied with the code it was made from, which main may have left since.
+          # A plan is applied with the code it was made from, which main may have left since. Its name
+          # carries the commit to deploy: a return to an older one stays one through both runs.
           if [ -n "$PLAN" ]; then
-            [[ "$PLAN" =~ ^([0-9]+)-([0-9]+)$ ]] || { echo "::error::apply_plan is '<run id>-<attempt>', as the run that planned gives it"; exit 1; }
+            [ -z "$REQUESTED_SHA" ] || { echo "::error::give sha or apply_plan, not both: the plan's name already carries its commit"; exit 1; }
+            [[ "$PLAN" =~ ^([0-9]+)-([0-9]+)-([0-9a-f]{40})$ ]] || { echo "::error::apply_plan is '<run id>-<attempt>-<commit>', as the run that planned gives it"; exit 1; }
+            REQUESTED_SHA="${BASH_REMATCH[3]}"
             run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/${BASH_REMATCH[1]}/attempts/${BASH_REMATCH[2]}")
             path=$(jq -r .path <<<"$run")
             branch=$(jq -r .head_branch <<<"$run")
@@ -167,7 +170,7 @@ jobs:
       - name: Store the text of the plan, out of public sight
         if: steps.plan.outputs.changes == 'true'
         env:
-          PLAN_FOLDER: gs://${{ env.STATE_BUCKET }}/plans/${{ github.run_id }}-${{ github.run_attempt }}
+          PLAN_FOLDER: gs://${{ env.STATE_BUCKET }}/plans/${{ github.run_id }}-${{ github.run_attempt }}-${{ needs.freeze.outputs.sha }}
         run: |
           set -euo pipefail
           terraform show -no-color tfplan > plan.txt
@@ -203,7 +206,7 @@ jobs:
       - name: Store the plan file, and wait to be told
         if: steps.plan.outputs.changes == 'true'
         env:
-          PLAN: ${{ github.run_id }}-${{ github.run_attempt }}
+          PLAN: ${{ github.run_id }}-${{ github.run_attempt }}-${{ needs.freeze.outputs.sha }}
         run: |
           set -euo pipefail
           gcloud storage cp --quiet tfplan "gs://$STATE_BUCKET/plans/$PLAN/tfplan"
@@ -334,6 +337,18 @@ jobs:
           VITE_API_BASE_URL: ${{ env.API_URL }}
         run: yarn nx build web
 
+      # The bucket is a folder of a shared host: a link from the root names another bucket, and the
+      # page stays blank. Commits older than this workflow build such a page: refused before the
+      # release, they leave production as it is.
+      - name: The page looks for its files next to itself
+        run: |
+          set -euo pipefail
+          links=$(grep -oE '(src|href)="[^"]+"' apps/web/dist/index.html)
+          if grep -vE '="\./' <<<"$links"; then
+            echo "::error::these links of the page do not start with ./"
+            exit 1
+          fi
+
       # Public by nature, unlike a plan: the bucket serves these files to anyone.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -430,14 +445,12 @@ jobs:
         run: |
           set -euo pipefail
           site="https://storage.googleapis.com/$WEB_BUCKET"
-          curl --silent --show-error --fail --retry 3 "$site/index.html" > live.html
-          cmp live.html front/index.html || { echo "::error::the page served is not the one just published"; exit 1; }
-          files=$(grep -oE '(src|href)="[^"]+"' live.html | sed -E 's/^[a-z]+="(.*)"$/\1/')
-          for file in $files; do
-            case "$file" in
-              ./*) curl --silent --show-error --fail --retry 3 --output /dev/null "$site/${file#./}" ;;
-              *) echo "::error::$file is not relative to the page: it is asked from another bucket"; exit 1 ;;
-            esac
+          # Read from the bucket: over HTTP, Google may still serve a copy it cached earlier.
+          gcloud storage cat "gs://$WEB_BUCKET/index.html" > stored.html
+          cmp stored.html front/index.html || { echo "::error::the page in the bucket is not the one just published"; exit 1; }
+          files=$(grep -oE '(src|href)="[^"]+"' stored.html | sed -E 's/^[a-z]+="\.\/(.*)"$/\1/')
+          for file in index.html $files; do
+            curl --silent --show-error --fail --retry 3 --output /dev/null "$site/$file"
           done
           echo "🚀 Front live: $site/index.html" >> "$GITHUB_STEP_SUMMARY"
 
@@ -446,7 +459,8 @@ jobs:
   record:
     name: Record the GitHub deployment
     needs: [freeze, release, web]
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    # A failed release is recorded too: the new API may already be serving.
+    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
