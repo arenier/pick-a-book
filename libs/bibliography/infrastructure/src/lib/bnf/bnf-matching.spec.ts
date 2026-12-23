@@ -150,6 +150,18 @@ const CONFIRMED = [
     { title: 'La Nauzée', author: 'Jean-Paul Sartre' },
     ['confirmed', 'ark:/12148/cb32604863r'],
   ],
+  [
+    'a misspelt title whose records carry a mention of edition',
+    { author: 'Antoine de Saint-Exupéry', format: 'light' },
+    { title: 'Letres à sa mère', author: 'Antoine de Saint-Exupéry' },
+    ['confirmed', 'ark:/12148/cb355460006'],
+  ],
+  [
+    'a misspelt title, by an author the catalogue writes with initials',
+    { author: 'J.K. Rowling', format: 'light' },
+    { title: 'Harry Potter et la chanbre des secrets', author: 'J.K. Rowling' },
+    ['confirmed', 'ark:/12148/cb38844604p'],
+  ],
 ] as const;
 
 describe('the BnF and the matching rule, on the cases of ADR 0014', () => {

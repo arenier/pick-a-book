@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="UTF-8"?><srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/" xmlns="http://catalogue.bnf.fr/namespaces/InterXMarc" xmlns:ixm="http://catalogue.bnf.fr/namespaces/InterXMarc" xmlns:mn="http://catalogue.bnf.fr/namespaces/motsnotices" xmlns:sd="http://www.loc.gov/zing/srw/diagnostic/">
+<srw:version>1.2</srw:version>
+<srw:echoedSearchRetrieveRequest>
+<srw:version>1.2</srw:version>
+<srw:query>bib.author all "Rowling" and bib.doctype any "a"</srw:query>
+</srw:echoedSearchRetrieveRequest>
+<srw:numberOfRecords>192</srw:numberOfRecords>
+<srw:records>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45667402x</dc:identifier>   <dc:title>La bibliothèque de Poudlard / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2017</dc:date>   <dc:format>21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45667402x</srw:recordIdentifier>
+<srw:recordPosition>1</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20190211</ixm:attr>
+<ixm:attr name="LastModificationDate">20190211</ixm:attr>
+<mn:score>9.536681</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45808592b</dc:identifier>   <dc:title>Harry Potter / J.K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>199.</dc:date>   <dc:format>21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45808592b</srw:recordIdentifier>
+<srw:recordPosition>2</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20190926</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.536681</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37012608f</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1999</dc:date>   <dc:format>24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37012608f</srw:recordIdentifier>
+<srw:recordPosition>3</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20000221</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.536681</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42038094g</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:format>24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42038094g</srw:recordIdentifier>
+<srw:recordPosition>4</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20090818</ixm:attr>
+<ixm:attr name="LastModificationDate">20210428</ixm:attr>
+<mn:score>9.536442</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45645875b</dc:identifier>   <dc:title>Harry Potter (Éd. collector 20e anniversaire) J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:format>21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45645875b</srw:recordIdentifier>
+<srw:recordPosition>5</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20190108</ixm:attr>
+<ixm:attr name="LastModificationDate">20241024</ixm:attr>
+<mn:score>9.536442</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb40133057z</dc:identifier>   <dc:title>Harry Potter ([Éd.] en gros caractères) J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Feryane (Versailles)</dc:publisher>   <dc:date>2005</dc:date>   <dc:format>25 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb40133057z</srw:recordIdentifier>
+<srw:recordPosition>6</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20060324</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.536442</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb409607602</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>[France loisirs] (Paris)</dc:publisher>   <dc:date>2006</dc:date>   <dc:format>18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb409607602</srw:recordIdentifier>
+<srw:recordPosition>7</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20061226</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.53621</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43809821m</dc:identifier>   <dc:title>La bibliothèque de Poudlard / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2014</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43809821m</srw:recordIdentifier>
+<srw:recordPosition>8</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140424</ixm:attr>
+<ixm:attr name="LastModificationDate">20140424</ixm:attr>
+<mn:score>9.53621</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb421119643</dc:identifier>   <dc:title>La bibliothèque pour jeunes sorciers du monde de Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb421119643</srw:recordIdentifier>
+<srw:recordPosition>9</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20091209</ixm:attr>
+<ixm:attr name="LastModificationDate">20091209</ixm:attr>
+<mn:score>9.53621</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb410045886</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2007</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:format>18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb410045886</srw:recordIdentifier>
+<srw:recordPosition>10</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20070328</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.535986</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45694519t</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:format>18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45694519t</srw:recordIdentifier>
+<srw:recordPosition>11</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20190322</ixm:attr>
+<ixm:attr name="LastModificationDate">20211104</ixm:attr>
+<mn:score>9.535986</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb44341767t</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>an Amzer embanner (Pornizh [i.e. Pornic])</dc:publisher>   <dc:date>2012</dc:date>   <dc:format>23 cm</dc:format>   <dc:language>bre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb44341767t</srw:recordIdentifier>
+<srw:recordPosition>12</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20150528</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>9.535559</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45271738t</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2017</dc:date>   <dc:format>23 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45271738t</srw:recordIdentifier>
+<srw:recordPosition>13</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20170516</ixm:attr>
+<ixm:attr name="LastModificationDate">20210527</ixm:attr>
+<mn:score>9.528055</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37583219j</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2001</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:format>18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37583219j</srw:recordIdentifier>
+<srw:recordPosition>14</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20011105</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.527584</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41094613f</dc:identifier>   <dc:title>Harry Potter and the deathly hallows : [Adult edition] / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2007</dc:date>   <dc:identifier>ISBN 0747591067</dc:identifier>   <dc:format>1 vol. (607 p.) ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41094613f</srw:recordIdentifier>
+<srw:recordPosition>15</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20070822</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.519325</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb391694578</dc:identifier>   <dc:title>Harry Potter and the order of the phoenix / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2004</dc:date>   <dc:identifier>ISBN 0747561079</dc:identifier>   <dc:format>766 p. ; 20 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb391694578</srw:recordIdentifier>
+<srw:recordPosition>16</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20040503</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.519325</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb400471755</dc:identifier>   <dc:title>Harry Potter and the half-blood Prince / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2005</dc:date>   <dc:identifier>ISBN 074758110X</dc:identifier>   <dc:format>1 vol. (607 p.) ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb400471755</srw:recordIdentifier>
+<srw:recordPosition>17</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20051006</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.5191145</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37691707t</dc:identifier>   <dc:title>Harry Potter and the philosopher's stone / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>1999</dc:date>   <dc:identifier>ISBN 0747545723</dc:identifier>   <dc:format>223 p. ; 24 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37691707t</srw:recordIdentifier>
+<srw:recordPosition>18</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20011024</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.51891</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39047509m</dc:identifier>   <dc:title>Harry Potter, une année magique : livre cartes postales / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Mango (Paris)</dc:publisher>   <dc:date>2002</dc:date>   <dc:identifier>ISBN 2740414900</dc:identifier>   <dc:format>30 cartes postales en coul. : couv. ill. en coul. ; 11 x 15 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39047509m</srw:recordIdentifier>
+<srw:recordPosition>19</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20030821</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.51891</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb433931306</dc:identifier>   <dc:title>Harry Potter and the Prisoner of Azkaban / J.K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>1999</dc:date>   <dc:identifier>ISBN 0747542155</dc:identifier>   <dc:format>317 p. ; 21 x 14 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb433931306</srw:recordIdentifier>
+<srw:recordPosition>20</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140818</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.518712</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb38962631p</dc:identifier>   <dc:title>Harry Potter, le collège Poudlard : un livre de 16 cartes postales à collectionner ou à envoyer / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Ed. Mango (Paris)</dc:publisher>   <dc:date>2001</dc:date>   <dc:identifier>ISBN 2740412142</dc:identifier>   <dc:format>[16 cartes postales] : ill., couv. ill. en coul. ; 12 x 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb38962631p</srw:recordIdentifier>
+<srw:recordPosition>21</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20030227</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.518712</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43393126z</dc:identifier>   <dc:title>Harry Potter and the Order of the Phoenix / J.K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2005</dc:date>   <dc:identifier>ISBN 0747551006</dc:identifier>   <dc:format>766 p. ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43393126z</srw:recordIdentifier>
+<srw:recordPosition>22</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140818</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.518712</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb433931279</dc:identifier>   <dc:title>Harry Potter and the Goblet of Fire / J.K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2000</dc:date>   <dc:identifier>ISBN 074754624X</dc:identifier>   <dc:format>636 p. ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb433931279</srw:recordIdentifier>
+<srw:recordPosition>23</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140818</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.518712</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43393128n</dc:identifier>   <dc:title>Harry Potter and Chamber of Secrets / J.K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>1998</dc:date>   <dc:identifier>ISBN 0747538492</dc:identifier>   <dc:description>Code à barres commercial : EAN 9780747538493</dc:description>   <dc:format>251 p. ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43393128n</srw:recordIdentifier>
+<srw:recordPosition>24</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140818</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.518712</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39047462s</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets. Des sorciers confirmés : livre-posters / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Mango (Paris)</dc:publisher>   <dc:date>2002</dc:date>   <dc:identifier>ISBN 2740414897</dc:identifier>   <dc:format>[8] posters en coul. : couv. ill. en coul. ; 43 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39047462s</srw:recordIdentifier>
+<srw:recordPosition>25</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20030821</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.517976</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41094608v</dc:identifier>   <dc:title>Harry Potter and the deathly hallows : [Children's edition] / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2007</dc:date>   <dc:identifier>ISBN 0747591059</dc:identifier>   <dc:description>Code à barres commercial : EAN 9780747591054</dc:description>   <dc:format>1 vol. (607 p.) ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41094608v</srw:recordIdentifier>
+<srw:recordPosition>26</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20070822</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.517976</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42804299j</dc:identifier>   <dc:title>The casual vacancy (1st ed) J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Little, Brown and Co. (New York)</dc:publisher>   <dc:date>2012</dc:date>   <dc:identifier>ISBN 9780316228534</dc:identifier>   <dc:format>503 p. ; 25 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42804299j</srw:recordIdentifier>
+<srw:recordPosition>27</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20121206</ixm:attr>
+<ixm:attr name="LastModificationDate">20130605</ixm:attr>
+<mn:score>9.516453</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb400471844</dc:identifier>   <dc:title>Harry Potter and the half-blood prince / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2005</dc:date>   <dc:identifier>ISBN 0747581088</dc:identifier>   <dc:description>Code à barres commercial : EAN 9780747581086</dc:description>   <dc:format>1 vol. (607 p.) ; 21 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb400471844</srw:recordIdentifier>
+<srw:recordPosition>28</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20051006</ixm:attr>
+<ixm:attr name="LastModificationDate">20190926</ixm:attr>
+<mn:score>9.511216</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb38962255k</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers : livre-posters / J. K. Rowling</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Ed. Mango (Paris)</dc:publisher>   <dc:date>2001</dc:date>   <dc:identifier>ISBN 2740413017</dc:identifier>   <dc:format>[8 posters] : ill., couv. ill. en coul. ; 43 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb38962255k</srw:recordIdentifier>
+<srw:recordPosition>29</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20030226</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.50339</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47204546f</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets / J. K. Rowling ; illustré par MinaLima</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>MinaLima. Illustrateur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075158886</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075158886</dc:description>   <dc:format>1 vol. (389 p.) : ill. en coul. ; 24 cm + 1 feuillet</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47204546f</srw:recordIdentifier>
+<srw:recordPosition>30</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20230309</ixm:attr>
+<ixm:attr name="LastModificationDate">20251010</ixm:attr>
+<mn:score>9.38012</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb476603298</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban / J. K. Rowling ; illustré par MinaLima</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>MinaLima. Illustrateur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2024</dc:date>   <dc:identifier>ISBN 9782075193993</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075193993</dc:description>   <dc:format>1 vol. (476 p.) : ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb476603298</srw:recordIdentifier>
+<srw:recordPosition>31</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20250214</ixm:attr>
+<ixm:attr name="LastModificationDate">20250411</ixm:attr>
+<mn:score>9.378597</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43391138g</dc:identifier>   <dc:title xml:lang="und">Hârî Bûtr wa hajar al-faylasûf (2ème édition) Joanne Kathleen Rowling ; trad. Raja' Abdallah</dc:title>   <dc:title xml:lang="fre">Harry Potter et la pierre du philosophe</dc:title>   <dc:title xml:lang="fre">Harry Potter à l'école des sorciers</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Abdallah, Raja'. Traducteur</dc:contributor>   <dc:publisher>Nahdet Misr (Le Caire)</dc:publisher>   <dc:date>2003</dc:date>   <dc:identifier>ISBN 9771422898</dc:identifier>   <dc:format>255 p. ; 19 x 13 cm</dc:format>   <dc:language>ara</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43391138g</srw:recordIdentifier>
+<srw:recordPosition>32</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140818</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>9.353394</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47331436x</dc:identifier>   <dc:title>Harry Potter et l'ordre du Phénix : serpentard : orgueil, ambition, ruse (Édition collector) </dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:description>Collection : Grand format littérature</dc:description>   <dc:identifier>ISBN 9782075118040</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118040</dc:description>   <dc:format>1 vol. (924 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47331436x</srw:recordIdentifier>
+<srw:recordPosition>33</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20230922</ixm:attr>
+<ixm:attr name="LastModificationDate">20240207</ixm:attr>
+<mn:score>9.311295</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47331417n</dc:identifier>   <dc:title>Harry Potter et l'ordre du Phénix : gryffondor : courage, bravoure, détermination. 5 (Édition collector) </dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:description>Collection : Grand format littérature</dc:description>   <dc:identifier>ISBN 9782075118149</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118149</dc:description>   <dc:format>1 vol. (924 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47331417n</srw:recordIdentifier>
+<srw:recordPosition>34</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20230922</ixm:attr>
+<ixm:attr name="LastModificationDate">20240207</ixm:attr>
+<mn:score>9.310916</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46700960v</dc:identifier>   <dc:title>Les contes de Beedle le barde : notes du professeur Albus Dumbledore, traduit des runes originales par Hermione Granger / J. K. Rowling ; illustré par Lisbeth Zwerger</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Zwerger, Lisbeth (1954-....). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2019</dc:date>   <dc:identifier>ISBN 9782075130448</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075130448</dc:description>   <dc:format>1 vol. (159 p.) : ill. en coul. ; 30 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46700960v</srw:recordIdentifier>
+<srw:recordPosition>35</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210210</ixm:attr>
+<ixm:attr name="LastModificationDate">20210915</ixm:attr>
+<mn:score>9.299004</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42330574t</dc:identifier>   <dc:title>L'Univers magique de Harry Potter</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Panini-France - Panini Kids (Saint-Laurent-du-Var)</dc:publisher>   <dc:date>2010-2010</dc:date>   <dc:identifier>ISSN 21123861</dc:identifier>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">publication en série imprimée</dc:type>   <dc:type xml:lang="eng">printed serial</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42330574t</srw:recordIdentifier>
+<srw:recordPosition>36</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20101203</ixm:attr>
+<ixm:attr name="LastModificationDate">20131030</ixm:attr>
+<mn:score>9.269046</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb370934121</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling ; [trad. de l'anglais par Jean-François Ménard]</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>1999</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:description>Comprend : Vol. 1, Harry Potter à l'école des sorciers, trad. de : "Harry Potter and the philosopher's stone" ; vol. 2, Harry Potter et la chambre des secrets, trad. de : "Harry Potter and the chamber of secrets" ; vol. 3, Harry Potter et le prisonnier d'Azkaban, trad. de : "Harry Potter and the prisoner of Azkaban"</dc:description>   <dc:description>Comprend : Harry Potter à l'école des sorciers ; Harry Potter et la chambre des secrets ; Harry Potter et le prisonnier d'Azkaban</dc:description>   <dc:format>3 vol. (305, 363, 465 p.) : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb370934121</srw:recordIdentifier>
+<srw:recordPosition>37</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20000302</ixm:attr>
+<ixm:attr name="LastModificationDate">20210909</ixm:attr>
+<mn:score>9.231605</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb40018432b</dc:identifier>   <dc:title xml:lang="grp">Αρειος Ποτηρ : καὶ ἡ τοῦ ΦιλoσόΦοu λίθος / J.K. Rowling ; translated by Andrew Wilson</dc:title>   <dc:title xml:lang="grc">Hareios Potër kai hë tou philosophou lithos / J.K. Rowling ; translated by Andrew Wilson</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Wilson, Andrew (1939-....). Traducteur</dc:contributor>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2004</dc:date>   <dc:identifier>ISBN 158234826X</dc:identifier>   <dc:format>250 pages ; 21 cm</dc:format>   <dc:language>grc</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb40018432b</srw:recordIdentifier>
+<srw:recordPosition>38</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20050808</ixm:attr>
+<ixm:attr name="LastModificationDate">20170124</ixm:attr>
+<mn:score>9.221594</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb471701459</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling ; illustré par Minalina ; [traduit de l'anglais par Jean-François Ménard]</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>MinaLima. Illustrateur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2022</dc:date>   <dc:format>24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb471701459</srw:recordIdentifier>
+<srw:recordPosition>39</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20230117</ixm:attr>
+<ixm:attr name="LastModificationDate">20230117</ixm:attr>
+<mn:score>9.21205</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47086928d</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers / J. K. Rowling ; illustré par Minalina ; [traduit de l'anglais par Jean-François Ménard]</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>MinaLima. Illustrateur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2022</dc:date>   <dc:identifier>ISBN 9782075145930</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075145930</dc:description>   <dc:format>1 vol. (364 p.) : ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47086928d</srw:recordIdentifier>
+<srw:recordPosition>40</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220824</ixm:attr>
+<ixm:attr name="LastModificationDate">20230210</ixm:attr>
+<mn:score>9.193816</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb465909088</dc:identifier>   <dc:title>La bibliothèque de Poudlard / Norbert Dragonneau, J. K. Rowling</dc:title>   <dc:creator>Dragonneau, Norbert (1965-....). Auteur du texte</dc:creator>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:format>30 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb465909088</srw:recordIdentifier>
+<srw:recordPosition>41</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20200806</ixm:attr>
+<ixm:attr name="LastModificationDate">20200806</ixm:attr>
+<mn:score>9.169766</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb451799175</dc:identifier>   <dc:title>Harry Potter / J. K. Rowling ; illustrations de Jim Kay</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Kay, Jim (1974-....). Illustrateur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2015</dc:date>   <dc:format>28 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb451799175</srw:recordIdentifier>
+<srw:recordPosition>42</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20161220</ixm:attr>
+<ixm:attr name="LastModificationDate">20190103</ixm:attr>
+<mn:score>9.151571</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37691701r</dc:identifier>   <dc:title>Harry Potter and the sorcerer's stone / J. K. Rowling ; ill. by Mary Grandpré</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Grandpré, Mary (1954-....). Illustrateur</dc:contributor>   <dc:publisher>Thorndike press (Thorndike (Me.))</dc:publisher>   <dc:date>1999</dc:date>   <dc:identifier>ISBN 0786222727</dc:identifier>   <dc:format>422 p. : ill. ; 23 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37691701r</srw:recordIdentifier>
+<srw:recordPosition>43</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20011024</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.142699</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37691695n</dc:identifier>   <dc:title>Harry Potter and the goblet of fire / J. K. Rowling ; ill. by Mary Grandpré</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Grandpré, Mary (1954-....). Illustrateur</dc:contributor>   <dc:publisher>Thorndike press (Thorndike (Me.))</dc:publisher>   <dc:date>2000</dc:date>   <dc:identifier>ISBN 0786229276</dc:identifier>   <dc:format>936 p. : ill. ; 23 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37691695n</srw:recordIdentifier>
+<srw:recordPosition>44</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20011024</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.142699</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37691697b</dc:identifier>   <dc:title>Harry Potter and the prisoner of Azkaban / J. K. Rowling ; ill. by Mary Grandpré</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Grandpré, Mary (1954-....). Illustrateur</dc:contributor>   <dc:publisher>Thorndike press (Thorndike (Me.))</dc:publisher>   <dc:date>2000</dc:date>   <dc:identifier>ISBN 0786222743</dc:identifier>   <dc:format>592 p. : ill. ; 23 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37691697b</srw:recordIdentifier>
+<srw:recordPosition>45</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20011024</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.142699</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb376916871</dc:identifier>   <dc:title>Harry Potter and the chamber of secrets / J. K. Rowling ; ill. by Mary Grandpré</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Grandpré, Mary (1954-....). Illustrateur</dc:contributor>   <dc:publisher>Thorndike press (Thorndike (Me.))</dc:publisher>   <dc:date>2000</dc:date>   <dc:identifier>ISBN 0786222735</dc:identifier>   <dc:format>464 p. : ill. ; 23 cm</dc:format>   <dc:language>eng</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb376916871</srw:recordIdentifier>
+<srw:recordPosition>46</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20011024</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.142699</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb400184132</dc:identifier>   <dc:title>Harrius Potter et philosophi lapis / J.K. Rowling ; translated by Peter Needham</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Needham, Peter. Traducteur</dc:contributor>   <dc:publisher>Bloomsbury (London)</dc:publisher>   <dc:date>2003</dc:date>   <dc:identifier>ISBN 0747561966</dc:identifier>   <dc:format>249 pages ; 21 cm</dc:format>   <dc:language>lat</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb400184132</srw:recordIdentifier>
+<srw:recordPosition>47</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20050808</ixm:attr>
+<ixm:attr name="LastModificationDate">20170124</ixm:attr>
+<mn:score>9.140179</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47568283j</dc:identifier>   <dc:title>L'ickabog / J. K. Rowling ; traduit de l'anglais par Clémentine Beauvais</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Beauvais, Clémentine (1989-....). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2022</dc:date>   <dc:description>Collection : Folio junior ; 1942</dc:description>   <dc:identifier>ISBN 9782075173773</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075173773</dc:description>   <dc:format>1 vol. (344 p.) : ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47568283j</srw:recordIdentifier>
+<srw:recordPosition>48</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20241001</ixm:attr>
+<ixm:attr name="LastModificationDate">20241213</ixm:attr>
+<mn:score>9.040024</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb470149363</dc:identifier>   <dc:title>L'ickabog / J. K. Rowling ; traduit de l'anglais par Clémentine Beauvais</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Beauvais, Clémentine (1989-....). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2020</dc:date>   <dc:identifier>ISBN 9782075153461</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075153461</dc:description>   <dc:format>1 vol. (392 p.) : ill. en coul. ; 28 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb470149363</srw:recordIdentifier>
+<srw:recordPosition>49</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220427</ixm:attr>
+<ixm:attr name="LastModificationDate">20221109</ixm:attr>
+<mn:score>9.040024</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42791757z</dc:identifier>   <dc:title>Une place à prendre : roman / J. K. Rowling ; traduit de l'anglais par Pierre Demarty</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Demarty, Pierre (1976-....). Traducteur</dc:contributor>   <dc:publisher>B. Grasset (Paris)</dc:publisher>   <dc:date>2012</dc:date>   <dc:identifier>ISBN 9782246802631</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782246802631</dc:description>   <dc:format>1 vol. (679 p.) : couv. ill. ; 23 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42791757z</srw:recordIdentifier>
+<srw:recordPosition>50</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20121115</ixm:attr>
+<ixm:attr name="LastModificationDate">20151211</ixm:attr>
+<mn:score>9.040024</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43665308z</dc:identifier>   <dc:title>Une place à prendre : roman / J. K. Rowling ; traduit de l'anglais par Pierre Demarty</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Demarty, Pierre (1976-....). Traducteur</dc:contributor>   <dc:publisher>Librairie générale française (Paris)</dc:publisher>   <dc:date>2013</dc:date>   <dc:description>Collection : Le livre de poche ; 33115</dc:description>   <dc:identifier>ISBN 9782253176497</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782253176497</dc:description>   <dc:format>1 vol. (789 p.) : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43665308z</srw:recordIdentifier>
+<srw:recordPosition>51</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20130910</ixm:attr>
+<ixm:attr name="LastModificationDate">20151212</ixm:attr>
+<mn:score>9.039366</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb454645531</dc:identifier>   <dc:title>Harry Potter ha kambr ar sekredoù / [J. K. Rowling] ; troet diwar ar saozneg gant Marc Kerrain</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Kerrain, Mark (1952-....). Traducteur</dc:contributor>   <dc:publisher>an Amzer embanner (Pornizh [i.e. Pornic])</dc:publisher>   <dc:date>2017</dc:date>   <dc:identifier>ISBN 9782363120533</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782363120533</dc:description>   <dc:format>1 vol. (359 p.) ; 23 cm</dc:format>   <dc:language>bre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb454645531</srw:recordIdentifier>
+<srw:recordPosition>52</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20180313</ixm:attr>
+<ixm:attr name="LastModificationDate">20191010</ixm:attr>
+<mn:score>9.0390625</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb434837106</dc:identifier>   <dc:title>Harry Potter ha maen ar furien / J. K. Rowling ; troet diwar ar saozneg gant Marc Kerrain</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Kerrain, Mark (1952-....). Traducteur</dc:contributor>   <dc:publisher>an Amzer embanner (Pornizh [i.e. Pornic])</dc:publisher>   <dc:date>2012</dc:date>   <dc:identifier>ISBN 9782363120083</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782363120083</dc:description>   <dc:format>1 vol. (318 p.) ; 23 cm</dc:format>   <dc:language>bre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb434837106</srw:recordIdentifier>
+<srw:recordPosition>53</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140820</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>9.037754</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb456136928</dc:identifier>   <dc:title>La meilleure des vies : des bienfaits insoupçonnés de l'échec et de l'importance de l'imagination / J. K. Rowling ; traduit de l'anglais par Pierre Demarty</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Demarty, Pierre (1976-....). Traducteur</dc:contributor>   <dc:publisher>le Livre de poche (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:identifier>ISBN 9782253906773</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782253906773</dc:description>   <dc:format>1 vol. (81 p.) : ill. ; 16 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb456136928</srw:recordIdentifier>
+<srw:recordPosition>54</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181106</ixm:attr>
+<ixm:attr name="LastModificationDate">20181220</ixm:attr>
+<mn:score>9.036533</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb467387825</dc:identifier>   <dc:title>L'ickabog / J. K. Rowling ; traduit de l'anglais par Clémentine Beauvais</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Beauvais, Clémentine (1989-....). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075150552</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075150552</dc:description>   <dc:format>1 vol. (340 p.) : ill. en coul. ; 23 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb467387825</srw:recordIdentifier>
+<srw:recordPosition>55</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210326</ixm:attr>
+<ixm:attr name="LastModificationDate">20221026</ixm:attr>
+<mn:score>9.015981</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43473453f</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets / Joanne Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2008</dc:date>   <dc:description>Collection : Hors série littérature</dc:description>   <dc:identifier>ISBN 9782070619184</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070619184</dc:description>   <dc:format>378 p. : ill. en coul. ; 23 x 14 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43473453f</srw:recordIdentifier>
+<srw:recordPosition>56</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140821</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>8.96514</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43409597b</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers (Nouv. présentation) Joanne Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2011</dc:date>   <dc:description>Collection : Folio junior ; 899</dc:description>   <dc:identifier>ISBN 9782070643028</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070643028</dc:description>   <dc:format>1 vol. (322 p.) ; 18 x 13 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43409597b</srw:recordIdentifier>
+<srw:recordPosition>57</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140819</ixm:attr>
+<ixm:attr name="LastModificationDate">20180914</ixm:attr>
+<mn:score>8.938592</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb434734523</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2008</dc:date>   <dc:description>Collection : Hors série littérature</dc:description>   <dc:identifier>ISBN 9782070619177</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070619177</dc:description>   <dc:format>336 p. : ill. en coul. ; 23 x 14 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb434734523</srw:recordIdentifier>
+<srw:recordPosition>58</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140821</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>8.916439</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43465485b</dc:identifier>   <dc:title>Harry Potter et le prince de Sang-Mêlé / J.K. Rowling ; Traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2007</dc:date>   <dc:description>Collection : Folio junior ; 1418</dc:description>   <dc:identifier>ISBN 9782070612413</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070612413</dc:description>   <dc:format>746 p. ; 18 x 13 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43465485b</srw:recordIdentifier>
+<srw:recordPosition>59</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140820</ixm:attr>
+<ixm:attr name="LastModificationDate">20171025</ixm:attr>
+<mn:score>8.916151</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47572650f</dc:identifier>   <dc:title>Harry Potter et le prince de sang-mêlé : Serpentard (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2023</dc:date>   <dc:identifier>ISBN 9782075118248</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118248</dc:description>   <dc:format>1 vol. (650 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47572650f</srw:recordIdentifier>
+<srw:recordPosition>60</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20241007</ixm:attr>
+<ixm:attr name="LastModificationDate">20241213</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45593691d</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:identifier>ISBN 9782075094504</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075094504</dc:description>   <dc:format>1 vol. (375 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45593691d</srw:recordIdentifier>
+<srw:recordPosition>61</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181004</ixm:attr>
+<ixm:attr name="LastModificationDate">20210512</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb475686422</dc:identifier>   <dc:title>Harry Potter et le prince de sang-mêlé : Gryffondor (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2023</dc:date>   <dc:identifier>ISBN 9782075118347</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118347</dc:description>   <dc:format>1 vol. (650 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb475686422</srw:recordIdentifier>
+<srw:recordPosition>62</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20241001</ixm:attr>
+<ixm:attr name="LastModificationDate">20241213</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47568634f</dc:identifier>   <dc:title>Harry Potter et le prince de sang-mêlé : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2023</dc:date>   <dc:identifier>ISBN 9782075118194</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118194</dc:description>   <dc:format>1 vol. (650 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47568634f</srw:recordIdentifier>
+<srw:recordPosition>63</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20241001</ixm:attr>
+<ixm:attr name="LastModificationDate">20241213</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45595815b</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers : Serpentard (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:identifier>ISBN 9782075094450</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075094450</dc:description>   <dc:format>1 vol. (375 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45595815b</srw:recordIdentifier>
+<srw:recordPosition>64</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181008</ixm:attr>
+<ixm:attr name="LastModificationDate">20210428</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45595787x</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers : Serdaigle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:identifier>ISBN 9782075094559</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075094559</dc:description>   <dc:format>1 vol. (375 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45595787x</srw:recordIdentifier>
+<srw:recordPosition>65</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181008</ixm:attr>
+<ixm:attr name="LastModificationDate">20210512</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45621117v</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers : Gryffondor (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:identifier>ISBN 9782075094016</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075094016</dc:description>   <dc:format>1 vol. (375 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45621117v</srw:recordIdentifier>
+<srw:recordPosition>66</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181115</ixm:attr>
+<ixm:attr name="LastModificationDate">20210512</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47572657v</dc:identifier>   <dc:title>Harry Potter et le prince de sang-mêlé : Serdaigle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2023</dc:date>   <dc:identifier>ISBN 9782075118293</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118293</dc:description>   <dc:format>1 vol. (650 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47572657v</srw:recordIdentifier>
+<srw:recordPosition>67</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20241007</ixm:attr>
+<ixm:attr name="LastModificationDate">20241213</ixm:attr>
+<mn:score>8.891048</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb40956860k</dc:identifier>   <dc:title>Harry Potter et le prince de sang-mêlé / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>[France loisirs] (Paris)</dc:publisher>   <dc:date>2006</dc:date>   <dc:identifier>ISBN 274419736X</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070577644</dc:description>   <dc:format>1 vol. (751 p.) : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb40956860k</srw:recordIdentifier>
+<srw:recordPosition>68</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20061215</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb466946313</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets : Gryffondor (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2019</dc:date>   <dc:identifier>ISBN 9782075117548</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117548</dc:description>   <dc:format>1 vol. (408 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb466946313</srw:recordIdentifier>
+<srw:recordPosition>69</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210201</ixm:attr>
+<ixm:attr name="LastModificationDate">20210518</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47086792z</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban : Serpentard (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075117647</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117647</dc:description>   <dc:format>1 vol. (485 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47086792z</srw:recordIdentifier>
+<srw:recordPosition>70</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220824</ixm:attr>
+<ixm:attr name="LastModificationDate">20241024</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46852912p</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban : Serdaigle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2020</dc:date>   <dc:identifier>ISBN 9782075117692</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117692</dc:description>   <dc:format>1 vol. (485 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46852912p</srw:recordIdentifier>
+<srw:recordPosition>71</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210812</ixm:attr>
+<ixm:attr name="LastModificationDate">20241025</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46865243z</dc:identifier>   <dc:title>Les contes de Beedle le Barde / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:description>Collection : Folio junior ; 1520</dc:description>   <dc:identifier>ISBN 9782075128636</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075128636</dc:description>   <dc:format>1 vol. (115 p.) : ill. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46865243z</srw:recordIdentifier>
+<srw:recordPosition>72</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210909</ixm:attr>
+<ixm:attr name="LastModificationDate">20220607</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46852924p</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban : Gryffondor (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2020</dc:date>   <dc:identifier>ISBN 9782075117746</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117746</dc:description>   <dc:format>1 vol. (485 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46852924p</srw:recordIdentifier>
+<srw:recordPosition>73</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210812</ixm:attr>
+<ixm:attr name="LastModificationDate">20220214</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47024474g</dc:identifier>   <dc:title>Harry Potter et la coupe de feu : Serdaigle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075117890</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117890</dc:description>   <dc:format>1 vol. (730 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47024474g</srw:recordIdentifier>
+<srw:recordPosition>74</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220512</ixm:attr>
+<ixm:attr name="LastModificationDate">20221109</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47017394b</dc:identifier>   <dc:title>Harry Potter et la coupe de feu : Serpentard (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075117845</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117845</dc:description>   <dc:format>1 vol. (730 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47017394b</srw:recordIdentifier>
+<srw:recordPosition>75</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220502</ixm:attr>
+<ixm:attr name="LastModificationDate">20221109</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47017404t</dc:identifier>   <dc:title>Harry Potter et la coupe de feu : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075117791</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117791</dc:description>   <dc:format>1 vol. (730 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47017404t</srw:recordIdentifier>
+<srw:recordPosition>76</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220502</ixm:attr>
+<ixm:attr name="LastModificationDate">20221109</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46694776b</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2019</dc:date>   <dc:identifier>ISBN 9782075117395</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117395</dc:description>   <dc:format>1 vol. (408 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46694776b</srw:recordIdentifier>
+<srw:recordPosition>77</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210201</ixm:attr>
+<ixm:attr name="LastModificationDate">20210610</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47024466v</dc:identifier>   <dc:title>Harry Potter et la coupe de feu : Gryffondor (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2021</dc:date>   <dc:identifier>ISBN 9782075117944</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117944</dc:description>   <dc:format>1 vol. (730 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47024466v</srw:recordIdentifier>
+<srw:recordPosition>78</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20220512</ixm:attr>
+<ixm:attr name="LastModificationDate">20221109</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46852917d</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2020</dc:date>   <dc:identifier>ISBN 9782075117593</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117593</dc:description>   <dc:format>1 vol. (485 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46852917d</srw:recordIdentifier>
+<srw:recordPosition>79</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210812</ixm:attr>
+<ixm:attr name="LastModificationDate">20220214</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb466956482</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets : Serdaigle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2019</dc:date>   <dc:identifier>ISBN 9782075117494</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117494</dc:description>   <dc:format>1 vol. (408 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb466956482</srw:recordIdentifier>
+<srw:recordPosition>80</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210202</ixm:attr>
+<ixm:attr name="LastModificationDate">20210610</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47171818k</dc:identifier>   <dc:title>Harry Potter et l'Ordre du Phénix : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2022</dc:date>   <dc:identifier>ISBN 9782075117999</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117999</dc:description>   <dc:format>1 vol. (924 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47171818k</srw:recordIdentifier>
+<srw:recordPosition>81</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20230119</ixm:attr>
+<ixm:attr name="LastModificationDate">20230303</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46695019t</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets : Serpentard (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2019</dc:date>   <dc:identifier>ISBN 9782075117449</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075117449</dc:description>   <dc:format>1 vol. (408 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46695019t</srw:recordIdentifier>
+<srw:recordPosition>82</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20210201</ixm:attr>
+<ixm:attr name="LastModificationDate">20241025</ixm:attr>
+<mn:score>8.890729</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45595763x</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:description>Collection : Folio junior ; 899</dc:description>   <dc:identifier>ISBN 9782070584628</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070584628</dc:description>   <dc:description>Code à barres commercial : EAN 9782075187541</dc:description>   <dc:format>1 vol. (311 p.) ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45595763x</srw:recordIdentifier>
+<srw:recordPosition>83</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181008</ixm:attr>
+<ixm:attr name="LastModificationDate">20241010</ixm:attr>
+<mn:score>8.890426</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb434049439</dc:identifier>   <dc:title>Les Le |quidditch à travers les âges ; animaux fantastiques / J.K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:identifier>ISBN 9782070630561</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070630561</dc:description>   <dc:format>2 vol. ; 18 x 13 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb434049439</srw:recordIdentifier>
+<srw:recordPosition>84</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140819</ixm:attr>
+<ixm:attr name="LastModificationDate">20151221</ixm:attr>
+<mn:score>8.890426</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb455941484</dc:identifier>   <dc:title>Les contes de Beedle le Barde : notes du professeur Albus Dumbledore, traduit des runes originales par Hermione Granger / J. K. Rowling ; [traduit de l'anglais par Jean-François Ménard]</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2017</dc:date>   <dc:identifier>ISBN 9782070625192</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070625192</dc:description>   <dc:format>1 vol. (127 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb455941484</srw:recordIdentifier>
+<srw:recordPosition>85</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181005</ixm:attr>
+<ixm:attr name="LastModificationDate">20190211</ixm:attr>
+<mn:score>8.890426</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39932960m</dc:identifier>   <dc:title>Harry Potter à l'école des sorciers (Éd. en gros caractères) J. K. Rowling ; trad. de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Feryane (Versailles)</dc:publisher>   <dc:date>2005</dc:date>   <dc:identifier>ISBN 2840116464</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782840116462</dc:description>   <dc:format>403 p. : couv. ill. en coul. ; 22 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39932960m</srw:recordIdentifier>
+<srw:recordPosition>86</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20050309</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.890138</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb38844604p</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets / J. K. Rowling ; trad. de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2002</dc:date>   <dc:description>Collection : Folio junior ; 961</dc:description>   <dc:identifier>ISBN 2070524558</dc:identifier>   <dc:format>361 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb38844604p</srw:recordIdentifier>
+<srw:recordPosition>87</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20020627</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.890138</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42016000d</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:identifier>ISBN 9782070619191</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070619191</dc:description>   <dc:format>1 vol. (431 p.) : couv. ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42016000d</srw:recordIdentifier>
+<srw:recordPosition>88</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20090707</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43409601r</dc:identifier>   <dc:title>Harry Potter et le prince de Sang-Mêlé (Nouv. présentation) J.K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2011</dc:date>   <dc:description>Collection : Folio junior ; 1418</dc:description>   <dc:identifier>ISBN 9782070643073</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070643073</dc:description>   <dc:format>1 vol. (756 p.) ; 19 x 13 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43409601r</srw:recordIdentifier>
+<srw:recordPosition>89</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140819</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47640071t</dc:identifier>   <dc:title>Harry Potter et les reliques de la mort : Serpentard (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2024</dc:date>   <dc:identifier>ISBN 9782075118446</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118446</dc:description>   <dc:format>1 vol. (775 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47640071t</srw:recordIdentifier>
+<srw:recordPosition>90</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20250120</ixm:attr>
+<ixm:attr name="LastModificationDate">20250227</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb434096023</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban (Nouv. présentation) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2011</dc:date>   <dc:description>Collection : Folio junior</dc:description>   <dc:identifier>ISBN 9782070643042</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070643042</dc:description>   <dc:format>1 vol. (448 p.) ; 18 x 13 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb434096023</srw:recordIdentifier>
+<srw:recordPosition>91</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140819</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43460243n</dc:identifier>   <dc:title>Harry Potter et le prisonnier d'Azkaban / J. K. Rowling ; trad. de l'anglais par Jean François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>1999</dc:date>   <dc:description>Collection : Harry Potter ; 3</dc:description>   <dc:description>Collection : Folio junior ; 1006</dc:description>   <dc:identifier>ISBN 2070528189</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070528189</dc:description>   <dc:format>465 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43460243n</srw:recordIdentifier>
+<srw:recordPosition>92</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140820</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb421070040</dc:identifier>   <dc:title>Harry Potter et le prince de sang-mêlé / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:identifier>ISBN 9782070619214</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070619214</dc:description>   <dc:format>1 vol. (714 p.) : couv. ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb421070040</srw:recordIdentifier>
+<srw:recordPosition>93</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20091130</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47682664h</dc:identifier>   <dc:title>Harry Potter et les reliques de la mort : Griffondor (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2025</dc:date>   <dc:identifier>ISBN 9782075118545</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118545</dc:description>   <dc:format>1 vol. (775 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47682664h</srw:recordIdentifier>
+<srw:recordPosition>94</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20250317</ixm:attr>
+<ixm:attr name="LastModificationDate">20250530</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42106995c</dc:identifier>   <dc:title>Harry Potter et les reliques de la mort / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:identifier>ISBN 9782070618033</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070618033</dc:description>   <dc:format>1 vol. (811 p.) : couv. ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42106995c</srw:recordIdentifier>
+<srw:recordPosition>95</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20091130</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42015985v</dc:identifier>   <dc:title>Harry Potter et la coupe de feu / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:identifier>ISBN 9782070619207</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070619207</dc:description>   <dc:format>1 vol. (731 p.) : couv. ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42015985v</srw:recordIdentifier>
+<srw:recordPosition>96</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20090707</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47641455x</dc:identifier>   <dc:title>Harry Potter et les reliques de la mort : Serdaigle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2024</dc:date>   <dc:identifier>ISBN 9782075118491</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118491</dc:description>   <dc:format>1 vol. (775 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47641455x</srw:recordIdentifier>
+<srw:recordPosition>97</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20250121</ixm:attr>
+<ixm:attr name="LastModificationDate">20250227</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb47641478k</dc:identifier>   <dc:title>Harry Potter et les reliques de la mort : Poufsouffle (Éd. collector 20e anniversaire) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2024</dc:date>   <dc:identifier>ISBN 9782075118392</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782075118392</dc:description>   <dc:format>1 vol. (775 p.) : ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb47641478k</srw:recordIdentifier>
+<srw:recordPosition>98</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20250121</ixm:attr>
+<ixm:attr name="LastModificationDate">20250227</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb434095991</dc:identifier>   <dc:title>Harry Potter et la chambre des secrets (Nouv. présentation) J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard-Jeunesse (Paris)</dc:publisher>   <dc:date>2011</dc:date>   <dc:description>Collection : Folio junior ; 961</dc:description>   <dc:identifier>ISBN 9782070643035</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070643035</dc:description>   <dc:format>1 vol. (364 p.) ; 19 x 13 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb434095991</srw:recordIdentifier>
+<srw:recordPosition>99</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20140819</ixm:attr>
+<ixm:attr name="LastModificationDate">20160201</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42106989f</dc:identifier>   <dc:title>Harry Potter et l'ordre du Phénix / J. K. Rowling ; traduit de l'anglais par Jean-François Ménard</dc:title>   <dc:creator>Rowling, J. K. (1965-....). Auteur du texte</dc:creator>   <dc:contributor>Ménard, Jean-François (1948-.... ; romancier pour la jeunesse). Traducteur</dc:contributor>   <dc:publisher>Gallimard jeunesse (Paris)</dc:publisher>   <dc:date>2009</dc:date>   <dc:identifier>ISBN 9782070556861</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070556861</dc:description>   <dc:format>1 vol. (975 p.) : couv. ill. en coul. ; 24 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42106989f</srw:recordIdentifier>
+<srw:recordPosition>100</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20091130</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>8.889603</mn:score>
+</srw:extraRecordData>
+</srw:record>
+</srw:records>
+<srw:nextRecordPosition>101</srw:nextRecordPosition>
+</srw:searchRetrieveResponse>

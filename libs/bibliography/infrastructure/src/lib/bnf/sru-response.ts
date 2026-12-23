@@ -200,16 +200,20 @@ function fromUnimarc(record: MarcRecord): Read {
   };
 }
 
+/** « (2e éd.) », « ([Nouv. éd. augm.]) »: the author follows, with no « / » between them. */
+const EDITION_MENTION = /\s+\([^()]*(?<!\p{L})[eé]d(?:it\p{L}+)?(?!\p{L})[^()]*\)/iu;
+
 /**
  * A Dublin Core record, the few fields the author-only step reads over 100 records: the title
  * without its statement of responsibility, the creators as main authors.
  */
 function fromDublinCore(id: string, record: DublinCore): Read {
-  const parts = (record.title.at(0) ?? '').split(' / ').at(0)?.split(' : ') ?? [];
+  const statement = (record.title.at(0) ?? '').split(' / ').at(0) ?? '';
+  const parts = (statement.split(EDITION_MENTION).at(0) ?? '').split(' : ');
   const title = parts.at(0) ?? '';
   const complement = parts.at(1);
-  const author = (role: AuthorRole) => (statement: string) => ({
-    name: personOf(statement),
+  const author = (role: AuthorRole) => (named: string) => ({
+    name: personOf(named),
     role,
   });
   const collection = record.description
@@ -244,9 +248,12 @@ function nameOf(subfields: readonly z.infer<typeof subfield>[]): string | undefi
   return forenames.length === 0 ? surname : `${surname}, ${forenames}`;
 }
 
-/** « Saint-Exupéry, Antoine de (1900-1944). Auteur du texte » → « Saint-Exupéry, Antoine de ». */
+/**
+ * « Saint-Exupéry, Antoine de (1900-1944). Auteur du texte » → « Saint-Exupéry, Antoine de ». The
+ * role is a word: a capital alone is an initial, « Rowling, J. K. ».
+ */
 function personOf(statement: string): string {
-  return cleaned(statement.split(' (')[0]?.split(/\.\s+\p{Lu}/u)[0] ?? statement);
+  return cleaned(statement.split(' (')[0]?.split(/\.\s+\p{Lu}\p{Ll}/u)[0] ?? statement);
 }
 
 /** The catalogue marks the words its sort skips with control characters: never shown. */

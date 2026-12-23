@@ -292,6 +292,8 @@ interface AuthorityPort {
   (`aut.recordid`).
 - `format: light` est le Dublin Core, pour l'étape « auteur seul » sur 100 notices : en UNIMARC,
   la même requête renvoie 322 Ko et prend 2,5 s en médiane, contre 91 Ko et 0,26 s.
+  Le titre y porte sa mention de responsabilité, après ` / ` ou après une mention d'édition
+  (« Lettres à sa mère (2e éd.) Antoine de Saint-Exupéry ») : elle en est retirée.
 
 **Raison** : la cascade dépend du verdict du domaine, qui doit être le même quel que soit le
 référentiel et testable sans infrastructure : d'où un adapter qui n'exécute qu'une requête. Le

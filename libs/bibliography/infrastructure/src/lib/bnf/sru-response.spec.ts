@@ -161,6 +161,38 @@ describe('readSearchResponse, a Dublin Core record (the light format)', () => {
   });
 });
 
+describe('readSearchResponse, the statements a Dublin Core record joins to its fields', () => {
+  /** The titles of a page that start with some words, each once. */
+  const titlesStarting = async (name: Parameters<typeof recorded>[0], start: string) => [
+    ...new Set(
+      unwrap(readSearchResponse(await recorded(name), 'light'))
+        .map((record) => record.title)
+        .filter((title) => title.startsWith(start)),
+    ),
+  ];
+
+  it('leaves the edition and the author after it out of the title', async () => {
+    await expect(
+      titlesStarting('misspelt-author-only', 'Lettres à sa mère'),
+    ).resolves.toStrictEqual(['Lettres à sa mère...', 'Lettres à sa mère']);
+  });
+
+  it('keeps parentheses that name no edition', async () => {
+    await expect(titlesStarting('misspelt-author-only', 'Planète')).resolves.toStrictEqual([
+      'Planète terre (Bastia)',
+    ]);
+  });
+
+  it('keeps the initials of an author, and leaves out the role', async () => {
+    const page = unwrap(readSearchResponse(await recorded('initials-author-only'), 'light'));
+    const names = page.flatMap((record) => record.authors.map((author) => author.name));
+
+    expect([...new Set(names.filter((name) => name.startsWith('Rowling')))]).toStrictEqual([
+      'Rowling, J. K.',
+    ]);
+  });
+});
+
 describe('readSearchResponse, a multilingual Dublin Core page', () => {
   it('reads every record, a title marked with its language by its text', async () => {
     const result = readSearchResponse(await recorded('multilingual-author-only'), 'light');

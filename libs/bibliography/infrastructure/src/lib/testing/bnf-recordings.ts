@@ -51,6 +51,8 @@ export const RECORDINGS = {
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Hollow+City%22+and+bib.author+all+%22Riggs%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
   'question-mark':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Qui+es-tu+Alaska+%3F%22+and+bib.author+all+%22John+Green%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
+  'initials-author-only':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22Rowling%22+and+bib.doctype+any+%22a%22&recordSchema=dublincore&maximumRecords=100',
   'empty-term-diagnostic':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
 } as const;

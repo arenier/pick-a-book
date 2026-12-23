@@ -42,6 +42,7 @@ ne trouverait pas d'enregistrement.
 | `eternels-3.xml` | † un tome lu sans mot qui le dise, demandé avec le titre | `bib.title all "Éternels 3" and bib.author all "Alyson Noël" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `hollow-city.xml` | † un tome lu en chiffres romains entre parenthèses | `bib.title all "Hollow City" and bib.author all "Riggs" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `question-mark.xml` | † un titre qui porte un « ? », joker en CQL | `bib.title all "Qui es-tu Alaska ?" and bib.author all "John Green" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `initials-author-only.xml` | † un auteur que le catalogue écrit en initiales, « Rowling, J. K. (1965-....). Auteur du texte » (100 notices sur 192) | `bib.author all "Rowling" and bib.doctype any "a"` · `dublincore` · 100 |
 | `empty-term-diagnostic.xml` | † un diagnostic SRU (« Termes vides non supportés ») rendu en HTTP 200 avec 0 notice | `bib.title all "" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 
 ## Ce que les enregistrements ont appris
@@ -59,6 +60,8 @@ ne trouverait pas d'enregistrement.
 - Les titres portent la ligature « œ » écrite « oe ».
 - En Dublin Core, une notice multilingue répète ses champs avec un attribut `xml:lang`, la
   translittération d'abord.
+- En Dublin Core, une mention d'édition remplace la barre qui précède la responsabilité : « Lettres à sa
+  mère (2e éd.) Antoine de Saint-Exupéry ».
 - Une requête que la BnF refuse revient en HTTP 200, avec 0 notice et un bloc `diagnostics`.
 
 ## Les renouveler
