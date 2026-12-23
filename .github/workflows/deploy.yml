@@ -1,0 +1,470 @@
+name: Deploy
+
+# Publishes one commit of main to production: the API, the backup job and the front, on an
+# infrastructure that matches main (ADR 0015, docs/decisions/0005-deploiement-en-deux-lancements.md).
+# Started by hand, in one or two runs:
+#
+#   1. Run it as is. It plans Terraform. An empty plan: it deploys. A plan with changes: it stops
+#      there, green, having touched nothing, and names the plan to read.
+#   2. Read that plan, then run it again with its name in `apply_plan`. That very file is applied,
+#      never a fresh plan, and the deployment follows.
+#
+# The repository is public, and so are these logs and summaries: only addresses and actions of the
+# plan are printed here. Its full text is in the private state bucket.
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit of main to deploy, full or short. Empty = main as it is now (with apply_plan, as it was planned).
+        type: string
+        required: false
+        default: ''
+      apply_plan:
+        description: Name of the Terraform plan you have read and want applied, as the run that made it gives it.
+        type: string
+        required: false
+        default: ''
+
+# A half-applied plan or a half-published version is worse than a run that waits.
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  REGION: ${{ vars.GCP_REGION }}
+  WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+  API_URL: ${{ vars.PROD_API_URL }}
+  STATE_BUCKET: pick-a-book-tfstate
+  # The names envs/prod gives its resources, and envs/prod-identities its accounts.
+  API_SERVICE: pick-a-book-api
+  BACKUP_JOB: pick-a-book-db-backup
+  WEB_BUCKET: ${{ vars.GCP_PROJECT_ID }}-web
+  IMAGES: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/pick-a-book
+
+jobs:
+  # Every later job works on the commits resolved here, once: the API and the front of a deployment
+  # always come from the same one.
+  freeze:
+    name: Freeze the commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the run that made the plan to apply
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+      infra_sha: ${{ steps.resolve.outputs.infra_sha }}
+    steps:
+      # Google refuses any other branch (envs/prod-identities): this only says it sooner and better.
+      - name: The run is on main
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::run this workflow from main, not from $GITHUB_REF"; exit 1; }
+
+      - name: The repository variables are set
+        run: |
+          set -euo pipefail
+          fail=0
+          for name in PROJECT_ID REGION WORKLOAD_IDENTITY_PROVIDER API_URL; do
+            [ -n "${!name}" ] || { echo "::error::$name is empty: set the repository variables listed in infra/README.md"; fail=1; }
+          done
+          exit "$fail"
+
+      - name: Resolve the commits
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_SHA: ${{ inputs.sha }}
+          PLAN: ${{ inputs.apply_plan }}
+        run: |
+          set -euo pipefail
+          infra_sha="$GITHUB_SHA"
+
+          # A plan is applied with the code it was made from, which main may have left since.
+          if [ -n "$PLAN" ]; then
+            [[ "$PLAN" =~ ^([0-9]+)-([0-9]+)$ ]] || { echo "::error::apply_plan is '<run id>-<attempt>', as the run that planned gives it"; exit 1; }
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/${BASH_REMATCH[1]}/attempts/${BASH_REMATCH[2]}")
+            path=$(jq -r .path <<<"$run")
+            branch=$(jq -r .head_branch <<<"$run")
+            if [ "${path%%@*}" != .github/workflows/deploy.yml ] || [ "$branch" != main ]; then
+              echo "::error::run $PLAN is not a run of this workflow on main"
+              exit 1
+            fi
+            infra_sha=$(jq -r .head_sha <<<"$run")
+          fi
+
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/${REQUESTED_SHA:-$infra_sha}" --jq .sha)
+          # The commits API also resolves the tip of an unmerged branch, and commits of forks.
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$sha" --jq .status)
+          if [ "$status" != identical ] && [ "$status" != behind ]; then
+            echo "::error::$sha never reached main (compared to main: $status)"
+            exit 1
+          fi
+
+          {
+            echo "sha=$sha"
+            echo "infra_sha=$infra_sha"
+          } >> "$GITHUB_OUTPUT"
+          echo "🧊 Deploying \`$sha\`, on the infrastructure of \`$infra_sha\`" >> "$GITHUB_STEP_SUMMARY"
+
+  plan:
+    name: Terraform plan
+    needs: freeze
+    if: inputs.apply_plan == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation
+    environment:
+      name: prod-plan
+      deployment: false # the one deployment GitHub lists is the `record` job's
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+    defaults:
+      run:
+        working-directory: infra/envs/prod
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.freeze.outputs.infra_sha }}
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.9.15 # as in ci.yml
+          install_args: terraform
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: pick-a-book-ci-plan@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      - name: Init
+        run: terraform init -input=false
+
+      # -detailed-exitcode: 0 is an empty plan, 2 a plan with changes, anything else a failure. The
+      # plan itself goes to a file, not to the public log.
+      - name: Plan
+        id: plan
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+        run: |
+          set -euo pipefail
+          code=0
+          terraform plan -input=false -no-color -detailed-exitcode -out=tfplan > /dev/null || code=$?
+          case "$code" in
+            0) echo "changes=false" >> "$GITHUB_OUTPUT" ;;
+            2) echo "changes=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
+
+      - name: Store the text of the plan, out of public sight
+        if: steps.plan.outputs.changes == 'true'
+        env:
+          PLAN_FOLDER: gs://${{ env.STATE_BUCKET }}/plans/${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          terraform show -no-color tfplan > plan.txt
+          terraform show -json tfplan > plan.json
+          gcloud storage cp --quiet plan.txt "$PLAN_FOLDER/plan.txt"
+          {
+            echo "### Terraform plan"
+            echo
+            echo "| Action | Resource |"
+            echo "|---|---|"
+            jq -r '.resource_changes[]? | select(.change.actions != ["no-op"] and .change.actions != ["read"]) | "| \(.change.actions | join(" + ")) | `\(.address)` |"' plan.json
+            echo
+            echo "Read it in full before anything else:"
+            echo
+            echo '```bash'
+            echo "gcloud storage cat $PLAN_FOLDER/plan.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A replacement is a delete and a create. Neither ever goes through the CI (infra.md): stopping
+      # before the plan file is stored leaves nothing to apply.
+      - name: The plan destroys nothing
+        if: steps.plan.outputs.changes == 'true'
+        run: |
+          set -euo pipefail
+          destroyed=$(jq -r '.resource_changes[]? | select(.change.actions | index("delete")) | .address' plan.json)
+          if [ -n "$destroyed" ]; then
+            echo "::error::the plan destroys or replaces resources: apply it by hand (infra/README.md)"
+            echo "$destroyed"
+            exit 1
+          fi
+
+      - name: Store the plan file, and wait to be told
+        if: steps.plan.outputs.changes == 'true'
+        env:
+          PLAN: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          gcloud storage cp --quiet tfplan "gs://$STATE_BUCKET/plans/$PLAN/tfplan"
+          echo "⏸️ Nothing was deployed. Once the plan is read, run this workflow again with \`apply_plan\` = \`$PLAN\`." >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Plan to read::nothing was deployed — read the plan, then run again with apply_plan = $PLAN"
+
+  apply:
+    name: Terraform apply
+    needs: freeze
+    if: inputs.apply_plan != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation
+    environment:
+      name: prod-apply
+      deployment: false
+    defaults:
+      run:
+        working-directory: infra/envs/prod
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.freeze.outputs.infra_sha }}
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.9.15 # as in ci.yml
+          install_args: terraform
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: pick-a-book-ci-apply@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      - name: Fetch the plan that was read
+        env:
+          PLAN: ${{ inputs.apply_plan }}
+        run: |
+          set -euo pipefail
+          gcloud storage cp --quiet "gs://$STATE_BUCKET/plans/$PLAN/tfplan" tfplan
+
+      - name: Init
+        run: terraform init -input=false
+
+      # Terraform refuses the file if the state has changed since it was planned. The variables are
+      # in the file; the Neon provider still reads its key.
+      - name: Apply
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+        run: terraform apply -input=false -no-color tfplan
+
+  # Built on the runner rather than by Cloud Build: in this project, Cloud Build runs as the default
+  # compute account, an editor of the whole project — the right to start one would be a way around
+  # every limit set on this identity.
+  image:
+    name: Build ${{ matrix.image }}
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation
+    environment:
+      name: prod-deploy
+      deployment: false
+    strategy:
+      matrix:
+        image: [api, db-backup]
+    env:
+      IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/pick-a-book/${{ matrix.image }}:${{ needs.freeze.outputs.sha }}
+      DOCKERFILE: docker/${{ matrix.image }}.Dockerfile
+    steps:
+      # In a folder of its own: the next step writes its credentials at the root of the workspace,
+      # and the whole build context is copied into the image's build stage.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.freeze.outputs.sha }}
+          path: source
+          persist-credentials: false
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: pick-a-book-ci-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      - name: Log in to the image registry
+        run: |
+          set -euo pipefail
+          gcloud auth print-access-token | docker login --username oauth2accesstoken --password-stdin "https://$REGION-docker.pkg.dev"
+
+      # A commit is built once: its second run, or a return to it, deploys the bytes already proven.
+      # An unreadable registry looks like a missing image here, and fails at the push.
+      - name: Build and push, unless this commit already has its image
+        run: |
+          set -euo pipefail
+          if docker manifest inspect "$IMAGE" > /dev/null; then
+            echo "$IMAGE already exists"
+            exit 0
+          fi
+          docker build --file "source/$DOCKERFILE" --tag "$IMAGE" source
+          docker push "$IMAGE"
+
+  # Before the release, so that a front that does not build leaves the API alone. No identity here.
+  front:
+    name: Build the front
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.freeze.outputs.sha }}
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.9.15 # as in ci.yml
+          install_args: node npm:@yarnpkg/cli-dist
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build
+        env:
+          VITE_API_BASE_URL: ${{ env.API_URL }}
+        run: yarn nx build web
+
+      # Public by nature, unlike a plan: the bucket serves these files to anyone.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: front
+          path: apps/web/dist
+          if-no-files-found: error
+          retention-days: 5
+
+  # Goes ahead on an empty plan, or once the plan that was read is applied; never while one waits.
+  release:
+    name: Release the API and the backup job
+    needs: [freeze, plan, apply, image, front]
+    if: >-
+      !cancelled() &&
+      needs.image.result == 'success' &&
+      needs.front.result == 'success' &&
+      ((needs.plan.result == 'success' && needs.plan.outputs.changes == 'false') || needs.apply.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      id-token: write # Workload Identity Federation
+    environment:
+      name: prod-deploy
+      deployment: false
+    env:
+      SHA: ${{ needs.freeze.outputs.sha }}
+    steps:
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: pick-a-book-ci-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      # Fails when the new revision does not start; the previous one then keeps the traffic.
+      - name: Deploy the API
+        run: |
+          set -euo pipefail
+          gcloud run deploy "$API_SERVICE" --image="$IMAGES/api:$SHA" --project="$PROJECT_ID" --region="$REGION" --quiet
+
+      # After a rollback by hand, the traffic is pinned to an old revision and a new one gets none.
+      - name: Send the traffic to it
+        run: |
+          set -euo pipefail
+          gcloud run services update-traffic "$API_SERVICE" --to-latest --project="$PROJECT_ID" --region="$REGION" --quiet
+
+      - name: The API answers
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --retry 5 --retry-all-errors --max-time 60 "$API_URL/health"
+
+      - name: Point the backup job at its image
+        run: |
+          set -euo pipefail
+          gcloud run jobs update "$BACKUP_JOB" --image="$IMAGES/db-backup:$SHA" --project="$PROJECT_ID" --region="$REGION" --quiet
+
+  # After the API: a front never goes live before the API it was written for.
+  web:
+    name: Publish the front
+    needs: [freeze, release]
+    # Explicit: `apply` or `plan` is always skipped, and a skipped ancestor skips a job without `if`.
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write # Workload Identity Federation
+    environment:
+      name: prod-deploy
+      deployment: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: front
+          path: front
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: pick-a-book-ci-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      # First, and without deleting the old ones: their names carry a hash of their content, and a
+      # tab opened before the deployment still asks for those it knows.
+      - name: Upload the hashed assets
+        run: |
+          set -euo pipefail
+          gcloud storage rsync --recursive front/assets "gs://$WEB_BUCKET/assets" --cache-control="public, max-age=31536000, immutable"
+
+      # Then the page that names them. Without no-cache, Google serves the previous one for an hour.
+      - name: Upload the page, and remove what is no longer published
+        run: |
+          set -euo pipefail
+          gcloud storage rsync --recursive front "gs://$WEB_BUCKET" --exclude='^assets/.*' --delete-unmatched-destination-objects --cache-control="no-cache"
+
+      # A page whose scripts answer 404 is blank, and still answers 200 itself.
+      - name: The page and everything it loads answer
+        run: |
+          set -euo pipefail
+          site="https://storage.googleapis.com/$WEB_BUCKET"
+          curl --silent --show-error --fail --retry 3 "$site/index.html" > live.html
+          cmp live.html front/index.html || { echo "::error::the page served is not the one just published"; exit 1; }
+          files=$(grep -oE '(src|href)="[^"]+"' live.html | sed -E 's/^[a-z]+="(.*)"$/\1/')
+          for file in $files; do
+            case "$file" in
+              ./*) curl --silent --show-error --fail --retry 3 --output /dev/null "$site/${file#./}" ;;
+              *) echo "::error::$file is not relative to the page: it is asked from another bucket"; exit 1 ;;
+            esac
+          done
+          echo "🚀 Front live: $site/index.html" >> "$GITHUB_STEP_SUMMARY"
+
+  # Through the API rather than the `environment:` key, whose deployment carries the head of main at
+  # the time of the run, not the commit that was deployed.
+  record:
+    name: Record the GitHub deployment
+    needs: [freeze, release, web]
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      deployments: write
+    steps:
+      - name: Create the deployment and its status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.freeze.outputs.sha }}
+          WEB_RESULT: ${{ needs.web.result }}
+        run: |
+          set -euo pipefail
+          id=$(jq -n --arg ref "$SHA" '{ref: $ref, environment: "prod", auto_merge: false, required_contexts: [], production_environment: true}' \
+            | gh api "repos/$GITHUB_REPOSITORY/deployments" --input - --jq .id)
+          state=success
+          [ "$WEB_RESULT" = success ] || state=failure
+          jq -n --arg state "$state" --arg site "https://storage.googleapis.com/$WEB_BUCKET/index.html" \
+            --arg log "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{state: $state, environment_url: $site, log_url: $log}' \
+            | gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --input - --silent
+          echo "Deployment of \`$SHA\` recorded: $state" >> "$GITHUB_STEP_SUMMARY"
