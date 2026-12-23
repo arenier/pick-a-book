@@ -1,5 +1,5 @@
 import type { AuthorityId } from './authority-id.js';
-import { nameScore, type RejectedForms } from './author-forms.js';
+import { authorScore, nameScore, type RejectedForms } from './author-forms.js';
 import type { CatalogRecord } from './catalog-record.js';
 import { byScoreThenArk, groupByWork, withoutSeriesAlone } from './group-by-work.js';
 import type { AuthorityCheck, MatchOutcome, ScoredRecord } from './match-outcome.js';
@@ -91,12 +91,7 @@ function assess(
 
   const authorRead = read.names.length > 0;
   const author = authorRead
-    ? Math.max(
-        0,
-        ...read.names.flatMap((name) =>
-          record.authors.map((recordAuthor) => nameScore(name, recordAuthor, rejectedForms)),
-        ),
-      )
+    ? Math.max(0, ...read.names.map((name) => authorScore(name, record, rejectedForms)))
     : undefined;
   const score =
     author === undefined ? title.score : titleWeight * title.score + (1 - titleWeight) * author;
