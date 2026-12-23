@@ -85,7 +85,7 @@ de zéro à tous les livres non vérifiés.
 |---|---|
 | Vérification en cours | La liste s'affiche dès la reconnaissance, titres et auteurs **tels que lus**, sans statut. Au-dessus, **un seul** `<output>` avec le `Spinner` : « Vérification auprès du catalogue de la BnF… ». Pas d'indicateur par ligne : trente spinners seraient du bruit. |
 | Vérification terminée | Chaque ligne reçoit son statut ; le même `<output>` remplace la phrase d'attente par la synthèse, que les lecteurs d'écran entendent une fois. |
-| Confirmé | Forme de référence : titre en Literata, puis les auteurs de la notice. Si la lecture diffère, une ligne secondaire « Lu sur la tranche : … », toujours visible (FR-009). |
+| Confirmé | Forme de référence : titre en Literata, puis les auteurs de la notice, tels que le catalogue les écrit et séparés par « ; ». Si la lecture diffère, par le titre ou par un auteur, une ligne secondaire « Lu sur la tranche : … », toujours visible (FR-009) ; l'ordre du nom, la casse, les accents, un prénom abrégé ou omis ne sont pas une différence. |
 | Confirmé sur le titre seul | Comme confirmé, avec ce mot comme statut. |
 | Ambigu | Le titre et l'auteur lus, le statut « Ambigu », le bouton « Choisir l'œuvre » (contour, pleine largeur, 44 px, `aria-expanded`). |
 | Ambigu déplié | Un groupe de choix unique, légendé (« Quelle œuvre est sur l'étagère ? ») : candidats classés du plus au moins vraisemblable, sans rang ni score affiché, chacun « titre en Literata — auteurs » sur toute la largeur de la ligne ; puis, séparé, « Aucun ne correspond » ; puis « Valider », désactivé tant que rien n'est choisi. |
@@ -94,7 +94,7 @@ de zéro à tous les livres non vérifiés.
 | Décision refusée | Un `Alert` dans la ligne, sous le choix, qui reste sélectionné, et « Valider » de nouveau disponible ; le message dit que la décision **n'a pas été enregistrée** : réseau coupé (`offline`, vérifier la connexion) ; limite de requêtes (`rate_limited`, message de la spec 002, réessayer un peu plus tard) ; toute autre réponse — 5xx, 400, 404 (`unexpected`, réessayer dans quelques instants). Seul le 409 (`conflict`) fait autrement : « Ce livre a déjà été tranché », et la ligne se recharge sur son statut conservé. |
 | Non vérifié (un ou plusieurs) | Ligne avec le statut « Non vérifié », titre et auteur tels que lus. Sous la synthèse, une phrase qui dit que le catalogue n'a pas répondu, distincte de « inconnu du catalogue » et d'un échec de l'analyse (FR-008), et **un** bouton « Relancer la vérification » (contour, pleine largeur). Absent quand aucun livre n'est non vérifié (US4, scénario 2). |
 | Relance en cours | Le bouton est occupé ; la liste reste à l'écran, avec ses statuts (« un rafraîchissement garde le contenu »). |
-| Échec de l'appel (réseau, 5xx) | Comme si tous les livres étaient non vérifiés : la liste reste, avec la relance (research §11). Limite de requêtes : message de la spec 002, rien n'est perdu. |
+| Échec de l'appel (réseau, 5xx) | Comme si tous les livres étaient non vérifiés, sauf ceux dont l'état conservé vient d'être lu : leur statut reste. La liste reste, avec la relance (research §11). Limite de requêtes : message de la spec 002, rien n'est perdu. |
 | Détail d'un envoi jamais réconcilié | La vérification se lance à l'ouverture (FR-024) : même état « en cours ». |
 
 ## 6. Interaction et mise en page
@@ -132,5 +132,6 @@ de zéro à tous les livres non vérifiés.
   même pas utilisée) ; l'attente dans un `<output>`, jamais `role="alert"` ; l'erreur de décision
   dans l'`Alert` de la ligne ; chaque option du choix est une cible de 44 px.
 - **Ouvert, à ne pas trancher en codant** : le libellé exact de la phrase « le catalogue n'a pas
-  répondu » et de la légende du choix (passe `/impeccable clarify` sur les catalogues) ; l'endroit
+  répondu » ([dette](../../docs/tech-debt/libelle-catalogue-sans-reponse.md)) et de la légende du
+  choix (passe `/impeccable clarify` sur les catalogues) ; l'endroit
   où se place le focus si la ligne décidée sort de l'écran (à vérifier à l'audit).

@@ -463,7 +463,8 @@ candidats dépliables avec « aucun ne correspond », puis « valider », pour u
 non trouvé, « non vérifié » avec un bouton de relance global. Une mention « Source : catalogue
 général de la BnF » accompagne la liste dès qu'une forme de référence ou un candidat s'affiche
 (FR-023). Un échec de l'appel lui-même (réseau, 5xx) s'affiche comme si tous les livres étaient
-« non vérifiés » : les livres restent visibles (FR-008) ; un 429 garde le message de la spec 002.
+« non vérifiés », sauf ceux dont l'état conservé vient d'être lu : les livres restent
+visibles (FR-008) ; un 429 garde le message de la spec 002.
 Composants de `libs/shared/ui` (ADR 0012 : `Button`, `Alert`, `Spinner`, `BookTitle`…) et classes
 Tailwind ; un composant qui manque (un badge de statut, par exemple) s'ajoute à `libs/shared/ui`
 selon la règle de l'ADR 0012 — sa spec d'abord.

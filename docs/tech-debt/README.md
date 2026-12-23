@@ -15,6 +15,7 @@ dette, jamais avant.
 | Fiche | Sujet |
 |---|---|
 | [`analyses-sans-delai.md`](analyses-sans-delai.md) | L'appel au scanner n'a pas de délai propre, et une base qui rejette `markCompleted` verrouille l'envoi |
+| [`appels-du-front-sans-delai.md`](appels-du-front-sans-delai.md) | L'envoi d'une photo, son analyse et l'historique attendent l'API sans délai côté front |
 | [`tome-absent-de-la-page.md`](tome-absent-de-la-page.md) | Le tome lu, ou les homonymes d'un titre, peuvent manquer parmi les notices que rend la BnF |
 | [`autorite-en-panne-et-non-trouve.md`](autorite-en-panne-et-non-trouve.md) | Une autorité de la BnF qui ne répond pas peut donner un « non trouvé » définitif |
 | [`edition-numerotee-par-sa-collection.md`](edition-numerotee-par-sa-collection.md) | Une édition numérotée dans sa collection rend ambigu un livre bien lu |
@@ -27,3 +28,4 @@ dette, jamais avant.
 | [`reconciliations-simultanees-d-une-analyse.md`](reconciliations-simultanees-d-une-analyse.md) | Deux réconciliations simultanées de la même analyse posent deux fois les mêmes questions à la BnF |
 | [`scanner-de-test-en-production.md`](scanner-de-test-en-production.md) | Rien n'empêche la production de démarrer sur le scanner `stub`, et Terraform n'en pose pas d'autre |
 | [`contrat-shelf-photos-par-appel-direct.md`](contrat-shelf-photos-par-appel-direct.md) | Une spec de `ShelfPhotosController` prouve le contrat en appelant ses méthodes, pas en HTTP |
+| [`libelle-catalogue-sans-reponse.md`](libelle-catalogue-sans-reponse.md) | Le libellé « le catalogue n'a pas répondu » est provisoire, et sert aussi quand le réseau est coupé |

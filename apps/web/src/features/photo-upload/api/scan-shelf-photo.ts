@@ -73,7 +73,7 @@ export async function submitShelfPhoto(
     return failure('unexpected');
   }
 
-  return { status: 'success', books: scanned.body.books.map((book) => toDetectedBook(book)) };
+  return succeeded(stored.body.id, scanned.body.books);
 }
 
 /**
@@ -117,6 +117,10 @@ function failureOfTooManyRequests(body: unknown): UploadFailure {
   }
 
   return body.code === 'TOO_MANY_REQUESTS' ? 'rateLimited' : 'unexpected';
+}
+
+function succeeded(scanId: string, books: readonly WireBook[]): UploadState {
+  return { status: 'success', scanId, books: books.map((book) => toDetectedBook(book)) };
 }
 
 function failure(kind: UploadFailure): UploadState {

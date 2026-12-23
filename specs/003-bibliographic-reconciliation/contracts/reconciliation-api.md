@@ -32,15 +32,15 @@ recherché à nouveau.
       "status": "confirmed",
       "confirmedBy": "automatic",
       "titleOnly": false,
-      "reference": { "recordId": "ark:/12148/cb00000000x", "title": "La peste", "authors": ["Albert Camus"] }
+      "reference": { "recordId": "ark:/12148/cb00000000x", "title": "La peste", "authors": ["Camus, Albert"] }
     },
     {
       "position": 1,
       "read": { "title": "La Chute" },
       "status": "ambiguous",
       "candidates": [
-        { "recordId": "ark:/12148/cb…", "title": "La chute", "authors": ["Albert Camus"] },
-        { "recordId": "ark:/12148/cb…", "title": "La chute", "authors": ["Autre Auteur"] }
+        { "recordId": "ark:/12148/cb…", "title": "La chute", "authors": ["Camus, Albert"] },
+        { "recordId": "ark:/12148/cb…", "title": "La chute", "authors": ["Auteur, Autre"] }
       ]
     },
     { "position": 2, "read": { "title": "Titre peu lisible", "author": "Auteur peu lisible" }, "status": "not_found" },
@@ -85,9 +85,9 @@ Limite par source atteinte (spec 002) ; en-tête `Retry-After`. Rien n'est réco
 
 ### Autres échecs
 
-Un 5xx ou l'absence de réponse : le client affiche les livres détectés comme « non vérifiés » et
-propose la relance (research §11) — l'état conservé côté serveur, s'il y en a un, sera rendu par
-l'appel suivant.
+Un 5xx ou l'absence de réponse : le client affiche les livres détectés comme « non vérifiés », sauf
+ceux dont le §2 vient de lui rendre le statut, qu'ils gardent, et propose la relance (research
+§11) — l'état conservé côté serveur, s'il y en a un, sera rendu par l'appel suivant.
 
 ## 2. `GET /shelf-photos/{id}/reconciliation` — lire l'état conservé
 

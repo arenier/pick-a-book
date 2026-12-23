@@ -54,6 +54,7 @@ son parcours), et lie les composants d'ici à son catalogue par une prop.
 | `PhotoPreview` | Aperçu d'une photo choisie, par une URL locale libérée dès que la photo change ; un texte de repli quand le navigateur ne sait pas l'afficher (HEIC hors Safari). Hauteur bornée à la moitié de l'écran. |
 | `BookTitle` | Le titre d'un livre en Literata 600, seule police serif du design system (note 0002). En ligne, pour s'insérer dans une phrase. |
 | `FallbackImage` | Une image qui peut ne pas se charger : une liste ordonnée de sources (la photo, puis sa vignette), chacune essayée quand la précédente échoue, puis un indicateur neutre. Liste vide : l'indicateur tout de suite, sans requête. Texte alternatif et nom de l'indicateur en props. |
+| `StatusLabel` | Un statut écrit en toutes lettres, après une icône que la slice fournit (emplacement `icon`), masquée aux technologies d'assistance. Sans couleur : `attention` le met en encre et en graisse 500, sinon gris de marge. Le mot vient du catalogue de la slice (spec 003, `design-brief.md` §3). |
 
 ## Ajouter un composant
 

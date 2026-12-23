@@ -5,7 +5,7 @@ import { Button, Spinner, buttonVariants, cn } from '@pick-a-book/shared-ui';
 import { getShelfScan, rescanShelfScan } from '../../api/history-api';
 import type { HistoryOutcome } from '../../model/history-entry';
 import { HistoryFailureMessage } from '../history-failure-message';
-import { LoadedEntry } from './loaded-entry';
+import { LoadedEntry, type RenderBooks } from './loaded-entry';
 import { useEntryDetail, type LoadDetail, type RescanShelfScan } from './use-entry-detail';
 
 export interface EntryDetailScreenProps {
@@ -17,6 +17,8 @@ export interface EntryDetailScreenProps {
   readonly rescan?: RescanShelfScan;
   /** Told what the upload now is once its analysis ran again, to keep the list in step. */
   readonly onRescanned?: (id: string, outcome: HistoryOutcome) => void;
+  /** Shows the books of an upload that has some, in place of the plain list. */
+  readonly renderBooks?: RenderBooks;
 }
 
 const loadFromApi: LoadDetail = async (id) => getShelfScan(id);
@@ -34,6 +36,7 @@ export function EntryDetailScreen({
   load = loadFromApi,
   rescan = rescanFromApi,
   onRescanned,
+  renderBooks,
 }: EntryDetailScreenProps) {
   const { t } = useMessages('upload-history');
   const { state, reload, runAgain } = useEntryDetail(id, load, rescan, onRescanned);
@@ -46,12 +49,7 @@ export function EntryDetailScreen({
 
   return (
     <section className="flex min-w-0 flex-col gap-4">
-      <a
-        className={cn(buttonVariants({ variant: 'ghost' }), 'w-full justify-start')}
-        href="#/historique"
-      >
-        {t('detail.back')}
-      </a>
+      <BackToHistory />
       {state.status === 'loading' && (
         <output className="flex items-start gap-2">
           <Spinner className="mt-1 shrink-0" />
@@ -73,8 +71,23 @@ export function EntryDetailScreen({
           books={state.books}
           rescan={state.rescan}
           onRescan={onRescan}
+          renderBooks={renderBooks}
         />
       )}
     </section>
+  );
+}
+
+/** The way back to the list, as a link: it navigates (`semantic-html.md`). */
+function BackToHistory() {
+  const { t } = useMessages('upload-history');
+
+  return (
+    <a
+      className={cn(buttonVariants({ variant: 'ghost' }), 'w-full justify-start')}
+      href="#/historique"
+    >
+      {t('detail.back')}
+    </a>
   );
 }

@@ -45,6 +45,9 @@
       "path": "../../libs/shared/ui/tsconfig.lib.json"
     },
     {
+      "path": "../../libs/shared/text-match/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/shared/i18n/tsconfig.lib.json"
     }
   ]

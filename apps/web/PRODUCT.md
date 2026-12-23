@@ -124,7 +124,7 @@ la bibliothèque, de la liste de souhaits et des préférences en texte libre de
 - **Photos réelles d'étagères** : le jeu de référence du bench (`tools/bench`, photos dans un bucket
   privé, non versionnées), avec sa vérité terrain (`tools/bench/ground-truth.yaml`) et un témoin
   négatif sans aucune tranche lisible.
-- **Catalogues de textes** fr et en des slices `photo-upload` et `upload-history`.
+- **Catalogues de textes** fr et en des slices `photo-upload`, `upload-history` et `reconciliation`.
 - **Absent, à ne pas inventer** : logo, illustration, photo de marque, témoignage, utilisateur
   autre que l'auteur, chiffre d'usage. L'icône de l'onglet est encore celle du gabarit.
 

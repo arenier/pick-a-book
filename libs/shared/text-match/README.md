@@ -10,6 +10,8 @@ Lib partagée (`type:shared`, `context:none`) : importable par tous, n'important
   à la vérité terrain — un titre correct lu avec une lettre en trop reste correct.
 - La **réconciliation bibliographique** (contexte futur) confrontera de la même façon un titre lu
   au référentiel. Même geste, même normalisation.
+- L'**écran de réconciliation** (`apps/web`) prend `normalizeText` pour savoir si l'auteur lu est
+  celui de la notice, et taire alors la lecture.
 
 ## API
 

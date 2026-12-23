@@ -1,0 +1,35 @@
+{
+  "checking": "Vérification auprès du catalogue de la BnF…",
+  "summary": {
+    "separator": " · ",
+    "confirmed_one": "{{count}} confirmé",
+    "confirmed_many": "{{count}} confirmés",
+    "confirmed_other": "{{count}} confirmés",
+    "ambiguous_one": "{{count}} ambigu",
+    "ambiguous_many": "{{count}} ambigus",
+    "ambiguous_other": "{{count}} ambigus",
+    "notFound_one": "{{count}} inconnu du catalogue",
+    "notFound_many": "{{count}} inconnus du catalogue",
+    "notFound_other": "{{count}} inconnus du catalogue",
+    "notVerified_one": "{{count}} non vérifié",
+    "notVerified_many": "{{count}} non vérifiés",
+    "notVerified_other": "{{count}} non vérifiés"
+  },
+  "status": {
+    "confirmed": "Confirmé",
+    "confirmedOnTitle": "Confirmé sur le titre seul",
+    "ambiguous": "Ambigu",
+    "notFound": "Inconnu du catalogue",
+    "notVerified": "Non vérifié"
+  },
+  "book": {
+    "byAuthors": " — {{authors}}",
+    "authorSeparator": " ; ",
+    "byAuthor": " — {{author}}",
+    "readOnSpine": "Lu sur la tranche : {{title}}",
+    "readOnSpineByAuthor": "Lu sur la tranche : {{title}} — {{author}}"
+  },
+  "unavailable": "Le catalogue de la BnF n’a pas répondu : ces livres n’ont pas pu être vérifiés.",
+  "rateLimited": "Trop de demandes en peu de temps. Patientez une minute puis réessayez.",
+  "source": "Source : catalogue général de la BnF"
+}

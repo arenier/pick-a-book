@@ -1,0 +1,31 @@
+{
+  "checking": "Checking with the BnF catalogue…",
+  "summary": {
+    "separator": " · ",
+    "confirmed_one": "{{count}} confirmed",
+    "confirmed_other": "{{count}} confirmed",
+    "ambiguous_one": "{{count}} ambiguous",
+    "ambiguous_other": "{{count}} ambiguous",
+    "notFound_one": "{{count}} not in the catalogue",
+    "notFound_other": "{{count}} not in the catalogue",
+    "notVerified_one": "{{count}} not verified",
+    "notVerified_other": "{{count}} not verified"
+  },
+  "status": {
+    "confirmed": "Confirmed",
+    "confirmedOnTitle": "Confirmed on the title alone",
+    "ambiguous": "Ambiguous",
+    "notFound": "Not in the catalogue",
+    "notVerified": "Not verified"
+  },
+  "book": {
+    "byAuthors": " — {{authors}}",
+    "authorSeparator": "; ",
+    "byAuthor": " — {{author}}",
+    "readOnSpine": "Read on the spine: {{title}}",
+    "readOnSpineByAuthor": "Read on the spine: {{title}} — {{author}}"
+  },
+  "unavailable": "The BnF catalogue did not answer: these books could not be verified.",
+  "rateLimited": "Too many requests in a short time. Wait a minute, then try again.",
+  "source": "Source: general catalogue of the BnF"
+}
