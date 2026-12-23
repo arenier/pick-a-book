@@ -1,11 +1,16 @@
-import { normalizeText, similarity } from '@pick-a-book/shared-text-match';
+import { similarity } from '@pick-a-book/shared-text-match';
 
 import { nameForms } from './author-forms.js';
 import type { CatalogRecord, RecordAuthor } from './catalog-record.js';
 import type { MatchingSettings } from './matching-settings.js';
 import type { ReadBook } from './read-book.js';
-import { contextScore } from './title-match.js';
-import { numbersOf, recordTitles, titleScore } from './title-forms.js';
+import {
+  formsSimilarity,
+  haveSameNumbers,
+  recordTitles,
+  titleScore,
+  withoutArticle,
+} from './title-forms.js';
 
 /** What the grouping needs of a record the matching rule kept. */
 export interface Ranked {
@@ -49,7 +54,9 @@ function isVolumeRead(record: CatalogRecord, read: ReadBook, threshold: number):
   if (series === undefined) {
     return false;
   }
-  const beyondSeries = read.segments.filter((segment) => contextScore(segment, series) < threshold);
+  const beyondSeries = read.segments.filter(
+    (segment) => formsSimilarity(segment, series) < threshold,
+  );
   if (beyondSeries.length === read.segments.length) {
     return false;
   }
@@ -91,16 +98,19 @@ function sameWork(left: CatalogRecord, right: CatalogRecord, settings: MatchingS
   );
 }
 
+/**
+ * The titles of two records alike as written, or both without their initial article — never one
+ * against the other: « Le mur ; L'existentialisme… » would join the one work it collects.
+ */
 function sameTitle(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
   return recordTitles(left).some((leftTitle) =>
-    recordTitles(right).some((rightTitle) => {
-      const leftForm = normalizeText(leftTitle);
-      const rightForm = normalizeText(rightTitle);
-      // « 17 lunes » and « 18 lunes » are 0.875 alike and two works (research.md §5.6).
-      return (
-        numbersOf(leftForm) === numbersOf(rightForm) && similarity(leftForm, rightForm) >= threshold
-      );
-    }),
+    recordTitles(right).some(
+      (rightTitle) =>
+        // « 17 lunes » and « 18 lunes » are 0.875 alike and two works (research.md §5.6).
+        haveSameNumbers(leftTitle, rightTitle) &&
+        (similarity(leftTitle, rightTitle) >= threshold ||
+          similarity(withoutArticle(leftTitle), withoutArticle(rightTitle)) >= threshold),
+    ),
   );
 }
 

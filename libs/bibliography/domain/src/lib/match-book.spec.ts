@@ -133,3 +133,16 @@ describe('matchBook, with the title alone (FR-005)', () => {
     expect(retainedOf(outcome).map((candidate) => candidate.rank)).toStrictEqual([1, 2, 3, 4, 5]);
   });
 });
+
+describe('matchBook, two works of unequal scores (research.md §5.6)', () => {
+  it('keeps a work within the margin of the best, after it', () => {
+    const contes = aRecord({ id: 'contes', title: 'Les contes bleus', authors: [by('Un, A')] });
+    const comtes = aRecord({ id: 'comtes', title: 'Les comtes bleus', authors: [by('Deux, B')] });
+
+    expect(verdictOf(match('Les Contes bleus', undefined, [comtes, contes]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['contes', 'comtes'],
+      partial: false,
+    });
+  });
+});

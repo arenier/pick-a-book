@@ -22,6 +22,24 @@ describe('matchBook, grouping by work (FR-007)', () => {
     });
   });
 
+  it('confirms a work one edition writes without its initial article', () => {
+    const articled = aRecord({
+      id: 'cuisine-1',
+      title: 'La cuisine évasion',
+      authors: [by('Martin, Paul')],
+    });
+    const bare = aRecord({
+      id: 'cuisine-2',
+      title: 'Cuisine évasion',
+      authors: [by('Martin, Paul')],
+    });
+
+    expect(verdictOf(match('Cuisine évasion', undefined, [articled, bare]))).toStrictEqual({
+      verdict: 'confirmed',
+      retained: ['cuisine-1'],
+    });
+  });
+
   it('never takes « 18 lunes » for « 17 lunes »', () => {
     expect(verdictOf(match('17 lunes', undefined, [eighteen, seventeen]))).toStrictEqual({
       verdict: 'confirmed',
@@ -33,6 +51,21 @@ describe('matchBook, grouping by work (FR-007)', () => {
     expect(verdictOf(match('17 lunes - 18 lunes', undefined, [seventeen, eighteen]))).toStrictEqual(
       { verdict: 'ambiguous', retained: ['17', '18'], partial: true },
     );
+  });
+});
+
+describe('matchBook, a volume that collects a work with another (FR-007)', () => {
+  it('stays apart from the work alone', () => {
+    const sartre = by('Sartre, Jean-Paul');
+    const title = "L'existentialisme est un humanisme";
+    const work = aRecord({ id: 'work', title, authors: [sartre] });
+    const collected = aRecord({ id: 'collected', title: `Le mur ; ${title}`, authors: [sartre] });
+
+    expect(verdictOf(match(title, 'Jean-Paul Sartre', [collected, work]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['work', 'collected'],
+      partial: false,
+    });
   });
 });
 

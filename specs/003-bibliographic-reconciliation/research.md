@@ -200,7 +200,8 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
 ### 5.6 Regroupement par œuvre et verdict
 
 - **Regroupement par notre règle**, jamais d'après un identifiant du catalogue : deux notices
-  décrivent la même œuvre si leurs titres appariés se ressemblent à 0,85 près, si un auteur
+  décrivent la même œuvre si leurs titres se ressemblent à 0,85 près, tels quels ou tous deux sans
+  article initial, si un auteur
   principal de l'une figure, à 0,85 près et quel que soit son rôle, parmi les auteurs de l'autre
   (une adaptation cosigne l'original : la BD de Serena Blasco porte Nancy Springer en `702` ; deux
   œuvres qui ne partagent qu'un traducteur restent distinctes), **et** si les nombres de leurs

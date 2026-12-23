@@ -28,8 +28,13 @@ const ROMAN_WORD = /(?<=^| )(?!vie(?: |$))([ivx]{2,})(?:e|eme)?(?= |$)/gu;
  */
 export function comparableForms(title: string): string[] {
   const normalized = normalizeText(title);
-  const withoutArticle = normalized.replace(INITIAL_ARTICLE, '');
-  return withoutArticle === normalized ? [normalized] : [normalized, withoutArticle];
+  const bare = withoutArticle(title);
+  return bare === normalized ? [normalized] : [normalized, bare];
+}
+
+/** A title normalised, its initial article left out. */
+export function withoutArticle(title: string): string {
+  return normalizeText(title).replace(INITIAL_ARTICLE, '');
 }
 
 /**
@@ -58,26 +63,32 @@ export function recordTitles(record: CatalogRecord): string[] {
  * (ADR 0014, research.md §5.6).
  */
 export function titleScore(segment: string, record: CatalogRecord): number {
-  const readForms = comparableForms(segment);
-  const readNumbers = numbersOf(readForms[0] ?? '');
+  const comparable = recordTitles(record).filter((title) => haveSameNumbers(title, segment));
+  return Math.max(0, ...comparable.map((title) => formsSimilarity(segment, title)));
+}
+
+/**
+ * How alike two texts are under their title forms, in [0, 1], whatever their numbers: a segment and
+ * the series or collection that may explain it, the titles of two records.
+ */
+export function formsSimilarity(left: string, right: string): number {
   let best = 0;
-  for (const recordTitle of recordTitles(record)) {
-    const recordForms = comparableForms(recordTitle);
-    if (numbersOf(recordForms[0] ?? '') !== readNumbers) {
-      continue;
-    }
-    for (const read of readForms) {
-      for (const recorded of recordForms) {
-        best = Math.max(best, similarity(read, recorded));
-      }
+  for (const leftForm of comparableForms(left)) {
+    for (const rightForm of comparableForms(right)) {
+      best = Math.max(best, similarity(leftForm, rightForm));
     }
   }
   return best;
 }
 
+/** Whether two titles hold the same numbers: two that differ by one are two books. */
+export function haveSameNumbers(left: string, right: string): boolean {
+  return numbersOf(left) === numbersOf(right);
+}
+
 /** The numbers of a title, Arabic or Roman, as a key: equal keys, equal numbers, whatever their place. */
-export function numbersOf(normalizedTitle: string): string {
-  return numbersIn(normalizedTitle)
+function numbersOf(title: string): string {
+  return numbersIn(normalizeText(title))
     .toSorted((left, right) => left - right)
     .join(' ');
 }

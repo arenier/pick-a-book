@@ -1,8 +1,6 @@
-import { similarity } from '@pick-a-book/shared-text-match';
-
 import type { CatalogRecord } from './catalog-record.js';
 import type { TitleReading } from './read-book.js';
-import { comparableForms, titleScore } from './title-forms.js';
+import { formsSimilarity, titleScore } from './title-forms.js';
 
 /**
  * How a record's title answers the reading: `full` when the whole title, or every segment of it,
@@ -59,7 +57,7 @@ function textMatchOf(
 
   const series = record.context.series;
   if (series !== undefined && read.volume !== undefined && read.volume === record.context.volume) {
-    const bySeries = read.segments.map((segment) => contextScore(segment, series));
+    const bySeries = read.segments.map((segment) => formsSimilarity(segment, series));
     const inSeries = foundAmong(read.segments, bySeries, record, threshold);
     if (inSeries !== undefined) {
       return inSeries;
@@ -93,17 +91,6 @@ function explainedByContext(
   const { series, collection, publisher } = record.context;
   const context = [series, collection, publisher].filter((value) => value !== undefined);
   return segments.every((segment) =>
-    context.some((value) => contextScore(segment, value) >= threshold),
+    context.some((value) => formsSimilarity(segment, value) >= threshold),
   );
-}
-
-/** How alike a read segment and a value of a record's context are, under their title forms. */
-export function contextScore(segment: string, value: string): number {
-  let best = 0;
-  for (const read of comparableForms(segment)) {
-    for (const written of comparableForms(value)) {
-      best = Math.max(best, similarity(read, written));
-    }
-  }
-  return best;
 }
