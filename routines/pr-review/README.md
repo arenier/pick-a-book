@@ -2,7 +2,8 @@
 
 Routine cloud (agent claude.ai **événementiel**) qui relit **une** pull request de
 `arenier/pick-a-book`, applique le skill `pr-review` (publié dans `arenier/claude-skills`, plugin
-`adri-plugin`), et poste le commentaire de review sous l'identité `claude[bot]`.
+`adri-plugin`), et poste le commentaire de review sous l'identité `arenier`,
+avec une mention « review automatique » en tête.
 
 Un **seul** prompt couvre les deux déclenchements possibles — l'**ouverture / mise à jour** d'une PR
 et l'**ajout du label `claude`** — parce que la seule chose qui change entre eux (la déduplication)
@@ -69,6 +70,15 @@ La session cloud lit GitHub via la **GitHub App de Claude**, pas via SSH. Cette 
 dans les `sources` de la routine (clone + allowlist de `get_file_contents`). Sans l'un ou l'autre, la
 routine s'arrête proprement (fail-closed) sans rien poster.
 
+L'environnement cloud de la routine doit porter **`PR_REVIEW_ALLOW_USER_TOKEN=1`**. Une session cloud
+ne reçoit plus de token d'installation : `GITHUB_TOKEN` y vaut `proxy-injected`, et le proxy GitHub
+d'Anthropic le remplace par les accès du propriétaire de la routine. Sans cette variable,
+`post-auto.py` refuse de poster sous l'identité d'une personne (code 11).
+
+> **Une GitHub App dédiée ne marche pas ici** (testé le 2026-12-23 dans une session cloud) : le proxy
+> remplace tout token envoyé à l'API, et refuse par un 403 l'appel qui crée un token d'installation.
+> Une signature de bot demanderait de poster depuis GitHub Actions.
+
 ## Déployer
 
 Instancier `routine.template.json` en substituant :
@@ -92,9 +102,9 @@ Instancier `routine.template.json` en substituant :
 
 ## Vérifier
 
-Faire un **run manuel** (« Run now ») et contrôler : commentaire posté, **auteur = `claude[bot]`**,
-une seule PR traitée. Une autre identité d'auteur = mauvais canal d'écriture (l'écriture doit passer
-par `curl`, pas par un outil MCP). Pour couvrir les deux modes, valider une PR **sans** label (dédup
+Faire un **run manuel** (« Run now ») et contrôler : commentaire posté, **auteur = `arenier`**,
+mention « review automatique » en tête, une seule PR traitée. Rien de posté et code 11 au rapport =
+`PR_REVIEW_ALLOW_USER_TOKEN=1` manque dans l'environnement. Pour couvrir les deux modes, valider une PR **sans** label (dédup
 stricte par SHA) puis une PR **labellisée** (ré-étiquetage → nouvelle review).
 
 ## Composition

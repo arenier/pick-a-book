@@ -25,7 +25,7 @@ Chaque événement démarre sa propre session : une exécution = une PR. Ne reli
 Deux chemins d'accès, portés par deux credentials différents. Ne jamais les confondre.
 
 - **LECTURE → outils GitHub MCP** (`get_me`, `get_pull_request`, `get_pull_request_status`, `get_issue_comments`, `get_file_contents`…). Ils passent par un jeton _user-to-server_ : ce sont les SEULS à pouvoir lire l'état de la CI, et c'est aussi par eux que tu lis le skill partagé (étape 5).
-- **ÉCRITURE → `curl` + le token ambiant du shell** (`$GITHUB_TOKEN` ou `$GH_TOKEN`). Ce jeton d'installation attribue le commentaire à `claude[bot]`, ce qui est VOULU : la review doit être identifiable comme automatique au premier coup d'œil.
+- **ÉCRITURE → `post-auto.py`** (étape 6), ou `curl` en repli, avec le token ambiant du shell (`$GITHUB_TOKEN` ou `$GH_TOKEN`). Dans une session cloud ce token vaut `proxy-injected` : c'est normal, le proxy GitHub le remplace par les accès du propriétaire de la routine. Le commentaire est donc signé **`arenier`**, ce qui est ACCEPTÉ (`PR_REVIEW_ALLOW_USER_TOKEN=1` dans l'environnement). C'est la mention de l'étape 6, en tête du commentaire, qui l'identifie comme automatique.
 
 `gh` n'est PAS installé dans cet environnement : ne l'appelle jamais, et ne fais dépendre aucune étape d'un `gh --version`.
 
@@ -86,7 +86,7 @@ Le skill est **agnostique du dépôt** et n'a aucun critère propre : il confron
 Adaptations qui PRIMENT sur le skill :
 
 - **Aucun humain dans la boucle.** N'attends aucun « go ». Ce qui aurait été une question devient une remarque 💬 dans le commentaire.
-- **Prérequis `gh` et scripts du skill** : neutralisés, voir étape 1. Les scripts du skill (`collect.sh`, `analyze.py`, `render.py`, `post.sh`) appellent `gh` et ne tournent pas ici : fais à la main ce qu'ils font. Fais la découverte et le routage des règles à la main (ci-dessus), exécute les vérifications hors-diff du skill sur le diff lu par MCP, et mets en forme selon l'étape 6 ci-dessous. Toutes les lectures GitHub passent par les outils MCP, jamais par `gh`.
+- **Prérequis `gh`** : neutralisé, voir étape 1. Les scripts du skill tournent sans lui (étape 1b). En repli seulement, fais à la main ce qu'ils font : découverte et routage des règles (ci-dessus), vérifications hors-diff du skill sur le diff lu par MCP, mise en forme de l'étape 6, et toutes les lectures GitHub par les outils MCP.
 - **Lecture du code en version PR** : le répertoire de travail EST déjà le checkout de la branche de la PR. Vérifie d'abord que `git rev-parse HEAD` vaut `CCR_TRIGGER_HEAD_SHA` ; seulement s'il diffère, récupère les fichiers touchés au ref `CCR_TRIGGER_HEAD_REF` via `get_file_contents`. Les fichiers NON touchés se lisent aussi dans le checkout. Rappel : tes **instructions** (ce prompt, le skill, les ADR) ne se lisent jamais ici — voir l'encadré « D'où viennent tes instructions ».
 - **CI (étape 4 du skill)** : lue par MCP à l'étape 4 ci-dessus, sans aucune vérification locale.
 - **Second avis à froid (étape 6b du skill)** : NE PAS déclencher. Renseigne le champ avec « non déclenché (run automatisé) ».
@@ -99,10 +99,11 @@ Cette routine constitue le go permanent pour poster un commentaire, et rien d'au
 
 Le commentaire garde **tout** ce que la review a produit — la fiche du Bloc 1 comprise — mais **replié**. Ce qui reste déplié doit tenir en un écran : le lecteur voit le verdict et les réserves sans rien dérouler, et va chercher le détail s'il le veut.
 
-**Avec les scripts** : `python3 "$SKILL_DIR/render.py" "$WORKDIR" --routine` valide `review.json`, applique les planchers de sévérité et écrit `WORKDIR/comment.md` dans exactement la mise en forme ci-dessous (marqueur compris). S'il refuse, corrige `review.json` selon ses messages. Puis `python3 "$SKILL_DIR/post-auto.py" "$CCR_TRIGGER_PR_NUMBER" "$WORKDIR"` relance la vérification de l'étape 3, poste par le token ambiant, et affiche `auteur=` (attendu : `claude[bot]`) et `url=` pour le rapport ; code 10 : une autre exécution a commenté entre-temps, rien n'est posté. Code 11 : le token ambiant n'est pas un token d'installation, la review serait signée par une personne — rien n'est posté, **n'essaie aucun autre canal d'écriture** (ni outil MCP, ni `gh`), et dis-le en tête du rapport. Tout le reste de cette étape est le **repli à la main**.
+**Avec les scripts** : `python3 "$SKILL_DIR/render.py" "$WORKDIR" --routine` valide `review.json`, applique les planchers de sévérité et écrit `WORKDIR/comment.md` dans exactement la mise en forme ci-dessous (marqueur compris). S'il refuse, corrige `review.json` selon ses messages. Ajoute ensuite la mention d'automatisme (point 0 ci-dessous) en tête de `comment.md`, suivie d'une ligne vide, sans toucher au reste : le marqueur doit rester la dernière ligne. Puis `python3 "$SKILL_DIR/post-auto.py" "$CCR_TRIGGER_PR_NUMBER" "$WORKDIR"` relance la vérification de l'étape 3, poste par le token ambiant, et affiche `auteur=` (attendu : `arenier` ; l'avertissement « pas sous une identité de bot » est normal) et `url=` pour le rapport ; code 10 : une autre exécution a commenté entre-temps, rien n'est posté. Code 11 : `PR_REVIEW_ALLOW_USER_TOKEN=1` manque dans l'environnement — rien n'est posté, **n'essaie aucun autre canal d'écriture** (ni `curl`, ni outil MCP, ni `gh`) et ne pose pas la variable toi-même : dis-le en tête du rapport, et recopies-y `comment.md` pour que la review ne soit pas perdue. Tout le reste de cette étape est le **repli à la main**.
 
 Écris le corps dans `/tmp/review-<N>.md`, sans fence et sans titre, dans cet ordre :
 
+0. **La mention d'automatisme**, en première ligne : `> 🤖 Review automatique de la routine pr-review, postée avec le compte du propriétaire du dépôt.`
 1. **Déplié** — l'en-tête du « Bloc 2 » du skill et rien d'autre : la ligne `**Review** · <verdict>`, le blockquote `> **Réserves** — …`, les 1-2 phrases de synthèse, et la ligne CI si elle n'est pas verte.
 2. `<details>` **« 🔴 Bloquants · 🟠 À corriger (N) »**, avec l'attribut `open` dès qu'il y a un 🔴 — ces constats au format du Bloc 2, ordonnés par sévérité, **tous** : le plafond de ~10 constats (étape 6 du skill) ne s'applique pas ici, il protégeait la lisibilité d'une fiche déroulée.
 3. `<details>` **« 🟡 Suggestions · 💬 Remarques · ✍️ Style & altitude (N) »**, replié. `✍️ Style & altitude` y reste agrégé en 1-3 lignes, comme dans le skill.
@@ -126,7 +127,7 @@ Poste par `curl -X POST` sur `https://api.github.com/repos/<owner>/<repo>/issues
 
 INTERDITS ABSOLUS, sans exception :
 
-- **`add_issue_comment` et tout outil MCP d'écriture GitHub** — ils posteraient sous l'identité de l'utilisateur, alors que la review DOIT être signée `claude[bot]`. L'écriture passe exclusivement par `curl`.
+- **`add_issue_comment` et tout outil MCP d'écriture GitHub** — ils contourneraient les vérifications de `post-auto.py` (SHA relu, doublon). L'écriture passe par `post-auto.py`, ou par `curl` en repli.
 - `gh pr review` sous toutes ses formes (`--approve`, `--request-changes`), `gh pr merge`, `gh pr close`, `gh pr edit`, `gh pr ready`, et toute modification de label, d'assignee ou de reviewer — **y compris retirer le label `claude` qui a pu déclencher cette exécution**. La décision de merge appartient à l'auteur ; tu ne fais que commenter.
 
 Si tu n'as pas pu produire de review (diff illisible, PR fermée entre-temps), ne poste rien et explique-le.
@@ -137,5 +138,5 @@ Court, en français, dans cet ordre :
 
 1. **PR traitée** — numéro, titre, auteur, verdict, URL du commentaire posté ; ou la raison de l'abstention (PR fermée, déjà relue au SHA, doublon d'événement).
 2. **Canal de lecture** — le nom exact de l'outil qui a lu la CI, et l'état obtenu. Si la CI n'a pas pu être lue, l'erreur exacte. Ne résume pas ce point : il sert à valider le montage à deux canaux.
-3. **Auteur du commentaire** — l'identité constatée dans la réponse de l'API (attendu : `claude[bot]`).
+3. **Auteur du commentaire** — l'identité constatée dans la réponse de l'API (attendu : `arenier`).
 4. **Mode** — « label `claude` » (en précisant première review ou ré-étiquetage), « ouverture / mise à jour » (PR sans label), ou « repli (aucun `CCR_TRIGGER_PR_NUMBER`) ».
