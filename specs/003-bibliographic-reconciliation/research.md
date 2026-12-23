@@ -213,7 +213,18 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   (une adaptation cosigne l'original : la BD de Serena Blasco porte Nancy Springer en `702` ; deux
   œuvres qui ne partagent qu'un traducteur restent distinctes), **et** si les nombres de leurs
   titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans cette condition, 16 à 19 lunes fusionnent
-  à 0,875) et leurs numéros de tome aussi.
+  à 0,875).
+- **Numéro de tome** : deux notices aux numéros différents, ou dont une seule en porte un, sont deux
+  œuvres quand le titre du tome est aussi le nom de la série (« Éternels » tome 1 et tome 3, « La
+  Peste » et les quatre tomes de son manga). Une notice qui porte un numéro sans nommer de série est
+  traitée de même : rien ne dit que son titre est le sien. Quand le tome a son propre titre (« Du
+  côté de chez Swann »), le numéro ne sépare pas : la BnF met aussi dans ce champ le rang d'un livre
+  dans une collection, et « 2001, l'odyssée de l'espace » n'est pas une autre œuvre au n° 26 de la
+  « Collection Science-fiction ». Seule exception : deux numéros différents dans **la même** série
+  restent deux tomes. Et quand la lecture porte un numéro, la notice qui le porte et une notice qui
+  n'en porte pas ne sont réunies que si les auteurs principaux des deux ont été lus, ou d'aucune :
+  sinon l'adaptation numérotée ou l'original disparaîtrait des candidates. Une œuvre ne réunit jamais deux notices que leur numéro sépare, même par une
+  troisième qui ressemble aux deux.
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
   (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30. Il faut que la
@@ -233,7 +244,8 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
 
 Pour une œuvre, la notice représentative est, dans l'ordre : celle dont les **auteurs principaux**
 sont ceux qui ont été lus (jamais une adaptation cosignée par un dessinateur quand la lecture
-désigne l'original — « Le Mystère des pavots blancs ») ; puis la mieux notée ; à score égal, celle
+désigne l'original — « Le Mystère des pavots blancs ») ; puis celle qui porte le **numéro de tome
+lu**, quand une autre édition n'en porte pas ; puis la mieux notée ; à score égal, celle
 qui explique toute la lecture (« 17 lunes - Le livre de poche » désigne l'édition de cette
 collection) ; puis le plus petit ARK, pour un ordre stable. Jamais l'ordre de la réponse (FR-020).
 

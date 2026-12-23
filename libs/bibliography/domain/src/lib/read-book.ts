@@ -127,11 +127,12 @@ function decomposeTitle(title: string): TitleDecomposition {
     }
   }
 
-  // A title that is nothing but a number (« 1984 ») is a title, not a volume of nothing.
+  // A title that is nothing but a number (« 1984 ») is a title, not a volume of nothing. What its
+  // parentheses hold stays a volume: « 1984 (tome 2) ».
   if (segments.length === 0) {
     return {
       segments: [whole],
-      volume: undefined,
+      volume: volumeInParentheses,
       numberKept: undefined,
       isVolumeGuessed: false,
     };

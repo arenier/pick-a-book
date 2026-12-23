@@ -176,6 +176,12 @@ describe('ReadBook, what parentheses hold', () => {
   ])('reads %s', (_case, title, segments, volume) => {
     expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
   });
+
+  it('keeps the volume beside a title that is only a number (FR-019)', () => {
+    const read = unwrap(ReadBook.of('1984 (tome 2)'));
+
+    expect([read.segments, read.volume]).toStrictEqual([['1984'], 2]);
+  });
 });
 
 describe('ReadBook, the author decomposed', () => {

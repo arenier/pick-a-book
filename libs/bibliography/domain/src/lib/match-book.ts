@@ -40,12 +40,13 @@ export function matchBook(
     (assessment) => assessment.titleMatch !== 'none' && assessment.setAside === undefined,
   );
 
-  const namesMainAuthors = (assessment: Assessment) =>
-    areMainAuthorsRead(assessment.record, read, settings, rejectedForms);
-  const works = groupByWork(withoutSeriesAlone(matching, read, settings), settings).map((work) =>
-    representative(work, namesMainAuthors),
-  );
-  const ranked = rankedWorks(works, namesMainAuthors);
+  const reading = readingRules(read, settings, rejectedForms);
+  const works = groupByWork(
+    withoutSeriesAlone(matching, read, settings),
+    settings,
+    reading.tellsApart,
+  ).map((work) => representative(work, reading));
+  const ranked = rankedWorks(works, reading);
   const best = ranked.at(0);
   const candidates =
     best === undefined
@@ -151,7 +152,7 @@ function setAsideBy(
  */
 function rankedWorks(
   works: readonly Assessment[],
-  namesMainAuthors: (assessment: Assessment) => boolean,
+  { namesMainAuthors }: ReadingRules,
 ): Assessment[] {
   return works.toSorted(
     (left, right) =>
@@ -164,21 +165,51 @@ function rankedWorks(
 /**
  * The record that stands for a work (research.md §5.7): the one whose main authors are the ones
  * read — never an adaptation co-signed by an illustrator when the reading names the original —,
- * then the best scored, then the edition that explains the whole reading, then the smallest ARK.
- * Never the order of the answer (FR-020).
+ * then the one that carries the volume read, then the best scored, then the edition that explains
+ * the whole reading, then the smallest ARK. Never the order of the answer (FR-020).
  */
 function representative(
   work: readonly Assessment[],
-  namesMainAuthors: (assessment: Assessment) => boolean,
+  { namesMainAuthors, carriesVolumeRead }: ReadingRules,
 ): Assessment {
   const [chosen] = work.toSorted(
     (left, right) =>
       Number(namesMainAuthors(right)) - Number(namesMainAuthors(left)) ||
+      Number(carriesVolumeRead(right)) - Number(carriesVolumeRead(left)) ||
       right.score - left.score ||
       Number(right.titleMatch === 'full') - Number(left.titleMatch === 'full') ||
       byScoreThenArk(left, right),
   );
   return chosen;
+}
+
+/** What the reading says of a record beyond its score. */
+interface ReadingRules {
+  readonly namesMainAuthors: (assessment: Assessment) => boolean;
+  readonly carriesVolumeRead: (assessment: Assessment) => boolean;
+  /**
+   * Whether one record answers by its authors and the other by its volume: neither the original nor
+   * the adaptation numbered as read may hide the other from the user (research.md §5.6).
+   */
+  readonly tellsApart: (left: Assessment, right: Assessment) => boolean;
+}
+
+function readingRules(
+  read: ReadBook,
+  settings: MatchingSettings,
+  rejectedForms: RejectedForms,
+): ReadingRules {
+  const namesMainAuthors = ({ record }: Assessment) =>
+    areMainAuthorsRead(record, read, settings, rejectedForms);
+  const carriesVolumeRead = ({ record }: Assessment) =>
+    read.volume !== undefined && record.context.volume === read.volume;
+  return {
+    namesMainAuthors,
+    carriesVolumeRead,
+    tellsApart: (left, right) =>
+      carriesVolumeRead(left) !== carriesVolumeRead(right) &&
+      namesMainAuthors(left) !== namesMainAuthors(right),
+  };
 }
 
 /** Whether the reading names every main author of a record, which has at least one. */

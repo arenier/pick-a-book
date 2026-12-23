@@ -10,6 +10,7 @@ import {
   recordTitles,
   titleScore,
   withoutArticle,
+  withoutSubtitle,
 } from './title-forms.js';
 
 /** What the grouping needs of a record the matching rule kept. */
@@ -68,17 +69,26 @@ function isVolumeRead(record: CatalogRecord, read: ReadBook, threshold: number):
 
 /**
  * Records grouped by work, by our rule and never by the catalogue's work identifier (FR-007): the
- * same title, a main author of one among the authors of the other, the same numbers and the same
- * volume.
+ * same title, a main author of one among the authors of the other, the same numbers, and no volume
+ * that tells them apart — nor from any record already in the work: an edition that resembles two
+ * volumes of a series must not join them. `tellsApart` adds what the reading says.
  */
 export function groupByWork<T extends Ranked>(
   matching: readonly T[],
   settings: MatchingSettings,
+  tellsApart: (left: T, right: T) => boolean,
 ): T[][] {
+  const { titleThreshold } = settings.fields;
   const works: T[][] = [];
   for (const ranked of matching.toSorted(byScoreThenArk)) {
-    const work = works.find((members) =>
-      members.some((member) => sameWork(member.record, ranked.record, settings)),
+    const work = works.find(
+      (members) =>
+        members.some((member) => sameWork(member.record, ranked.record, settings)) &&
+        !members.some(
+          (member) =>
+            areVolumesApart(member.record, ranked.record, titleThreshold) ||
+            tellsApart(member, ranked),
+        ),
     );
     if (work === undefined) {
       works.push([ranked]);
@@ -91,11 +101,48 @@ export function groupByWork<T extends Ranked>(
 
 function sameWork(left: CatalogRecord, right: CatalogRecord, settings: MatchingSettings): boolean {
   const { titleThreshold, authorThreshold } = settings.fields;
+  return sameTitle(left, right, titleThreshold) && sameAuthor(left, right, authorThreshold);
+}
+
+/**
+ * Whether their numbers make two records two works (research.md §5.6). The catalogue numbers the
+ * volumes of a series and the books of a collection in one field: a number tells apart two volumes
+ * that share the name of their series, not two editions of a book that has a title of its own.
+ */
+function areVolumesApart(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  if (left.context.volume === right.context.volume) {
+    return false;
+  }
   return (
-    left.context.volume === right.context.volume &&
-    sameTitle(left, right, titleThreshold) &&
-    sameAuthor(left, right, authorThreshold)
+    isNamedAfterSeries(left, threshold) ||
+    isNamedAfterSeries(right, threshold) ||
+    areInOneSeries(left, right, threshold)
   );
+}
+
+/** Whether a numbered record has only the name of its series for a title, or may have. */
+function isNamedAfterSeries(record: CatalogRecord, threshold: number): boolean {
+  const { series, volume } = record.context;
+  if (volume === undefined) {
+    return false;
+  }
+  return (
+    series === undefined ||
+    recordTitles(record).some((title) => isSameSeries(title, series, threshold))
+  );
+}
+
+function areInOneSeries(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  return (
+    left.context.series !== undefined &&
+    right.context.series !== undefined &&
+    isSameSeries(left.context.series, right.context.series, threshold)
+  );
+}
+
+/** A series may carry its statement of responsibility: « Œuvres complètes / d'Albert Camus ». */
+function isSameSeries(left: string, right: string, threshold: number): boolean {
+  return formsSimilarity(withoutSubtitle(left), withoutSubtitle(right)) >= threshold;
 }
 
 /**
