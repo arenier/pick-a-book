@@ -1,22 +1,10 @@
-import { CircleCheck, CircleDashed, CircleQuestionMark, SearchX } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { cn } from '../lib/cn.js';
 
-/** The silhouettes a status can take, one per notion — the caller says which means what. */
-export const STATUS_ICONS = ['check', 'question', 'search-off', 'dashed'] as const;
-
-export type StatusIcon = (typeof STATUS_ICONS)[number];
-
-const ICONS = {
-  check: CircleCheck,
-  question: CircleQuestionMark,
-  'search-off': SearchX,
-  dashed: CircleDashed,
-} as const satisfies Record<StatusIcon, unknown>;
-
 export interface StatusLabelProps {
-  /** The silhouette before the words; decorative, since the words say the status. */
-  readonly icon: StatusIcon;
+  /** The icon before the words, of a silhouette of its own; hidden, since the words say it all. */
+  readonly icon: ReactNode;
   /** `attention` sets the status in ink and weight, for the one the user has to act on. */
   readonly tone?: 'quiet' | 'attention';
   /** The status, in words, from the caller's catalogue. */
@@ -29,8 +17,6 @@ export interface StatusLabelProps {
  * specs/003-bibliographic-reconciliation/design-brief.md §3).
  */
 export function StatusLabel({ icon, tone = 'quiet', children }: StatusLabelProps) {
-  const Icon = ICONS[icon];
-
   return (
     <span
       className={cn(
@@ -38,7 +24,9 @@ export function StatusLabel({ icon, tone = 'quiet', children }: StatusLabelProps
         tone === 'attention' ? 'font-medium text-foreground' : 'text-muted-foreground',
       )}
     >
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      <span aria-hidden="true" className="mt-0.5 shrink-0 [&>svg]:size-4">
+        {icon}
+      </span>
       {children}
     </span>
   );

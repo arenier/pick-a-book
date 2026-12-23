@@ -6,10 +6,5 @@ export { Input } from './components/input.js';
 export { PhotoPicker, type PhotoPickerProps } from './components/photo-picker.js';
 export { PhotoPreview, type PhotoPreviewProps } from './components/photo-preview.js';
 export { Spinner } from './components/spinner.js';
-export {
-  STATUS_ICONS,
-  StatusLabel,
-  type StatusIcon,
-  type StatusLabelProps,
-} from './components/status-label.js';
+export { StatusLabel, type StatusLabelProps } from './components/status-label.js';
 export { cn } from './lib/cn.js';
