@@ -14,8 +14,11 @@ const SUBTITLE_SEPARATOR = /\s+[:/]\s+/u;
 
 const NUMBER = /\d+/gu;
 
-/** A word that may be a Roman numeral. One letter alone is not enough: « Malcolm X », « V ». */
-const ROMAN_WORD = /(?<=^| )[ivx]{2,}(?= |$)/gu;
+/**
+ * A word that may be a Roman numeral, a century's ordinal included: « XVe », « XVème ». One letter
+ * alone is not enough: « Malcolm X », « V ». « Vie » is the word before it is the sixth.
+ */
+const ROMAN_WORD = /(?<=^| )(?!vie(?: |$))([ivx]{2,})(?:e|eme)?(?= |$)/gu;
 
 /**
  * The forms a title is compared under: as written, and without its initial article — « Cuisine
@@ -80,8 +83,8 @@ export function numbersOf(normalizedTitle: string): string {
 }
 
 function numbersIn(normalizedTitle: string): number[] {
-  const roman = (normalizedTitle.match(ROMAN_WORD) ?? [])
-    .map((word) => romanValue(word))
+  const roman = [...normalizedTitle.matchAll(ROMAN_WORD)]
+    .map(([, numeral = '']) => romanValue(numeral))
     .filter((value) => value !== undefined);
   return [...(normalizedTitle.match(NUMBER) ?? []).map(Number), ...roman];
 }

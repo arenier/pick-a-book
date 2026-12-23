@@ -16,6 +16,11 @@ describe('normalizeText', () => {
     expect(normalizeText("L'Œil du loup, Ægée")).toBe('l oeil du loup aegee');
   });
 
+  it('reads a superscript letter as the letter, as an ordinal is written either way', () => {
+    expect(normalizeText('XVᵉ siècle')).toBe('xve siecle');
+    expect(normalizeText('Iᵉʳ')).toBe('ier');
+  });
+
   it('folds punctuation and separators to single spaces', () => {
     expect(normalizeText('Voyage au bout de la nuit.')).toBe('voyage au bout de la nuit');
     expect(normalizeText('Saint-Exupéry')).toBe('saint exupery');

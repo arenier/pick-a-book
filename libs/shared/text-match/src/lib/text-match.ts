@@ -4,8 +4,8 @@
  * and the odd OCR typo.
  *
  * A shared primitive on purpose (ADR 0002): the recognition bench (#10) uses it to score a
- * detection against the ground truth, and bibliographic reconciliation, when it lands, will
- * match a read title against a reference the same way. Neither should carry its own copy.
+ * detection against the ground truth, and bibliographic reconciliation to match a read title
+ * against a catalogue record. Neither should carry its own copy.
  */
 
 /**
@@ -18,13 +18,17 @@ const DEFAULT_THRESHOLD = 0.85;
 
 /**
  * Folds a string to its comparable core: lower case, no diacritics, ligatures spelt out (« œ »
- * as « oe », as catalogues write them), alphanumerics separated by single spaces. Everything else — punctuation, symbols, runs of space — collapses.
+ * as « oe », as catalogues write them), superscript letters as plain ones (« XVᵉ » as « xve »),
+ * alphanumerics separated by single spaces. Everything else — punctuation, symbols, runs of
+ * space — collapses.
  *
- * Exposed, not private: reconciliation will want the same canonical form to key on.
+ * Exposed, not private: reconciliation compares the numbers of two titles on this form.
  */
 export function normalizeText(raw: string): string {
   return (
     raw
+      // A superscript letter is a diacritic to Unicode: « XVᵉ » would lose the « e » of « XVe ».
+      .replaceAll(/\p{Modifier_Letter}/gu, (letter) => letter.normalize('NFKD'))
       .normalize('NFD')
       // Strip the combining marks NFD split off, so "é" becomes "e".
       .replaceAll(/\p{Diacritic}/gu, '')

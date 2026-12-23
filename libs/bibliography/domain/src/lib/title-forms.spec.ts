@@ -48,8 +48,21 @@ describe('titleScore, two titles or one misread', () => {
     ['Louis XVII', 'Louis XVI'],
     ['Les Bourbons, de Henri IV à Louis XIV', 'Les Bourbons, de Henri IV à Louis XVI'],
     ['Histoire de France XIX', 'Histoire de France XX'],
+    ['La France au XIXe siècle', 'La France au XXe siècle'],
+    ['La France au XIXᵉ siècle', 'La France au XXᵉ siècle'],
   ])('tells « %s » from « %s »', (read, recorded) => {
     expect(titleScore(read, aRecord({ title: recorded }))).toBeLessThan(0.85);
+  });
+
+  it.each([
+    ['La Nuit dernière au XVᵉ siècle', 'La nuit dernière au XVe siècle'],
+    ['La Nuit dernière au XVe siècle', 'La nuit dernière au XVème siècle'],
+    ['La Nuit dernière au XVᵉ siècle', 'La nuit dernière au 15e siècle'],
+    ['Rome au VIᵉ siècle', 'Rome au VIe siècle'],
+    ['La Vie devant soi', 'La vie devant soi'],
+    ['La Vie mode d’emploi', 'La vue mode d’emploi'],
+  ])('reads one century, or one word, in « %s » and « %s »', (read, recorded) => {
+    expect(titleScore(read, aRecord({ title: recorded }))).toBeGreaterThanOrEqual(0.85);
   });
 
   // Only the numerals of I, V and X: « dix », « mi » or « cd » are words before they are numbers.
