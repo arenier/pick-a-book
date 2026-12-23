@@ -183,6 +183,8 @@ une variable pas encore appliquée (`SHELF_SCANNER_PROVIDER` ou `BIBLIOGRAPHIC_C
 production, par exemple) ne démarre pas ; le journal de la révision nomme la variable. **Avant cet
 `apply`, remplir `GEMINI_API_KEY`** dans Secret Manager : la production lit les étagères avec Gemini,
 service payant, et l'API refuse de démarrer sans la clé du scanner choisi.
+Elle ne vérifie que sa présence : après le déploiement, analyser une vraie photo prouve que la clé est
+valide.
 
 Prérequis Cloud Build, une seule fois sur un projet neuf :
 

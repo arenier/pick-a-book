@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { loadEnvironment } from './environment';
+import { InvalidEnvironment, loadEnvironment } from './environment';
 
 /** A production environment that boots: each test spoils the variable it is about. */
 const production = {
@@ -18,6 +18,14 @@ const load = (overrides: NodeJS.ProcessEnv = {}) =>
   loadEnvironment({ ...production, ...overrides });
 
 describe('loadEnvironment, WEB_ORIGIN in production', () => {
+  // In production the front is a second Cloud Run service on its own origin (ADR 0004): with
+  // no origin configured, every browser call would fail as an opaque CORS error, seen only
+  // after the deploy. The boot fails instead, naming the variable, like any other required one.
+  it('requires WEB_ORIGIN in production, naming it', () => {
+    expect(() => load({ WEB_ORIGIN: undefined })).toThrow(InvalidEnvironment);
+    expect(() => load({ WEB_ORIGIN: undefined })).toThrow(/WEB_ORIGIN is required/u);
+  });
+
   it('accepts WEB_ORIGIN in production when it is set', () => {
     expect(load().webOrigin).toBe('https://front.run.app');
   });

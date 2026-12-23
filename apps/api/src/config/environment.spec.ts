@@ -117,14 +117,6 @@ describe('loadEnvironment, CORS origin (ADR 0004: two origins)', () => {
   it('rejects a WEB_ORIGIN that is not an http(s) origin', () => {
     expect(() => load({ WEB_ORIGIN: 'localhost:4200' })).toThrow(/WEB_ORIGIN/u);
   });
-
-  // In production the front is a second Cloud Run service on its own origin (ADR 0004): with
-  // no origin configured, every browser call would fail as an opaque CORS error, seen only
-  // after the deploy. The boot fails instead, naming the variable, like any other required one.
-  it('requires WEB_ORIGIN in production, naming it', () => {
-    expect(() => load({ NODE_ENV: 'production' })).toThrow(InvalidEnvironment);
-    expect(() => load({ NODE_ENV: 'production' })).toThrow(/WEB_ORIGIN is required/u);
-  });
 });
 
 describe('loadEnvironment, GOOGLE_CLOUD_PROJECT (log correlation)', () => {
@@ -185,6 +177,15 @@ describe('loadEnvironment, shelf scanner selection (ADR 0005)', () => {
     expect(load({ SHELF_SCANNER_API_KEY: 'leftover' }).shelfScanner).toStrictEqual({
       provider: 'stub',
     });
+  });
+});
+
+describe('loadEnvironment, the key of the shelf scanner', () => {
+  // A key pasted into Secret Manager often ends with a line break, which no header can carry.
+  it('trims the key', () => {
+    expect(
+      load({ SHELF_SCANNER_PROVIDER: 'gemini', GEMINI_API_KEY: ' a-key\n' }).shelfScanner,
+    ).toStrictEqual({ provider: 'gemini', apiKey: 'a-key' });
   });
 });
 
