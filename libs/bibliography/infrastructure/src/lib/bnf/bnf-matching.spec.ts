@@ -91,6 +91,36 @@ const CONFIRMED = [
     ['confirmed', 'ark:/12148/cb423494549'],
   ],
   [
+    'a volume read with no word that says so',
+    { title: 'Éternels 3', author: 'Alyson Noël' },
+    { title: 'Éternels 3', author: 'Alyson Noël' },
+    ['confirmed', 'ark:/12148/cb423494549'],
+  ],
+  [
+    'a volume in Roman numerals, never the series alone',
+    { title: 'Éternels', author: 'Alyson Noël' },
+    { title: 'Éternels (III)', author: 'Alyson Noël' },
+    ['confirmed', 'ark:/12148/cb423494549'],
+  ],
+  [
+    'a volume by its title and its Roman numeral',
+    { title: 'Hollow City', author: 'Riggs' },
+    { title: 'Hollow City (II)', author: 'Riggs' },
+    ['confirmed', 'ark:/12148/cb43835121b'],
+  ],
+  [
+    'a volume whose spine also carries the number of its collection',
+    { title: 'La Mer des Monstres' },
+    { title: 'La Mer des Monstres (1495)', author: 'Rick Riordan' },
+    ['confirmed', 'ark:/12148/cb41057542n'],
+  ],
+  [
+    'a title that asks a question',
+    { title: 'Qui es-tu Alaska ?', author: 'John Green' },
+    { title: 'Qui es-tu Alaska ?', author: 'John Green' },
+    ['confirmed', 'ark:/12148/cb411348597'],
+  ],
+  [
     'a novel and its comic adaptation under one title',
     { title: 'Le Mystère des pavots blancs', author: 'Nancy Springer' },
     { title: 'Le Mystère des pavots blancs', author: 'Nancy Springer' },

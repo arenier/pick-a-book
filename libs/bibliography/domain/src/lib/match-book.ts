@@ -102,15 +102,30 @@ function assess(
 
 /**
  * How a record's title answers the reading, and the volume that leaves to compare. A number kept in
- * the title wins only when it explains the whole reading: « Percy Jackson - 2 » stays a volume.
+ * the title wins when it explains the whole reading, and « Percy Jackson - 2 » stays a volume. It
+ * also stands in for a volume that finds no title, or that was only guessed and is not the
+ * record's: a doubt is ambiguous, never « non trouvé » (FR-004).
  */
 function bestReading(read: ReadBook, record: CatalogRecord, threshold: number) {
   const matchOf = (reading: TitleReading) => ({
     title: titleMatchOf(reading, record, threshold),
     volume: reading.volume,
   });
-  const numberKept = read.numberKept === undefined ? undefined : matchOf(read.numberKept);
-  return numberKept?.title.match === 'full' ? numberKept : matchOf(read);
+  const asVolume = matchOf(read);
+  if (read.numberKept === undefined) {
+    return asVolume;
+  }
+  const asTitle = matchOf(read.numberKept);
+  const isVolumeRefuted = read.isVolumeGuessed && isAnotherVolume(read.volume, record);
+  return asTitle.title.match === 'full' || asVolume.title.match === 'none' || isVolumeRefuted
+    ? asTitle
+    : asVolume;
+}
+
+/** Whether the record carries another volume than the one read; one with no number does not. */
+function isAnotherVolume(volumeRead: number | undefined, record: CatalogRecord): boolean {
+  const { volume } = record.context;
+  return volumeRead !== undefined && volume !== undefined && volume !== volumeRead;
 }
 
 function setAsideBy(
@@ -121,8 +136,7 @@ function setAsideBy(
 ): SetAside | undefined {
   // Another volume than the one read (FR-019). A record with no number is no contradiction: its
   // title match is partial instead (`titleMatchOf`).
-  const volume = record.context.volume;
-  if (volumeRead !== undefined && volume !== undefined && volume !== volumeRead) {
+  if (isAnotherVolume(volumeRead, record)) {
     return 'volume';
   }
   if (author !== undefined && author < authorThreshold) {

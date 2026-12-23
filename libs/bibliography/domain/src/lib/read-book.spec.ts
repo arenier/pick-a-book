@@ -112,6 +112,72 @@ describe('ReadBook, a volume mention that may belong to the title', () => {
   );
 });
 
+describe('ReadBook, a number written with no volume word', () => {
+  it.each([
+    ['Olivier Rameau 6', ['Olivier Rameau'], 6],
+    ['Artemis Fowl /8', ['Artemis Fowl'], 8],
+    ['Night World 4 - Ange Noir', ['Night World', 'Ange Noir'], 4],
+    ['Gus - 1. Nathalie', ['Gus', 'Nathalie'], 1],
+    ['Un été 42', ['Un été'], 42],
+  ])('reads « %s » as a volume that is only guessed', (title, segments, volume) => {
+    const read = unwrap(ReadBook.of(title));
+
+    expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
+    expect(read.isVolumeGuessed).toBe(true);
+  });
+
+  it('keeps the number in a second reading, the title as written', () => {
+    expect(asTitle('Un été 42')).toStrictEqual({ segments: ['Un été 42'], volume: undefined });
+  });
+
+  it.each([
+    ['Fahrenheit 451', ['Fahrenheit 451'], undefined],
+    ['325.000 francs', ['325.000 francs'], undefined],
+    ['Apollo 13 - Tome 2', ['Apollo 13'], 2],
+    ['Apollo 13 (tome 2)', ['Apollo 13'], 2],
+  ])('guesses no volume in « %s »', (title, segments, volume) => {
+    const read = unwrap(ReadBook.of(title));
+
+    expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
+    expect(read.isVolumeGuessed).toBe(false);
+  });
+});
+
+describe('ReadBook, the punctuation a spine puts around a volume', () => {
+  it.each([
+    ['Memory, T.1: Le Bal des Mandibules', ['Memory,', 'Le Bal des Mandibules'], 1],
+    ["Mathieu Lamy, T2: Et l'Ange", ['Mathieu Lamy,', "Et l'Ange"], 2],
+    ["L'Œil d'Horus, Tome 1.", ["L'Œil d'Horus,"], 1],
+    ['Dune, T. II, Le Messie', ['Dune, Le Messie'], 2],
+    ['17 Lunes - 2ᵉ', ['17 Lunes'], 2],
+  ])('reads the volume of « %s »', (title, segments, volume) => {
+    expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
+  });
+});
+
+describe('ReadBook, what parentheses hold', () => {
+  it.each([
+    ['a volume in Roman numerals', 'Hollow City (II)', ['Hollow City'], 2],
+    ['a volume in digits', 'La Grotte du dragon (2)', ['La Grotte du dragon'], 2],
+    [
+      'a number of a collection, no volume',
+      'La Mer des Monstres (1495)',
+      ['La Mer des Monstres'],
+      undefined,
+    ],
+    [
+      'a number of a collection beside the volume',
+      'Le Monde de Narnia 1 - Le Neveu du Magicien (1686)',
+      ['Le Monde de Narnia', 'Le Neveu du Magicien'],
+      1,
+    ],
+    ['the whole title', '(La Peste)', ['La Peste'], undefined],
+    ['nothing', '()', ['()'], undefined],
+  ])('reads %s', (_case, title, segments, volume) => {
+    expect(decompose(title)).toStrictEqual({ segments, volume, names: [] });
+  });
+});
+
 describe('ReadBook, the author decomposed', () => {
   describe('decomposes the author', () => {
     it.each([

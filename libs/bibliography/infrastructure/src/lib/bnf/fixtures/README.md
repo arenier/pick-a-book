@@ -39,6 +39,9 @@ ne trouverait pas d'enregistrement.
 | `peste-novel-and-manga.xml` | † roman et adaptation en manga de quatre tomes sous le même titre (20 notices sur 58) | `bib.title all "La Peste" and bib.author all "Albert Camus" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `odyssee-2001.xml` | † un nombre qui appartient au titre, lu comme une mention de tome | `bib.title all "l'odyssée de l'espace" and bib.author all "Arthur Clarke" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `multilingual-author-only.xml` | † notices multilingues, titres et éditeurs marqués `xml:lang` (100 notices sur 624) | `bib.author all "Jean-Paul Sartre" and bib.doctype any "a"` · `dublincore` · 100 |
+| `eternels-3.xml` | † un tome lu sans mot qui le dise, demandé avec le titre | `bib.title all "Éternels 3" and bib.author all "Alyson Noël" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `hollow-city.xml` | † un tome lu en chiffres romains entre parenthèses | `bib.title all "Hollow City" and bib.author all "Riggs" and bib.doctype any "a"` · `unimarcXchange` · 20 |
+| `question-mark.xml` | † un titre qui porte un « ? », joker en CQL | `bib.title all "Qui es-tu Alaska ?" and bib.author all "John Green" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 | `empty-term-diagnostic.xml` | † un diagnostic SRU (« Termes vides non supportés ») rendu en HTTP 200 avec 0 notice | `bib.title all "" and bib.doctype any "a"` · `unimarcXchange` · 20 |
 
 ## Ce que les enregistrements ont appris
@@ -49,6 +52,10 @@ ne trouverait pas d'enregistrement.
   (collection) avec « tome 4 » en `$v`.
 - Le numéro d'une notice d'autorité est en `$3` des zones `700`–`702`, et se demande par
   `aut.recordid`.
+- L'index titre contient aussi la série et son tome (`225`) : « Éternels 3 » rend les trois éditions du
+  tome 3, dont le titre propre est « Le pays des ombres ».
+- Un « ? » est un joker en CQL, mais la BnF l'ignore : « Qui es-tu Alaska ? » rend ses six éditions,
+  comme « Alaska? » sans espace (essayé le 2026-12-23, non enregistré).
 - Les titres portent la ligature « œ » écrite « oe ».
 - En Dublin Core, une notice multilingue répète ses champs avec un attribut `xml:lang`, la
   translittération d'abord.

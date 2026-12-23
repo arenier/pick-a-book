@@ -45,6 +45,12 @@ export const RECORDINGS = {
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22l%27odyss%C3%A9e+de+l%27espace%22+and+bib.author+all+%22Arthur+Clarke%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
   'multilingual-author-only':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22Jean-Paul+Sartre%22+and+bib.doctype+any+%22a%22&recordSchema=dublincore&maximumRecords=100',
+  'eternels-3':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22%C3%89ternels+3%22+and+bib.author+all+%22Alyson+No%C3%ABl%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
+  'hollow-city':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Hollow+City%22+and+bib.author+all+%22Riggs%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
+  'question-mark':
+    'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22Qui+es-tu+Alaska+%3F%22+and+bib.author+all+%22John+Green%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
   'empty-term-diagnostic':
     'https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.title+all+%22%22+and+bib.doctype+any+%22a%22&recordSchema=unimarcXchange&maximumRecords=20',
 } as const;

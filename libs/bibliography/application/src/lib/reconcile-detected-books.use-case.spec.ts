@@ -99,7 +99,8 @@ function aShelfOfThirty() {
   const catalog = new ScriptedBibliographicCatalog({ latencyMs: 1500 });
   const books = Array.from({ length: 30 }, (_, position) => ({
     position,
-    title: `Livre ${position}`,
+    // In one word: a number of its own would read as a volume, and be asked twice.
+    title: `Livre${position}`,
     author: `Auteur ${position}`,
   }));
   for (const book of books) {

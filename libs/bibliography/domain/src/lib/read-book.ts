@@ -10,7 +10,7 @@ const TITLE_MAX_LENGTH = 500;
 const PARENTHESISED = /\(([^)]*)\)/gu;
 
 /** Where a read title splits into segments, a typographic dash included (research.md §5.1). */
-const SEGMENT_SEPARATOR = /\s+[-–—:/]\s+/u;
+const SEGMENT_SEPARATOR = /\s+[-–—:/]\s+|:\s+/u;
 
 /**
  * Where a read author splits into names. The dash only when spaced: « D. Pennac - J. Ferrandez »
@@ -19,15 +19,24 @@ const SEGMENT_SEPARATOR = /\s+[-–—:/]\s+/u;
 const NAME_SEPARATOR = /\s+[-–—]\s+|\s*\/\s*|\s+et\s+|\s*&\s*|\s*,\s*/u;
 
 /** « tome 3 », « T2 », « vol. 4 », « n° 5 ». */
-const VOLUME_MARKER = /(?:^|\s)(?:tome|t\.?|vol\.?|volume|n°|no\.?)\s*(\d+)(?=\s|$)/iu;
+const VOLUME_MARKER = /(?:^|\s)(?:tome|t\.?|vol\.?|volume|n°|no\.?)\s*(\d+)[.,]?(?=\s|$)/iu;
 
 /** « tome IV », « T. II »: a word of its own, or « Ti Jean » would be a volume 1. */
-const ROMAN_VOLUME_MARKER = /(?:^|\s)(?:tome|t|vol|volume)(?:\.\s*|\s+)([ivx]+)(?=\s|$)/iu;
+const ROMAN_VOLUME_MARKER = /(?:^|\s)(?:tome|t|vol|volume)(?:\.\s*|\s+)([ivx]+)[.,]?(?=\s|$)/iu;
 
 /** « 2e », « 3ème », « 1er » — at the end of a segment, where a volume is written. */
-const VOLUME_ORDINAL = /(?:^|\s)(\d+)\s*(?:e|ème|eme|er|nd|nde)$/iu;
+const VOLUME_ORDINAL = /(?:^|\s)(\d+)\s*(?:e|ᵉ|ème|eme|er|nd|nde)$/iu;
 
 const LONE_NUMBER = /^\d+$/u;
+
+/** What parentheses hold when it is a volume: « (2) », « (II) » — « (1495) » numbers a collection. */
+const LONE_VOLUME = /^(?:\d{1,2}|[ivx]+)$/iu;
+
+/** « Olivier Rameau 6 », « 1. Nathalie »: a volume written with no word that says so. */
+const GUESSED_VOLUMES = [
+  /^(?<rest>.*\S)\s+\/?(?<volume>\d{1,2})$/u,
+  /^(?<volume>\d{1,2})\.\s+(?<rest>\S.*)$/u,
+];
 
 /** One way to read a title: the segments to find in a record, and the volume to compare. */
 export interface TitleReading {
@@ -59,6 +68,8 @@ export class ReadBook {
      * parentheses.
      */
     readonly numberKept: TitleReading | undefined,
+    /** Whether nothing says that the number is a volume: « Éternels 3 », but also « Charly 9 ». */
+    readonly isVolumeGuessed: boolean,
     /** One entry per person named in the author; empty when no author was read. */
     readonly names: readonly string[],
   ) {}
@@ -81,10 +92,10 @@ export class ReadBook {
       return err(new InvalidValue('ReadBook: an author read cannot be empty'));
     }
 
-    const { segments, volume, numberKept } = decomposeTitle(title);
+    const { segments, volume, numberKept, isVolumeGuessed } = decomposeTitle(title);
     const names = author === undefined ? [] : author.split(NAME_SEPARATOR).filter(Boolean);
 
-    return ok(new ReadBook(title, author, segments, volume, numberKept, names));
+    return ok(new ReadBook(title, author, segments, volume, numberKept, isVolumeGuessed, names));
   }
 
   /** The title without its mentions, its segments joined: what a whole-title query asks for. */
@@ -93,17 +104,18 @@ export class ReadBook {
   }
 }
 
-function decomposeTitle(
-  title: string,
-): TitleReading & { readonly numberKept: TitleReading | undefined } {
-  let volumeInParentheses: number | undefined;
-  for (const [, inside = ''] of title.matchAll(PARENTHESISED)) {
-    volumeInParentheses ??= volumeMention(inside.trim())?.volume;
-  }
+interface TitleDecomposition extends TitleReading {
+  readonly numberKept: TitleReading | undefined;
+  readonly isVolumeGuessed: boolean;
+}
 
-  const written = spacesNormalised(title.replaceAll(PARENTHESISED, ' '))
-    .split(SEGMENT_SEPARATOR)
-    .map((segment) => segment.trim());
+function decomposeTitle(title: string): TitleDecomposition {
+  const volumeInParentheses = [...title.matchAll(PARENTHESISED)]
+    .map(([, inside = '']) => volumeInside(inside.trim()))
+    .find((volume) => volume !== undefined);
+  const whole = withoutParentheses(title);
+
+  const written = whole.split(SEGMENT_SEPARATOR).map((segment) => segment.trim());
   const segments: string[] = [];
   let volumeInTitle: number | undefined;
   for (const segment of written) {
@@ -118,17 +130,59 @@ function decomposeTitle(
   // A title that is nothing but a number (« 1984 ») is a title, not a volume of nothing.
   if (segments.length === 0) {
     return {
-      segments: [spacesNormalised(title.replaceAll(PARENTHESISED, ' '))],
+      segments: [whole],
       volume: undefined,
       numberKept: undefined,
+      isVolumeGuessed: false,
     };
+  }
+  const volume = volumeInParentheses ?? volumeInTitle;
+  if (volume === undefined) {
+    return withGuessedVolume(segments);
   }
   return {
     segments,
-    volume: volumeInParentheses ?? volumeInTitle,
+    volume,
     numberKept:
       volumeInTitle === undefined ? undefined : { segments: written, volume: volumeInParentheses },
+    isVolumeGuessed: false,
   };
+}
+
+/** The title without what its parentheses hold — or with it, when they hold the whole title. */
+function withoutParentheses(title: string): string {
+  const outside = spacesNormalised(title.replaceAll(PARENTHESISED, ' '));
+  const everything = spacesNormalised(title.replaceAll(/[()]/gu, ' '));
+  return outside || everything || title;
+}
+
+/** The volume a mention in parentheses is, or holds. */
+function volumeInside(inside: string): number | undefined {
+  if (LONE_VOLUME.test(inside)) {
+    return LONE_NUMBER.test(inside) ? Number(inside) : romanValue(inside);
+  }
+  return LONE_NUMBER.test(inside) ? undefined : volumeMention(inside)?.volume;
+}
+
+/**
+ * The reading of a title that marks no volume: the first number a segment ends or opens with may
+ * be one. Two digits at most: « Fahrenheit 451 » is no volume.
+ */
+function withGuessedVolume(written: readonly string[]): TitleDecomposition {
+  for (const [index, segment] of written.entries()) {
+    for (const pattern of GUESSED_VOLUMES) {
+      const guessed = pattern.exec(segment)?.groups;
+      if (guessed !== undefined) {
+        return {
+          segments: written.with(index, guessed['rest']),
+          volume: Number(guessed['volume']),
+          numberKept: { segments: written, volume: undefined },
+          isVolumeGuessed: true,
+        };
+      }
+    }
+  }
+  return { segments: written, volume: undefined, numberKept: undefined, isVolumeGuessed: false };
 }
 
 /** The volume a segment mentions, and what remains of the segment once the mention is out. */

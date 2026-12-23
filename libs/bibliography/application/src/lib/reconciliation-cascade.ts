@@ -137,18 +137,23 @@ export class ReconciliationCascade {
  * The steps for a reading: title and author, then the author alone, only when an author was read;
  * the title alone; then each segment of a title that has several. The first person named stands
  * for the author: the catalogue finds no record by « Pennac - Ferrandez ».
+ *
+ * A step that asks a title may ask it twice (`titlesToAsk`).
  */
 function stepsFor(read: ReadBook): Step[] {
   const author = read.names.at(0);
-  const title = read.titleWithoutMentions;
+  const titles = titlesToAsk(read);
   const wanted: { step: CascadeStep; fields: Parameters<typeof CatalogQuery.of>[0] }[] = [
     ...(author === undefined
       ? []
       : [
-          { step: 'title_and_author' as const, fields: { title, author, ...FULL_PAGE } },
+          ...titles.map((title) => ({
+            step: 'title_and_author' as const,
+            fields: { title, author, ...FULL_PAGE },
+          })),
           { step: 'author_only' as const, fields: { author, ...AUTHOR_PAGE } },
         ]),
-    { step: 'title_only', fields: { title, ...FULL_PAGE } },
+    ...titles.map((title) => ({ step: 'title_only' as const, fields: { title, ...FULL_PAGE } })),
     ...segmentsToAsk(read).map((segment) => ({
       step: 'segment' as const,
       fields: { title: segment, ...FULL_PAGE },
@@ -158,6 +163,15 @@ function stepsFor(read: ReadBook): Step[] {
     const query = CatalogQuery.of(fields);
     return query.ok ? [{ step, query: query.value }] : [];
   });
+}
+
+/**
+ * The title to ask, its mentions left out. A number that only may be a volume is asked with the
+ * title first: the catalogue indexes both, and « Charly 9 » would be lost among the « Charly ».
+ */
+function titlesToAsk(read: ReadBook): readonly string[] {
+  const asWritten = read.isVolumeGuessed ? (read.numberKept?.segments ?? []) : [];
+  return [...(asWritten.length > 0 ? [asWritten.join(' ')] : []), read.titleWithoutMentions];
 }
 
 /**

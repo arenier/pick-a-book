@@ -153,6 +153,55 @@ describe('ReconcileDetectedBooksUseCase, a title that opens with a number', () =
   });
 });
 
+describe('ReconcileDetectedBooksUseCase, a title that ends with a number', () => {
+  const NOEL = { position: 0, title: 'Éternels 3', author: 'Alyson Noël' };
+
+  // The catalogue indexes the volume of a series with its title: asked as written, the page holds
+  // the volume read, and « Charly 9 » is not lost among the books titled « Charly ».
+  it('asks the title as written, then without the number it may not own', async () => {
+    const catalog = new ScriptedBibliographicCatalog();
+    const { useCase } = aReconciliation({ catalog });
+
+    await reconcile(useCase, [NOEL]);
+
+    expect(queriesOf(catalog)).toStrictEqual([
+      ['full', 20, 'Éternels 3', 'Alyson Noël'],
+      ['full', 20, 'Éternels', 'Alyson Noël'],
+      ['light', 100, '', 'Alyson Noël'],
+      ['full', 20, 'Éternels 3', ''],
+      ['full', 20, 'Éternels', ''],
+    ]);
+  });
+
+  it('asks nothing more once the title as written finds the book', async () => {
+    const third = aCatalogRecord('ark:/12148/cb3', 'Le pays des ombres', ['Noël, Alyson'], {
+      series: 'Éternels',
+      volume: 3,
+    });
+    const catalog = new ScriptedBibliographicCatalog().answers(
+      { title: 'Éternels 3', author: 'Alyson Noël' },
+      [third],
+    );
+    const { useCase } = aReconciliation({ catalog });
+
+    const reconciliation = await reconcile(useCase, [NOEL]);
+
+    expect(statusesOf(reconciliation)).toStrictEqual(['confirmed']);
+    expect(catalog.queries).toHaveLength(1);
+  });
+});
+
+describe('ReconcileDetectedBooksUseCase, a title written in parentheses', () => {
+  it('asks what they hold', async () => {
+    const catalog = new ScriptedBibliographicCatalog();
+    const { useCase } = aReconciliation({ catalog });
+
+    await reconcile(useCase, [{ position: 0, title: '(La Peste)' }]);
+
+    expect(queriesOf(catalog)).toStrictEqual([['full', 20, 'La Peste', '']]);
+  });
+});
+
 describe('ReconcileDetectedBooksUseCase, where the cascade stops', () => {
   const twoWorks = [
     aCatalogRecord('ark:/12148/cbplace1', 'La place', ['Ernaux, Annie']),

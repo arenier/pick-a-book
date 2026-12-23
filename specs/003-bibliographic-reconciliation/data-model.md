@@ -16,7 +16,7 @@ Tout échec attendu est un `Err` de `Result` (`libs/shared/result`, ADR 0013), d
 | Type | Contenu | Validation à la construction |
 |---|---|---|
 | `ShelfBookRef` | `scanRef` (identifiant de l'analyse, opaque) + `position` | `scanRef` UUID ; `position` entier ≥ 0 |
-| `ReadBook` | ce que la reconnaissance a lu : `title`, `author?`, et leur décomposition (research §5.1) — `segments`, `volume?` (mention de tome), `numberKept?` (l'autre lecture, quand le nombre peut appartenir au titre), `names` | titre non vide après normalisation des espaces, ≤ 500 caractères (même borne que `BookTitle` de `recognition`) ; auteur absent ou non vide |
+| `ReadBook` | ce que la reconnaissance a lu : `title`, `author?`, et leur décomposition (research §5.1) — `segments`, `volume?` (mention de tome), `numberKept?` (l'autre lecture, quand le nombre peut appartenir au titre), `isVolumeGuessed` (rien ne dit que le nombre est un tome : « Éternels 3 »), `names` | titre non vide après normalisation des espaces, ≤ 500 caractères (même borne que `BookTitle` de `recognition`) ; auteur absent ou non vide |
 | `CatalogQuery` | `title?`, `author?`, `maxRecords`, `format` (`full` \| `light`) | au moins un de `title`, `author` ; `maxRecords` entier dans [1, 100] |
 | `CatalogName` | nom du catalogue interrogé (`bnf`, `stub`, `offline`) | non vide, `[a-z0-9-]+` |
 | `CatalogRecordId` | identifiant stable de la notice : l'ARK pour la BnF | non vide, ≤ 200 caractères |
@@ -65,7 +65,7 @@ l'application les a obtenues.
 `MatchingSettings` (valeurs de l'étude de l'issue #20, objet construit validé — seuils dans [0, 1],
 entiers ≥ 1) : seuil titre 0,85 ; seuil auteur 0,85 ; poids titre 0,7 ; marge 0,1 ; candidats max 5 ;
 écartés conservés max 3 ; poids des étapes et pénalité sans auteur du score de réconciliation
-(research §5.8). Les séparateurs (segments ` - `, ` : `, ` / ` ; noms ` - `, tirets ` – ` et ` — ` compris, `/`, ` et `, `&`, `,`)
+(research §5.8). Les séparateurs (segments ` - `, ` : `, `: `, ` / ` ; noms ` - `, tirets ` – ` et ` — ` compris, `/`, ` et `, `&`, `,`)
 et les articles initiaux sont des règles fixes de la lecture (`ReadBook`, formes de titre), pas des
 réglages : le bench mesure des seuils, pas une grammaire.
 
@@ -158,7 +158,8 @@ promesse est rejetée et le filtre global répond 500 (`error-policy.md`).
 `needsAttempt()`, déroule la **cascade** (research §5) — titre et auteur (20 notices, `full`), auteur
 seul (100 notices, `light`, puis appariement local du titre), titre seul (20 notices, `full`), puis
 chaque segment d'un titre qui en a plusieurs —, les deux premières étapes seulement si un auteur a été lu, en
-demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferrandez ») ; s'arrête à la
+demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferrandez ») ; une étape
+demande deux fois un titre dont le tome n'est que supposé, tel qu'écrit puis sans le nombre ; s'arrête à la
 première étape qui rend `confirmed` ou `ambiguous` ; demande les formes rejetées des autorités quand
 `needsAuthorityCheck` n'est pas vide ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
 8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;

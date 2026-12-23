@@ -128,15 +128,24 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 
 ### 5.1 Décomposer la lecture (`ReadBook`, domaine)
 
-- **Titre** : mentions entre parenthèses retirées (« (Robert Laffont) », « (J2690) ») ; découpé en
-  **segments** sur ` - ` (ou un tiret typographique, ` – ` et ` — `), ` : ` et ` / ` (« Percy Jackson - La Mer des Monstres » → deux segments).
-- **Mention de tome** (« tome 3 », « T2 », « 2e », un nombre isolé) : extraite et **conservée**,
-  comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a montré :
-  la retirer fait pointer « Éternels (tome 3) » vers le tome 1.
+- **Titre** : mentions entre parenthèses retirées (« (Robert Laffont) », « (J2690) », « (1495) »),
+  sauf si elles tiennent tout le titre ; découpé en **segments** sur ` - ` (ou un tiret typographique,
+  ` – ` et ` — `), ` : `, `: ` et ` / ` (« Percy Jackson - La Mer des Monstres » → deux segments).
+- **Mention de tome** (« tome 3 », « T.1: », « T2 », « 2e », « (II) », un nombre isolé) : extraite et
+  **conservée**, comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a
+  montré : la retirer fait pointer « Éternels (tome 3) » vers le tome 1. Un nombre seul entre
+  parenthèses n'est un tome que jusqu'à deux chiffres : au-delà, c'est le numéro d'une collection.
+- **Un tome peut être écrit sans le dire** (« Olivier Rameau 6 », « Night World 4 - Ange Noir »,
+  « Gus - 1. Nathalie ») : faute de mention, un nombre d'un ou deux chiffres qui finit un segment, ou
+  l'ouvre suivi d'un point, est **supposé** être un tome. Le titre est alors demandé tel qu'écrit, puis
+  sans le nombre : la BnF indexe le tome avec la série (« Éternels 3 » rend les trois éditions du
+  tome 3), et « Charly 9 » se perdrait parmi les « Charly ».
 - **Un nombre peut appartenir au titre** (« 2001 : l'odyssée de l'espace », « Vol 714 pour Sydney »,
-  « 1984 - Folio ») : hors parenthèses, la mention est aussi lue comme du titre, sans tome à comparer.
-  Cette seconde lecture ne l'emporte que si elle explique **toute** la lecture. Un nombre qui ouvre
-  le titre est aussi demandé seul, à l'étape « segment ».
+  « 1984 - Folio », « Charly 9 ») : hors parenthèses, la mention est aussi lue comme du titre, sans tome
+  à comparer. Cette seconde lecture l'emporte si elle explique **toute** la lecture ; si la première ne
+  trouve rien dans la notice ; ou si le tome n'était que supposé et que la notice en porte un autre.
+  Dans ces deux derniers cas, un segment trouvé laisse le livre ambigu, jamais « non trouvé ». Un
+  nombre qui ouvre le titre est aussi demandé seul, à l'étape « segment ».
 - **Auteurs** : un nom par nom lu, sur les séparateurs ` - `, `/`, ` et `, `&` et `,`
   (« D. Pennac - J. Ferrandez » → deux noms). Le tiret ne sépare que entouré d'espaces :
   « Jean-Paul Sartre » reste un seul nom. Les tirets typographiques valent le trait d'union.
@@ -150,7 +159,8 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
   ` / ` ; le score titre est le maximum sur ces formes. Une forme dont les nombres diffèrent de
   ceux de la lecture ne compte pas : « 17 lunes » contre « 18 lunes » vaut 0,875 en distance
   d'édition, « Louis XVI » contre « Louis XVII » 0,9. Un nombre s'écrit en chiffres arabes ou en
-  chiffres romains (I, V, X, deux lettres au moins, une seule après « tome »). L'article initial est retiré **en plus** de la forme entière, pas à sa place : « pest »
+  chiffres romains (I, V, X, deux lettres au moins, une seule après « tome »), siècles compris :
+  « XVᵉ », « XVe » et « XVème » valent 15. L'article initial est retiré **en plus** de la forme entière, pas à sa place : « pest »
   contre « peste » tombe à 0,8, « la pest » contre « la peste » reste à 0,875.
 - **Auteurs** : tous, principaux et secondaires (illustrateurs, traducteurs : 700–702 en UNIMARC),
   dans les deux ordres du nom ; le **nom de famille seul** vaut correspondance ; une forme abrégée
