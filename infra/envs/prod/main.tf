@@ -113,6 +113,9 @@ locals {
     # FR-017), as strings like every Cloud Run variable.
     DAILY_SCAN_LIMIT   = tostring(var.daily_scan_limit)
     DAILY_UPLOAD_LIMIT = tostring(var.daily_upload_limit)
+    # The VLM that reads the shelves, a paid service (docs/decisions/0001-fournisseur-vlm-par-defaut.md):
+    # in production, the API refuses to start with the stub scanner, or without GEMINI_API_KEY.
+    SHELF_SCANNER_PROVIDER = "gemini"
     # The catalogue the books are reconciled against (ADR 0014): in production, the API refuses to
     # start with any other. The BnF's SRU API takes no key: nothing to keep in Secret Manager.
     BIBLIOGRAPHIC_CATALOG_PROVIDER = "bnf"

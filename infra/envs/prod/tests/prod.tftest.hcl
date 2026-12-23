@@ -165,6 +165,17 @@ run "the_api_names_its_project_so_log_lines_link_to_their_trace" {
   }
 }
 
+run "the_api_reads_the_shelves_with_gemini" {
+  command = plan
+
+  # docs/decisions/0001-fournisseur-vlm-par-defaut.md: production scans with Gemini. The API refuses
+  # to start in production with the stub scanner, or none (apps/api/src/config/environment.ts).
+  assert {
+    condition     = lookup(local.api_env, "SHELF_SCANNER_PROVIDER", "") == "gemini"
+    error_message = "The API must be given SHELF_SCANNER_PROVIDER = gemini — without it, the API refuses to start in production"
+  }
+}
+
 run "the_api_reconciles_against_the_bnf_catalogue" {
   command = plan
 

@@ -179,9 +179,10 @@ dur.
 
 **L'`apply` d'abord, l'image ensuite**, avec `deploy:api` comme avec `deploy:api:local` : ces scripts
 ne remplacent que l'image, et seul Terraform pose les variables d'environnement. Une image qui exige
-une variable pas encore appliquée (`BIBLIOGRAPHIC_CATALOG_PROVIDER` en production, par exemple) ne
-démarre pas ; le journal de la révision nomme la variable. Avant cet `apply`, régler la dette du
-[scanner de test en production](../docs/tech-debt/scanner-de-test-en-production.md).
+une variable pas encore appliquée (`SHELF_SCANNER_PROVIDER` ou `BIBLIOGRAPHIC_CATALOG_PROVIDER` en
+production, par exemple) ne démarre pas ; le journal de la révision nomme la variable. **Avant cet
+`apply`, remplir `GEMINI_API_KEY`** dans Secret Manager : la production lit les étagères avec Gemini,
+service payant, et l'API refuse de démarrer sans la clé du scanner choisi.
 
 Prérequis Cloud Build, une seule fois sur un projet neuf :
 

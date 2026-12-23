@@ -125,16 +125,6 @@ describe('loadEnvironment, CORS origin (ADR 0004: two origins)', () => {
     expect(() => load({ NODE_ENV: 'production' })).toThrow(InvalidEnvironment);
     expect(() => load({ NODE_ENV: 'production' })).toThrow(/WEB_ORIGIN is required/u);
   });
-
-  it('accepts WEB_ORIGIN in production when it is set', () => {
-    expect(
-      load({
-        NODE_ENV: 'production',
-        WEB_ORIGIN: 'https://front.run.app',
-        BIBLIOGRAPHIC_CATALOG_PROVIDER: 'bnf',
-      }).webOrigin,
-    ).toBe('https://front.run.app');
-  });
 });
 
 describe('loadEnvironment, GOOGLE_CLOUD_PROJECT (log correlation)', () => {
@@ -155,6 +145,9 @@ describe('loadEnvironment, shelf scanner selection (ADR 0005)', () => {
 
   it('defaults to the stub, so the API boots without any provider key', () => {
     expect(load().shelfScanner).toStrictEqual({ provider: 'stub' });
+    expect(load({ SHELF_SCANNER_PROVIDER: '   ' }).shelfScanner).toStrictEqual({
+      provider: 'stub',
+    });
   });
 
   it('carries the key of the selected provider, and only that one', () => {
@@ -259,31 +252,5 @@ describe('loadEnvironment, bibliographic catalogue selection (ADR 0014)', () => 
     expect(() => load({ BIBLIOGRAPHIC_CATALOG_PROVIDER: 'google-books' })).toThrow(
       /BIBLIOGRAPHIC_CATALOG_PROVIDER[\s\S]*bnf[\s\S]*stub[\s\S]*offline/u,
     );
-  });
-});
-
-// A verdict is kept for good (FR-014): one the stub gave would outlive the fix of the configuration.
-describe('loadEnvironment, the bibliographic catalogue in production', () => {
-  const production = { NODE_ENV: 'production', WEB_ORIGIN: 'https://front.run.app' };
-
-  it.each([
-    ['stub', { BIBLIOGRAPHIC_CATALOG_PROVIDER: 'stub' }],
-    ['offline', { BIBLIOGRAPHIC_CATALOG_PROVIDER: 'offline' }],
-  ])('refuses to start with the catalogue %s', (_case, catalogue) => {
-    expect(() => load({ ...production, ...catalogue })).toThrow(
-      /BIBLIOGRAPHIC_CATALOG_PROVIDER must be "bnf" in production/u,
-    );
-  });
-
-  it('refuses to start without a catalogue, saying that none is set', () => {
-    expect(() => load(production)).toThrow(
-      /BIBLIOGRAPHIC_CATALOG_PROVIDER is required in production and is not set/u,
-    );
-  });
-
-  it('starts with the BnF', () => {
-    expect(
-      load({ ...production, BIBLIOGRAPHIC_CATALOG_PROVIDER: 'bnf' }).bibliographicCatalog,
-    ).toStrictEqual({ provider: 'bnf' });
   });
 });

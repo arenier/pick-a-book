@@ -65,8 +65,9 @@ export interface Environment {
  * Provider selection (ADR 0005).
  *
  * The V1 builds two adapters and settles between them on real photos, so the provider is a
- * runtime choice rather than a hardcoded one. `stub` is the default: it calls nothing, and
- * lets the API boot — and the frontend be worked on — without a key or a bill.
+ * runtime choice rather than a hardcoded one. `stub` is the default outside production: it
+ * calls nothing, and lets the API boot — and the frontend be worked on — without a key or a
+ * bill. Production refuses it.
  *
  * Modelled as a discriminated union rather than a provider plus a bag of optional keys:
  * `stub` genuinely has no key, and the two real providers have exactly one each. A shape
@@ -136,7 +137,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
 
   const port = readPort(source, problems);
 
-  const shelfScanner = readShelfScanner(source, problems);
+  const shelfScanner = readShelfScanner(readOptional, nodeEnv, problems);
   const bibliographicCatalog = readBibliographicCatalog(readOptional, nodeEnv, problems);
 
   const photoStorage = readPhotoStorage(source, problems);
@@ -205,11 +206,24 @@ function readOwnerId(source: NodeJS.ProcessEnv, problems: string[]): OwnerId {
   return unwrap(OwnerId.of(DEFAULT_OWNER_ID));
 }
 
+/**
+ * The scanner to read the shelves with: required in production, `stub` when unset elsewhere. The
+ * stub answers every photo with the same made-up books, which nothing on the screen tells from a
+ * real reading: production refuses it rather than serving them.
+ */
 function readShelfScanner(
-  source: NodeJS.ProcessEnv,
+  read: (name: string) => string | undefined,
+  nodeEnv: NodeEnvironment,
   problems: string[],
 ): ShelfScannerConfiguration {
-  const raw = source.SHELF_SCANNER_PROVIDER ?? 'stub';
+  const configured = read('SHELF_SCANNER_PROVIDER');
+  if (configured === undefined && nodeEnv === 'production') {
+    problems.push('SHELF_SCANNER_PROVIDER is required in production and is not set');
+    // The fallback never escapes: a non-empty `problems` throws before the caller returns.
+    return { provider: 'stub' };
+  }
+
+  const raw = configured ?? 'stub';
   if (!isShelfScannerProvider(raw)) {
     problems.push(
       `SHELF_SCANNER_PROVIDER is "${raw}" — expected one of ${SHELF_SCANNER_PROVIDERS.join(', ')}`,
@@ -219,12 +233,17 @@ function readShelfScanner(
   }
 
   if (raw === 'stub') {
+    if (nodeEnv === 'production') {
+      problems.push(
+        'SHELF_SCANNER_PROVIDER must be "gemini" or "qwen" in production — it is "stub"',
+      );
+    }
     return { provider: 'stub' };
   }
 
   const variable = PROVIDER_KEY_VARIABLES[raw];
-  const apiKey = source[variable];
-  if (!isPresent(apiKey)) {
+  const apiKey = read(variable);
+  if (apiKey === undefined) {
     problems.push(`${variable} is required and is not set (SHELF_SCANNER_PROVIDER=${raw})`);
     return { provider: 'stub' };
   }

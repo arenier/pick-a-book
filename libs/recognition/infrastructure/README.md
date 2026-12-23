@@ -7,7 +7,7 @@ composition root d'`apps/api` (ADR 0002).
 
 | Adapter | `SHELF_SCANNER_PROVIDER` | Clé requise | Notes |
 |---|---|---|---|
-| `StubShelfScannerAdapter` | `stub` *(défaut)* | aucune | N'appelle rien. Permet de développer et de démarrer l'API sans clé ni facture. |
+| `StubShelfScannerAdapter` | `stub` *(défaut)* | aucune | N'appelle rien. Permet de développer et de démarrer l'API sans clé ni facture. Refusé en production. |
 | `GeminiShelfScannerAdapter` | `gemini` | `GEMINI_API_KEY` | Décodage contraint par schéma natif. Défaut : `gemini-3.6-flash`. |
 | `QwenShelfScannerAdapter` | `qwen` | `OPENROUTER_API_KEY` | Client OpenAI-compatible ; `baseUrl` configurable (OpenRouter, Ollama local…). |
 

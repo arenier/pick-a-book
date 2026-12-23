@@ -26,6 +26,5 @@ dette, jamais avant.
 | [`verifications-hors-ci.md`](verifications-hors-ci.md) | T076 (iPhone), `X-Forwarded-For` sur une révision déployée, page de la BnF plus courte que son annonce |
 | [`plafond-bnf-par-instance.md`](plafond-bnf-par-instance.md) | Le plafond de 4 requêtes vers la BnF vaut par instance de l'API, et un 429 est retenté sans délai |
 | [`reconciliations-simultanees-d-une-analyse.md`](reconciliations-simultanees-d-une-analyse.md) | Deux réconciliations simultanées de la même analyse posent deux fois les mêmes questions à la BnF |
-| [`scanner-de-test-en-production.md`](scanner-de-test-en-production.md) | Rien n'empêche la production de démarrer sur le scanner `stub`, et Terraform n'en pose pas d'autre |
 | [`contrat-shelf-photos-par-appel-direct.md`](contrat-shelf-photos-par-appel-direct.md) | Une spec de `ShelfPhotosController` prouve le contrat en appelant ses méthodes, pas en HTTP |
 | [`libelle-catalogue-sans-reponse.md`](libelle-catalogue-sans-reponse.md) | Le libellé « le catalogue n'a pas répondu » est provisoire, et sert aussi quand le réseau est coupé |
