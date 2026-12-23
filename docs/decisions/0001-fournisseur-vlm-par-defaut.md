@@ -12,8 +12,9 @@ Gemini, mais le choix reste **ouvert** : on rebasculera dès qu'un modèle plus 
 autre méthode de détection (voir #44) fait mieux. Le bascule est un changement de configuration, pas
 de code (voir *Plug and play*).
 
-Défaut de code de `SHELF_SCANNER_PROVIDER` : reste `stub` (l'API boote sans clé). La prod pose
-`SHELF_SCANNER_PROVIDER=gemini` — cf. `.env.example`.
+Défaut de code de `SHELF_SCANNER_PROVIDER` : reste `stub` (l'API boote sans clé), sauf en
+production, où l'API refuse de démarrer avec `stub` ou sans valeur. La prod pose
+`SHELF_SCANNER_PROVIDER=gemini`, dans `infra/envs/prod`.
 
 ## Candidats mesurés
 

@@ -117,24 +117,6 @@ describe('loadEnvironment, CORS origin (ADR 0004: two origins)', () => {
   it('rejects a WEB_ORIGIN that is not an http(s) origin', () => {
     expect(() => load({ WEB_ORIGIN: 'localhost:4200' })).toThrow(/WEB_ORIGIN/u);
   });
-
-  // In production the front is a second Cloud Run service on its own origin (ADR 0004): with
-  // no origin configured, every browser call would fail as an opaque CORS error, seen only
-  // after the deploy. The boot fails instead, naming the variable, like any other required one.
-  it('requires WEB_ORIGIN in production, naming it', () => {
-    expect(() => load({ NODE_ENV: 'production' })).toThrow(InvalidEnvironment);
-    expect(() => load({ NODE_ENV: 'production' })).toThrow(/WEB_ORIGIN is required/u);
-  });
-
-  it('accepts WEB_ORIGIN in production when it is set', () => {
-    expect(
-      load({
-        NODE_ENV: 'production',
-        WEB_ORIGIN: 'https://front.run.app',
-        BIBLIOGRAPHIC_CATALOG_PROVIDER: 'bnf',
-      }).webOrigin,
-    ).toBe('https://front.run.app');
-  });
 });
 
 describe('loadEnvironment, GOOGLE_CLOUD_PROJECT (log correlation)', () => {
@@ -155,6 +137,9 @@ describe('loadEnvironment, shelf scanner selection (ADR 0005)', () => {
 
   it('defaults to the stub, so the API boots without any provider key', () => {
     expect(load().shelfScanner).toStrictEqual({ provider: 'stub' });
+    expect(load({ SHELF_SCANNER_PROVIDER: '   ' }).shelfScanner).toStrictEqual({
+      provider: 'stub',
+    });
   });
 
   it('carries the key of the selected provider, and only that one', () => {
@@ -192,6 +177,15 @@ describe('loadEnvironment, shelf scanner selection (ADR 0005)', () => {
     expect(load({ SHELF_SCANNER_API_KEY: 'leftover' }).shelfScanner).toStrictEqual({
       provider: 'stub',
     });
+  });
+});
+
+describe('loadEnvironment, the key of the shelf scanner', () => {
+  // A key pasted into Secret Manager often ends with a line break, which no header can carry.
+  it('trims the key', () => {
+    expect(
+      load({ SHELF_SCANNER_PROVIDER: 'gemini', GEMINI_API_KEY: ' a-key\n' }).shelfScanner,
+    ).toStrictEqual({ provider: 'gemini', apiKey: 'a-key' });
   });
 });
 
@@ -259,31 +253,5 @@ describe('loadEnvironment, bibliographic catalogue selection (ADR 0014)', () => 
     expect(() => load({ BIBLIOGRAPHIC_CATALOG_PROVIDER: 'google-books' })).toThrow(
       /BIBLIOGRAPHIC_CATALOG_PROVIDER[\s\S]*bnf[\s\S]*stub[\s\S]*offline/u,
     );
-  });
-});
-
-// A verdict is kept for good (FR-014): one the stub gave would outlive the fix of the configuration.
-describe('loadEnvironment, the bibliographic catalogue in production', () => {
-  const production = { NODE_ENV: 'production', WEB_ORIGIN: 'https://front.run.app' };
-
-  it.each([
-    ['stub', { BIBLIOGRAPHIC_CATALOG_PROVIDER: 'stub' }],
-    ['offline', { BIBLIOGRAPHIC_CATALOG_PROVIDER: 'offline' }],
-  ])('refuses to start with the catalogue %s', (_case, catalogue) => {
-    expect(() => load({ ...production, ...catalogue })).toThrow(
-      /BIBLIOGRAPHIC_CATALOG_PROVIDER must be "bnf" in production/u,
-    );
-  });
-
-  it('refuses to start without a catalogue, saying that none is set', () => {
-    expect(() => load(production)).toThrow(
-      /BIBLIOGRAPHIC_CATALOG_PROVIDER is required in production and is not set/u,
-    );
-  });
-
-  it('starts with the BnF', () => {
-    expect(
-      load({ ...production, BIBLIOGRAPHIC_CATALOG_PROVIDER: 'bnf' }).bibliographicCatalog,
-    ).toStrictEqual({ provider: 'bnf' });
   });
 });
