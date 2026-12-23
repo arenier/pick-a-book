@@ -10,6 +10,7 @@ resource "google_iam_workload_identity_pool" "this" {
 }
 
 resource "google_iam_workload_identity_pool_provider" "this" {
+  # checkov:skip=CKV_GCP_125: It only accepts `assertion.sub == "<one value>"`, and the subject names the environment: three identities, three subjects. The condition below pins the repository by its immutable id, main and a run started by hand; each identity is then bound to its environment.
   project                            = var.project_id
   workload_identity_pool_id          = google_iam_workload_identity_pool.this.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-actions"
