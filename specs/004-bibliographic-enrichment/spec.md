@@ -16,8 +16,7 @@ stockés, seulement quand la BnF n'en a pas"
 
 Devant l'étagère, l'utilisateur repère dans la liste un livre confirmé qui l'intrigue. Il l'ouvre et
 lit sa **fiche** : éditeur, année, nombre de pages, format, collection, genre, langue et titre
-d'origine d'une traduction, prix neuf, ISBN, et le résumé et la couverture quand le catalogue de la
-BnF les donne. Il referme la fiche et retrouve la liste où il l'avait laissée.
+d'origine d'une traduction, prix neuf, ISBN, et le résumé quand le catalogue de la BnF le donne. Il referme la fiche et retrouve la liste où il l'avait laissée.
 
 **Why this priority**: Après la réconciliation, l'utilisateur sait que le livre existe, pas s'il
 vaut d'être pris. La notice qui a confirmé le livre contient déjà de quoi en juger, et elle est
@@ -69,10 +68,10 @@ en vérifiant que ce qui dépend de l'édition est présenté à part de ce qui 
 
 ### User Story 3 - Lire un résumé quand la BnF n'en a pas (Priority: P2)
 
-La BnF n'a un résumé que pour 17 % des livres confirmés, et une couverture pour 20 % (ADR 0014).
-Quand l'utilisateur ouvre un livre auquel il manque l'un ou l'autre, la fiche va les chercher chez
-Google Books et les montre dans un **bloc à part**, attribué à Google. Rien de ce que Google renvoie
-n'est conservé : rouvrir le livre refait la demande.
+La BnF n'a un résumé que pour environ un livre confirmé sur cinq. Quand l'utilisateur ouvre un livre sans
+résumé, la fiche va le chercher chez Google Books et le montre dans un **bloc à part**, attribué à Google,
+avec la couverture quand Google en a une. Rien de ce que Google renvoie n'est conservé : rouvrir le livre
+refait la demande.
 
 **Why this priority**: Le résumé est ce qui aide le plus à choisir un livre qu'on ne connaît pas,
 mais la fiche est déjà utile sans lui. Cette story dépend d'un service tiers, d'une clé et de
@@ -87,7 +86,7 @@ n'est retrouvable dans ce que le système conserve.
 1. **Given** un livre confirmé sans résumé dans sa notice, que Google Books connaît, **When**
    l'utilisateur l'ouvre, **Then** la fiche BnF s'affiche aussitôt, puis le bloc Google Books avec le
    résumé, le logo exigé par Google et un lien vers la page du livre chez Google Books.
-2. **Given** un livre dont la notice BnF a un résumé et une couverture, **When** l'utilisateur
+2. **Given** un livre dont la notice BnF a un résumé, **When** l'utilisateur
    l'ouvre, **Then** Google Books n'est pas interrogé et aucun bloc n'apparaît.
 3. **Given** Google Books lent, en panne, à court de quota, ou qui ne connaît pas le livre, **When**
    l'utilisateur ouvre le livre, **Then** la fiche BnF reste entière et le bloc n'apparaît pas, sans
@@ -125,8 +124,8 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
 - **Google Books rend un autre livre** (même titre, autre auteur ; un autre tome) : la réponse est
   jugée par la même règle de correspondance que la réconciliation ; si elle ne correspond pas, c'est
   comme si Google ne connaissait pas le livre.
-- **Google Books n'a qu'un des deux éléments manquants** : le bloc ne montre que celui-là. S'il n'en a
-  aucun, le bloc n'apparaît pas.
+- **Google Books connaît le livre mais n'a pas de résumé** : le bloc n'apparaît pas, même s'il a une
+  couverture.
 - **Le résumé de Google est très long, contient de la mise en forme ou est dans une autre langue** : il
   est affiché en entier, sans réécriture, coupe ni traduction ; aucune mise en forme reçue ne peut
   altérer le reste de l'écran.
@@ -151,7 +150,7 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   résultat comme dans le détail d'un envoi, et uniquement pour les livres confirmés.
 - **FR-002**: La fiche DOIT afficher, quand la notice BnF les porte : éditeur, année, nombre de pages,
   format, collection et numéro, ISBN, prix neuf, genre, langue, langue et titre d'origine d'une
-  traduction, résumé, couverture.
+  traduction, résumé.
 - **FR-003**: Une information absente de la notice NE DOIT PAS laisser de trace à l'écran : ni libellé
   vide, ni valeur de remplacement.
 - **FR-004**: Les informations propres à une édition (éditeur, année, pages, format, collection, prix,
@@ -177,15 +176,15 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
 **Complément Google Books**
 
 - **FR-010**: Google Books NE DOIT être interrogé qu'à l'ouverture de la fiche d'un livre confirmé, et
-  seulement si la notice BnF n'a pas de résumé ou pas de couverture.
+  seulement si la notice BnF n'a pas de résumé.
 - **FR-011**: Le système NE DOIT RIEN conserver de ce que Google Books renvoie — résumé, couverture,
   identifiant ou tout autre champ —, ni en base, ni dans un cache, ni dans les journaux, ni dans les
   données de test publiées.
 - **FR-012**: Ce qui vient de Google Books DOIT s'afficher dans un bloc distinct des informations de la
   BnF, sans modification du contenu, avec l'attribution et le logo exigés par Google et un lien bien
   visible vers la page du livre chez Google Books.
-- **FR-013**: Le bloc ne montre que ce qui manque à la notice BnF. Quand la BnF donne une information,
-  c'est elle qui s'affiche.
+- **FR-013**: Le bloc DOIT porter un résumé ; il montre aussi la couverture quand Google Books en a une.
+  Un résumé de la BnF l'emporte toujours : le bloc n'apparaît alors pas.
 - **FR-014**: Le système NE DOIT afficher le bloc que si le livre rendu par Google Books correspond à la
   notice confirmée, selon la même règle que la réconciliation (spec 003, FR-003).
 - **FR-015**: L'absence de réponse, l'erreur, le quota épuisé ou l'absence de correspondance chez
@@ -247,8 +246,10 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   La question laissée ouverte par l'ADR 0014, quand compléter un enrichissement incomplet, est tranchée
   ici : à l'ouverture suivante de la fiche (FR-008).
 - **Vérifié au plan** ([research](research.md)) : 4 % des livres confirmés le sont sur une notice allégée ;
-  les conditions de la BnF couvrent les notices, mais **aucune condition n'a été trouvée pour les
-  couvertures**, qui sont donc affichées depuis leur adresse d'origine, jamais copiées.
+  les conditions du catalogue de la BnF couvrent les notices, résumés compris.
+- **Pas de couverture venue de la BnF** : aucune condition d'utilisation trouvée, et peu de notices en
+  signalent une. Un livre qui a son résumé BnF s'affiche donc sans image : devant l'étagère, l'utilisateur
+  a déjà le livre sous les yeux.
 - **Hors scope** : identifier l'édition exacte de l'étagère ; trier ou filtrer la liste sur ces
   informations ; estimer un prix d'occasion ; les notes et avis de lecteurs ; les prix littéraires ; les
   sujets détaillés et l'indice Dewey, trop rares (15 à 28 % des livres) ; une autre source de

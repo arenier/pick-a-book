@@ -34,8 +34,8 @@ Dire, devant une étagère, **quels livres valent d'être pris**. La chaîne pro
 
 1. **reconnaissance** : la photo donne des couples `(auteur, titre)` lus sur les tranches ;
 2. **réconciliation** : chaque livre lu est confronté au catalogue général de la BnF ;
-3. **enrichissement** : la notice donne de quoi juger le livre ; Google Books complète un résumé ou
-   une couverture absents, sans être conservé (spec 004) ;
+3. **enrichissement** : la notice donne de quoi juger le livre ; Google Books complète un
+   résumé absent, sans être conservé (spec 004) ;
 4. **curation** : le livre est rapproché de la liste de souhaits et des préférences de
    l'utilisateur.
 

@@ -10,7 +10,6 @@
 | `language`, `originalLanguage` | `string?` | Code court (`fr`, `en`) |
 | `originalTitle` | `string?` | |
 | `summary` | `{ text, source? }?` | Texte non vide, inchangé ; `source` telle que `330$2` |
-| `coverUrl` | `string?` | `https`, sur `catalogue.bnf.fr` |
 | `edition` | `EditionDetails` | Peut être vide |
 | `updatedOn` | `string?` | `AAAA-MM-JJ`, date de la notice (`801$c`) |
 
@@ -24,7 +23,7 @@ Séparer `edition` dans le type empêche l'écran de mélanger les deux par inad
 
 ### `BookComplement` — jamais conservé (FR-011)
 
-`summary?`, `coverUrl?` (`https`), `link` (`https`). Au moins l'un des deux premiers.
+`summary` (non vide), `coverUrl?` (`https`), `link` (`https`).
 
 ### Ports
 

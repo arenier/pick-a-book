@@ -86,17 +86,12 @@ L'API rend le code, l'écran le traduit (ADR 0011). Les libellés français sont
   sous Licence Ouverte. Deux exceptions sont listées (autorités Dewey, documents sonores), pas les
   résumés. **Décision** : le résumé s'affiche avec sa source (`330$2`), « Electre » ou « éditeur ».
   Réserve : un résumé d'Electre est l'œuvre d'un tiers, et la page ne le dit pas expressément.
-- **Couverture** : ce n'est pas la notice, et **aucune page lue n'en donne les conditions**. **Décision** :
-  l'image est chargée par le téléphone depuis l'adresse de la BnF, jamais copiée ni relayée. Elle se
-  retire en supprimant un champ si la BnF répond qu'elle n'est pas réutilisable.
-  Question à poser à `coordination-bibliographique@bnf.fr` par le porteur du projet.
+- **Couverture** : ce n'est pas la notice, et aucune page lue n'en donne les conditions. Son adresse
+  n'est pas documentée non plus. **Décision** : la fiche n'affiche pas les couvertures de la BnF. Seules
+  13 notices sur 81 en signalent une.
 - **Attribution** : les conditions demandent la source et la date de dernière mise à jour de la notice,
   soit `801$c` en UNIMARC. C'est elle que la fiche affiche, pas notre date de consultation (FR-006
   amendée) : elle est dans la notice, donc rien à stocker de plus.
-
-Adresse de la couverture, vérifiée :
-`https://catalogue.bnf.fr/couverture?appName=NE&idArk={ark}&couverture=1` (JPEG, 290 Ko sur l'exemple).
-Elle n'est pas documentée : elle peut changer, et la fiche se passe alors d'image.
 
 ## 7. Google Books
 
@@ -123,7 +118,7 @@ Elle n'est pas documentée : elle peut changer, et la fiche se passe alors d'ima
 **Décision** : `GET …/books/{position}/details` (BnF) et `GET …/books/{position}/complement` (Google).
 
 **Raison** : la fiche BnF ne doit jamais attendre Google (FR-015, SC-002). Le front n'appelle la seconde
-que si la première dit qu'il manque un résumé ou une couverture ; l'API le revérifie (FR-010).
+que si la première n'a pas de résumé ; l'API le revérifie (FR-010).
 
 Un `GET` qui écrit une notice complétée reste idempotent : il remplit un cache.
 
@@ -131,7 +126,7 @@ Un `GET` qui écrit une notice complétée reste idempotent : il remplit un cach
 
 - La fiche vit dans la slice `reconciliation` : même ligne, même catalogue de textes.
 - `@pick-a-book/shared-ui` gagne `DescriptionList`. `FallbackImage` affiche un indicateur en cas
-  d'échec, ce que le brief refuse ici : la couverture de la fiche est un petit composant de la slice
+  d'échec, ce que le brief refuse ici : la couverture du bloc Google est un petit composant de la slice
   qui se retire.
 - Langues affichées par `Intl.DisplayNames`. La BnF code en ISO 639-2/B (`fre`, `ger`) : l'adapter
   traduit en codes courts, et une langue inconnue est omise.

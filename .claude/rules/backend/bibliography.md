@@ -56,7 +56,7 @@ reconciliation spec, not here.
   ([spec 004](../../../specs/004-bibliographic-enrichment/spec.md), FR-011).
 - **Displaying a book already reconciled does not call the BnF.** Only an incomplete enrichment, or
   an unverified reconciliation, is replayed. Google Books is asked when the user
-  opens a confirmed book whose record lacks a summary or a cover, and at no other time.
+  opens a confirmed book whose record lacks a summary, and at no other time.
 
 ## With the sources
 

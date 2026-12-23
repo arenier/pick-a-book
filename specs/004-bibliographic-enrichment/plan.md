@@ -7,7 +7,7 @@
 ## Summary
 
 Un livre confirmé s'ouvre dans la liste sur une fiche tirée de sa notice BnF, déjà conservée. S'il manque
-un résumé ou une couverture, Google Books est interrogé à ce moment-là et rien n'en est gardé.
+un résumé, Google Books est interrogé à ce moment-là et rien n'en est gardé.
 
 - **Lire, ne pas recopier** : les champs sont extraits de la notice brute à chaque ouverture ; aucune
   table de champs (research § 2).
@@ -116,8 +116,7 @@ infra/envs/prod/                # secret GOOGLE_BOOKS_API_KEY (PR 3)
 
 | Point | Effet si la réponse est défavorable | Quand le régler |
 |---|---|---|
-| Droit de réutiliser les **couvertures** de la BnF : aucune condition trouvée | On retire `coverUrl` ; Google la cherche alors plus souvent | Avant la PR 2 : question à la BnF |
-| Résumés fournis par **Electre** (9 sur 16) | On ne garde que ceux de l'éditeur | Même question |
+| Résumés fournis par **Electre** (9 sur 16) : couverts par les conditions du catalogue telles qu'on les lit | On n'affiche que ceux de l'éditeur, un filtre sur leur source | Si la BnF ou Electre s'y oppose |
 | **Quota** Google Books réel | Des blocs manquent en fin de journée, rien d'autre | À la création de la clé |
 | **Logo** Google en mode sombre | Fond clair sous le logo | PR 3 |
 | Le secret doit avoir une valeur pour que Cloud Run démarre | Documenter l'ordre : valeur d'abord, `apply` ensuite | PR 3 |

@@ -18,7 +18,6 @@ dans la liste. Elles ne concernent que les envois du propriétaire. L'API ne ren
   "originalLanguage": "en",
   "originalTitle": "An Invented Title",
   "summary": { "text": "…", "source": "éditeur" },
-  "coverUrl": "https://catalogue.bnf.fr/couverture?…",
   "edition": {
     "publisher": "Éditeur inventé",
     "year": 2010,
@@ -45,13 +44,13 @@ dans la liste. Elles ne concernent que les envois du propriétaire. L'API ne ren
 { "summary": "…", "coverUrl": "https://…", "link": "https://books.google.com/…" }
 ```
 
-`summary` et `coverUrl` : seulement ce qui manque à la notice BnF, au moins l'un des deux. `summary` est
-du texte brut, à afficher comme tel.
+`summary` est toujours présent : du texte brut, à afficher comme tel. `coverUrl` est absent quand Google n'a
+pas de couverture.
 
 ### 204
 
-Pas de complément : rien ne manque, aucune clé configurée, Google muet, en erreur ou à court de quota,
-ou aucun volume qui corresponde. Le client ne distingue pas ces cas (FR-015).
+Pas de complément : la notice BnF a déjà un résumé, aucune clé configurée, Google muet, en erreur ou à court de quota,
+ou aucun volume qui corresponde et porte un résumé. Le client ne distingue pas ces cas (FR-015).
 
 Les deux réponses portent `Cache-Control: no-store`.
 
