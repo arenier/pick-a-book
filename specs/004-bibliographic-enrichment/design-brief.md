@@ -38,11 +38,11 @@ fiche est une notice à plat, qui se lit de haut en bas, sans carte, ombre ni on
 | # | Contenu | Présentation |
 |---|---|---|
 | 1 | Genre, langue, et pour une traduction la langue et le titre d'origine | Une ligne de texte courant ; le titre d'origine en Literata, c'est un titre de livre |
-| 2 | Couverture et résumé de la BnF, quand ils existent | La couverture, petite, à côté du début du résumé ; seule si le résumé manque |
+| 2 | Couverture et résumé de la BnF, quand ils existent | La couverture, petite, à côté du début du résumé ; seule si le résumé manque. Sous le résumé, sa source (« Résumé : Electre ») |
 | 3 | Bloc Google Books, seulement s'il manque un résumé ou une couverture | Séparé par un filet au-dessus et en dessous : le contenu, puis le logo exigé et le lien « Voir sur Google Books » |
 | 4 | « Édition de référence », puis la phrase qui dit que celle de l'étagère peut différer | Un petit intitulé (500), la phrase en gris de marge, **avant** les valeurs |
 | 5 | Éditeur et année, pages et format, collection et numéro, prix neuf à la parution, ISBN | Une liste de paires libellé et valeur, alignées ; une paire absente ne laisse aucun vide |
-| 6 | Source : lien vers la notice de la BnF, date de consultation | Texte secondaire, en dernier |
+| 6 | Source : lien vers la notice de la BnF, date de sa dernière mise à jour | Texte secondaire, en dernier |
 
 **Le point fort** est le résumé : seul texte long de la fiche, à la taille du texte courant, sur toute
 la largeur. Tout le reste est court.
@@ -116,6 +116,4 @@ jusqu'à 60 caractères.
 - **Ouvert, à ne pas trancher en codant** :
   - la phrase exacte sur l'édition de référence et celle du prix (passe `/impeccable clarify`) ;
   - la version du logo Google autorisée en mode sombre ;
-  - si la couverture Google peut être chargée directement par le téléphone, ce qui montre à Google
-    l'adresse de l'utilisateur (spec, « À vérifier au plan ») ;
   - la tenue du défilement quand le bloc arrive, à vérifier sur un iPhone.

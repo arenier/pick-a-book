@@ -35,5 +35,5 @@
   obligations d'attribution visibles à l'écran, pas des choix d'implémentation.
 - Deux choix validés par le porteur du projet le 24/12/2026 : la liste reste inchangée, tout le
   détail est dans la fiche ; ce qui dépend de l'édition est affiché avec un avertissement, pas masqué.
-- Cinq points à vérifier au plan sont listés dans les Assumptions. Les droits sur les résumés et les
-  couvertures de la BnF peuvent réduire FR-002 ; les autres ne changent pas la spec.
+- Les points à vérifier au plan l'ont été (research.md). Reste ouvert : les droits sur les couvertures de la
+  BnF, qui peuvent réduire FR-002.

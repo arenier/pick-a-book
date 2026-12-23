@@ -137,6 +137,7 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
 - **Plusieurs prix, plusieurs ISBN ou une valeur illisible dans la notice** : la fiche montre ce
   qu'elle sait lire sans ambiguïté et omet le reste, plutôt que d'afficher une valeur douteuse.
 - **Un genre dont le code n'a pas de libellé établi** : le genre est omis, le code n'est jamais montré.
+  C'est fréquent sur les notices anciennes : 58 % des livres confirmés ont un genre affichable.
 - **L'utilisateur ouvre beaucoup de fiches à la suite** : la limite de requêtes par source (spec 002,
   FR-014) peut refuser les demandes à Google Books ; le bloc n'apparaît pas, la fiche BnF si.
 
@@ -157,9 +158,11 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   ISBN) DOIVENT être présentées comme celles d'une édition de référence, qui peut différer de celle de
   l'étagère. Le système NE DOIT PAS laisser croire qu'il a identifié l'exemplaire.
 - **FR-005**: Le prix DOIT être présenté comme le prix neuf de l'édition de référence à sa parution. Le
-  système NE DOIT PAS en déduire une estimation ni un jugement sur la valeur du livre.
-- **FR-006**: La fiche DOIT citer le catalogue général de la BnF et la date de consultation de la
-  notice, et donner un lien vers la notice publique (Licence Ouverte, ADR 0014).
+  système NE DOIT PAS en déduire une estimation ni un jugement sur la valeur du livre. Un prix en
+  francs reste en francs.
+- **FR-006**: La fiche DOIT citer le catalogue général de la BnF et la date de dernière mise à jour de la
+  notice, comme le demandent ses conditions, et donner un lien vers la notice publique. Un résumé
+  affiche aussi la source que la notice lui donne (éditeur, Electre).
 - **FR-007**: Les informations tirées de la BnF DOIVENT être conservées avec la réconciliation, et la
   fiche affichée sans rappeler la BnF quand la notice complète est déjà conservée. Cela vaut pour les
   envois réconciliés avant cette feature.
@@ -198,7 +201,7 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
 - **Édition de référence** : l'édition décrite par la notice BnF retenue à la réconciliation (spec 003,
   FR-020). Elle représente l'œuvre ; ce n'est pas forcément l'exemplaire de l'étagère.
 - **Enrichissement BnF** : les informations lues dans la notice complète, conservées avec la
-  réconciliation et sa date de consultation. Il est complet, ou incomplet tant que seule une notice
+  réconciliation. Il est complet, ou incomplet tant que seule une notice
   allégée est disponible.
 - **Complément Google Books** : un résumé, une couverture et un lien, qui n'existent que le temps de
   l'affichage d'une fiche. Jamais conservé.
@@ -233,7 +236,8 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   écrite pour lui.
 - **Conséquence assumée** : les résumés de Google ne pourront servir ni à trier, ni à filtrer, ni à
   rapprocher un livre des préférences de l'utilisateur. `curation` s'appuiera sur les données de la
-  BnF, dont le genre (85 % des livres).
+  BnF, dont le genre (58 % des livres, mesuré le 24/12/2026 ; l'ADR 0014 comptait les codes sans
+  libellé).
 - **La liste ne change pas**, sinon qu'un livre confirmé s'ouvre : l'écran de résultat sert à parcourir
   vite une étagère, et la fiche porte le détail. Elle se déplie
   dans la liste, sous sa ligne — choix de l'auteur du 24/12/2026, détaillé dans le
@@ -242,10 +246,9 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   rattrapage en masse.
   La question laissée ouverte par l'ADR 0014, quand compléter un enrichissement incomplet, est tranchée
   ici : à l'ouverture suivante de la fiche (FR-008).
-- **À vérifier au plan** : la part des livres confirmés sur une notice allégée ; le droit de réutiliser
-  et de conserver les résumés et les couvertures servis par la BnF, que la Licence Ouverte des notices
-  ne couvre peut-être pas ; la table officielle des libellés de genre ; le quota réel de Google Books ;
-  si la couverture Google se charge directement depuis le téléphone, ce que Google en apprend.
+- **Vérifié au plan** ([research](research.md)) : 4 % des livres confirmés le sont sur une notice allégée ;
+  les conditions de la BnF couvrent les notices, mais **aucune condition n'a été trouvée pour les
+  couvertures**, qui sont donc affichées depuis leur adresse d'origine, jamais copiées.
 - **Hors scope** : identifier l'édition exacte de l'étagère ; trier ou filtrer la liste sur ces
   informations ; estimer un prix d'occasion ; les notes et avis de lecteurs ; les prix littéraires ; les
   sujets détaillés et l'indice Dewey, trop rares (15 à 28 % des livres) ; une autre source de
