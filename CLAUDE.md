@@ -150,7 +150,7 @@ yarn format                        # oxfmt          (yarn format:check pour vér
 yarn api                           # démarre l'API   (http://localhost:3000/health)
 yarn web                           # démarre le front (http://localhost:4200)
 yarn bench                         # départage les adapters VLM (appels live, hors CI) — voir tools/bench/README.md
-yarn db:generate                   # génère une migration Drizzle depuis le schéma de recognition-infrastructure
+yarn db:generate                   # génère les migrations Drizzle des deux contextes (recognition, bibliography) depuis leur schéma
 docker compose up --build          # API + front + Postgres + émulateur de bucket
 
 yarn nx run-many -t lint -p api    # cibler un projet
@@ -163,7 +163,8 @@ Avant de démarrer l'API : `cp .env.example .env`. Une variable requise manquant
 démarrage avec la liste de ce qui manque — c'est voulu, ne pas la contourner. `yarn api` a besoin
 du Postgres et de l'émulateur de bucket de la stack (`docker compose up db bucket`) : l'API applique
 les migrations au démarrage, et les specs des adapters de `recognition-infrastructure` et de
-`tools/db-backup` tournent contre ces deux mêmes services (la CI les démarre aussi). Celles de
+`tools/db-backup` tournent contre ces deux mêmes services (la CI les démarre aussi) ; celles de
+`bibliography-infrastructure` et de `shared-sql-migrations` n'ont besoin que du Postgres. Celles de
 `tools/db-backup` appellent aussi `pg_dump`, `pg_restore` et `psql` du `PATH`, en **version 18 ou
 plus** (la majeure de la prod) : sans eux, `yarn check` échoue sur ce projet.
 
@@ -204,7 +205,11 @@ apps/web/                        # React : feature-slice ; le shell (`src/app/`)
 libs/recognition/domain/         # entités, value objects, ports — zéro dépendance technique
 libs/recognition/application/    # use cases, parlent aux ports
 libs/recognition/infrastructure/ # adapters (Gemini, Qwen, stub) derrière ShelfScannerPort
+libs/bibliography/domain/        # appariement, verdict, regroupement par œuvre, ports du catalogue — zéro dépendance technique
+libs/bibliography/application/   # cascade de requêtes et use cases de la réconciliation
+libs/bibliography/infrastructure/ # adapters du catalogue (BnF SRU, stub, offline) et dépôt Drizzle des réconciliations
 libs/shared/result/              # contenu partagé, une lib par sujet nommé
+libs/shared/sql-migrations/      # applique les migrations d'un contexte sous un verrou consultatif — sans connaître aucune table
 libs/shared/text-match/          # normalisation + comparaison floue de chaînes (bench, réconciliation)
 libs/shared/i18n/                # façade i18next du front (useMessages, createI18n) — seule à importer i18next
 libs/shared/ui/                  # design system du front : composants shadcn/ui, Tailwind, tokens — seule autorisée à importer Radix
@@ -221,10 +226,10 @@ infra/                           # infrastructure GCP en Terraform — voir infr
 specs/                           # une spec par feature, gardée durablement (Spec Kit)
 ```
 
-`recognition` est le seul bounded context fondé en code ; `bibliography` et `curation` arrivent
-avec leur première implémentation. Les trois se croisent uniquement dans l'orchestrateur
-d'`apps/api`, via des DTO de frontière. Les règles de dépendance, appliquées par les tags Nx et
-`@nx/enforce-module-boundaries`, sont dans [`module-boundaries.md`](.claude/rules/module-boundaries.md).
+`recognition` et `bibliography` sont fondés en code ; `curation` arrive avec sa première
+implémentation. Les contextes se croisent uniquement dans l'orchestrateur d'`apps/api`
+(`src/orchestration/`), via des DTO de frontière. Les règles de dépendance, appliquées par les
+tags Nx et `@nx/enforce-module-boundaries`, sont dans [`module-boundaries.md`](.claude/rules/module-boundaries.md).
 
 ## Spec-driven development (GitHub Spec Kit)
 

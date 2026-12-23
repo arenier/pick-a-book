@@ -77,7 +77,8 @@ chacune, repris par la synthèse.
 ## 5. États et volumes
 
 **Volumes réalistes** : 1 à 40 livres par photo ; titres de 2 à 120 caractères, parfois une série
-et un tome ; zéro, un ou plusieurs auteurs ; 0 à 5 livres ambigus par photo, 2 à 5 candidats chacun ;
+et un tome ; zéro, un ou plusieurs auteurs ; 0 à 5 livres ambigus par photo, 1 à 5 candidats chacun (un seul
+quand le rapprochement est partiel) ;
 de zéro à tous les livres non vérifiés.
 
 | État | Ce que voit l'utilisateur |

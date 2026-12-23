@@ -67,8 +67,10 @@ sa place en CI, où il coûterait un appel payant par run.
 
 Le schéma vit dans `src/lib/persistence/drizzle/schema.ts` ; les migrations, **générées** par
 `yarn db:generate` et jamais écrites à la main, dans `src/lib/persistence/drizzle/migrations/`. L'API les
-applique au démarrage (`migrateDatabase`, sous verrou consultatif Postgres), le build de l'API les
-copiant à côté du bundle.
+applique au démarrage (`migrateDatabase` de `libs/shared/sql-migrations`, sous verrou consultatif
+Postgres), le build de l'API les copiant à côté du bundle. Elles sont suivies dans la table
+`__drizzle_migrations`, celle d'avant la séparation par contexte : la renommer rejouerait les
+migrations déjà appliquées.
 
 Ces deux adapters se testent contre la vraie technologie, pas contre des doubles : le Postgres et
 l'émulateur `fake-gcs-server` de `docker-compose.yml` (`docker compose up db bucket`), que la CI

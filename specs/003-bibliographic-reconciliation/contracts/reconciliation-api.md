@@ -58,7 +58,8 @@ recherché à nouveau.
   - `confirmed` : `reference` (notice retenue : forme de référence, FR-006 — elle peut porter un
     auteur absent de `read` ; `recordId` est l'ARK), `confirmedBy` (`automatic` ou `user`, US2) et
     `titleOnly` (vrai si aucun auteur n'avait été lu, FR-022) ;
-  - `ambiguous` : `candidates`, 2 à 5, du plus au moins vraisemblable (FR-010) ;
+  - `ambiguous` : `candidates`, 1 à 5, du plus au moins vraisemblable (FR-010) — une seule quand
+    seul un segment de la lecture correspond à une œuvre et que le reste ne s'explique pas (FR-004) ;
   - `not_found`, `not_verified` : rien de plus.
 - **Un catalogue en panne n'est pas une erreur HTTP** : les livres concernés sont `not_verified`
   et la réponse est un 200 (FR-008, SC-004).

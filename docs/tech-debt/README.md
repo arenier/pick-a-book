@@ -15,6 +15,9 @@ dette, jamais avant.
 | Fiche | Sujet |
 |---|---|
 | [`analyses-sans-delai.md`](analyses-sans-delai.md) | L'appel au scanner n'a pas de délai propre, et une base qui rejette `markCompleted` verrouille l'envoi |
+| [`tome-absent-de-la-page.md`](tome-absent-de-la-page.md) | Le tome lu, ou les homonymes d'un titre, peuvent manquer parmi les notices que rend la BnF |
+| [`autorite-en-panne-et-non-trouve.md`](autorite-en-panne-et-non-trouve.md) | Une autorité de la BnF qui ne répond pas peut donner un « non trouvé » définitif |
+| [`edition-numerotee-par-sa-collection.md`](edition-numerotee-par-sa-collection.md) | Une édition numérotée dans sa collection rend ambigu un livre bien lu |
 | [`reponses-http-non-reconstruites.md`](reponses-http-non-reconstruites.md) | Trois routes de l'API renvoient le DTO du use case tel quel |
 | [`type-de-photo-declare-non-verifie.md`](type-de-photo-declare-non-verifie.md) | Le type d'une photo envoyée est cru sur parole |
 | [`photo-orpheline-apres-vignette.md`](photo-orpheline-apres-vignette.md) | Une écriture qui échoue en cours d'envoi laisse la photo, voire la vignette, sans ligne en base |

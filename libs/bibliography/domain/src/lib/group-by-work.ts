@@ -1,0 +1,150 @@
+import { similarity } from '@pick-a-book/shared-text-match';
+
+import { nameForms } from './author-forms.js';
+import type { CatalogRecord, RecordAuthor } from './catalog-record.js';
+import type { MatchingSettings } from './matching-settings.js';
+import type { ReadBook } from './read-book.js';
+import {
+  formsSimilarity,
+  haveSameNumbers,
+  recordTitles,
+  titleScore,
+  withoutArticle,
+} from './title-forms.js';
+
+/** What the grouping needs of a record the matching rule kept. */
+export interface Ranked {
+  readonly record: CatalogRecord;
+  readonly score: number;
+}
+
+/** Best score first; equal scores by the smallest ARK, never by the order of the answer. */
+export function byScoreThenArk(left: Ranked, right: Ranked): number {
+  const leftArk = left.record.id.value;
+  const rightArk = right.record.id.value;
+  // Code-point order, not `localeCompare`: the order must not depend on the server's locale.
+  return right.score - left.score || (leftArk < rightArk ? -1 : leftArk > rightArk ? 1 : 0);
+}
+
+/**
+ * The records left once a series alone is set aside for one of its volumes (FR-019): the volume
+ * answers the reading, the series is not one more candidate. Only when the reading says more than
+ * the series — « La Peste » is also the name of a manga's series, and must not lose the novel.
+ */
+export function withoutSeriesAlone<T extends Ranked>(
+  matching: readonly T[],
+  read: ReadBook,
+  settings: MatchingSettings,
+): T[] {
+  const threshold = settings.fields.titleThreshold;
+  const seriesRead = matching
+    .filter((ranked) => isVolumeRead(ranked.record, read, threshold))
+    .map((ranked) => ranked.record.context.series)
+    .filter((series) => series !== undefined);
+  return matching.filter(
+    (ranked) =>
+      ranked.record.context.volume !== undefined ||
+      !seriesRead.some((series) => titleScore(series, ranked.record) >= threshold),
+  );
+}
+
+/** Whether the reading names the record's series, and the volume by its number or its own title. */
+function isVolumeRead(record: CatalogRecord, read: ReadBook, threshold: number): boolean {
+  const { series, volume } = record.context;
+  if (series === undefined) {
+    return false;
+  }
+  const beyondSeries = read.segments.filter(
+    (segment) => formsSimilarity(segment, series) < threshold,
+  );
+  if (beyondSeries.length === read.segments.length) {
+    return false;
+  }
+  return (
+    (volume !== undefined && volume === read.volume) ||
+    beyondSeries.some((segment) => titleScore(segment, record) >= threshold)
+  );
+}
+
+/**
+ * Records grouped by work, by our rule and never by the catalogue's work identifier (FR-007): the
+ * same title, a main author of one among the authors of the other, the same numbers and the same
+ * volume.
+ */
+export function groupByWork<T extends Ranked>(
+  matching: readonly T[],
+  settings: MatchingSettings,
+): T[][] {
+  const works: T[][] = [];
+  for (const ranked of matching.toSorted(byScoreThenArk)) {
+    const work = works.find((members) =>
+      members.some((member) => sameWork(member.record, ranked.record, settings)),
+    );
+    if (work === undefined) {
+      works.push([ranked]);
+    } else {
+      work.push(ranked);
+    }
+  }
+  return works;
+}
+
+function sameWork(left: CatalogRecord, right: CatalogRecord, settings: MatchingSettings): boolean {
+  const { titleThreshold, authorThreshold } = settings.fields;
+  return (
+    left.context.volume === right.context.volume &&
+    sameTitle(left, right, titleThreshold) &&
+    sameAuthor(left, right, authorThreshold)
+  );
+}
+
+/**
+ * The titles of two records alike as written, or both without their initial article — never one
+ * against the other: « Le mur ; L'existentialisme… » would join the one work it collects.
+ */
+function sameTitle(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  return recordTitles(left).some((leftTitle) =>
+    recordTitles(right).some(
+      (rightTitle) =>
+        // « 17 lunes » and « 18 lunes » are 0.875 alike and two works (research.md §5.6).
+        haveSameNumbers(leftTitle, rightTitle) &&
+        (similarity(leftTitle, rightTitle) >= threshold ||
+          similarity(withoutArticle(leftTitle), withoutArticle(rightTitle)) >= threshold),
+    ),
+  );
+}
+
+/**
+ * A main author of one record is an author, in any role, of the other: two editions share their
+ * author, and an adaptation names the original's author among its own (« Le Mystère des pavots
+ * blancs », research.md §5.7). Two works that share only a translator stay apart.
+ */
+function sameAuthor(left: CatalogRecord, right: CatalogRecord, threshold: number): boolean {
+  if (principalAuthors(left).length === 0 || principalAuthors(right).length === 0) {
+    return left.authors.length === right.authors.length;
+  }
+  return (
+    namesOneOf(principalAuthors(left), right.authors, threshold) ||
+    namesOneOf(principalAuthors(right), left.authors, threshold)
+  );
+}
+
+function namesOneOf(
+  authors: readonly RecordAuthor[],
+  others: readonly RecordAuthor[],
+  threshold: number,
+): boolean {
+  // The full name, not the surname alone: two Camus are not one author.
+  return authors.some((author) =>
+    others.some((other) => similarity(fullName(author), fullName(other)) >= threshold),
+  );
+}
+
+function fullName(author: RecordAuthor): string {
+  return nameForms(author.name).at(0) ?? author.name;
+}
+
+function principalAuthors(record: CatalogRecord): readonly RecordAuthor[] {
+  const main = record.authors.filter((author) => author.role === 'main');
+  return main.length > 0 ? main : record.authors;
+}

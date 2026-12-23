@@ -16,7 +16,7 @@ Tout échec attendu est un `Err` de `Result` (`libs/shared/result`, ADR 0013), d
 | Type | Contenu | Validation à la construction |
 |---|---|---|
 | `ShelfBookRef` | `scanRef` (identifiant de l'analyse, opaque) + `position` | `scanRef` UUID ; `position` entier ≥ 0 |
-| `ReadBook` | ce que la reconnaissance a lu : `title`, `author?`, et leur décomposition (research §5.1) — `segments`, `volume?` (mention de tome), `names` | titre non vide après normalisation des espaces, ≤ 500 caractères (même borne que `BookTitle` de `recognition`) ; auteur absent ou non vide |
+| `ReadBook` | ce que la reconnaissance a lu : `title`, `author?`, et leur décomposition (research §5.1) — `segments`, `volume?` (mention de tome), `numberKept?` (l'autre lecture, quand le nombre peut appartenir au titre), `isVolumeGuessed` (rien ne dit que le nombre est un tome : « Éternels 3 »), `names` | titre non vide après normalisation des espaces, ≤ 500 caractères (même borne que `BookTitle` de `recognition`) ; auteur absent ou non vide |
 | `CatalogQuery` | `title?`, `author?`, `maxRecords`, `format` (`full` \| `light`) | au moins un de `title`, `author` ; `maxRecords` entier dans [1, 100] |
 | `CatalogName` | nom du catalogue interrogé (`bnf`, `stub`, `offline`) | non vide, `[a-z0-9-]+` |
 | `CatalogRecordId` | identifiant stable de la notice : l'ARK pour la BnF | non vide, ≤ 200 caractères |
@@ -50,11 +50,12 @@ Union discriminée :
 | `verdict` | Porte | Invariant |
 |---|---|---|
 | `confirmed` | `retained`: la notice représentative de l'unique œuvre (research §5.7) | exactement 1 retenue |
-| `ambiguous` | `candidates`: 2 à 5 notices, une par œuvre, classées ; `partial` vrai si l'ambiguïté vient d'un segment non expliqué | rangs 1..n sans trou |
+| `ambiguous` | `candidates`: 1 à 5 notices, une par œuvre, classées — une seule quand l'ambiguïté vient d'un rapprochement partiel sur une seule œuvre (FR-004) ; `partial` vrai si l'ambiguïté vient d'un segment non expliqué | rangs 1..n sans trou |
 | `not_found` | — | aucune retenue |
 
 Chaque issue porte aussi `examined` : les notices examinées **non retenues**, 3 au plus, les mieux
-notées (analyse des erreurs, research §9), et `needsAuthorityCheck` : les notices écartées
+notées (analyse des erreurs, research §9) — sur toute la cascade pour un livre non trouvé
+(`bestExamined`) —, et `needsAuthorityCheck` : les notices écartées
 seulement par l'auteur, avec les autorités de leurs auteurs (research §5.4).
 
 `matchBook(read: ReadBook, records: readonly CatalogRecord[], settings: MatchingSettings, rejectedForms?): MatchOutcome`
@@ -63,31 +64,38 @@ l'application les a obtenues.
 
 `MatchingSettings` (valeurs de l'étude de l'issue #20, objet construit validé — seuils dans [0, 1],
 entiers ≥ 1) : seuil titre 0,85 ; seuil auteur 0,85 ; poids titre 0,7 ; marge 0,1 ; candidats max 5 ;
-écartés conservés max 3 ; séparateurs de segments ` - `, ` : `, ` / ` ; séparateurs de noms `-`, `/`,
-` et `, `&`, `,` ; articles initiaux ; poids des étapes et pénalité sans auteur du score de
-réconciliation (research §5.8).
+écartés conservés max 3 ; poids des étapes et pénalité sans auteur du score de réconciliation
+(research §5.8). Les séparateurs (segments ` - `, ` : `, `: `, ` / ` ; noms ` - `, tirets ` – ` et ` — ` compris, `/`, ` et `, `&`, `,`)
+et les articles initiaux sont des règles fixes de la lecture (`ReadBook`, formes de titre), pas des
+réglages : le bench mesure des seuils, pas une grammaire.
 
-`reconciliationScore(outcome, step, authorRead): ReconciliationScore` — fonction pure du domaine
-(FR-021).
+`reconciliationScore(outcome, step, settings): ReconciliationScore` — fonction pure du domaine
+(FR-021). Qu'un auteur ait été lu se lit dans l'issue elle-même (une notice notée sans score
+auteur) : pas de second paramètre qui pourrait la contredire.
 
 ### `ReconciliationAttempt`
 
-Une tentative sur un livre : `bookRef`, `read`, `catalog: CatalogName`, `attemptedAt`, et
-`result` : soit `{ outcome: MatchOutcome, step: CascadeStep | null, score: ReconciliationScore }`
+Une tentative sur un livre : `bookRef`, `read`, `catalog: CatalogName`, et `result` : soit
+`{ kind: 'judged', outcome: MatchOutcome, step: CascadeStep | null, score: ReconciliationScore }`
 (`step` nul pour un `not_found` après toute la cascade), soit
-`{ verdict: 'not_verified', cause: NotVerifiedCause }`.
+`{ kind: 'not_verified', cause: NotVerifiedCause }`. Sa date (`attempted_at`) est posée par le
+stockage, et le dépôt rend les tentatives dans cet ordre : le domaine ne lit jamais l'horloge
+(`dates.md`).
 
 ### `AmbiguityDecision`
 
-`{ kind: 'chosen', recordId: CatalogRecordId, decidedAt }` ou `{ kind: 'rejected', decidedAt }`.
+`{ kind: 'chosen', recordId: CatalogRecordId }` ou `{ kind: 'rejected' }` ; `decided_at` est posé
+par le stockage.
 
 ### `BookReconciliation` — agrégat
 
 Un livre détecté et ce que la réconciliation en sait : `bookRef`, `attempts` (ordonnées), `decision?`.
 
-**Statut courant** (`status`), déduit, jamais stocké :
+**Statut courant** (`status`), déduit, jamais stocké. Il se lit sur la tentative **définitive** si le
+livre en a une, sinon sur la dernière : une tentative `not_verified` enregistrée après un verdict par
+une réconciliation simultanée (research §3) ne le masque pas.
 
-| Dernière tentative | Décision | Statut | Origine de la confirmation |
+| Tentative retenue | Décision | Statut | Origine de la confirmation |
 |---|---|---|---|
 | aucune | — | `pending` (pas encore tenté) | — |
 | `not_verified` | — | `not_verified` | — |
@@ -142,14 +150,16 @@ promesse est rejetée et le filtre global répond 500 (`error-policy.md`).
 
 | Use case | Entrée | Sortie |
 |---|---|---|
-| `ReconcileDetectedBooksUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<ShelfReconciliationDto>` — un catalogue en panne donne des `not_verified`, jamais un `Err` |
-| `GetShelfReconciliationUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<ShelfReconciliationDto>` — l'état conservé, sans appel au catalogue ; `pending` pour un livre jamais tenté |
+| `ReconcileDetectedBooksUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<Result<ShelfReconciliationDto, InvalidValue>>` — un catalogue en panne donne des `not_verified`, jamais un `Err` ; seule une entrée que la reconnaissance ne peut produire (identifiant d'analyse qui n'est pas un UUID, titre vide) rend `Err` |
+| `GetShelfReconciliationUseCase` | `{ scanRef, books: DetectedBookInput[] }` | `Promise<Result<ShelfReconciliationDto, InvalidValue>>` — l'état conservé, sans appel au catalogue ; `pending` pour un livre jamais tenté |
 | `DecideAmbiguityUseCase` | `{ scanRef, position, decision }` | `Promise<Result<BookReconciliationDto, BookReconciliationNotFound \| BookNotAmbiguous \| UnknownCandidate>>` |
 
 `ReconcileDetectedBooksUseCase` : charge les réconciliations de l'analyse et, pour chaque livre qui
 `needsAttempt()`, déroule la **cascade** (research §5) — titre et auteur (20 notices, `full`), auteur
 seul (100 notices, `light`, puis appariement local du titre), titre seul (20 notices, `full`), puis
-chaque segment —, les deux premières étapes seulement si un auteur a été lu ; s'arrête à la
+chaque segment d'un titre qui en a plusieurs —, les deux premières étapes seulement si un auteur a été lu, en
+demandant le premier nom lu (le catalogue ne trouve rien pour « Pennac - Ferrandez ») ; une étape
+demande deux fois un titre dont le tome n'est que supposé, tel qu'écrit puis sans le nombre ; s'arrête à la
 première étape qui rend `confirmed` ou `ambiguous` ; demande les formes rejetées des autorités quand
 `needsAuthorityCheck` n'est pas vide ; respecte `ReconciliationLimits` (4 requêtes en parallèle,
 8 s par requête, une nouvelle tentative sur `unavailable`, 18 s au total — research §7) ;
@@ -221,9 +231,13 @@ n'en a pas l'usage.
 | `catalog` | text | not null |
 | `verdict` | text | `in ('confirmed','ambiguous','not_found','not_verified')` |
 | `cascade_step` | text | nullable, `in ('title_and_author','author_only','title_only','segment')` ; non nul si `verdict in ('confirmed','ambiguous')` (check) |
-| `reconciliation_score` | real | [0, 1] ; nul **si et seulement si** `verdict = 'not_verified'` (check) |
+| `reconciliation_score` | double precision | [0, 1] ; nul **si et seulement si** `verdict = 'not_verified'` (check) |
 | `not_verified_cause` | text | non nul **si et seulement si** `verdict = 'not_verified'` (check) |
+| `ambiguity_partial` | boolean | not null, défaut faux ; vrai seulement si `verdict = 'ambiguous'` (check) — le `partial` de `MatchOutcome` (research §5.5) |
 | `attempted_at` | timestamptz | not null, `defaultNow()` — date de consultation |
+
+Les scores sont en `double precision` : relus, ils valent ce que le domaine a calculé (un `real`
+rendrait 0,9 en 0,8999999761…).
 
 Index `(scan_ref, position)` ; **index unique partiel** `(scan_ref, position) where verdict <> 'not_verified'`.
 
@@ -240,9 +254,9 @@ Index `(scan_ref, position)` ; **index unique partiel** `(scan_ref, position) wh
 | `context` | jsonb | not null — `{ series?, volume?, collection?, publisher? }` |
 | `raw` | text | not null — la notice telle que reçue |
 | `format` | text | `in ('unimarc','dublin-core')` |
-| `title_score` | real | [0, 1] |
-| `author_score` | real | nullable, [0, 1] |
-| `score` | real | [0, 1] |
+| `title_score` | double precision | [0, 1] |
+| `author_score` | double precision | nullable, [0, 1] |
+| `score` | double precision | [0, 1] |
 | `retained` | boolean | not null |
 
 ### `reconciliation_decisions`

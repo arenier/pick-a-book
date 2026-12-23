@@ -58,17 +58,17 @@ déclarées ; lanceur de migrations partagé justifié ; SC-003 prouvé par une 
 
 ## Phase 1: Setup
 
-- [ ] T001 Créer la lib `libs/bibliography/domain/` sur le modèle de `libs/recognition/domain/`
+- [X] T001 Créer la lib `libs/bibliography/domain/` sur le modèle de `libs/recognition/domain/`
       (`package.json`, `tsconfig.json`, `tsconfig.lib.json`, `tsconfig.spec.json`,
       `vitest.config.mts`, `eslint.config.mjs`, `src/index.ts` vide, `README.md` d'une ligne) :
       nom `@pick-a-book/bibliography-domain`, `nx.name` `bibliography-domain`, tags
       `type:domain`, `context:bibliography`, `scope:api` ; dépendances `tslib`,
       `@pick-a-book/shared-text-match` et `@pick-a-book/shared-result` (`workspace:*`)
-- [ ] T002 [P] Créer `libs/bibliography/application/` sur le modèle de `libs/recognition/application/` :
+- [X] T002 [P] Créer `libs/bibliography/application/` sur le modèle de `libs/recognition/application/` :
       `@pick-a-book/bibliography-application`, tags `type:application`, `context:bibliography`,
       `scope:api`, dépendances `@pick-a-book/bibliography-domain` et `@pick-a-book/shared-result` ;
       `tsconfig.lib.json` exclut `src/**/testing/**` comme la lib modèle
-- [ ] T003 [P] Créer `libs/bibliography/infrastructure/` sur le modèle de
+- [X] T003 [P] Créer `libs/bibliography/infrastructure/` sur le modèle de
       `libs/recognition/infrastructure/` : `@pick-a-book/bibliography-infrastructure`, tags
       `type:infrastructure`, `context:bibliography`, `scope:api`, dépendances
       `@pick-a-book/bibliography-domain`, `drizzle-orm`, `pg`, `zod` (mêmes versions que
@@ -76,20 +76,20 @@ déclarées ; lanceur de migrations partagé justifié ; SC-003 prouvé par une 
       `schema: './libs/bibliography/infrastructure/src/lib/drizzle/schema.ts'`,
       `out: './libs/bibliography/infrastructure/src/lib/drizzle/migrations'` et
       `migrations: { table: '__drizzle_migrations_bibliography' }` (research §8)
-- [ ] T004 [P] Créer `libs/shared/sql-migrations/` : `@pick-a-book/shared-sql-migrations`, tags
+- [X] T004 [P] Créer `libs/shared/sql-migrations/` : `@pick-a-book/shared-sql-migrations`, tags
       `type:shared`, `context:none`, `scope:api`, dépendances `drizzle-orm`, `pg`, `tslib`
-- [ ] T005 Ajouter à `eslint.config.mjs` la contrainte
+- [X] T005 Ajouter à `eslint.config.mjs` la contrainte
       `{ sourceTag: 'context:bibliography', onlyDependOnLibsWithTags: ['context:bibliography', 'context:none'] }`
       (commentaire : ADR 0010), et étendre aux libs `bibliography` la règle qui bannit `throw` et
       `unwrap` dans `domain`/`application` ; puis `yarn install && yarn nx sync` pour lier les
       quatre projets ; vérifier que les garde-fous opèrent : un import temporaire de
       `@pick-a-book/recognition-domain`, puis un `throw`, dans `libs/bibliography/domain/src/index.ts`
       font échouer `yarn lint` — puis les retirer
-- [ ] T006 [P] Dans `package.json` racine, faire générer par `db:generate` les migrations des deux
+- [X] T006 [P] Dans `package.json` racine, faire générer par `db:generate` les migrations des deux
       contextes (`drizzle-kit generate --config libs/recognition/infrastructure/drizzle.config.ts
       && drizzle-kit generate --config libs/bibliography/infrastructure/drizzle.config.ts`) ;
       mettre à jour la ligne `yarn db:generate` de `CLAUDE.md` (« des deux contextes »)
-- [ ] T007 [P] Documenter dans `.env.example` `BIBLIOGRAPHIC_CATALOG_PROVIDER=stub` : optionnel,
+- [X] T007 [P] Documenter dans `.env.example` `BIBLIOGRAPHIC_CATALOG_PROVIDER=stub` : optionnel,
       défaut `stub`, valeurs `bnf` (catalogue général de la BnF, sans clé), `stub` (catalogue en
       mémoire) et `offline` (catalogue toujours indisponible, pour voir « non vérifié » et la
       relance) — research §12
@@ -103,7 +103,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
 
 ### Migrations et pool
 
-- [ ] T008 Déplacer `migrateDatabase` de
+- [X] T008 Déplacer `migrateDatabase` de
       `libs/recognition/infrastructure/src/lib/persistence/migrate-database.ts` (et sa spec) vers
       `libs/shared/sql-migrations/src/lib/migrate-database.ts`, avec la signature
       `migrateDatabase(pool, { migrationsFolder, migrationsTable })`. **Rouge** : la spec déplacée
@@ -114,7 +114,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
       (la table actuelle, pour ne pas rejouer les migrations déjà appliquées de `recognition`) ;
       ajouter `@pick-a-book/shared-sql-migrations` (`workspace:*`) aux dépendances de
       `libs/recognition/infrastructure/package.json` (sinon `@nx/dependency-checks` échoue)
-- [ ] T009 Créer `apps/api/src/database/database.module.ts` (+ `.spec.ts`) : fournit un `Pool`
+- [X] T009 Créer `apps/api/src/database/database.module.ts` (+ `.spec.ts`) : fournit un `Pool`
       unique (`DATABASE_POOL`) depuis `environment.databaseUrl`, applique au démarrage les
       migrations de `recognition` (`dist/migrations/recognition`, table `__drizzle_migrations`)
       puis de `bibliography` (`dist/migrations/bibliography`, table
@@ -123,46 +123,47 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
       Adapter `apps/api/src/recognition/shelf-scan-archive.factory.ts` (+ spec) pour **recevoir**
       le pool au lieu de l'ouvrir (aujourd'hui `new Pool(...)`), et `recognition.module.ts` pour ne
       plus migrer ni fermer ; ajouter `@pick-a-book/shared-sql-migrations` à `apps/api/package.json`
-- [ ] T010 Dans `apps/api/vite.config.mts`, copier les deux dossiers de migrations vers
+- [X] T010 Dans `apps/api/vite.config.mts`, copier les deux dossiers de migrations vers
       `dist/migrations/recognition` et `dist/migrations/bibliography` ; vérifier par
       `yarn nx build api && ls apps/api/dist/migrations/*` ; relire `docker/` pour s'assurer que
       l'image embarque `dist/migrations/` en entier
 
 ### Domaine `bibliography` (`libs/bibliography/domain/src/lib/`)
 
-- [ ] T011 [P] `shelf-book-ref.ts`, `catalog-name.ts`, `catalog-record-id.ts`, `authority-id.ts`,
+- [X] T011 [P] `shelf-book-ref.ts`, `catalog-name.ts`, `catalog-record-id.ts`, `authority-id.ts`,
       `match-score.ts`, `reconciliation-score.ts`, `cascade-step.ts`, `not-verified-cause.ts`
       (+ specs) : fabriques `of()` → `Result<VO, InvalidValue>`, validations de `data-model.md`
       §Value objects ; type guards pour relire `CascadeStep` et `NotVerifiedCause` depuis le stockage
-- [ ] T012 [P] `read-book.ts` (+ spec) : `ReadBook.of(title, author?)` et sa décomposition
+- [X] T012 [P] `read-book.ts` (+ spec) : `ReadBook.of(title, author?)` et sa décomposition
       (research §5.1). **Rouge**, table de cas : parenthèses retirées (« La Peste (Folio) ») ;
       segments sur ` - `, ` : `, ` / ` (« Percy Jackson - La Mer des Monstres ») ; mention de tome
-      extraite et gardée (« Éternels (tome 3) » → volume 3 ; « T2 », « 2e ») ; noms sur `-`, `/`,
+      extraite et gardée (« Éternels (tome 3) » → volume 3 ; « T2 », « 2e ») ; noms sur ` - `, `/`,
       ` et `, `&`, `,` (« D. Pennac - J. Ferrandez » → deux noms) ; titre vide ou > 500 caractères
       refusé ; auteur vide ou blanc refusé, jamais converti en absent
-- [ ] T013 [P] `catalog-query.ts`, `catalog-record.ts` (+ specs) : `CatalogQuery` — au moins un de
+- [X] T013 [P] `catalog-query.ts`, `catalog-record.ts` (+ specs) : `CatalogQuery` — au moins un de
       titre et auteur, `maxRecords` dans [1, 100], `format` ; `CatalogRecord` — `id`, `title`,
       `titleComplement?`, `authors` (`name`, `role`, `authorityId?`), `context`, `raw`, `format`
-- [ ] T014 `*.error.ts` : `CatalogUnavailable` (avec `cause` : `unavailable` | `invalid_response`),
+- [X] T014 `*.error.ts` : `CatalogUnavailable` (avec `cause` : `unavailable` | `invalid_response`),
       `BookAlreadyReconciled`, `BookNotAmbiguous`, `UnknownCandidate`,
       `BookReconciliationNotFound` — une classe par fichier, `readonly kind` littéral
       (`data-model.md` §Erreurs) ; `match-outcome.ts` : types `ScoredRecord` et `MatchOutcome`
       (`confirmed` | `ambiguous` avec `partial` | `not_found`, chacun avec `examined` et
       `needsAuthorityCheck`)
-- [ ] T015 `book-reconciliation.ts` (+ `.spec.ts`) : `ReconciliationAttempt`, `AmbiguityDecision`,
+- [X] T015 `book-reconciliation.ts` (+ `.spec.ts`) : `ReconciliationAttempt`, `AmbiguityDecision`,
       agrégat `BookReconciliation`. **Rouge** : table de cas du statut déduit (`data-model.md`
       §Statut courant, lignes sans décision), `needsAttempt()` vrai seulement pour `pending` et
       `not_verified`, `recordAttempt()` qui rend `Err(BookAlreadyReconciled)` sur un statut
       définitif. La décision (`decide`) arrive en US2 (T048)
-- [ ] T016 `bibliographic-catalog.port.ts`, `authority.port.ts`,
+- [X] T016 `bibliographic-catalog.port.ts`, `authority.port.ts`,
       `book-reconciliation-repository.port.ts` : signatures de `data-model.md` §Ports, en `Result` ;
       jetons chaîne `BIBLIOGRAPHIC_CATALOG_PORT`, `AUTHORITY_PORT`,
       `BOOK_RECONCILIATION_REPOSITORY_PORT` (`domain-modeling.md`) ; tout exporter depuis
-      `src/index.ts`
+      `src/index.ts`. Le dépôt n'expose que `findByScan` et `saveAttempt` : `find` et
+      `saveDecision` arrivent avec leur premier usage, en US2 (T049)
 
 ### Persistance (`libs/bibliography/infrastructure/src/lib/`)
 
-- [ ] T017 `drizzle/schema.ts` : les trois tables de `data-model.md` §Stockage, contraintes
+- [X] T017 `drizzle/schema.ts` : les trois tables de `data-model.md` §Stockage, contraintes
       recopiées telles quelles — `reconciliation_attempts` (verdict, `cascade_step` non nul pour un
       confirmé ou un ambigu, `reconciliation_score` nul si et seulement si `not_verified`,
       `not_verified_cause` « non nul si et seulement si `verdict = 'not_verified'` », `position >= 0`,
@@ -174,7 +175,7 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
       Aucune clé étrangère vers les tables de `recognition` (research §4). Puis `yarn db:generate`
       → `drizzle/migrations/0000_*.sql`, commité, jamais écrit à la main ; `drizzle/test-database.ts`
       sur le modèle de celui de `recognition`
-- [ ] T018 `drizzle-book-reconciliation-repository.adapter.ts` (+ `.spec.ts` contre Postgres) :
+- [X] T018 `drizzle-book-reconciliation-repository.adapter.ts` (+ `.spec.ts` contre Postgres) :
       `saveAttempt` écrit la tentative et ses notices (retenues et écartées, `raw` compris) **dans
       une transaction** et rend `Err(BookAlreadyReconciled)` sur violation de l'index unique
       partiel ; `findByScan` et `find` reconstruisent les agrégats, tentatives ordonnées par
@@ -184,17 +185,18 @@ DTO et configuration. Rien de visible pour l'utilisateur à la fin de cette phas
 
 ### Application et composition
 
-- [ ] T019 [P] `libs/bibliography/application/src/lib/testing/` : dépôt en mémoire qui respecte la
+- [X] T019 [P] `libs/bibliography/application/src/testing/` (exporté en `./testing`, comme
+      `recognition-application`, pour les specs HTTP d'`apps/api`) : dépôt en mémoire qui respecte la
       même règle d'unicité que l'index partiel ; catalogue factice scriptable (notices par requête —
       titre, auteur, format —, `Err` avec une cause, délai, compteur d'appels par requête) ;
       autorités factices (formes rejetées, `Err`, compteur)
-- [ ] T020 [P] `libs/bibliography/application/src/lib/reconciliation.dto.ts` (+ `to-dto.spec.ts`) :
+- [X] T020 [P] `libs/bibliography/application/src/lib/reconciliation.dto.ts` (+ `to-dto.spec.ts`) :
       `DetectedBookInput`, `ShelfReconciliationDto`, `BookReconciliationDto`, `ReferenceDto` tels que
       `data-model.md` §DTO de frontière, et `toBookReconciliationDto(aggregate)`. **Rouge** : une
       ligne par statut (dont `pending`), `confirmedBy`, `titleOnly`, `author` absent — jamais `""` —,
       auteurs principaux avant les secondaires, et **aucun** score, catalogue, étape ni cause dans
       le DTO (FR-018)
-- [ ] T021 [P] `apps/api/src/config/environment.ts` (+ spec) : `bibliographicCatalog: { provider:
+- [X] T021 [P] `apps/api/src/config/environment.ts` (+ spec) : `bibliographicCatalog: { provider:
       'bnf' | 'stub' | 'offline' }`, lu de `BIBLIOGRAPHIC_CATALOG_PROVIDER`, défaut `stub` ; toute
       autre valeur ajoute un problème listé au démarrage, comme `SHELF_SCANNER_PROVIDER`
 
@@ -214,20 +216,20 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 
 ### Règle d'appariement (`libs/bibliography/domain/src/lib/`)
 
-- [ ] T022 [P] [US1] `title-forms.ts` (+ spec) : formes comparables d'un titre (research §5.1–5.2) —
+- [X] T022 [P] [US1] `title-forms.ts` (+ spec) : formes comparables d'un titre (research §5.1–5.2) —
       `normalizeText` de `@pick-a-book/shared-text-match`, article initial retiré ; côté notice,
       titre propre, titre avec complément, formes coupées avant ` : ` ou ` / ` ;
       `titleScore(segment, record)` = maximum de `similarity` sur ces formes. **Rouge** :
       « La Peste » vs « La peste / Albert Camus » = 1 ; « La Pest » ≥ 0,85 ; « Cuisine évasion » vs
       « La Cuisine évasion » = 1 ; deux titres différents < 0,85
-- [ ] T023 [P] [US1] `author-forms.ts` (+ spec) : `authorScore(name, record, rejectedForms?)`
+- [X] T023 [P] [US1] `author-forms.ts` (+ spec) : `authorScore(name, record, rejectedForms?)`
       (research §5.2–5.4) — tous les auteurs, principaux et secondaires, dans les deux ordres du nom ;
       dates entre parenthèses retirées ; nom de famille seul et forme abrégée compatible
       (« A. Camus ») correspondent ; formes rejetées de l'autorité comparées au même seuil.
       **Rouge** : chacun de ces cas ; « J. Ferrandez » contre un illustrateur ; « Alaa El Aswany »
       contre « Aswānī, ʿAlāʾ al- » sans puis avec la forme rejetée « Aswany, Alaa el- » ; un auteur
       franchement différent < 0,85
-- [ ] T024 [US1] `match-book.ts` (+ spec) : `MatchingSettings` validé à la construction, valeurs de
+- [X] T024 [US1] `match-book.ts` (+ spec) : `MatchingSettings` validé à la construction, valeurs de
       l'étude (data-model.md) ; `matchBook(read, records, settings, rejectedForms?)` (research
       §5.3–5.7). **Rouge**, une table de cas : lecture exacte → confirmé ; une lettre en moins →
       confirmé (FR-003) ; auteur lu contradictoire → notice écartée et listée dans
@@ -241,19 +243,19 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       est la notice représentative (FR-020) ; une œuvre hors marge n'est pas candidate ; au plus 5
       candidats, rangs 1..n sans trou ; score combiné = titre seul sans auteur lu,
       0,7 × titre + 0,3 × auteur sinon
-- [ ] T025 [US1] `reconciliation-score.ts` (+ spec) : `reconciliationScore(outcome, step, authorRead)`
+- [X] T025 [US1] `reconciliation-score.ts` (+ spec) : `reconciliationScore(outcome, step, authorRead)`
       (research §5.8). **Rouge** : dans [0, 1] ; une confirmation sans auteur lu note moins que la
       même avec l'auteur ; l'étape « titre et auteur » note plus que « segment » ; aucun paramètre
       ne reçoit la confiance de lecture (FR-021)
 
 ### Réconciliation (`libs/bibliography/application/src/lib/`)
 
-- [ ] T026 [US1] `run-with-limits.ts` (+ spec, faux timers de Vitest) : exécute des requêtes avec
+- [X] T026 [US1] `run-with-limits.ts` (+ spec, faux timers de Vitest) : exécute des requêtes avec
       **4** en parallèle au plus, un `AbortSignal` par requête déclenché à **8 s**, **une nouvelle
       tentative** sur `Err` `unavailable` s'il reste du budget, et une **échéance globale de 18 s**
       au-delà de laquelle rien n'est plus lancé ; rend, par requête, `ok`, `failed` (avec la cause)
       ou `timed_out`. Sans dépendance (research §7)
-- [ ] T027 [US1] `reconcile-detected-books.use-case.ts` (+ spec avec T019) :
+- [X] T027 [US1] `reconcile-detected-books.use-case.ts` (+ spec avec T019) :
       `ReconcileDetectedBooksUseCase(catalog, authorities, repository, settings, limits)`.
       **Rouge** : cascade — titre et auteur (20, `full`), auteur seul (100, `light`), titre seul
       (20, `full`), segments — les deux premières étapes seulement si un auteur est lu, arrêt à la
@@ -269,27 +271,27 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       relit l'état et le rend ; **SC-003** — 30 livres, catalogue factice à 1,5 s par requête et
       1,3 requête par livre, faux timers : tous les livres ont un statut définitif en ≤ 18 s
       simulées, aucun en `timeout`. Exporter depuis `src/index.ts`
-- [ ] T028 [US1] `get-shelf-reconciliation.use-case.ts` (+ spec) : rend l'état conservé de chaque
+- [X] T028 [US1] `get-shelf-reconciliation.use-case.ts` (+ spec) : rend l'état conservé de chaque
       livre fourni, `pending` pour un livre jamais tenté ; **aucun** appel au catalogue ni aux
       autorités (compteurs à zéro, SC-005)
 
 ### Adapters (`libs/bibliography/infrastructure/src/lib/`)
 
-- [ ] T029 [P] [US1] `stub-bibliographic-catalog.adapter.ts`, `stub-authority.adapter.ts` (+ specs) :
+- [X] T029 [P] [US1] `stub-bibliographic-catalog.adapter.ts`, `stub-authority.adapter.ts` (+ specs) :
       `name` = `stub`, catalogue en mémoire qui, avec `matchBook`, confirme les livres du scanner
       stub — « L'Amant » (Duras, **deux éditions**), « Les Choses » (Perec), « La Place » (Ernaux,
       **plus** une autre œuvre « La Place » d'un autre auteur, écartée par l'auteur lu) — et ne
       connaît rien d'approchant « Titre peu lisible » ; filtre par titre et auteur normalisés,
       respecte `maxRecords` ; une autorité stub rend une forme rejetée
-- [ ] T030 [P] [US1] `offline-bibliographic-catalog.adapter.ts` (+ spec) : `name` = `offline`, rend
+- [X] T030 [P] [US1] `offline-bibliographic-catalog.adapter.ts` (+ spec) : `name` = `offline`, rend
       toujours `Err(CatalogUnavailable('unavailable'))`, pour la recherche comme pour les autorités
-- [ ] T031 [US1] Enregistrer les réponses SRU de la BnF dans `bnf/fixtures/` pour les cas de
+- [X] T031 [US1] Enregistrer les réponses SRU de la BnF dans `bnf/fixtures/` pour les cas de
       l'ADR 0014 (« Percy Jackson - La Mer des Monstres », « 17 lunes », « 18 lunes », « Éternels
       (tome 3) », « Alaa El Aswany » et sa notice d'autorité, « Le Mystère des pavots blancs »,
       « D. Pennac - J. Ferrandez », « Exercices de style », un titre fauté, un témoin permuté, un
       témoin fabriqué), en UNIMARC et, pour une requête « auteur seul », en Dublin Core ; chaque
       fixture avec sa provenance (URL de la requête, date) — `adapters.md`
-- [ ] T032 [US1] `bnf/sru-response.ts` et `bnf/bnf-sru-catalog.adapter.ts` (+ spec sur T031) :
+- [X] T032 [US1] `bnf/sru-response.ts` et `bnf/bnf-sru-catalog.adapter.ts` (+ spec sur T031) :
       `fetch` injecté ; requête CQL sur `catalogue.bnf.fr/api/SRU`, filtrée `bib.doctype any "a"`,
       par titre et/ou auteur, `maximumRecords` et `recordSchema` (`unimarcXchange` ou `dublincore`)
       selon `CatalogQuery` ; `User-Agent` qui identifie le projet ; `signal` transmis à `fetch` ;
@@ -297,10 +299,10 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
       réseau ou 5xx → `Err('unavailable')` ; UNIMARC lu en `CatalogRecord` (200 titre, 700–702
       auteurs avec rôle et identifiant d'autorité, 225/410 collection et numéro, 461 série, 210/214
       éditeur), `raw` et `format` gardés. **Rouge** : chaque fixture lue en notices attendues
-- [ ] T033 [US1] `bnf/bnf-authority.adapter.ts` (+ spec sur T031) : formes rejetées (4xx UNIMARC
+- [X] T033 [US1] `bnf/bnf-authority.adapter.ts` (+ spec sur T031) : formes rejetées (4xx UNIMARC
       d'autorité) d'une `AuthorityId`, `zod`, mêmes erreurs que T032 ; cache en mémoire par
       instance — **rouge** : un second appel pour la même autorité ne rappelle pas `fetch`
-- [ ] T034 [US1] `bnf/bnf-matching.spec.ts` : de bout en bout sur les fixtures de T031, adapter puis
+- [X] T034 [US1] `bnf/bnf-matching.spec.ts` : de bout en bout sur les fixtures de T031, adapter puis
       `matchBook` avec les réglages par défaut — chaque cas de l'ADR 0014 rend le verdict attendu,
       et aucun témoin n'est confirmé. Protège les réglages de research §5
 
@@ -369,7 +371,7 @@ un titre inventé jamais confirmé, un catalogue en panne n'empêche pas l'affic
 - [ ] T045 [P] [US1] `features/reconciliation/api/reconciliation-api.ts` (+ spec, `fetch` injecté) :
       `reconcile(id)` → `POST …/reconciliation`, `read(id)` → `GET …/reconciliation` ; ne rejettent
       jamais ; valident chaque élément selon son `status` (`reference`, `confirmedBy`, `titleOnly`
-      pour `confirmed` ; 2 à 5 `candidates` pour `ambiguous`), tout ou rien ; absence de réponse →
+      pour `confirmed` ; 1 à 5 `candidates` pour `ambiguous`), tout ou rien ; absence de réponse →
       `offline`, 429 → `rate_limited`, tout autre statut ou corps invalide → `unexpected`
 - [ ] T046 [US1] `features/reconciliation/ui/use-reconciliation.ts` et `ui/reconciled-book-list.tsx`
       (+ specs, français) : deux modes — **après analyse** (`reconcile`) et **à l'ouverture d'un
@@ -413,8 +415,9 @@ depuis l'écran de résultat comme depuis le détail d'un envoi.
       → `not_found` ; `Err(BookNotAmbiguous)` « si le statut n'est pas `ambiguous` — donc aussi
       après une première décision » ; `Err(UnknownCandidate)` si `recordId` n'est pas un candidat ;
       la tentative ambiguë reste inchangée (FR-016)
-- [ ] T049 [US2] `drizzle-book-reconciliation-repository.adapter.ts` : `saveDecision(bookRef,
-      decision)`, rattachée à l'unique tentative définitive du livre ; une seconde décision →
+- [ ] T049 [US2] Port `BookReconciliationRepositoryPort` : ajouter `find(bookRef)` et
+      `saveDecision(bookRef, decision)`, au dépôt en mémoire comme à
+      `drizzle-book-reconciliation-repository.adapter.ts` : `saveDecision` est rattachée à l'unique tentative définitive du livre ; une seconde décision →
       `Err(BookNotAmbiguous)` (contrainte unique). **Rouge** (contre Postgres) : aller-retour des
       deux genres, seconde décision refusée, ligne de tentative identique avant et après
 - [ ] T050 [P] [US2] `libs/recognition/infrastructure/src/lib/scanner/stub-shelf-scanner.adapter.ts`
@@ -485,7 +488,7 @@ retenues et écartées, cause d'un « non vérifié », et résultat automatique
 
 **Independent Test** : quickstart scénario 4 ; SC-007 prouvé par T059.
 
-- [ ] T057 [US5] `libs/bibliography/domain/src/lib/match-book.ts` : `examined` — les notices
+- [X] T057 [US5] `libs/bibliography/domain/src/lib/match-book.ts` : `examined` — les notices
       examinées **non retenues**, « 3 au plus, les mieux notées », avec leurs scores. **Rouge**
       dans `match-book.spec.ts` : présent pour les trois verdicts, jamais une notice retenue, trié
       par score

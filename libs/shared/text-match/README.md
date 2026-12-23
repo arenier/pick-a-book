@@ -15,7 +15,7 @@ Lib partagée (`type:shared`, `context:none`) : importable par tous, n'important
 
 | Fonction | Rôle |
 |---|---|
-| `normalizeText(raw)` | Forme canonique : minuscules, sans diacritiques, alphanumériques séparés par une espace simple. |
+| `normalizeText(raw)` | Forme canonique : minuscules, sans diacritiques, ligatures écrites en toutes lettres (« œ » → « oe », comme au catalogue de la BnF), alphanumériques séparés par une espace simple. |
 | `similarity(a, b)` | Ressemblance dans `[0, 1]` (1 = identique après normalisation). Distance de Levenshtein rapportée à la longueur. |
 | `fuzzyEquals(a, b, threshold?)` | `similarity(a, b) >= threshold` — seuil par défaut `0.85`. |
 

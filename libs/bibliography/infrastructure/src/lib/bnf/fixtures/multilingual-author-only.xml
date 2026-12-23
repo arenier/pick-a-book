@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="UTF-8"?><srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/" xmlns="http://catalogue.bnf.fr/namespaces/InterXMarc" xmlns:ixm="http://catalogue.bnf.fr/namespaces/InterXMarc" xmlns:mn="http://catalogue.bnf.fr/namespaces/motsnotices" xmlns:sd="http://www.loc.gov/zing/srw/diagnostic/">
+<srw:version>1.2</srw:version>
+<srw:echoedSearchRetrieveRequest>
+<srw:version>1.2</srw:version>
+<srw:query>bib.author all "Jean-Paul Sartre" and bib.doctype any "a"</srw:query>
+</srw:echoedSearchRetrieveRequest>
+<srw:numberOfRecords>624</srw:numberOfRecords>
+<srw:records>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46120940m</dc:identifier>   <dc:title xml:lang="grp">Holokratía.... [1], 1975 / I. N. Theodōrakópoulos, Jean-Paul Sartre, Spyrídōn Kyriazópoulos, Stélios Kástanos Médikos... [et al.]</dc:title>   <dc:title xml:lang="grp">Ὁλοκρατία.... [1], 1975 / Ι. Ν. Θεοδωρακόπουλος, Jean-Paul Sartre, Σπυρίδων Κυριαζόπουλος, Στέλιος Κάστανος Μέδικος... [et al.]</dc:title>   <dc:contributor>Sartre, Jean-Paul. Collaborateur</dc:contributor>   <dc:publisher>[s.n.] (᾿Αthī̃nai)</dc:publisher>   <dc:publisher>[s.n.] (Ἀθῆναι)</dc:publisher>   <dc:date>1975</dc:date>   <dc:format>1 vol. (157 p.) ; 21 cm</dc:format>   <dc:language>gre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46120940m</srw:recordIdentifier>
+<srw:recordPosition>1</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260319</ixm:attr>
+<ixm:attr name="LastModificationDate">20260319</ixm:attr>
+<mn:score>12.512199</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46668021g</dc:identifier>   <dc:title>Moi Kala : le journal intime de Grand-Mère Kal / écrit et illustré par les enfants de l'École Jean-Paul Sartre à la Ravine des Cabris</dc:title>   <dc:creator>École élémentaire publique Jean-Paul Sartre (Saint-Pierre, Réunion). Auteur du texte</dc:creator>   <dc:publisher>Coccinelle édition (La Ravine-des-Cabris)</dc:publisher>   <dc:date>2020</dc:date>   <dc:description>Collection : Kalam et encre</dc:description>   <dc:identifier>ISBN 9782956040040</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782956040040</dc:description>   <dc:format>1 vol. (non paginé [92] p.) : ill. en coul. ; 26 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46668021g</srw:recordIdentifier>
+<srw:recordPosition>2</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20201211</ixm:attr>
+<ixm:attr name="LastModificationDate">20210728</ixm:attr>
+<mn:score>12.426547</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37527248v</dc:identifier>   <dc:title>Albert Camus / Jean-Paul Sartre</dc:title>   <dc:publisher>Éd. dynamo (Liège)</dc:publisher>   <dc:date>1960</dc:date>   <dc:description>Collection : Brimborions ; 59 bis</dc:description>   <dc:subject xml:lang="fre">Camus, Albert (1913-1960) -- Critique et interprétation</dc:subject>   <dc:format>8 p. ; 19 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37527248v</srw:recordIdentifier>
+<srw:recordPosition>3</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19980107</ixm:attr>
+<ixm:attr name="LastModificationDate">19980821</ixm:attr>
+<mn:score>11.792564</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46120939d</dc:identifier>   <dc:title xml:lang="grp">Holokratía...</dc:title>   <dc:title xml:lang="grp">Ὁλοκρατία...</dc:title>   <dc:contributor>Sartre, Jean-Paul. Collaborateur</dc:contributor>   <dc:publisher>[s.n.] (᾿Αthī̃nai)</dc:publisher>   <dc:publisher>[s.n.] (Ἀθῆναι)</dc:publisher>   <dc:date>1975</dc:date>   <dc:format>1 vol. ; 21 cm</dc:format>   <dc:language>gre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46120939d</srw:recordIdentifier>
+<srw:recordPosition>4</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260319</ixm:attr>
+<ixm:attr name="LastModificationDate">20260319</ixm:attr>
+<mn:score>11.647357</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45268116b</dc:identifier>   <dc:title>O alarme !... : jornal dos portuguêses da região de Grenoble / dir. Jean-Paul Sartre</dc:title>   <dc:publisher>[s.n.] (Echirolles)</dc:publisher>   <dc:date>1972-19..</dc:date>   <dc:identifier>ISSN 27434117</dc:identifier>   <dc:language>por</dc:language>   <dc:type xml:lang="fre">publication en série imprimée</dc:type>   <dc:type xml:lang="eng">printed serial</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45268116b</srw:recordIdentifier>
+<srw:recordPosition>5</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20170511</ixm:attr>
+<ixm:attr name="LastModificationDate">20230706</ixm:attr>
+<mn:score>11.646502</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34503779q</dc:identifier>   <dc:title>Parole au peuple : journal communiste maoïste / dir. publ. Jean-Paul Sartre</dc:title>   <dc:publisher>[s.n.] (Paris)</dc:publisher>   <dc:date>197?-197?</dc:date>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">publication en série imprimée</dc:type>   <dc:type xml:lang="eng">printed serial</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34503779q</srw:recordIdentifier>
+<srw:recordPosition>6</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19940329</ixm:attr>
+<ixm:attr name="LastModificationDate">20230612</ixm:attr>
+<mn:score>11.50338</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb48725725p</dc:identifier>   <dc:title>Cours de philosophie de terminale pris sous la dictée par son élève Maurice Mermet : lycée Condorcet, 1942-1943</dc:title>   <dc:creator>Sartre, Jean-Paul</dc:creator>   <dc:creator>Mermet, Maurice</dc:creator>   <dc:publisher>Gallimard</dc:publisher>   <dc:identifier>ISBN 9782073135308</dc:identifier>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb48725725p</srw:recordIdentifier>
+<srw:recordPosition>7</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260310</ixm:attr>
+<ixm:attr name="LastModificationDate">20260310</ixm:attr>
+<mn:score>11.481684</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46115781n</dc:identifier>   <dc:title xml:lang="grp">Holokratía.... [1], 1975 / I. N. Theodōrakópoulos, Jean-Paul Sartre, Spyrídōn Kyriazópoulos, Stélios Kástanos Médikós... [et al.]</dc:title>   <dc:title xml:lang="grp">Ὁλοκρατία.... [1], 1975 / Ι. Ν. Θεοδωρακόπουλος, Jean-Paul Sartre, Σπυρίδων Κυριαζόπουλος, Στέλιος Κάστανος ΜέδΙΚΌς... [et al.]</dc:title>   <dc:contributor>Kyriazópoulos, Spyrídōn. Collaborateur</dc:contributor>   <dc:publisher>[s.n.] (᾿Αthī̃nai)</dc:publisher>   <dc:publisher>[s.n.] (Ἀθῆναι)</dc:publisher>   <dc:date>1975</dc:date>   <dc:format>1 vol. (157 p.) ; 21 cm</dc:format>   <dc:language>gre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46115781n</srw:recordIdentifier>
+<srw:recordPosition>8</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260319</ixm:attr>
+<ixm:attr name="LastModificationDate">20260319</ixm:attr>
+<mn:score>11.385396</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb452978697</dc:identifier>   <dc:title>Guiliguili : journal débile / dir. de la publication Jean-Paul Sartre</dc:title>   <dc:publisher>[s.n.]</dc:publisher>   <dc:date>197.</dc:date>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">publication en série imprimée</dc:type>   <dc:type xml:lang="eng">printed serial</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb452978697</srw:recordIdentifier>
+<srw:recordPosition>9</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20170622</ixm:attr>
+<ixm:attr name="LastModificationDate">20170622</ixm:attr>
+<mn:score>11.228332</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34476891v</dc:identifier>   <dc:title>Bidasse en colère : bulletin...du Collectif Armée / dir. publ. Jean-Paul Sartre</dc:title>   <dc:creator>Collectif Armée, Paris. Auteur du texte</dc:creator>   <dc:publisher>"Les Temps modernes (Paris)</dc:publisher>   <dc:publisher>"Tout" (Paris)</dc:publisher>   <dc:date>19??</dc:date>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">publication en série imprimée</dc:type>   <dc:type xml:lang="eng">printed serial</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34476891v</srw:recordIdentifier>
+<srw:recordPosition>10</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19930914</ixm:attr>
+<ixm:attr name="LastModificationDate">20230601</ixm:attr>
+<mn:score>10.713376</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb330925773</dc:identifier>   <dc:title>Marxisme et existentialisme , controverse sur la dialectique, par Jean-Paul Sartre, Roger Garaudy, Jean Hyppolite, Jean-Pierre Vigier... [etc.]</dc:title>   <dc:publisher>Plon (impr. Plon) (Paris,)</dc:publisher>   <dc:date>1962</dc:date>   <dc:format>In-16 (20 cm), 99 p. 4,80 NF. [D. L. 2794-62]</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb330925773</srw:recordIdentifier>
+<srw:recordPosition>11</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">19970701</ixm:attr>
+<mn:score>10.667595</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46117446s</dc:identifier>   <dc:title xml:lang="grp">Holokratía. [1], 1975 / [dieuthyntī́s, Kath. ᾿Iōánnīs N. Theodōrakópoulos ; ᾿epimelītī́s, Stélios Kástanos Médikos], I. N. Theodōrakópoulos, Jean-Paul Sartre, Spyrídōn Kyriazópoulos, Stélios Kástanos Médikos... [et al.]</dc:title>   <dc:title xml:lang="mul">Ὁλοκρατία. [1], 1975 / [διευθυντής, Καθ. Ἰωάννης Ν. Θεοδωρακόπουλος ; ἐπιμελητής, Στέλιος Κάστανος Μέδικος], Ι. Ν. Θεοδωρακόπουλος, Jean-Paul Sartre, Σπυρίδων Κυριαζόπουλος, Στέλιος Κάστανος Μέδικος... [et al.]</dc:title>   <dc:publisher>᾿ekdot. o᾿îkos I. G. Vasileíou (᾿Αthī̃nai)</dc:publisher>   <dc:publisher>ἐκδοτ. οἶκος Ι. Γ. Βασιλείου (Ἀθῆναι)</dc:publisher>   <dc:date>1975</dc:date>   <dc:format>1 vol. (157 p.) ; 21 cm</dc:format>   <dc:language>gre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46117446s</srw:recordIdentifier>
+<srw:recordPosition>12</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260319</ixm:attr>
+<ixm:attr name="LastModificationDate">20260319</ixm:attr>
+<mn:score>10.433623</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39919256q</dc:identifier>   <dc:title>Jean-Paul Sartre / Jean-Paul Sartre</dc:title>   <dc:creator>Wildenburg, Dorothea. Auteur du texte</dc:creator>   <dc:publisher>Campus Verl. (Frankfurt)</dc:publisher>   <dc:date>2004</dc:date>   <dc:description>Collection : Campus Einführungen</dc:description>   <dc:subject xml:lang="fre">Sartre, Jean-Paul (1905-1980) -- Critique et interprétation</dc:subject>   <dc:identifier>ISBN 3593373947</dc:identifier>   <dc:format>172 p. ; 19 cm</dc:format>   <dc:language>ger</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39919256q</srw:recordIdentifier>
+<srw:recordPosition>13</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20050211</ixm:attr>
+<ixm:attr name="LastModificationDate">20051108</ixm:attr>
+<mn:score>10.35789</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb36997945r</dc:identifier>   <dc:title>Le mur ; L'existentialisme est un humanisme / Jean-Paul Sartre ; présentation et notes par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>France loisirs (Paris)</dc:publisher>   <dc:date>1998</dc:date>   <dc:description>Collection : Grands auteurs</dc:description>   <dc:identifier>ISBN 2744116378</dc:identifier>   <dc:format>300 p. : jaquette ill. en coul. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb36997945r</srw:recordIdentifier>
+<srw:recordPosition>14</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19981202</ixm:attr>
+<ixm:attr name="LastModificationDate">19981214</ixm:attr>
+<mn:score>10.269028</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34878965r</dc:identifier>   <dc:title>L'Imaginaire : psychologie phénoménologique de l'imagination (Éd. revue) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1986</dc:date>   <dc:description>Collection : Collection Folio. Essais ; 47</dc:description>   <dc:subject xml:lang="fre">Imaginaire (philosophie)</dc:subject>   <dc:identifier>ISBN 2070323749</dc:identifier>   <dc:format>379 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34878965r</srw:recordIdentifier>
+<srw:recordPosition>15</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19871004</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>10.267159</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37365245t</dc:identifier>   <dc:title>L'imagination (3e éd. corr. avec un index) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>PUF (Paris)</dc:publisher>   <dc:date>1989</dc:date>   <dc:description>Collection : Quadrige ; 1</dc:description>   <dc:subject xml:lang="fre">Imagination (philosophie)</dc:subject>   <dc:subject xml:lang="fre">Psychologie et philosophie</dc:subject>   <dc:identifier>ISBN 2130423299</dc:identifier>   <dc:format>164 p. : couv. ill. ; 20 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37365245t</srw:recordIdentifier>
+<srw:recordPosition>16</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19920313</ixm:attr>
+<ixm:attr name="LastModificationDate">20121115</ixm:attr>
+<mn:score>10.247563</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35802338f</dc:identifier>   <dc:title>L'existentialisme est un humanisme / Jean-Paul Sartre ; présentation et notes par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1996</dc:date>   <dc:description>Collection : Folio. Essais ; 284</dc:description>   <dc:identifier>ISBN 2070329135</dc:identifier>   <dc:format>108 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35802338f</srw:recordIdentifier>
+<srw:recordPosition>17</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19960322</ixm:attr>
+<ixm:attr name="LastModificationDate">20250717</ixm:attr>
+<mn:score>10.246847</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37418341k</dc:identifier>   <dc:title>L'imaginaire : psychologie phénoménologique de l'imagination (Éd. rev.) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1992</dc:date>   <dc:description>Collection : Collection Folio. Essais ; 47</dc:description>   <dc:subject xml:lang="fre">Imaginaire (philosophie)</dc:subject>   <dc:identifier>ISBN 2070323749</dc:identifier>   <dc:format>379 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37418341k</srw:recordIdentifier>
+<srw:recordPosition>18</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19931109</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>10.241029</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb443486615</dc:identifier>   <dc:title>Situations. IV, Avril 1950-avril 1953 (Nouvelle éd. revue et augmentée) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2015</dc:date>   <dc:identifier>ISBN 9782070148875</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070148875</dc:description>   <dc:format>1 vol. (446 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb443486615</srw:recordIdentifier>
+<srw:recordPosition>19</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20150608</ixm:attr>
+<ixm:attr name="LastModificationDate">20151008</ixm:attr>
+<mn:score>10.232271</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45625183m</dc:identifier>   <dc:title>Situations. V, Mars 1954-avril 1958 (Nouvelle éd. revue et augmentée) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2018</dc:date>   <dc:identifier>ISBN 9782072794575</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782072794575</dc:description>   <dc:format>1 vol. (534 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45625183m</srw:recordIdentifier>
+<srw:recordPosition>20</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20181122</ixm:attr>
+<ixm:attr name="LastModificationDate">20190131</ixm:attr>
+<mn:score>10.232271</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34878033n</dc:identifier>   <dc:title>Questions de méthode (Éd. rev. et annotée) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1986</dc:date>   <dc:description>Collection : Collection Tel ; 111</dc:description>   <dc:identifier>ISBN 2070707679</dc:identifier>   <dc:format>164 p. : couv. ill. en coul. ; 19 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34878033n</srw:recordIdentifier>
+<srw:recordPosition>21</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19871004</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>10.231898</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43725722z</dc:identifier>   <dc:title>Situations. III, Février 1947-avril 1949. Littérature et engagement (Nouvelle éd. revue et augmentée) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2013</dc:date>   <dc:subject xml:lang="fre">Littérature et guerre</dc:subject>   <dc:subject xml:lang="fre">Littérature engagée -- France -- 1945-....</dc:subject>   <dc:identifier>ISBN 9782070143276</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070143276</dc:description>   <dc:format>1 vol. (462 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43725722z</srw:recordIdentifier>
+<srw:recordPosition>22</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20131210</ixm:attr>
+<ixm:attr name="LastModificationDate">20140130</ixm:attr>
+<mn:score>10.231555</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb43505483k</dc:identifier>   <dc:title>Situations. II, Septembre 1944-décembre 1946 (Nouvelle éd. revue et augmentée) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2012</dc:date>   <dc:identifier>ISBN 9782070139361</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070139361</dc:description>   <dc:format>1 vol. (474 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb43505483k</srw:recordIdentifier>
+<srw:recordPosition>23</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20121219</ixm:attr>
+<ixm:attr name="LastModificationDate">20130131</ixm:attr>
+<mn:score>10.212057</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb46115050f</dc:identifier>   <dc:title xml:lang="grp">Holokratía. [1], 1975 / [dieuthyntī́s, Kath. ᾿Iōánnīs N. Theodōrakópoulos ; ᾿epimelītī́s, Stélios Kástanos Médikos] ; I. N. Theodōrakópoulos, Jean-Paul Sartre, Spyrídōn Kyriazópoulos, Stélios Kástanos Médikos... [et al.]</dc:title>   <dc:title xml:lang="grp">Ὁλοκρατία. [1], 1975 / [διευθυντής, Καθ. Ἰωάννης Ν. Θεοδωρακόπουλος ; ἐπιμελητής, Στέλιος Κάστανος Μέδικος] ; Ι. Ν. Θεοδωρακόπουλος, Jean-Paul Sartre, Σπυρίδων Κυριαζόπουλος, Στέλιος Κάστανος Μέδικος... [et al.]</dc:title>   <dc:contributor>Kástanos Médikos, Stélios. Collaborateur</dc:contributor>   <dc:publisher>᾿ekdot. o᾿îkos I. G. Vasileíou (᾿Αthī̃nai)</dc:publisher>   <dc:publisher>ἐκδοτ. οἶκος Ι. Γ. Βασιλείου (Ἀθῆναι)</dc:publisher>   <dc:date>1975</dc:date>   <dc:format>1 vol. (157 p.) ; 21 cm</dc:format>   <dc:language>gre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb46115050f</srw:recordIdentifier>
+<srw:recordPosition>24</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260319</ixm:attr>
+<ixm:attr name="LastModificationDate">20260319</ixm:attr>
+<mn:score>10.20658</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb422176208</dc:identifier>   <dc:title>Situations. I, Février 1938-septembre 1944 (Nouvelle éd. revue et augmentée) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2010</dc:date>   <dc:identifier>ISBN 9782070129577</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782070129577</dc:description>   <dc:format>1 vol. (412 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb422176208</srw:recordIdentifier>
+<srw:recordPosition>25</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100610</ixm:attr>
+<ixm:attr name="LastModificationDate">20230307</ixm:attr>
+<mn:score>10.20538</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34480082f</dc:identifier>   <dc:title>Bulletin du Comité de défense des prisonniers politiques de l'Iran / dir. Jean-Paul Sartre</dc:title>   <dc:creator>Comité de défense des prisonniers politiques de l'Iran. Auteur du texte</dc:creator>   <dc:publisher>[s.n.] (Paris)</dc:publisher>   <dc:date>1966</dc:date>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">publication en série imprimée</dc:type>   <dc:type xml:lang="eng">printed serial</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34480082f</srw:recordIdentifier>
+<srw:recordPosition>26</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19931014</ixm:attr>
+<ixm:attr name="LastModificationDate">20230601</ixm:attr>
+<mn:score>10.134363</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb354391313</dc:identifier>   <dc:title>Humans being , the world of Jean-Paul Sartre. Joseph H. McMahon</dc:title>   <dc:creator>Mac Mahon, Joseph H.. Auteur du texte</dc:creator>   <dc:date>1971</dc:date>   <dc:format>24 cm, XII-404 p</dc:format>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb354391313</srw:recordIdentifier>
+<srw:recordPosition>27</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19910622</ixm:attr>
+<ixm:attr name="LastModificationDate">20100923</ixm:attr>
+<mn:score>10.120541</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb488352230</dc:identifier>   <dc:title>Cours de philosophie de terminale pris sous la dictée par son élève Maurice Mermet : Lycée Condorcet, 1942-1943</dc:title>   <dc:creator>Sartre, Jean-Paul (21/06/1905 ; Auteur du texte)</dc:creator>   <dc:creator>Mermet, Maurice (Auteur du texte)</dc:creator>   <dc:creator>Louette, Jean-François (Auteur du texte)</dc:creator>   <dc:publisher>Éditions Gallimard (Paris)</dc:publisher>   <dc:date>2026</dc:date>   <dc:description>Collection : Les cahiers de la NRF</dc:description>   <dc:identifier>ISBN 9782073135308</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782073135308</dc:description>   <dc:format>1 volume/478 pages ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb488352230</srw:recordIdentifier>
+<srw:recordPosition>28</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20260915</ixm:attr>
+<ixm:attr name="LastModificationDate">20260915</ixm:attr>
+<mn:score>10.096272</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42746181b</dc:identifier>   <dc:title>L'imagination (7e éd.) Jean-Paul Sartre ; édition corrigée avec un index par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Presses universitaires de France (Paris)</dc:publisher>   <dc:date>2012</dc:date>   <dc:description>Collection : Quadrige</dc:description>   <dc:identifier>ISBN 9782130606765</dc:identifier>   <dc:description>Code à barres commercial : EAN 9782130606765</dc:description>   <dc:format>1 vol. (138 p.) ; 19 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42746181b</srw:recordIdentifier>
+<srw:recordPosition>29</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20120914</ixm:attr>
+<ixm:attr name="LastModificationDate">20120927</ixm:attr>
+<mn:score>10.069601</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb343087636</dc:identifier>   <dc:title>Critique de la raison dialectique (Nouvelle éd.) Jean-Paul Sartre ; texte établi et annoté par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1985</dc:date>   <dc:description>Collection : Bibliothèque de philosophie</dc:description>   <dc:format>23 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb343087636</srw:recordIdentifier>
+<srw:recordPosition>30</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19871005</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>10.068581</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41056653b</dc:identifier>   <dc:title>Typhus : scénario / Jean-Paul Sartre ; édition établie et présentée par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2007</dc:date>   <dc:identifier>ISBN 9782070784905</dc:identifier>   <dc:format>1 vol. (198 p.) ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41056653b</srw:recordIdentifier>
+<srw:recordPosition>31</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20070625</ixm:attr>
+<ixm:attr name="LastModificationDate">20070906</ixm:attr>
+<mn:score>10.03796</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34911341b</dc:identifier>   <dc:title>L'intelligibilité de l'histoire (Nouvelle éd.) Jean-Paul Sartre ; établissement du texte, notes et glossaire par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1985</dc:date>   <dc:description>Collection : Bibliothèque de philosophie ; 33</dc:description>   <dc:identifier>ISBN 2070705250</dc:identifier>   <dc:format>469 p. ; 23 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34911341b</srw:recordIdentifier>
+<srw:recordPosition>32</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19871005</ixm:attr>
+<ixm:attr name="LastModificationDate">20060831</ixm:attr>
+<mn:score>10.032845</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35478272j</dc:identifier>   <dc:title>La reine Albemarle ou Le dernier touriste : fragments / Jean Paul Sartre ; texte établi et annoté par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Directeur de publication</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1991</dc:date>   <dc:subject xml:lang="fre">Sartre, Jean-Paul (1905-1980) -- Voyages -- Italie</dc:subject>   <dc:subject xml:lang="fre">Italie</dc:subject>   <dc:identifier>ISBN 2070723739</dc:identifier>   <dc:format>199 p. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35478272j</srw:recordIdentifier>
+<srw:recordPosition>33</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19911109</ixm:attr>
+<ixm:attr name="LastModificationDate">20240618</ixm:attr>
+<mn:score>10.023353</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35045560b</dc:identifier>   <dc:title>Vérité et existence / Jean-Paul Sartre ; texte établi et annoté par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1989</dc:date>   <dc:description>Collection : NRF Essais</dc:description>   <dc:subject xml:lang="fre">Vérité</dc:subject>   <dc:identifier>ISBN 2070717267</dc:identifier>   <dc:format>141 p. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35045560b</srw:recordIdentifier>
+<srw:recordPosition>34</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19891214</ixm:attr>
+<ixm:attr name="LastModificationDate">20060901</ixm:attr>
+<mn:score>10.0162945</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb349015065</dc:identifier>   <dc:title>Mallarmé : la lucidité et sa face d'ombre / Jean-Paul Sartre ; texte établi et annoté par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1986</dc:date>   <dc:description>Collection : Arcades ; 10</dc:description>   <dc:subject xml:lang="fre">Mallarmé, Stéphane (1842-1898) -- Psychologie</dc:subject>   <dc:identifier>ISBN 2070706869</dc:identifier>   <dc:format>1 vol. (170 p.) ; 19 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb349015065</srw:recordIdentifier>
+<srw:recordPosition>35</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19871004</ixm:attr>
+<ixm:attr name="LastModificationDate">20100930</ixm:attr>
+<mn:score>10.011565</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb36276469h</dc:identifier>   <dc:title>L'Affaire Henri Martin . Commentaire de Jean-Paul Sartre. Textes de : Hervé Bazin, Marc Beigbeder, Jean-Marie Domenach, Francis Jeanson, Michel Leiris, Jacques Madaule... [etc.]</dc:title>   <dc:publisher>Gallimard ((Paris,))</dc:publisher>   <dc:publisher>Impr. moderne) ((Montrouge)</dc:publisher>   <dc:date>1953</dc:date>   <dc:subject xml:lang="fre">France (1944-1958, 4e République)</dc:subject>   <dc:subject xml:lang="fre">Martin, Henri</dc:subject>   <dc:format>In-8 °, 293 p. 350 fr.</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb36276469h</srw:recordIdentifier>
+<srw:recordPosition>36</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19990201</ixm:attr>
+<ixm:attr name="LastModificationDate">19990201</ixm:attr>
+<mn:score>10.005681</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35745133j</dc:identifier>   <dc:title>Carnets de la drôle de guerre : septembre 1939-mars 1940 (Nouv. éd. augm. d'un carnet inédit) Jean-Paul Sartre ; texte établi et annot. par Arlette Elkaïm-Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1995</dc:date>   <dc:subject xml:lang="fre">Sartre, Jean-Paul (1905-1980)</dc:subject>   <dc:subject xml:lang="fre">Drôle de guerre (1939-1940)</dc:subject>   <dc:subject xml:lang="fre">Guerre mondiale (1939-1945) -- Opérations militaires -- France</dc:subject>   <dc:identifier>ISBN 2070737802</dc:identifier>   <dc:format>673 p. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35745133j</srw:recordIdentifier>
+<srw:recordPosition>37</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19950418</ixm:attr>
+<ixm:attr name="LastModificationDate">20240612</ixm:attr>
+<mn:score>9.989022</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34837439r</dc:identifier>   <dc:title>Théorie des ensembles pratiques ; (précédé de) Questions de méthode (Nouvelle éd.) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:contributor>Elkaïm-Sartre, Arlette (1935-2016). Éditeur scientifique</dc:contributor>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1985</dc:date>   <dc:description>Collection : Bibliothèque de philosophie ; 33</dc:description>   <dc:identifier>ISBN 2070704939</dc:identifier>   <dc:format>921 p. ; 23 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34837439r</srw:recordIdentifier>
+<srw:recordPosition>38</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860720</ixm:attr>
+<ixm:attr name="LastModificationDate">20121113</ixm:attr>
+<mn:score>9.955685</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb354079347</dc:identifier>   <dc:title>Le Théâtre d'aujourd'hui , de Jean-Paul Sartre à Arrabal</dc:title>   <dc:contributor>Pillement, Georges (1898-1984). Éditeur scientifique</dc:contributor>   <dc:publisher>le Bélier ()</dc:publisher>   <dc:date>1970</dc:date>   <dc:format>24 cm, 526 p. 30,20 F</dc:format>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb354079347</srw:recordIdentifier>
+<srw:recordPosition>39</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19910409</ixm:attr>
+<ixm:attr name="LastModificationDate">20060906</ixm:attr>
+<mn:score>9.785504</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45658297x</dc:identifier>   <dc:title>"Uccidete Sartre!" : anticolonialismo e antirazzismo di un revenant / Iside Gjergji ; con quattro scritti di Jean-Paul Sartre</dc:title>   <dc:creator>Gjergji, Iside. Auteur du texte</dc:creator>   <dc:publisher>Ombre corte (Verona)</dc:publisher>   <dc:date>2018</dc:date>   <dc:description>Collection : Cartografie ; 87</dc:description>   <dc:subject xml:lang="fre">Sartre, Jean-Paul (1905-1980) -- Pensée politique et sociale</dc:subject>   <dc:subject xml:lang="fre">Philosophie sociale</dc:subject>   <dc:subject xml:lang="fre">Colonisation</dc:subject>   <dc:subject xml:lang="fre">Colonies -- Dans la littérature</dc:subject>   <dc:subject xml:lang="fre">Racisme -- Dans la littérature</dc:subject>   <dc:identifier>ISBN 9788869481086</dc:identifier>   <dc:format>1 vol. (118 p.) ; 20 cm</dc:format>   <dc:language>ita</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45658297x</srw:recordIdentifier>
+<srw:recordPosition>40</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20190128</ixm:attr>
+<ixm:attr name="LastModificationDate">20191001</ixm:attr>
+<mn:score>9.710072</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39767847m</dc:identifier>   <dc:title>Le Mur : [Film. Découpage après montage définitif et dialogues et sous-titres in extenso (continuité) / Réal. : Serge Roullet ; d'après la nouvelle de Jean-Paul Sartre ; Adapt. : Serge Roullet ; Dial. : Jean-Paul Sartre ; Mus. : Edgardo Canton. 1967]</dc:title>   <dc:contributor>Roullet, Serge (1926-2023). Réalisateur. Adaptateur</dc:contributor>   <dc:contributor>Sartre, Jean-Paul (1905-1980). Auteur adapté. Dialoguiste</dc:contributor>   <dc:publisher>l'Avant-scène (Paris)</dc:publisher>   <dc:date>1967</dc:date>   <dc:format>30 p. : ill., couv. ill. ; In-4° (26 cm)</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39767847m</srw:recordIdentifier>
+<srw:recordPosition>41</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20060222</ixm:attr>
+<ixm:attr name="LastModificationDate">20060222</ixm:attr>
+<mn:score>9.668341</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb371088657</dc:identifier>   <dc:title>Battut : peintures, 1986-2000 / texte de Indira Ganghi, Jean-Paul Sartre, Irène Frain... [et al.] ; préf. de Jean-Pierre Chopin</dc:title>   <dc:contributor>Chopin, Jean-Pierre (1950-....). Préfacier</dc:contributor>   <dc:publisher>Éd. Delville (Paris)</dc:publisher>   <dc:date>2000</dc:date>   <dc:subject xml:lang="fre">Battut, Michèle (1946-....)</dc:subject>   <dc:identifier>ISBN 2859221220</dc:identifier>   <dc:format>220 p. : ill. en noir et en coul., couv. et jaquette ill. en coul. ; 32 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb371088657</srw:recordIdentifier>
+<srw:recordPosition>42</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20000621</ixm:attr>
+<ixm:attr name="LastModificationDate">20200513</ixm:attr>
+<mn:score>9.563473</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35223274n</dc:identifier>   <dc:title>Tres síntomas de Europa , James Joyce, Vincent Van Gogh, Jean-Paul Sartre. [Versión castellana del texto gallego, por el autor.]</dc:title>   <dc:creator>García-Sabell, Domingo. Auteur du texte</dc:creator>   <dc:publisher>«Revista de Occidente» (Madrid)</dc:publisher>   <dc:date>1968</dc:date>   <dc:format>237 p. - [8] pl. ; 20 cm</dc:format>   <dc:language>spa</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35223274n</srw:recordIdentifier>
+<srw:recordPosition>43</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19901213</ixm:attr>
+<ixm:attr name="LastModificationDate">20141231</ixm:attr>
+<mn:score>9.504312</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb397677898</dc:identifier>   <dc:title>Le Mur : [Film. Découpage après montage définitif et dialogue in extenso (continuité) / Réal. de Serge Roullet ; d'apr. la nouvelle de Jean-Paul Sartre ; Adapt. de Serge Roullet ; Dial. de Jean-Paul Sartre ; Mus. d'Edgardo Canton]</dc:title>   <dc:contributor>Roullet, Serge (1926-2023). Réalisateur. Adaptateur</dc:contributor>   <dc:contributor>Sartre, Jean-Paul (1905-1980). Auteur adapté. Dialoguiste</dc:contributor>   <dc:publisher>l'avant-scène (Paris)</dc:publisher>   <dc:date>1967</dc:date>   <dc:format>34 p. : ill., couv. ill. ; In-4° (27 cm)</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb397677898</srw:recordIdentifier>
+<srw:recordPosition>44</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20060222</ixm:attr>
+<ixm:attr name="LastModificationDate">20060222</ixm:attr>
+<mn:score>9.410365</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb331662304</dc:identifier>   <dc:title>Les chemins de la liberté... : roman / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Livre de poche] ()</dc:publisher>   <dc:date>1960-1961</dc:date>   <dc:format>3 vol. ; in-16 (17 cm)</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb331662304</srw:recordIdentifier>
+<srw:recordPosition>45</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20240614</ixm:attr>
+<mn:score>9.231746</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb33166226w</dc:identifier>   <dc:title>Les chemins de la liberté... / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:format>3 vol. ; In-16 (20 cm)</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb33166226w</srw:recordIdentifier>
+<srw:recordPosition>46</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20240614</ixm:attr>
+<mn:score>9.222177</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34299860c</dc:identifier>   <dc:title>Les Chemins de la liberté / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1976</dc:date>   <dc:format>Couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34299860c</srw:recordIdentifier>
+<srw:recordPosition>47</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20240617</ixm:attr>
+<mn:score>9.221889</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb343006859</dc:identifier>   <dc:title>L'Idiot de la famille : Gustave Flaubert de 1821 à 1857 / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1983</dc:date>   <dc:format>19 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb343006859</srw:recordIdentifier>
+<srw:recordPosition>48</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.221889</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34322908k</dc:identifier>   <dc:title>Der Idiot der Familie, Gustave Flaubert 1821-1857... / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Rowohlt (Reinbek bei Hamburg)</dc:publisher>   <dc:date>1977</dc:date>   <dc:format>19 cm</dc:format>   <dc:language>ger</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34322908k</srw:recordIdentifier>
+<srw:recordPosition>49</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19900824</ixm:attr>
+<ixm:attr name="LastModificationDate">20240620</ixm:attr>
+<mn:score>9.221889</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34293750b</dc:identifier>   <dc:title>Situations... / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1975</dc:date>   <dc:format>Couv. ill. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34293750b</srw:recordIdentifier>
+<srw:recordPosition>50</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">19961128</ixm:attr>
+<mn:score>9.215861</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb342976501</dc:identifier>   <dc:title>Théâtre / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1980</dc:date>   <dc:format>21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb342976501</srw:recordIdentifier>
+<srw:recordPosition>51</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">19961128</ixm:attr>
+<mn:score>9.215651</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34336545v</dc:identifier>   <dc:title>Situations : essais critiques / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1992</dc:date>   <dc:format>21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34336545v</srw:recordIdentifier>
+<srw:recordPosition>52</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19921019</ixm:attr>
+<ixm:attr name="LastModificationDate">20060828</ixm:attr>
+<mn:score>9.215651</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb343378228</dc:identifier>   <dc:title>Situations / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1993</dc:date>   <dc:description>Collection : Collection Folio. Essais</dc:description>   <dc:format>18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb343378228</srw:recordIdentifier>
+<srw:recordPosition>53</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19930615</ixm:attr>
+<ixm:attr name="LastModificationDate">20060828</ixm:attr>
+<mn:score>9.215248</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37335310t</dc:identifier>   <dc:title>Les chemins de la liberté / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1990</dc:date>   <dc:format>3 vol. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37335310t</srw:recordIdentifier>
+<srw:recordPosition>54</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19950410</ixm:attr>
+<ixm:attr name="LastModificationDate">20240617</ixm:attr>
+<mn:score>9.213263</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb343242231</dc:identifier>   <dc:title>Les Chemins de la liberté... / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1972</dc:date>   <dc:format>3 vol. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb343242231</srw:recordIdentifier>
+<srw:recordPosition>55</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19900824</ixm:attr>
+<ixm:attr name="LastModificationDate">20240614</ixm:attr>
+<mn:score>9.213263</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39928213d</dc:identifier>   <dc:title>Entretiens sur la question gay / Jean Le Bitoux ; [entretiens] avec Jean-Paul Sartre, Michel Foucault, Jean-Paul Aron... [et al.] ; préf. de Michael Sibalis</dc:title>   <dc:creator>Le Bitoux, Jean (1948-2010). Auteur du texte</dc:creator>   <dc:contributor>Sibalis, Michael (1949-2019). Préfacier</dc:contributor>   <dc:publisher>H&amp;O éd. (Béziers)</dc:publisher>   <dc:date>2005</dc:date>   <dc:subject xml:lang="fre">Homosexualité masculine -- France -- XXe siècle</dc:subject>   <dc:subject xml:lang="fre">Homosexuels masculins</dc:subject>   <dc:identifier>ISBN 2845470983</dc:identifier>   <dc:format>162 p. ; 20 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39928213d</srw:recordIdentifier>
+<srw:recordPosition>56</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20050301</ixm:attr>
+<ixm:attr name="LastModificationDate">20190927</ixm:attr>
+<mn:score>9.207668</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb32604890n</dc:identifier>   <dc:title>Théâtre. I. Les Mouches. Huis-clos. Morts sans sépulture. La Putain respectueuse / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:date>1955</dc:date>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb32604890n</srw:recordIdentifier>
+<srw:recordPosition>57</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.20743</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb33166211v</dc:identifier>   <dc:title>[Oeuvre romanesque.] Lithographies originales de Walter Spitzer / Jean-Paul Sartre...</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Éditions Lidis (Paris)</dc:publisher>   <dc:date>1965-????</dc:date>   <dc:format>In-4° (28 cm), ill. en coul.</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb33166211v</srw:recordIdentifier>
+<srw:recordPosition>58</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.20743</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34293943m</dc:identifier>   <dc:title>Situations... / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1947</dc:date>   <dc:format>18 puis 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34293943m</srw:recordIdentifier>
+<srw:recordPosition>59</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20060828</ixm:attr>
+<mn:score>9.20743</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680887d</dc:identifier>   <dc:title>Situations.... IX, Mélanges / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1971</dc:date>   <dc:format>In-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680887d</srw:recordIdentifier>
+<srw:recordPosition>60</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.20743</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb416808862</dc:identifier>   <dc:title>Situations.... VIII, Autour de 68 / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1971</dc:date>   <dc:format>In-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb416808862</srw:recordIdentifier>
+<srw:recordPosition>61</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.207051</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb424432089</dc:identifier>   <dc:title>Huis clos ; suivi de Les Mouches / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1984</dc:date>   <dc:description>Collection : Folio ; 807</dc:description>   <dc:identifier>ISBN 2070368076</dc:identifier>   <dc:format>1 vol. (247 p.) : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb424432089</srw:recordIdentifier>
+<srw:recordPosition>62</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20110531</ixm:attr>
+<ixm:attr name="LastModificationDate">20110531</ixm:attr>
+<mn:score>9.207051</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680888r</dc:identifier>   <dc:title>Théâtre. Les Mouches. Huis clos. Morts sans sépulture. La putain respectueuse... (Vingtième édition) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1947</dc:date>   <dc:format>303 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680888r</srw:recordIdentifier>
+<srw:recordPosition>63</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.207051</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb416808595</dc:identifier>   <dc:title>Les Autres, pièce / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>M. Barbezat (Lyon)</dc:publisher>   <dc:date>1944</dc:date>   <dc:format>Gr. in-8</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb416808595</srw:recordIdentifier>
+<srw:recordPosition>64</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.207051</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39765380k</dc:identifier>   <dc:title>Huis-clos : [Paris, Théâtre du Vieux-Colombier, 27 mai 1944] ; suivi de : Les Mouches : [Paris, Théâtre de la Cité (Sarah-Bernhardt), 3 juin 1943] / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1972</dc:date>   <dc:description>Collection : Folio ; 3</dc:description>   <dc:format>253 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39765380k</srw:recordIdentifier>
+<srw:recordPosition>65</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20060222</ixm:attr>
+<ixm:attr name="LastModificationDate">20121113</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb39765635k</dc:identifier>   <dc:title>Huis clos : [Paris, Théâtre du Vieux Colombier, 27 mai 1944] ; suivi de Les Mouches : [Paris, Théâtre de la Cité, 2 juin 1943] / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1976</dc:date>   <dc:format>250 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb39765635k</srw:recordIdentifier>
+<srw:recordPosition>66</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20060222</ixm:attr>
+<ixm:attr name="LastModificationDate">20060222</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb42443705n</dc:identifier>   <dc:title>La p... respectueuse ; suivi de Morts sans sépulture : pièce en un acte et deux tableaux : pièce en deux actes et quatre tableaux (2e éd.) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1986</dc:date>   <dc:description>Collection : Folio ; 868</dc:description>   <dc:identifier>ISBN 2070368688</dc:identifier>   <dc:format>1 vol. (218 p.) ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb42443705n</srw:recordIdentifier>
+<srw:recordPosition>67</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20110601</ixm:attr>
+<ixm:attr name="LastModificationDate">20121115</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34698146b</dc:identifier>   <dc:title>Huis clos ; (suivi de) Les Mouches / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1976</dc:date>   <dc:description>Collection : Collection Folio ; 807</dc:description>   <dc:identifier>ISBN 2070368076</dc:identifier>   <dc:format>245 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34698146b</srw:recordIdentifier>
+<srw:recordPosition>68</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20121113</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb45767956d</dc:identifier>   <dc:title>L'imagination / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Cérès éditions</dc:publisher>   <dc:date>1993</dc:date>   <dc:description>Collection : Idéa ; 8</dc:description>   <dc:subject xml:lang="fre">Imagination (philosophie)</dc:subject>   <dc:subject xml:lang="fre">Psychologie et philosophie</dc:subject>   <dc:identifier>ISBN 9973190645</dc:identifier>   <dc:format>1 vol. (147 p.) ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb45767956d</srw:recordIdentifier>
+<srw:recordPosition>69</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20190712</ixm:attr>
+<ixm:attr name="LastModificationDate">20190918</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb347039083</dc:identifier>   <dc:title>Le Sursis / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1976</dc:date>   <dc:description>Collection : Folio ; 866</dc:description>   <dc:identifier>ISBN 2070368661</dc:identifier>   <dc:format>434 p. : Couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb347039083</srw:recordIdentifier>
+<srw:recordPosition>70</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">19961128</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb33166219m</dc:identifier>   <dc:title>Théâtre : les Mouches, Huis clos, Morts sans sépulture, la Putain respectueuse, les Mains sales, le Diable et le bon Dieu, Kean, Nekrassov, les Séquestrés d'Altona. Avec 32 aquarelles par H.-G. Adam, A. Masson, R. Chapelain-Midy, L. Coutaud... [etc.] / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Mayenne, impr. Floch) (Paris,)</dc:publisher>   <dc:date>1962</dc:date>   <dc:format>In-8° (23 cm), 883 p., pl. en coul. 60 NF. [D. L. 8283-62]</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb33166219m</srw:recordIdentifier>
+<srw:recordPosition>71</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35205609c</dc:identifier>   <dc:title>Gesammelte Dramen (Neuausgabe) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Rowohlt (Reinbek bei Hamburg)</dc:publisher>   <dc:date>1975</dc:date>   <dc:identifier>ISBN 349809386X</dc:identifier>   <dc:format>761 p. ; 20 cm</dc:format>   <dc:language>ger</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35205609c</srw:recordIdentifier>
+<srw:recordPosition>72</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19901209</ixm:attr>
+<ixm:attr name="LastModificationDate">20121113</ixm:attr>
+<mn:score>9.206694</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb32604872q</dc:identifier>   <dc:title>Nekrassov, pièce en 8 tableaux. [Paris, Théâtre Antoine, 8 juin 1955. Couverture de Mario Prassinos.] / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:date>1956</dc:date>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb32604872q</srw:recordIdentifier>
+<srw:recordPosition>73</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20240618</ixm:attr>
+<mn:score>9.206355</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb416808831</dc:identifier>   <dc:title>Nekrassov : pièce en huit tableaux... (2e édition) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1956</dc:date>   <dc:format>215 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb416808831</srw:recordIdentifier>
+<srw:recordPosition>74</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20240618</ixm:attr>
+<mn:score>9.206355</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680866f</dc:identifier>   <dc:title>L'engrenage ([1e éd.]) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Nagel (Paris)</dc:publisher>   <dc:date>1948</dc:date>   <dc:format>224 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680866f</srw:recordIdentifier>
+<srw:recordPosition>75</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.206355</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb34698517v</dc:identifier>   <dc:title>La P. respectueuse : pièce en un acte et 2 tableaux ; (suivi de) Morts sans sépulture : pièce en 2 actes et 4 tableaux / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1976</dc:date>   <dc:description>Collection : Collection Folio ; 868</dc:description>   <dc:identifier>ISBN 2070368688</dc:identifier>   <dc:format>218 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb34698517v</srw:recordIdentifier>
+<srw:recordPosition>76</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20121115</ixm:attr>
+<mn:score>9.206355</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35525617x</dc:identifier>   <dc:title>Albert Camus / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Editions Dynamo (Liège)</dc:publisher>   <dc:date>1960</dc:date>   <dc:description>Collection : Brimborions ; 59 bis</dc:description>   <dc:format>8 p. ; 19 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35525617x</srw:recordIdentifier>
+<srw:recordPosition>77</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19920902</ixm:attr>
+<ixm:attr name="LastModificationDate">19961128</ixm:attr>
+<mn:score>9.206355</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb37029568x</dc:identifier>   <dc:title>La responsabilité de l'écrivain / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Verdier (Lagrasse)</dc:publisher>   <dc:date>1998</dc:date>   <dc:identifier>ISBN 2864322986</dc:identifier>   <dc:format>60 p. ; 22 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb37029568x</srw:recordIdentifier>
+<srw:recordPosition>78</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19981218</ixm:attr>
+<ixm:attr name="LastModificationDate">19990503</ixm:attr>
+<mn:score>9.206355</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb326048585</dc:identifier>   <dc:title>Le mur (95e éd.) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1950</dc:date>   <dc:format>1 vol. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb326048585</srw:recordIdentifier>
+<srw:recordPosition>79</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160127</ixm:attr>
+<mn:score>9.206036</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb33166228k</dc:identifier>   <dc:title>Le sursis / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:description>Collection : Soleil ; 90</dc:description>   <dc:format>365 p. ; 20 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb33166228k</srw:recordIdentifier>
+<srw:recordPosition>80</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20240614</ixm:attr>
+<mn:score>9.206036</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680878f</dc:identifier>   <dc:title>Les mouches : drame en 3 actes (5e édition) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1942</dc:date>   <dc:format>147 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680878f</srw:recordIdentifier>
+<srw:recordPosition>81</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.206036</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb352246500</dc:identifier>   <dc:title>Les Chemins de la liberté.... 2, Le Sursis / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1972</dc:date>   <dc:description>Collection : Folio ; 36</dc:description>   <dc:format>447 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb352246500</srw:recordIdentifier>
+<srw:recordPosition>82</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19901214</ixm:attr>
+<ixm:attr name="LastModificationDate">20240617</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb32604860q</dc:identifier>   <dc:title>Le Mur / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:date>1953</dc:date>   <dc:description>Collection : Le Livre de poche ; 33</dc:description>   <dc:format>256 p. ; 16 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb32604860q</srw:recordIdentifier>
+<srw:recordPosition>83</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160127</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb33166250r</dc:identifier>   <dc:title>Les mots / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1964</dc:date>   <dc:description>Collection : Soleil ; 140</dc:description>   <dc:format>215 p. ; 20 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb33166250r</srw:recordIdentifier>
+<srw:recordPosition>84</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb33166252f</dc:identifier>   <dc:title>Le mur / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1961</dc:date>   <dc:description>Collection : Soleil ; 20</dc:description>   <dc:format>247 p. ; 20 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb33166252f</srw:recordIdentifier>
+<srw:recordPosition>85</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb32604863r</dc:identifier>   <dc:title>La nausée : roman / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1948</dc:date>   <dc:format>223 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb32604863r</srw:recordIdentifier>
+<srw:recordPosition>86</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160127</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb326048643</dc:identifier>   <dc:title>La nausée : roman / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1954</dc:date>   <dc:format>1 vol. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb326048643</srw:recordIdentifier>
+<srw:recordPosition>87</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160127</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb416808773</dc:identifier>   <dc:title>Les Mots / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1978</dc:date>   <dc:description>Collection : Collection Folio ; 607</dc:description>   <dc:format>214 p. : couv. ill. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb416808773</srw:recordIdentifier>
+<srw:recordPosition>88</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.205732</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb416808800</dc:identifier>   <dc:title>La nausée / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1938</dc:date>   <dc:description>Collection : Collection Soleil ; 50</dc:description>   <dc:format>245 p. ; in-8</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb416808800</srw:recordIdentifier>
+<srw:recordPosition>89</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb326048701</dc:identifier>   <dc:title>La Nausée / Jean Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Librairie générale française (Paris)</dc:publisher>   <dc:date>1956</dc:date>   <dc:description>Collection : Le Livre de poche ; 160</dc:description>   <dc:format>252 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb326048701</srw:recordIdentifier>
+<srw:recordPosition>90</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19970701</ixm:attr>
+<ixm:attr name="LastModificationDate">20160127</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680881b</dc:identifier>   <dc:title>La nausée : roman (120e édition) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1954</dc:date>   <dc:format>223 p. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680881b</srw:recordIdentifier>
+<srw:recordPosition>91</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb390597222</dc:identifier>   <dc:title>L'enfance d'un chef / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>2003</dc:date>   <dc:description>Collection : Collection Folio. 2 euros</dc:description>   <dc:identifier>ISBN 207030406X</dc:identifier>   <dc:format>129 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb390597222</srw:recordIdentifier>
+<srw:recordPosition>92</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20030924</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb346019220</dc:identifier>   <dc:title>Les Mots / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1977</dc:date>   <dc:description>Collection : Collection Folio ; 607</dc:description>   <dc:identifier>ISBN 2070366073</dc:identifier>   <dc:format>214 p. : couv. ill. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb346019220</srw:recordIdentifier>
+<srw:recordPosition>93</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680882p</dc:identifier>   <dc:title>La nausée / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1956</dc:date>   <dc:format>252 p. : cart. éd. sous couv. mob. ill. en coul. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680882p</srw:recordIdentifier>
+<srw:recordPosition>94</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb347034030</dc:identifier>   <dc:title>Questions de méthode / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1976</dc:date>   <dc:description>Collection : Collection Idées ; 370</dc:description>   <dc:format>251 p. : couv. ill. en coul. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb347034030</srw:recordIdentifier>
+<srw:recordPosition>95</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb346360152</dc:identifier>   <dc:title>La Nausée / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1980</dc:date>   <dc:identifier>ISBN 2070257533</dc:identifier>   <dc:format>242 p. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb346360152</srw:recordIdentifier>
+<srw:recordPosition>96</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19860717</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680885q</dc:identifier>   <dc:title>Saint Genet comédien et martyr... (3e éd.) Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1952</dc:date>   <dc:description>Collection : Œuvres complètes de Jean Genet ; I</dc:description>   <dc:format>579 p. ; in-8</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680885q</srw:recordIdentifier>
+<srw:recordPosition>97</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20180607</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb35224965v</dc:identifier>   <dc:title>Le Mur / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1972</dc:date>   <dc:description>Collection : Folio ; 68</dc:description>   <dc:format>256 p. : couv. ill. ; 18 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb35224965v</srw:recordIdentifier>
+<srw:recordPosition>98</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19901214</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb41680879s</dc:identifier>   <dc:title>Le mur / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>Gallimard (Paris)</dc:publisher>   <dc:date>1953</dc:date>   <dc:description>Collection : Le Livre de poche ; n° 33</dc:description>   <dc:format>266 p. : fig., couv. ill. en coul. ; in-16</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb41680879s</srw:recordIdentifier>
+<srw:recordPosition>99</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">20100914</ixm:attr>
+<ixm:attr name="LastModificationDate">20160129</ixm:attr>
+<mn:score>9.205444</mn:score>
+</srw:extraRecordData>
+</srw:record>
+<srw:record>
+<srw:recordSchema>dc</srw:recordSchema>
+<srw:recordPacking>xml</srw:recordPacking>
+<srw:recordData>
+<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">   <dc:identifier>http://catalogue.bnf.fr/ark:/12148/cb36997941c</dc:identifier>   <dc:title>La nausée / Jean-Paul Sartre</dc:title>   <dc:creator>Sartre, Jean-Paul (1905-1980). Auteur du texte</dc:creator>   <dc:publisher>France loisirs (Paris)</dc:publisher>   <dc:date>1998</dc:date>   <dc:description>Collection : Grands auteurs</dc:description>   <dc:identifier>ISBN 274411636X</dc:identifier>   <dc:format>248 p. : jaquette ill. ; 21 cm</dc:format>   <dc:language>fre</dc:language>   <dc:type xml:lang="fre">texte imprimé</dc:type>   <dc:type xml:lang="eng">printed text</dc:type>   <dc:type xml:lang="eng">text</dc:type>   <dc:rights xml:lang="fre">Catalogue en ligne de la Bibliothèque nationale de France</dc:rights>   <dc:rights xml:lang="eng">French National Library online Catalog</dc:rights>
+</oai_dc:dc>      </srw:recordData>
+<srw:recordIdentifier>ark:/12148/cb36997941c</srw:recordIdentifier>
+<srw:recordPosition>100</srw:recordPosition>
+<srw:extraRecordData>
+<ixm:attr name="CreationDate">19981202</ixm:attr>
+<ixm:attr name="LastModificationDate">20160128</ixm:attr>
+<mn:score>9.205171</mn:score>
+</srw:extraRecordData>
+</srw:record>
+</srw:records>
+<srw:nextRecordPosition>101</srw:nextRecordPosition>
+</srw:searchRetrieveResponse>

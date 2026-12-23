@@ -1,19 +1,17 @@
 import { Controller, Get } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
-import { InMemoryShelfScanRepository } from '@pick-a-book/recognition-application/testing';
 import { LoggerModule } from 'nestjs-pino';
 import { afterAll, beforeAll } from 'vitest';
 
 import { AppModule } from '../../app/app.module';
 import { loadEnvironment } from '../../config/environment';
-import { anInMemoryPhotoStorage } from '../../recognition/testing/in-memory-photo-storage';
 import { applyHttpBoundary } from '../http-boundary';
+import { withoutInfrastructure } from './without-infrastructure';
 
 /**
- * The real `AppModule`, with the archive replaced by the in-memory doubles: neither Postgres nor
- * the bucket is touched, and the migration never runs. Excluded from the app build
- * (`tsconfig.app.json`).
+ * The real `AppModule`, without its infrastructure (`withoutInfrastructure`). Excluded from the
+ * app build (`tsconfig.app.json`).
  */
 
 /** A route with the default tier only — the reading routes of the history come with their own. */
@@ -37,25 +35,15 @@ export function aRunningApplication() {
   let baseUrl = '';
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({
-      imports: [AppModule.withEnvironment(environment)],
-      controllers: [ProbeController],
-    })
-      // Requests are not what these specs are about: 300 log lines would drown the report.
-      .overrideModule(LoggerModule)
-      .useModule(LoggerModule.forRoot({ pinoHttp: { level: 'silent' } }))
-      .overrideProvider('ShelfScanArchive')
-      .useValue({
-        storage: anInMemoryPhotoStorage(),
-        repository: new InMemoryShelfScanRepository(),
-        migrate: async (): Promise<void> => {
-          // Nothing to migrate: there is no database.
-        },
-        close: async (): Promise<void> => {
-          // Nothing to release.
-        },
+    const moduleRef = await withoutInfrastructure(
+      Test.createTestingModule({
+        imports: [AppModule.withEnvironment(environment)],
+        controllers: [ProbeController],
       })
-      .compile();
+        // Requests are not what these specs are about: 300 log lines would drown the report.
+        .overrideModule(LoggerModule)
+        .useModule(LoggerModule.forRoot({ pinoHttp: { level: 'silent' } })),
+    ).compile();
     app = moduleRef.createNestApplication<NestExpressApplication>();
     applyHttpBoundary(app, environment);
     await app.listen(0, '127.0.0.1');

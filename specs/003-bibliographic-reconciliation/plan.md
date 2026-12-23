@@ -50,7 +50,9 @@ Approche technique :
 `libs/shared/text-match` et `libs/shared/result` (déjà là) ; `zod` (déjà dans
 `recognition-infrastructure`, ajouté à `bibliography-infrastructure` et à `apps/api` pour valider la
 réponse SRU et le corps de la décision) ; NestJS pour les trois routes ; `fetch` natif côté API
-(BnF) et côté web. Aucun outil nouveau.
+(BnF) et côté web ; `fast-xml-parser` (ajouté à `bibliography-infrastructure`, déjà présent dans
+le `yarn.lock` par `@google-cloud/storage`) pour lire le XML de la BnF avant que `zod` ne valide
+l'objet. Aucun outil de build ou de test nouveau.
 
 **Storage**: Postgres (Neon en production, compose en local) — trois tables nouvelles
 (`data-model.md` §Stockage). Rien dans le bucket.
@@ -102,7 +104,7 @@ dépliage dans la ligne, choix unique sans pré-sélection, puis « Valider » ;
 | I. TDD non-négociable | Chaque unité s'écrit rouge/vert/refactor, dans l'ordre de `tasks.md` : décomposition de la lecture et formes de la notice sur tables de cas avant `matchBook` ; agrégat et transitions ; cascade et limites avec doubles ; dépôt Drizzle contre Postgres ; adapters BnF sur réponses enregistrées ; orchestrateur ; routes ; slices web ; câblage Terraform. Les réglages de l'étude sont couverts par les cas de l'ADR 0014, de sorte que le bench pourra les changer sous filet. |
 | II. Hexagonal et bounded contexts étanches | `bibliography` n'importe pas `recognition` ni l'inverse — le croisement se fait dans l'orchestrateur d'`apps/api`, sur des DTO (`data-model.md` §DTO de frontière). Le livre détecté est désigné par une référence opaque (analyse, position), sans clé étrangère entre les schémas (research §4). L'orchestrateur séquence et traduit : la règle « pas de livres sans analyse aboutie » vit dans `recognition`, la cascade dans `bibliography-application`, le verdict dans `bibliography-domain`. Chaque nouvelle lib porte ses trois tags ; `eslint.config.mjs` gagne la contrainte `context:bibliography`. Schéma, SQL et migrations restent dans `bibliography-infrastructure`. |
 | III. Typage prouvé, jamais affirmé | Value objects validés pour toute donnée du domaine (`data-model.md`) ; statuts, étapes et issues en unions discriminées ; `Result` aux frontières de `domain` et `application`, erreurs à `kind` traduites par `switch` exhaustif (ADR 0013) ; réponse SRU et corps de la décision validés par `zod`, tout ou rien ; pas de `as`. |
-| IV. Outillage unique | Aucun outil ajouté ; `zod` est déjà une dépendance du dépôt. Le petit limiteur de parallélisme est écrit localement plutôt que d'importer une lib (`type:application` n'autorise que `tslib`). `libs/shared/sql-migrations` est une lib Nx ordinaire, Vitest + `tsc`. |
+| IV. Outillage unique | Aucun outil ajouté ; `zod` est déjà une dépendance du dépôt ; `fast-xml-parser`, une bibliothèque d'exécution et non un outil, lit le XML de la BnF (choix de l'utilisateur à l'implémentation, research §6). Le petit limiteur de parallélisme est écrit localement plutôt que d'importer une lib (`type:application` n'autorise que `tslib`). `libs/shared/sql-migrations` est une lib Nx ordinaire, Vitest + `tsc`. |
 | V. Français dans la doc, anglais dans le code | Textes des écrans dans `features/reconciliation/i18n/{fr,en}.json`, clés ajoutées dans les deux langues au même commit ; `model/` et `api/` rendent des types d'échec, traduits par une table explicite dans l'UI. Code, commentaires, commits en anglais. |
 
 **Articulation avec les ADR** : l'ADR 0014 a tranché le référentiel et les principes d'appariement ;

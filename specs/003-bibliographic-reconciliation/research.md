@@ -128,13 +128,27 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 
 ### 5.1 Décomposer la lecture (`ReadBook`, domaine)
 
-- **Titre** : mentions entre parenthèses retirées (« (Robert Laffont) », « (J2690) ») ; découpé en
-  **segments** sur ` - `, ` : ` et ` / ` (« Percy Jackson - La Mer des Monstres » → deux segments).
-- **Mention de tome** (« tome 3 », « T2 », « 2e », un nombre isolé) : extraite et **conservée**,
-  comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a montré :
-  la retirer fait pointer « Éternels (tome 3) » vers le tome 1.
-- **Auteurs** : un nom par nom lu, sur les séparateurs `-`, `/`, ` et `, `&` et `,`
-  (« D. Pennac - J. Ferrandez » → deux noms).
+- **Titre** : mentions entre parenthèses retirées (« (Robert Laffont) », « (J2690) », « (1495) »),
+  sauf si elles tiennent tout le titre ; découpé en **segments** sur ` - ` (ou un tiret typographique,
+  ` – ` et ` — `), ` : `, `: ` et ` / ` (« Percy Jackson - La Mer des Monstres » → deux segments).
+- **Mention de tome** (« tome 3 », « T.1: », « T2 », « 2e », « (II) », un nombre isolé) : extraite et
+  **conservée**, comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a
+  montré : la retirer fait pointer « Éternels (tome 3) » vers le tome 1. Un nombre seul entre
+  parenthèses n'est un tome que jusqu'à deux chiffres : au-delà, c'est le numéro d'une collection.
+- **Un tome peut être écrit sans le dire** (« Olivier Rameau 6 », « Night World 4 - Ange Noir »,
+  « Gus - 1. Nathalie ») : faute de mention, un nombre d'un ou deux chiffres qui finit un segment, ou
+  l'ouvre suivi d'un point, est **supposé** être un tome. Le titre est alors demandé tel qu'écrit, puis
+  sans le nombre : la BnF indexe le tome avec la série (« Éternels 3 » rend les trois éditions du
+  tome 3), et « Charly 9 » se perdrait parmi les « Charly ».
+- **Un nombre peut appartenir au titre** (« 2001 : l'odyssée de l'espace », « Vol 714 pour Sydney »,
+  « 1984 - Folio », « Charly 9 ») : hors parenthèses, la mention est aussi lue comme du titre, sans tome
+  à comparer. Cette seconde lecture l'emporte si elle explique **toute** la lecture ; si la première ne
+  trouve rien dans la notice ; ou si le tome n'était que supposé et que la notice en porte un autre.
+  Dans ces deux derniers cas, un segment trouvé laisse le livre ambigu, jamais « non trouvé ». Un
+  nombre qui ouvre le titre est aussi demandé seul, à l'étape « segment ».
+- **Auteurs** : un nom par nom lu, sur les séparateurs ` - `, `/`, ` et `, `&` et `,`
+  (« D. Pennac - J. Ferrandez » → deux noms). Le tiret ne sépare que entouré d'espaces :
+  « Jean-Paul Sartre » reste un seul nom. Les tirets typographiques valent le trait d'union.
 - **Normalisation** : `normalizeText` de `libs/shared/text-match` des deux côtés, plus le retrait
   de l'article initial (le, la, les, l', un, une, des, the, a, an) — « Cuisine évasion » contre
   « La Cuisine évasion » tombait à 0,83, sous le seuil.
@@ -142,7 +156,12 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
 ### 5.2 Lire la notice en entier (`CatalogRecord`, domaine)
 
 - **Titre** : le titre propre, le titre avec son complément, et les formes coupées avant ` : ` ou
-  ` / ` ; le score titre est le maximum sur ces formes.
+  ` / ` ; le score titre est le maximum sur ces formes. Une forme dont les nombres diffèrent de
+  ceux de la lecture ne compte pas : « 17 lunes » contre « 18 lunes » vaut 0,875 en distance
+  d'édition, « Louis XVI » contre « Louis XVII » 0,9. Un nombre s'écrit en chiffres arabes ou en
+  chiffres romains (I, V, X, deux lettres au moins, une seule après « tome »), siècles compris :
+  « XVᵉ », « XVe » et « XVème » valent 15. L'article initial est retiré **en plus** de la forme entière, pas à sa place : « pest »
+  contre « peste » tombe à 0,8, « la pest » contre « la peste » reste à 0,875.
 - **Auteurs** : tous, principaux et secondaires (illustrateurs, traducteurs : 700–702 en UNIMARC),
   dans les deux ordres du nom ; le **nom de famille seul** vaut correspondance ; une forme abrégée
   compatible (« A. Camus ») aussi.
@@ -164,38 +183,52 @@ par l'identifiant d'autorité porté par la notice. Ces formes (translittératio
 variantes de prénom) sont comparées à l'auteur lu, au même seuil. La notice n'est écartée
 qu'ensuite. L'appel n'a lieu que dans ce cas, et il est **mis en cache** (en mémoire, par instance :
 une autorité change rarement, et une réponse perdue au redémarrage se redemande). Un échec de cet
-appel n'est pas « non vérifié » : la notice est simplement écartée, comme avant l'ADR.
+appel n'est pas « non vérifié » : la notice est simplement écartée, comme avant l'ADR. L'échéance
+globale (§7) n'est pas un échec de l'appel : si elle coupe cette vérification et que rien d'autre
+n'est trouvé, la cascade n'a pas abouti, et le livre est « non vérifié » (`timeout`).
 
 ### 5.5 Rapprochement partiel : le segment expliqué
 
 Quand seul un segment du titre lu correspond, les autres segments lus doivent se retrouver dans la
 notice — série, collection, tome, éditeur. Sinon, le livre est **ambigu**, jamais confirmé
-(FR-004). La règle coûte des fausses ambiguïtés (9 sur 30 au contrôle manuel), mais c'est elle qui
-ramène les titres fabriqués confirmés de 7,5 % à 0 %.
+(FR-004). Il en va de même d'un numéro de tome lu que la notice ne porte ni dans son numéro ni à la
+suite du titre lu : « Dune T2 » face à la notice « Dune » est ambigu, comme « Naruto T5 » face à
+« Naruto : l'intégrale. Tome 5 ». L'étape « auteur seul » le montre souvent, le Dublin Core n'ayant
+pas de champ de tome. La règle coûte des fausses ambiguïtés (9 sur 30 au contrôle manuel), mais
+c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
 
 ### 5.6 Regroupement par œuvre et verdict
 
 - **Regroupement par notre règle**, jamais d'après un identifiant du catalogue : deux notices
-  décrivent la même œuvre si leurs titres appariés et leurs auteurs principaux se ressemblent à
-  0,85 près, **et** si les nombres de leurs titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans
-  cette condition, 16 à 19 lunes fusionnent à 0,875) et leurs numéros de tome aussi.
+  décrivent la même œuvre si leurs titres se ressemblent à 0,85 près, tels quels ou tous deux sans
+  article initial, si un auteur
+  principal de l'une figure, à 0,85 près et quel que soit son rôle, parmi les auteurs de l'autre
+  (une adaptation cosigne l'original : la BD de Serena Blasco porte Nancy Springer en `702` ; deux
+  œuvres qui ne partagent qu'un traducteur restent distinctes), **et** si les nombres de leurs
+  titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans cette condition, 16 à 19 lunes fusionnent
+  à 0,875) et leurs numéros de tome aussi.
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
-  (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30.
+  (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30. Il faut que la
+  lecture dise plus que la série — un numéro de tome, ou un segment qui est le titre du tome : « La
+  Peste » est aussi le nom de la série d'un manga, et ne doit pas perdre le roman (FR-020).
 - **Score combiné** d'une notice : score titre seul si aucun auteur n'a été lu, sinon
   0,7 × titre + 0,3 × auteur (le titre est l'identifiant irréductible, ADR 0005). Le score d'une
   œuvre est celui de sa meilleure notice.
 - **Marge** : ne restent candidates que les œuvres dont le score combiné est à moins de **0,1** de
   la meilleure.
-- **Verdict** : 0 œuvre → non trouvé ; 1 → confirmé ; ≥ 2 → ambigu, candidats classés par score
-  décroissant, **5 au plus** (FR-010, écran de téléphone).
+- **Verdict** : 0 œuvre → non trouvé ; 1 → confirmé, sauf rapprochement partiel (5.5) : ambigu,
+  avec cette seule candidate, que l'utilisateur retient ou écarte ; ≥ 2 → ambigu, candidats classés
+  par score décroissant — à score égal, d'abord l'œuvre dont les auteurs principaux ont été lus —,
+  **5 au plus** (FR-010, écran de téléphone).
 
 ### 5.7 Notice représentative
 
 Pour une œuvre, la notice représentative est, dans l'ordre : celle dont les **auteurs principaux**
 sont ceux qui ont été lus (jamais une adaptation cosignée par un dessinateur quand la lecture
-désigne l'original — « Le Mystère des pavots blancs ») ; puis la mieux notée ; puis le plus petit
-ARK, pour un ordre stable. Jamais l'ordre de la réponse (FR-020).
+désigne l'original — « Le Mystère des pavots blancs ») ; puis la mieux notée ; à score égal, celle
+qui explique toute la lecture (« 17 lunes - Le livre de poche » désigne l'édition de cette
+collection) ; puis le plus petit ARK, pour un ordre stable. Jamais l'ordre de la réponse (FR-020).
 
 ### 5.8 Score de réconciliation (FR-021)
 
@@ -251,8 +284,17 @@ interface AuthorityPort {
   BnF, il rend la valeur. Une liste vide n'est pas une erreur : c'est « rien trouvé ».
 - La réponse SRU est validée par un schéma **`zod`**, tout ou rien (`adapters.md`) : une notice
   malformée rend toute la page `invalid_response`.
+- **Lire la réponse** : le XML est lu par `fast-xml-parser`, puis l'objet obtenu est validé par
+  `zod`. Les notices brutes sont gardées telles que la BnF les a écrites. Les enregistrements du
+  2026-12-21 ont appris trois choses à l'adapter : l'index auteur exige chaque mot demandé, donc
+  les initiales (« D. Pennac », « J.-P. Sartre ») sont retirées du terme, et un auteur lu en
+  initiales seules n'est pas demandé ; le tome se lit en `461$v` et, à défaut, en
+  `200$h` (la série en `200$i`) ; l'autorité d'un auteur se demande par le numéro de son `$3`
+  (`aut.recordid`).
 - `format: light` est le Dublin Core, pour l'étape « auteur seul » sur 100 notices : en UNIMARC,
   la même requête renvoie 322 Ko et prend 2,5 s en médiane, contre 91 Ko et 0,26 s.
+  Le titre y porte sa mention de responsabilité, après ` / ` ou après une mention d'édition
+  (« Lettres à sa mère (2e éd.) Antoine de Saint-Exupéry ») : elle en est retirée.
 
 **Raison** : la cascade dépend du verdict du domaine, qui doit être le même quel que soit le
 référentiel et testable sans infrastructure : d'où un adapter qui n'exécute qu'une requête. Le
@@ -310,8 +352,8 @@ par Drizzle dans `libs/bibliography/infrastructure/src/lib/drizzle/` (`data-mode
 - `reconciliation_decisions` — la décision de l'utilisateur sur une tentative ambiguë, **unique par
   tentative**, jamais une mise à jour de la tentative (FR-016).
 
-Le statut courant d'un livre se déduit : dernière tentative, corrigée par une décision s'il y en a
-une. Pas de clé étrangère vers `recognition` (§4).
+Le statut courant d'un livre se déduit : sa tentative définitive, à défaut la dernière, corrigée par
+une décision s'il y en a une. Pas de clé étrangère vers `recognition` (§4).
 
 Côté exploitation :
 - **Migrations par contexte** : dossier propre à `bibliography`, table de suivi propre
@@ -320,7 +362,9 @@ Côté exploitation :
   `libs/recognition/infrastructure/src/lib/persistence/migrate-database.ts`, qui reçoit déjà un
   `Pool`) sort de `recognition-infrastructure` vers une lib partagée, `libs/shared/sql-migrations`
   (tags `type:shared`, `context:none`, `scope:api`), avec la table de suivi en paramètre — même
-  verrou consultatif pour toutes, donc migrations sérialisées au démarrage.
+  verrou consultatif pour toutes, donc migrations sérialisées au démarrage. Le verrou appartient à une
+  transaction (`pg_advisory_xact_lock`) : l'API passe par l'URL poolée de Neon, dont le PgBouncer ne
+  garde une session que le temps d'une transaction.
 - **Pourquoi une lib partagée ne contredit pas « le SQL, le schéma et les migrations restent dans
   `infrastructure` »** (`adapters.md`) : ce qui reste dans chaque `infrastructure`, ce sont les
   fichiers de migration et le schéma — ce qui décrit les tables d'un contexte. Le lanceur ne
