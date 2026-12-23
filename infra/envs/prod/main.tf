@@ -113,8 +113,8 @@ locals {
     # FR-017), as strings like every Cloud Run variable.
     DAILY_SCAN_LIMIT   = tostring(var.daily_scan_limit)
     DAILY_UPLOAD_LIMIT = tostring(var.daily_upload_limit)
-    # The catalogue the books are reconciled against (ADR 0014). The API defaults to its stub,
-    # and the BnF's SRU API takes no key: nothing to keep in Secret Manager.
+    # The catalogue the books are reconciled against (ADR 0014): in production, the API refuses to
+    # start with any other. The BnF's SRU API takes no key: nothing to keep in Secret Manager.
     BIBLIOGRAPHIC_CATALOG_PROVIDER = "bnf"
   }
 }

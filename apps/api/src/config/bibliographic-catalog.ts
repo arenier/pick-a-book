@@ -15,9 +15,14 @@ const BIBLIOGRAPHIC_CATALOG_PROVIDERS: readonly BibliographicCatalogProvider[] =
   'offline',
 ];
 
-/** The catalogue to reconcile against; `stub` when unset. A wrong value is added to `problems`. */
+/**
+ * The catalogue to reconcile against: `bnf`, required in production, `stub` when unset elsewhere. A
+ * wrong value is added to `problems`. A verdict is kept for good: one the stub gave in production
+ * would still be served once the configuration is right.
+ */
 export function readBibliographicCatalog(
   read: (name: string) => string | undefined,
+  nodeEnv: 'development' | 'test' | 'production',
   problems: string[],
 ): BibliographicCatalogConfiguration {
   const raw = read('BIBLIOGRAPHIC_CATALOG_PROVIDER') ?? 'stub';
@@ -28,6 +33,11 @@ export function readBibliographicCatalog(
     );
     // The fallback never escapes: a non-empty `problems` throws before the caller returns.
     return { provider: 'stub' };
+  }
+  if (nodeEnv === 'production' && provider !== 'bnf') {
+    problems.push(
+      `BIBLIOGRAPHIC_CATALOG_PROVIDER must be "bnf" in production — it is "${provider}"`,
+    );
   }
   return { provider };
 }
