@@ -39,6 +39,9 @@ a URL, a log or a response. The repo is public: what is written once is publishe
   logged at `error` level so that an operator sees the quota or the model it names; the caller gets
   a generic message (`orRespondWithError` in `shelf-photos.controller.ts`, `contracts/scan-api.md`
   §2 of spec 001). A *successful* answer — the books read — is never logged.
+- **A failed query is logged without its parameters.** Drizzle writes them into the message of its
+  error; the global filter keeps the statement and the code of the cause. An adapter that logs such
+  an error itself must do the same.
 - The global filter answers a generic `500` with no stack ([`error-policy.md`](error-policy.md)).
 
 ## Secrets

@@ -85,12 +85,31 @@ export class GlobalExceptionFilter implements ExceptionFilter {
    */
   private logUnexpected(exception: unknown): void {
     if (exception instanceof Error) {
-      this.logger.error(exception.message, exception.stack);
+      const { message, stack } = withoutQueryParameters(exception);
+      this.logger.error(message, stack);
       return;
     }
 
     this.logger.error(String(exception));
   }
+}
+
+/**
+ * The message and the stack of an error, without the parameters Drizzle writes into both when a
+ * query fails: they are the values of the row — titles, authors, records (sensitive-data.md). The
+ * code of the cause says why it failed; its message may quote a value too.
+ *
+ * Told by its shape, not its class: this app does not depend on Drizzle, its adapters do.
+ */
+function withoutQueryParameters(error: Error): { message: string; stack: string | undefined } {
+  if (!('query' in error && 'params' in error)) {
+    return { message: error.message, stack: error.stack };
+  }
+  const { cause } = error;
+  const code = typeof cause === 'object' && cause !== null && 'code' in cause ? cause.code : 'none';
+  const message = `Failed query: ${String(error.query)} (${String(code)})`;
+  // A function: a statement holds « $1 », which a replacement string would interpret.
+  return { message, stack: error.stack?.replace(error.message, () => message) };
 }
 
 /** The message of an `HttpException`, whichever of Nest's shapes its response takes. */

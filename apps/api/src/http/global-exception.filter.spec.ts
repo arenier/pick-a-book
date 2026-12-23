@@ -4,16 +4,10 @@ import {
   ConflictException,
   Controller,
   Get,
-  type INestApplication,
 } from '@nestjs/common';
-import { HttpAdapterHost } from '@nestjs/core';
-import { Test } from '@nestjs/testing';
-import { Logger as PinoLogger, LoggerModule } from 'nestjs-pino';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { buildLoggerOptions } from '../logging/logger-options';
-import { aCapturedLog } from '../logging/testing/captured-log';
-import { GlobalExceptionFilter } from './global-exception.filter';
+import { aRunningApiWithTheFilter } from './testing/api-with-the-filter';
 import { errorBodyOf } from './testing/error-body';
 
 /** Routes that fail in every way the filter has to tell apart. */
@@ -50,40 +44,7 @@ class BoomController {
   }
 }
 
-/**
- * One application for the whole file — nestjs-pino keeps a single pino-http per process. It is
- * wired as `main.ts` wires it: pino behind `useLogger`, so the filter logs through it.
- */
-function aRunningApiWithTheFilter() {
-  const log = aCapturedLog();
-  let app: INestApplication;
-  let baseUrl = '';
-
-  beforeAll(async () => {
-    const options = buildLoggerOptions({ nodeEnv: 'production', googleCloudProject: undefined });
-    const moduleRef = await Test.createTestingModule({
-      imports: [LoggerModule.forRoot({ pinoHttp: [options, log.stream] })],
-      controllers: [BoomController],
-    }).compile();
-    app = moduleRef.createNestApplication({ bufferLogs: true });
-    app.useLogger(app.get(PinoLogger));
-    app.useGlobalFilters(new GlobalExceptionFilter(app.get(HttpAdapterHost)));
-    await app.listen(0, '127.0.0.1');
-    baseUrl = await app.getUrl();
-  });
-
-  afterAll(async () => {
-    await app.close();
-  });
-
-  return { log, get: async (path: string) => fetch(`${baseUrl}${path}`) };
-}
-
-const { log, get } = aRunningApiWithTheFilter();
-
-/** The ERROR lines that concern a path: what a route raised on purpose must not be among them. */
-const errorLinesAbout = (path: string) =>
-  log.lines().filter((line) => line['severity'] === 'ERROR' && JSON.stringify(line).includes(path));
+const { get, errorLinesAbout } = aRunningApiWithTheFilter(BoomController);
 
 describe('GlobalExceptionFilter, for an error nobody modelled', () => {
   it('answers 500 with a generic body, and no stack, cause or detail', async () => {
