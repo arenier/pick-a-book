@@ -26,7 +26,8 @@ const SHELF_SCAN_ARCHIVE = 'ShelfScanArchive';
 
 /**
  * How long an open attempt blocks another analysis of the same photo: far above the ~30 s a
- * scan takes (docs/decisions/0001), short enough that a scan whose instance died is not stuck
+ * scan takes (docs/decisions/0001) and the 90 s its provider is given at most
+ * (`DEFAULT_SCAN_TIMEOUT_MS`), short enough that a scan whose instance died is not stuck
  * (specs/002-upload-history, research.md §8).
  */
 const ATTEMPT_LEASE_MS = 5 * 60 * 1000;

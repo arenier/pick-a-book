@@ -24,7 +24,7 @@ et passent leur réponse par la **même validation** (`shelf-scan-response.ts`) 
 - réponse conforme → `DetectedBook[]` via `Author` / `BookTitle` / `Confidence` ;
 - photo sans livre lisible → **tableau vide**, pas une erreur (ADR 0005) ;
 - JSON invalide, champ manquant, `confidence ∉ [0, 1]`, valeur refusée par un value object,
-  fournisseur indisponible ou non-2xx → **`ShelfScanFailed`**.
+  fournisseur indisponible, non-2xx ou sans réponse complète en 90 s (`timeoutMs`) → **`ShelfScanFailed`**.
 
 Rien de partiel ne remonte : un payload qui ne se prouve pas entièrement est refusé en bloc.
 Écarter l'entrée fautive et garder le reste livrerait une étagère silencieusement tronquée —

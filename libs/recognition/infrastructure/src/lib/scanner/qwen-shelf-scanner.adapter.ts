@@ -3,6 +3,7 @@ import type { DetectedBook, ShelfPhoto, ShelfScannerPort } from '@pick-a-book/re
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 import { z } from 'zod';
 
+import { DEFAULT_SCAN_TIMEOUT_MS, scanTimedOut, signalAfter } from './scan-deadline.js';
 import { SHELF_SCAN_JSON_SCHEMA, SHELF_SCAN_PROMPT } from './shelf-scan-prompt.js';
 import { toDetectedBooks } from './shelf-scan-response.js';
 
@@ -28,6 +29,8 @@ export interface QwenConfiguration {
   readonly baseUrl?: string;
   /** Completion-token ceiling. Overridable, but the default already fits a full shelf. */
   readonly maxTokens?: number;
+  /** How long the whole answer is waited for. */
+  readonly timeoutMs?: number;
 }
 
 /** The slice of the chat-completions envelope this adapter depends on, and nothing more. */
@@ -48,23 +51,28 @@ const chatEnvelopeSchema = z.object({
 export class QwenShelfScannerAdapter implements ShelfScannerPort {
   private readonly model: string;
   private readonly baseUrl: string;
+  private readonly timeoutMs: number;
   private readonly maxTokens: number;
 
   constructor(
     private readonly configuration: QwenConfiguration,
     private readonly transport: typeof globalThis.fetch = globalThis.fetch,
+    private readonly timeout: (ms: number) => AbortSignal = signalAfter,
   ) {
     this.model = configuration.model ?? DEFAULT_MODEL;
     this.baseUrl = configuration.baseUrl ?? DEFAULT_BASE_URL;
+    this.timeoutMs = configuration.timeoutMs ?? DEFAULT_SCAN_TIMEOUT_MS;
     this.maxTokens = configuration.maxTokens ?? DEFAULT_MAX_TOKENS;
   }
 
   async scan(photo: ShelfPhoto): Promise<Result<DetectedBook[], ShelfScanFailed>> {
-    const posted = await this.post(photo);
+    // One deadline for the whole exchange: the body is read under it too.
+    const signal = this.timeout(this.timeoutMs);
+    const posted = await this.post(photo, signal);
     if (!posted.ok) {
       return posted;
     }
-    const json = await readJson(posted.value);
+    const json = await this.readJson(posted.value, signal);
     if (!json.ok) {
       return json;
     }
@@ -81,13 +89,17 @@ export class QwenShelfScannerAdapter implements ShelfScannerPort {
     return toDetectedBooks(envelope.data.choices[0].message.content);
   }
 
-  private async post(photo: ShelfPhoto): Promise<Result<Response, ShelfScanFailed>> {
+  private async post(
+    photo: ShelfPhoto,
+    signal: AbortSignal,
+  ): Promise<Result<Response, ShelfScanFailed>> {
     const url = `${this.baseUrl}/chat/completions`;
 
     let response: Response;
     try {
       response = await this.transport(url, {
         method: 'POST',
+        signal,
         headers: {
           'content-type': 'application/json',
           authorization: `Bearer ${this.configuration.apiKey}`,
@@ -95,6 +107,9 @@ export class QwenShelfScannerAdapter implements ShelfScannerPort {
         body: JSON.stringify(this.requestBody(photo)),
       });
     } catch (cause) {
+      if (signal.aborted) {
+        return err(scanTimedOut('Qwen', this.timeoutMs, cause));
+      }
       return err(new ShelfScanFailed(`Qwen is unreachable (${describe(cause)})`, { cause }));
     }
 
@@ -105,6 +120,20 @@ export class QwenShelfScannerAdapter implements ShelfScannerPort {
     }
 
     return ok(response);
+  }
+
+  private async readJson(
+    response: Response,
+    signal: AbortSignal,
+  ): Promise<Result<unknown, ShelfScanFailed>> {
+    try {
+      return ok(await response.json());
+    } catch (cause) {
+      if (signal.aborted) {
+        return err(scanTimedOut('Qwen', this.timeoutMs, cause));
+      }
+      return err(new ShelfScanFailed(`Qwen did not answer JSON (${describe(cause)})`, { cause }));
+    }
   }
 
   private requestBody(photo: ShelfPhoto): object {
@@ -138,14 +167,6 @@ export class QwenShelfScannerAdapter implements ShelfScannerPort {
       max_tokens: this.maxTokens,
       temperature: 0,
     };
-  }
-}
-
-async function readJson(response: Response): Promise<Result<unknown, ShelfScanFailed>> {
-  try {
-    return ok(await response.json());
-  } catch (cause) {
-    return err(new ShelfScanFailed(`Qwen did not answer JSON (${describe(cause)})`, { cause }));
   }
 }
 

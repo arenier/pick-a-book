@@ -13,6 +13,7 @@ export type PhotoProblem = (typeof PHOTO_PROBLEMS)[number];
 export const UPLOAD_FAILURES = [
   ...PHOTO_PROBLEMS,
   'refused',
+  // The analysis failed: the photo is kept, to be run again from the history.
   'upstream',
   // The day's analyses are used up: the photo is kept, to be run again from the history
   // (specs/002-upload-history, FR-015).

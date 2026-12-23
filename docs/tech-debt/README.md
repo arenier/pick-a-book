@@ -14,7 +14,8 @@ dette, jamais avant.
 
 | Fiche | Sujet |
 |---|---|
-| [`analyses-sans-delai.md`](analyses-sans-delai.md) | L'appel au scanner n'a pas de délai propre, et une base qui rejette `markCompleted` verrouille l'envoi |
+| [`analyses-sans-delai.md`](analyses-sans-delai.md) | Une base qui rejette `markCompleted` perd les livres payés et verrouille l'envoi 5 min |
+| [`bucket-et-base-sans-delai.md`](bucket-et-base-sans-delai.md) | La lecture du bucket et la base n'ont pas de délai explicite, alors que le bail d'une analyse les couvre |
 | [`tome-absent-de-la-page.md`](tome-absent-de-la-page.md) | Le tome lu, ou les homonymes d'un titre, peuvent manquer parmi les notices que rend la BnF |
 | [`tome-perdu-quand-la-collection-est-numerotee.md`](tome-perdu-quand-la-collection-est-numerotee.md) | Une notice qui numérote son tome et sa collection perd son tome : deux tomes peuvent être réunis |
 | [`non-trouves-par-une-autorite-en-panne.md`](non-trouves-par-une-autorite-en-panne.md) | Les « non trouvés » déjà enregistrés à cause d'une autorité de la BnF en panne restent définitifs |

@@ -24,6 +24,11 @@ const DEFAULT_MODELS: Partial<Record<string, string>> = {
   qwen: 'qwen/qwen2.5-vl-72b-instruct',
 };
 
+// Far longer than production waits: a bench measures how slow a provider is, and a local model
+// (QWEN_BASE_URL) can take minutes on one photo. Just under the 5 min after which Node's own
+// `fetch` gives up on the headers, so that the report names a deadline, not a network failure.
+const BENCH_TIMEOUT_MS = 290_000;
+
 const MEDIA_TYPES: Partial<Record<string, string>> = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -67,7 +72,12 @@ function providerSpec(name: string): ProviderSpec {
       model,
       adapter: (transport) =>
         new GeminiShelfScannerAdapter(
-          { apiKey: requireEnv('GEMINI_API_KEY'), model, baseUrl: env('GEMINI_BASE_URL') },
+          {
+            apiKey: requireEnv('GEMINI_API_KEY'),
+            model,
+            baseUrl: env('GEMINI_BASE_URL'),
+            timeoutMs: BENCH_TIMEOUT_MS,
+          },
           transport,
         ),
     };
@@ -78,7 +88,12 @@ function providerSpec(name: string): ProviderSpec {
       model,
       adapter: (transport) =>
         new QwenShelfScannerAdapter(
-          { apiKey: requireEnv('OPENROUTER_API_KEY'), model, baseUrl: env('QWEN_BASE_URL') },
+          {
+            apiKey: requireEnv('OPENROUTER_API_KEY'),
+            model,
+            baseUrl: env('QWEN_BASE_URL'),
+            timeoutMs: BENCH_TIMEOUT_MS,
+          },
           transport,
         ),
     };

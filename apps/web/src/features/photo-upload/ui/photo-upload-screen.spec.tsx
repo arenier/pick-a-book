@@ -64,7 +64,7 @@ describe('PhotoUploadScreen, happy path', () => {
 });
 
 // A result is final for that photo: sending it again would create a second record and pay
-// for a second VLM call. After an error, trying again stays possible.
+// for a second VLM call. So would a photo already kept, whose analysis runs again from the history.
 describe('PhotoUploadScreen, once a photo is settled', () => {
   it('cannot send the same photo again after a result', async () => {
     const submission = aPendingSubmission();
@@ -78,27 +78,30 @@ describe('PhotoUploadScreen, once a photo is settled', () => {
     expect(sendButton()).toHaveProperty('disabled', true);
   });
 
-  // Its analysis may still end on the server: starting over with another photo stays possible.
-  it('cannot send the same photo again when its analysis is overdue', async () => {
+  // The photo is kept: starting over with another one stays possible.
+  it.each([
+    ['is overdue', 'overdue'],
+    ['failed', 'upstream'],
+  ] as const)('cannot send the same photo again when its analysis %s', async (_how, failure) => {
     const submission = aPendingSubmission();
     render(<PhotoUploadScreen submit={submission.submit} />);
     choose(aJpeg());
     fireEvent.click(sendButton());
     await act(async () => {
-      submission.settle({ status: 'error', failure: 'overdue' });
+      submission.settle({ status: 'error', failure });
     });
 
     expect(sendButton()).toHaveProperty('disabled', true);
     expect(screen.getByRole('button', { name: 'Recommencer' })).toHaveProperty('disabled', false);
   });
 
-  it('can try the same photo again after a failure', async () => {
+  it('can try the same photo again when it could not be sent', async () => {
     const submission = aPendingSubmission();
     render(<PhotoUploadScreen submit={submission.submit} />);
     choose(aJpeg());
     fireEvent.click(sendButton());
     await act(async () => {
-      submission.settle({ status: 'error', failure: 'upstream' });
+      submission.settle({ status: 'error', failure: 'offline' });
     });
 
     expect(sendButton()).toHaveProperty('disabled', false);
@@ -163,7 +166,7 @@ describe('PhotoUploadScreen, with a file it cannot send', () => {
     });
 
     expect(screen.getByRole('alert').textContent).toBe(
-      'Le service de reconnaissance ne répond pas pour le moment. Réessayez dans quelques instants.',
+      'Le service de reconnaissance ne répond pas pour le moment. Votre photo est conservée\u00A0: relancez l’analyse depuis l’historique dans quelques instants.',
     );
   });
 });

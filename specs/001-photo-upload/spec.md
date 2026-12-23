@@ -60,8 +60,10 @@ s'affiche sans que l'application ne plante ni ne reste bloquée en chargement.
 2. **Given** l'utilisateur choisit une image de plus de 20 Mo, **When** il tente de l'envoyer,
    **Then** l'application affiche un message expliquant que le fichier est trop volumineux.
 3. **Given** l'analyse échoue côté serveur (panne du service de reconnaissance), **When** la
-   réponse d'erreur arrive, **Then** l'application affiche un message invitant à réessayer plus
-   tard, distinct du message "aucun livre détecté".
+   réponse d'erreur arrive, **Then** l'application affiche un message qui dit que la photo est
+   conservée et invite à relancer l'analyse plus tard depuis l'historique, distinct du message
+   "aucun livre détecté". La même photo ne peut pas être renvoyée : elle serait conservée deux fois,
+   et une seconde analyse payée. *(Amendé le 23/12/2026.)*
 
 ---
 
