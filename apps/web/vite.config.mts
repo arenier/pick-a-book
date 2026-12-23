@@ -12,6 +12,9 @@ const webPort = Number.isInteger(parsedWebPort) && parsedWebPort > 0 ? parsedWeb
 export default defineConfig({
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/apps/web',
+  // Relative links: the page is served from a folder of a shared host
+  // (storage.googleapis.com/<bucket>/), where `/assets/…` names another bucket.
+  base: './',
   server: {
     port: webPort,
     host: 'localhost',
