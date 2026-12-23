@@ -25,10 +25,10 @@
   "book": {
     "byAuthors": " — {{authors, list}}",
     "byAuthor": " — {{author}}",
-    "readOnSpine": "Lu sur la tranche\u00A0: {{title}}",
-    "readOnSpineByAuthor": "Lu sur la tranche\u00A0: {{title}} — {{author}}"
+    "readOnSpine": "Lu sur la tranche : {{title}}",
+    "readOnSpineByAuthor": "Lu sur la tranche : {{title}} — {{author}}"
   },
-  "unavailable": "Le catalogue de la BnF n’a pas répondu\u00A0: ces livres n’ont pas pu être vérifiés.",
+  "unavailable": "Le catalogue de la BnF n’a pas répondu : ces livres n’ont pas pu être vérifiés.",
   "rateLimited": "Trop de demandes en peu de temps. Patientez une minute puis réessayez.",
-  "source": "Source\u00A0: catalogue général de la BnF"
+  "source": "Source : catalogue général de la BnF"
 }
