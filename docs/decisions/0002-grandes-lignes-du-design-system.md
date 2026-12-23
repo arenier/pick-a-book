@@ -54,8 +54,8 @@ de tenir 4,5:1 avec `--primary-foreground` dans les deux thèmes.
 
 ### Couleurs de confiance
 
-Ce sont les seules couleurs fonctionnelles ajoutées. Elles servent au badge de confiance de chaque
-livre détecté (ADR 0005). Chaque niveau a un texte et un fond doux.
+Ce sont les seules couleurs fonctionnelles ajoutées. Elles sont réservées à un éventuel badge de
+confiance de chaque livre détecté (ADR 0005). Chaque niveau a un texte et un fond doux.
 
 | Niveau | Clair : texte / fond | Sombre : texte / fond | Contraste clair / sombre |
 |---|---|---|---|
@@ -70,10 +70,10 @@ gamut les rend telles quelles. Tailwind les expose en utilitaires (`bg-confidenc
 **Le niveau de confiance s'écrit toujours en toutes lettres** (« Confiance élevée »). La couleur
 redouble le texte, elle ne le remplace jamais (principe 3).
 
-**Ces tokens attendent la spec qui affichera la confiance.** Aujourd'hui, `photo-upload` reçoit la
-confiance de l'API sans l'afficher (`specs/001-photo-upload/data-model.md`). Les tokens sont
-déclarés et vérifiés dès maintenant, pour qu'une spec qui les utilisera n'ait pas à rouvrir la
-palette.
+**Aucun écran ne les utilise** *(amendé le 23/12/2026)*. La confiance de lecture reste masquée, par
+décision (`specs/001-photo-upload/spec.md`, FR-018 et Assumptions). Les tokens restent déclarés et
+vérifiés, pour que la palette ne soit pas à rouvrir si cette décision change. Ils ne servent à rien
+d'autre, et surtout pas au statut de réconciliation.
 
 ## Typographie
 

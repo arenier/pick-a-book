@@ -224,6 +224,9 @@ avec le résultat.
   conservation supplémentaire (FR-013 reste vrai pour une photo affichée puis jamais envoyée) ; une
   photo que le navigateur ne sait pas afficher DOIT être signalée par un message sans jargon
   technique, sans empêcher son envoi.
+- **FR-018** *(ajoutée le 23/12/2026)* : L'interface NE DOIT PAS montrer la confiance de lecture d'un
+  livre détecté, ni sous forme de score, ni sous forme de marqueur ou de filtre. Un livre lu avec une
+  faible confiance est listé comme les autres.
 
 ### Key Entities
 
@@ -291,6 +294,13 @@ avec le résultat.
   décision actée avec le porteur du projet le 27/09/2026 (US5). L'aperçu est construit sur
   l'appareil à partir du fichier choisi : il ne change rien au contrat de l'API ni à ce qui est
   conservé (US3).
+- La confiance de lecture reste masquée (FR-018) — décision actée avec le porteur du projet le
+  23/12/2026 (#67), à la place d'un marqueur sur les lectures peu sûres ou d'un seuil réglable.
+  Deux raisons : cette confiance n'est pas calibrée (ADR 0005), et le bench relève 166 détections à
+  haute confiance sans correspondance (`docs/decisions/0001`), donc la montrer rassurerait à tort ;
+  et le statut de réconciliation (spec 003) dit déjà à l'utilisateur quels livres sont confirmés par
+  le catalogue. L'API continue de transmettre la confiance. À rouvrir si le bench montre qu'elle
+  distingue les bonnes lectures des mauvaises parmi les livres que la réconciliation ne confirme pas.
 - Les formats acceptés et la taille maximale (JPEG/PNG/WebP/HEIC, 20 Mo) reprennent une contrainte
   déjà actée côté domaine (`ShelfPhoto`, contexte `recognition`) plutôt que d'en introduire une
   nouvelle pour cette feature.

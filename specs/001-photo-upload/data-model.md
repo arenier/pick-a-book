@@ -77,7 +77,7 @@ du contrat de réponse, décrite formellement dans `contracts/scan-api.md`.
 |---|---|---|
 | `author` | `string \| undefined` | Absent quand la tranche ne portait pas d'auteur lisible (ADR 0005, amendement du 2026-09-04) — jamais une chaîne vide affichée telle quelle. |
 | `title` | `string` | Toujours présent. |
-| `confidence` | `number` | Reçu mais non affiché dans cette feature (spec : « titre et, quand il est connu, leur auteur », pas de score) ; conservé dans le type pour fidélité au contrat, ignoré par l'UI. |
+| `confidence` | `number` | Reçu mais jamais affiché (FR-018, décision motivée dans les Assumptions de `spec.md`) ; conservé dans le type pour fidélité au contrat, ignoré par l'UI. |
 
 ## ShelfScanRecord *(backend, `libs/recognition/*`, ajouté le 21/09/2026 — US3 ; révisé le même jour à trois reprises — deux endpoints (research.md §7), isolation par utilisateur et référence complète du fichier (research.md §10), puis table `uploads` générique (research.md §8))*
 
