@@ -171,7 +171,7 @@ function toOutcome(row: AttemptRow, scored: readonly ScoredRecord[]): MatchOutco
   if (row.verdict === 'confirmed' && first !== undefined && retained.length === 1) {
     return { ...rest, verdict: 'confirmed', retained: first };
   }
-  if (row.verdict === 'ambiguous' && retained.length >= 2) {
+  if (row.verdict === 'ambiguous' && retained.length >= 1) {
     return { ...rest, verdict: 'ambiguous', candidates: retained, partial: row.ambiguityPartial };
   }
   if (row.verdict === 'not_found' && retained.length === 0) {

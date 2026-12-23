@@ -70,6 +70,17 @@ export const results = {
     },
     'segment',
   ),
+  // One work answers a part of the reading only: nothing to choose between, all to confirm.
+  ambiguous_with_one_candidate: judged(
+    {
+      ...none,
+      verdict: 'ambiguous',
+      candidates: [aScoredRecord('ark:/12148/cb1', 1, true)],
+      partial: true,
+      examined: [aScoredRecord('ark:/12148/cb3', 2, false)],
+    },
+    'title_only',
+  ),
   not_found: judged(
     { ...none, verdict: 'not_found', examined: [aScoredRecord('ark:/12148/cb3', 1, false)] },
     null,
