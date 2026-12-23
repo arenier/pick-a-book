@@ -1,7 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { ScriptedAuthorities, ScriptedBibliographicCatalog } from '../testing/index.js';
-import { aCatalogRecord, aReconciliation, reconcile, statusesOf } from './testing/reconciling.js';
+import { DEFAULT_RECONCILIATION_LIMITS } from './run-with-limits.js';
+import { SCAN } from './testing/attempt-fixtures.js';
+import {
+  aCatalogRecord,
+  aReconciliation,
+  onFakeTimers,
+  reconcile,
+  statusesOf,
+  summariesOf,
+} from './testing/reconciling.js';
 
 const ASWANY_AUTHORITY = 'ark:/12148/cb13516416d';
 const YACOUBIAN = { position: 0, title: "L'Immeuble Yacoubian", author: 'Alaa El Aswany' };
@@ -71,5 +80,39 @@ describe('ReconcileDetectedBooksUseCase, an authority asked once', () => {
     await reconcile(useCase, [YACOUBIAN]);
 
     expect(authorities.callsFor(ASWANY_AUTHORITY)).toBe(1);
+  });
+});
+
+describe('ReconcileDetectedBooksUseCase, an authority that does not answer in time', () => {
+  onFakeTimers();
+
+  // The record comes with the last step only: no later request reveals the deadline.
+  const reconcileWith = async (deadlineMs: number) => {
+    const catalog = new ScriptedBibliographicCatalog().answers({ title: "L'Immeuble Yacoubian" }, [
+      yacoubian,
+    ]);
+    const authorities = new ScriptedAuthorities().staysSilent(ASWANY_AUTHORITY);
+    const { useCase, repository } = aReconciliation({
+      catalog,
+      authorities,
+      limits: { ...DEFAULT_RECONCILIATION_LIMITS, requestTimeoutMs: 8000, deadlineMs },
+    });
+
+    const pending = useCase.execute({ scanRef: SCAN, books: [YACOUBIAN] });
+    await vi.runAllTimersAsync();
+    await pending;
+    return summariesOf(repository);
+  };
+
+  it('makes the book « non vérifié » when the deadline cuts the check short (research.md §7)', async () => {
+    await expect(reconcileWith(5000)).resolves.toStrictEqual([
+      { position: 0, notVerified: 'timeout' },
+    ]);
+  });
+
+  it('keeps the record set aside when only the request ran out of time (research.md §5.4)', async () => {
+    await expect(reconcileWith(18_000)).resolves.toMatchObject([
+      { position: 0, verdict: 'not_found' },
+    ]);
   });
 });

@@ -173,7 +173,9 @@ par l'identifiant d'autorité porté par la notice. Ces formes (translittératio
 variantes de prénom) sont comparées à l'auteur lu, au même seuil. La notice n'est écartée
 qu'ensuite. L'appel n'a lieu que dans ce cas, et il est **mis en cache** (en mémoire, par instance :
 une autorité change rarement, et une réponse perdue au redémarrage se redemande). Un échec de cet
-appel n'est pas « non vérifié » : la notice est simplement écartée, comme avant l'ADR.
+appel n'est pas « non vérifié » : la notice est simplement écartée, comme avant l'ADR. L'échéance
+globale (§7) n'est pas un échec de l'appel : si elle coupe cette vérification et que rien d'autre
+n'est trouvé, la cascade n'a pas abouti, et le livre est « non vérifié » (`timeout`).
 
 ### 5.5 Rapprochement partiel : le segment expliqué
 

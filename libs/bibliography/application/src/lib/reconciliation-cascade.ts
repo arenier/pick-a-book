@@ -54,6 +54,10 @@ export class ReconciliationCascade {
     const current = steps.at(index);
     if (current === undefined) {
       const outcome = lastOutcome ?? matchBook(read, [], this.settings);
+      if (outcome.needsAuthorityCheck.length > 0) {
+        // The deadline cut the check that could have found the book: nothing is proven.
+        return { kind: 'not_verified', cause: 'timeout' };
+      }
       return { kind: 'judged', outcome, step: null, score: this.scoreOf(outcome, null) };
     }
 
@@ -111,6 +115,10 @@ export class ReconciliationCascade {
     const answer = await this.limiter.run(async (signal) =>
       this.authorities.rejectedForms(authority, signal),
     );
+    if (answer.kind === 'timed_out' && this.limiter.expired) {
+      // Left unknown: the cascade did not run to its end (research.md §7).
+      return;
+    }
     // A failure is no « non vérifié »: the record stays set aside, as without the check.
     this.knownForms.set(authority.value, answer.kind === 'ok' ? answer.value : []);
   }

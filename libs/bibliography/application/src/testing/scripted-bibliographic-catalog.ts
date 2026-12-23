@@ -10,6 +10,8 @@ import {
 } from '@pick-a-book/bibliography-domain';
 import { err, ok, unwrap, type Result } from '@pick-a-book/shared-result';
 
+import { aborted } from './aborted.js';
+
 /** The terms a script answers to; a script with no format answers both. */
 export interface QueryTerms {
   readonly title?: string;
@@ -142,14 +144,5 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
 async function delay(ms: number): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve, ms);
-  });
-}
-
-async function aborted(signal: AbortSignal): Promise<void> {
-  if (signal.aborted) {
-    return;
-  }
-  await new Promise((resolve) => {
-    signal.addEventListener('abort', resolve, { once: true });
   });
 }
