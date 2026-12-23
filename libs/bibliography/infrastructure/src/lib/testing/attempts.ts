@@ -37,6 +37,17 @@ function aScoredRecord(id: string, rank: number, retained: boolean): ScoredRecor
   };
 }
 
+const aDublinCoreRecord = unwrap(
+  CatalogRecord.of({
+    id: 'ark:/12148/cb1',
+    title: 'La peste',
+    authors: [{ name: 'Camus, Albert', role: 'main' }],
+    context: { publisher: 'Gallimard' },
+    raw: '<oai_dc:dc/>',
+    format: 'dublin-core',
+  }),
+);
+
 const none = { needsAuthorityCheck: [] };
 
 const judged = (outcome: MatchOutcome, step: Extract<AttemptResult, { kind: 'judged' }>['step']) =>
@@ -80,6 +91,16 @@ export const results = {
       examined: [aScoredRecord('ark:/12148/cb3', 2, false)],
     },
     'title_only',
+  ),
+  // The author-only step reads Dublin Core, which carries no authority, series or volume.
+  confirmed_by_the_author_alone: judged(
+    {
+      ...none,
+      verdict: 'confirmed',
+      retained: { ...aScoredRecord('ark:/12148/cb1', 1, true), record: aDublinCoreRecord },
+      examined: [],
+    },
+    'author_only',
   ),
   not_found: judged(
     { ...none, verdict: 'not_found', examined: [aScoredRecord('ark:/12148/cb3', 1, false)] },

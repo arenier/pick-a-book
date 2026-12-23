@@ -36,3 +36,16 @@ export async function rowsOfScan(
   const { rows } = await pool.query<{ count: number }>(query, [scanRef]);
   return rows.at(0)?.count ?? 0;
 }
+
+/** The user's decision on the one attempt of a scan, as the storage keeps it. */
+export async function decideOnScan(
+  pool: Pool,
+  scanRef: string,
+  decision: { kind: 'chosen'; recordId: string } | { kind: 'rejected' },
+): Promise<void> {
+  await pool.query(
+    `insert into reconciliation_decisions (attempt_id, kind, record_id)
+     select id, $2, $3 from reconciliation_attempts where scan_ref = $1`,
+    [scanRef, decision.kind, decision.kind === 'chosen' ? decision.recordId : null],
+  );
+}

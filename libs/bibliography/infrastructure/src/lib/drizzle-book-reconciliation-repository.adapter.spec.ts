@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DrizzleBookReconciliationRepositoryAdapter } from './drizzle-book-reconciliation-repository.adapter.js';
 import { anAttempt, results } from './testing/attempts.js';
-import { aMigratedPool, rowsOfScan } from './testing/migrated-pool.js';
+import { aMigratedPool, decideOnScan, rowsOfScan } from './testing/migrated-pool.js';
 
 /** The kind of a result's error, or `ok`. */
 const kindOf = (result: Result<unknown, { readonly kind: string }>) =>
@@ -89,6 +89,34 @@ describe('DrizzleBookReconciliationRepositoryAdapter, one definitive attempt per
       'ok',
     ]);
     await expect(rowsOfScan(pool, 'reconciliation_attempts', scanRef)).resolves.toBe(1);
+  });
+});
+
+describe('DrizzleBookReconciliationRepositoryAdapter, a decision of the user (FR-016)', () => {
+  const pool = aMigratedPool();
+  const repository = new DrizzleBookReconciliationRepositoryAdapter(pool);
+
+  const readAfter = async (decision: Parameters<typeof decideOnScan>[2]) => {
+    const scanRef = crypto.randomUUID();
+    await repository.saveAttempt(anAttempt(results.ambiguous, { scanRef }));
+    await decideOnScan(pool, scanRef, decision);
+    return repository.findByScan(scanRef);
+  };
+
+  it('reads the candidate chosen as the record of the book', async () => {
+    const [book] = await readAfter({ kind: 'chosen', recordId: 'ark:/12148/cb2' });
+
+    expect(book.current()).toMatchObject({
+      status: 'confirmed',
+      by: 'user',
+      retained: { record: { id: { value: 'ark:/12148/cb2' } } },
+    });
+  });
+
+  it('reads a book no candidate fits as not found', async () => {
+    const [book] = await readAfter({ kind: 'rejected' });
+
+    expect(book.current().status).toBe('not_found');
   });
 });
 

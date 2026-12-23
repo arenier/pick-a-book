@@ -101,16 +101,20 @@ describe('readSearchResponse, the authors of a UNIMARC record', () => {
 });
 
 describe('readSearchResponse, a whole page', () => {
-  it('keeps each record in the form the catalogue sent it', async () => {
-    const result = await unimarc('lunes-18');
+  it.each([
+    ['lunes-18', 'full', 'unimarc', /^<mxc:record\b[\s\S]*<\/mxc:record>$/u],
+    ['misspelt-author-only', 'light', 'dublin-core', /^<oai_dc:dc\b[\s\S]*<\/oai_dc:dc>$/u],
+  ] as const)(
+    'keeps each record of %s as the catalogue wrote it',
+    async (name, asked, format, whole) => {
+      const records = unwrap(readSearchResponse(await recorded(name), asked));
 
-    expect(unwrap(result).map((record) => [record.format, record.raw.slice(0, 11)])).toStrictEqual([
-      ['unimarc', '<mxc:record'],
-      ['unimarc', '<mxc:record'],
-      ['unimarc', '<mxc:record'],
-      ['unimarc', '<mxc:record'],
-    ]);
-  });
+      // Its own form, not a neighbour's: the raw names the record it is kept with.
+      expect(records.filter((record) => !record.raw.includes(record.id.value))).toStrictEqual([]);
+      expect(records.filter((record) => !whole.test(record.raw))).toStrictEqual([]);
+      expect(new Set(records.map((record) => record.format))).toStrictEqual(new Set([format]));
+    },
+  );
 
   it.each([
     ['percy-title-and-author', 12],
