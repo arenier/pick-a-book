@@ -10,7 +10,7 @@ import { anAttempt, bookRef, chosen, confirmationOf, results } from './testing/a
 import { kindOf } from './testing/results.js';
 
 describe('BookReconciliation, its status', () => {
-  describe('deduces its status from its last attempt and its decision', () => {
+  describe('deduces its status from its definitive attempt, else its last, and its decision', () => {
     it.each([
       ['no attempt', [], undefined, 'pending'],
       ['a catalogue that did not answer', [results.not_verified], undefined, 'not_verified'],
@@ -20,6 +20,14 @@ describe('BookReconciliation, its status', () => {
       ['an ambiguity rejected', [results.ambiguous], { kind: 'rejected' }, 'not_found'],
       ['a book unknown to the catalogue', [results.not_found], undefined, 'not_found'],
       ['a retry that found it', [results.not_verified, results.confirmed], undefined, 'confirmed'],
+      // Two runs at once: the one the catalogue failed ends after the one it answered.
+      ['a late failure', [results.confirmed, results.not_verified], undefined, 'confirmed'],
+      [
+        'a late failure on an ambiguity settled by a choice',
+        [results.ambiguous, results.not_verified],
+        chosen('ark:/2'),
+        'confirmed',
+      ],
     ] satisfies [string, AttemptResult[], AmbiguityDecision | undefined, string][])(
       '%s',
       (_case, attemptResults, decision, status) => {
@@ -33,7 +41,9 @@ describe('BookReconciliation, its status', () => {
       },
     );
   });
+});
 
+describe('BookReconciliation, who confirmed it', () => {
   it('says a confirmation is automatic, and carries the confirmed record', () => {
     const current = BookReconciliation.rebuild({
       bookRef,
@@ -62,6 +72,7 @@ describe('BookReconciliation, the attempts', () => {
     ['confirmed', [results.confirmed], false],
     ['ambiguous', [results.ambiguous], false],
     ['not_found', [results.not_found], false],
+    ['confirmed before a late failure', [results.confirmed, results.not_verified], false],
   ] satisfies [string, AttemptResult[], boolean][])(
     'needs an attempt when %s: %s',
     (_status, attemptResults, needed) => {

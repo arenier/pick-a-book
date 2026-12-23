@@ -90,6 +90,10 @@ describe('DrizzleBookReconciliationRepositoryAdapter, one definitive attempt per
     ]);
     await expect(rowsOfScan(pool, 'reconciliation_attempts', scanRef)).resolves.toBe(1);
   });
+});
+
+describe('DrizzleBookReconciliationRepositoryAdapter, a book the catalogue failed once', () => {
+  const repository = new DrizzleBookReconciliationRepositoryAdapter(aMigratedPool());
 
   it('accepts a definitive attempt after a catalogue that did not answer, in that order', async () => {
     const scanRef = crypto.randomUUID();
@@ -104,5 +108,22 @@ describe('DrizzleBookReconciliationRepositoryAdapter, one definitive attempt per
         reconciliation.attempts.map((attempt) => attempt.result.kind),
       ),
     ).toStrictEqual(['not_verified', 'judged']);
+  });
+
+  // The run the catalogue failed may end last: its attempt is kept, and hides nothing.
+  it('reads a verdict back as the status of the book after a late failure', async () => {
+    const scanRef = crypto.randomUUID();
+    await repository.saveAttempt(anAttempt(results.confirmed, { scanRef }));
+
+    const late = await repository.saveAttempt(anAttempt(results.not_verified, { scanRef }));
+    const reconciliations = await repository.findByScan(scanRef);
+
+    expect(kindOf(late)).toBe('ok');
+    expect(
+      reconciliations.map((reconciliation) => [
+        reconciliation.attempts.length,
+        reconciliation.current().status,
+      ]),
+    ).toStrictEqual([[2, 'confirmed']]);
   });
 });

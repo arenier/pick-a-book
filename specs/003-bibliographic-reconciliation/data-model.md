@@ -90,9 +90,11 @@ par le stockage.
 
 Un livre détecté et ce que la réconciliation en sait : `bookRef`, `attempts` (ordonnées), `decision?`.
 
-**Statut courant** (`status`), déduit, jamais stocké :
+**Statut courant** (`status`), déduit, jamais stocké. Il se lit sur la tentative **définitive** si le
+livre en a une, sinon sur la dernière : une tentative `not_verified` enregistrée après un verdict par
+une réconciliation simultanée (research §3) ne le masque pas.
 
-| Dernière tentative | Décision | Statut | Origine de la confirmation |
+| Tentative retenue | Décision | Statut | Origine de la confirmation |
 |---|---|---|---|
 | aucune | — | `pending` (pas encore tenté) | — |
 | `not_verified` | — | `not_verified` | — |

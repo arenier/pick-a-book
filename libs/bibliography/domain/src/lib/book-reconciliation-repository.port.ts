@@ -16,8 +16,9 @@ export interface BookReconciliationRepositoryPort {
    */
   findByScan(scanRef: string): Promise<readonly BookReconciliation[]>;
   /**
-   * Keeps an attempt with every record it examined. `BookAlreadyReconciled` when the book already
-   * has a definitive attempt — the storage closes that race, two requests at once included.
+   * Keeps an attempt with every record it examined. `BookAlreadyReconciled` for a second definitive
+   * attempt on a book — the storage closes that race, two requests at once included. A « non
+   * vérifié » is always kept, even after a verdict, which it never hides (`BookReconciliation`).
    */
   saveAttempt(attempt: ReconciliationAttempt): Promise<Result<void, BookAlreadyReconciled>>;
 }

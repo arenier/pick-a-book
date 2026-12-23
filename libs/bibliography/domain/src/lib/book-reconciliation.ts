@@ -59,7 +59,8 @@ export type ReconciliationStatus = CurrentReconciliation['status'];
 
 /**
  * A detected book and what the reconciliation knows of it (data-model.md §BookReconciliation).
- * Its status is deduced from its last attempt and its decision, never stored.
+ * Its status is deduced from its definitive attempt, else its last one, and its decision, never
+ * stored.
  */
 export class BookReconciliation {
   private constructor(
@@ -83,7 +84,9 @@ export class BookReconciliation {
   }
 
   current(): CurrentReconciliation {
-    const attempt = this.attempts.at(-1);
+    // Two runs at once may record a « non vérifié » after a verdict: a verdict is never hidden.
+    const attempt =
+      this.attempts.find(({ result }) => result.kind === 'judged') ?? this.attempts.at(-1);
     if (attempt === undefined) {
       return { status: 'pending' };
     }

@@ -324,8 +324,8 @@ par Drizzle dans `libs/bibliography/infrastructure/src/lib/drizzle/` (`data-mode
 - `reconciliation_decisions` — la décision de l'utilisateur sur une tentative ambiguë, **unique par
   tentative**, jamais une mise à jour de la tentative (FR-016).
 
-Le statut courant d'un livre se déduit : dernière tentative, corrigée par une décision s'il y en a
-une. Pas de clé étrangère vers `recognition` (§4).
+Le statut courant d'un livre se déduit : sa tentative définitive, à défaut la dernière, corrigée par
+une décision s'il y en a une. Pas de clé étrangère vers `recognition` (§4).
 
 Côté exploitation :
 - **Migrations par contexte** : dossier propre à `bibliography`, table de suivi propre
