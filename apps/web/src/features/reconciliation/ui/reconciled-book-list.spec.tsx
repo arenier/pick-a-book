@@ -46,6 +46,16 @@ describe('ReconciledBookList, while the catalogue is asked', () => {
   });
 });
 
+// The list has no bullets, and WebKit then drops its list semantics unless the role is restated
+// (.claude/rules/frontend/semantic-html.md): jsdom cannot show it, so the attribute is the contract.
+describe('ReconciledBookList, for assistive technologies', () => {
+  it('keeps its books a list, without bullets', () => {
+    showAfterScan(neverAnswered);
+
+    expect(screen.getByRole('list').getAttribute('role')).toBe('list');
+  });
+});
+
 describe('ReconciledBookList, once the catalogue has answered', () => {
   it('sums up the statuses present, in place of the wait', async () => {
     showAfterScan(
