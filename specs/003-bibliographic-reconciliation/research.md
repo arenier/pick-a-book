@@ -273,7 +273,8 @@ interface AuthorityPort {
 - **Lire la réponse** : le XML est lu par `fast-xml-parser`, puis l'objet obtenu est validé par
   `zod`. Les notices brutes sont gardées telles que la BnF les a écrites. Les enregistrements du
   2026-12-21 ont appris trois choses à l'adapter : l'index auteur exige chaque mot demandé, donc
-  les initiales (« D. Pennac ») sont retirées du terme ; le tome se lit en `461$v` et, à défaut, en
+  les initiales (« D. Pennac », « J.-P. Sartre ») sont retirées du terme, et un auteur lu en
+  initiales seules n'est pas demandé ; le tome se lit en `461$v` et, à défaut, en
   `200$h` (la série en `200$i`) ; l'autorité d'un auteur se demande par le numéro de son `$3`
   (`aut.recordid`).
 - `format: light` est le Dublin Core, pour l'étape « auteur seul » sur 100 notices : en UNIMARC,

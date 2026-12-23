@@ -72,6 +72,45 @@ describe('BnfSruCatalogAdapter, the query it sends (research.md §6)', () => {
   });
 });
 
+describe('BnfSruCatalogAdapter, an author read with initials', () => {
+  const queriesFor = async (fields: { title?: string; author?: string }) => {
+    const bnf = new RecordedBnf();
+    const answer = await new BnfSruCatalogAdapter(bnf.fetch).search(aQuery(fields), never);
+    return {
+      asked: bnf.requests.map((request) => new URL(request.url).searchParams.get('query')),
+      answer,
+    };
+  };
+
+  it.each([
+    ['J.-P. Sartre', 'Sartre'],
+    ['J-P Sartre', 'Sartre'],
+    ['J.K. Rowling', 'Rowling'],
+    ['J. K. Rowling', 'Rowling'],
+    ['J.R.R Tolkien', 'Tolkien'],
+    ['A.Camus', 'Camus'],
+    ['Jean-Paul Sartre', 'Jean-Paul Sartre'],
+    ["J. d'Ormesson", "d'Ormesson"],
+  ])('asks « %s » as « %s »', async (author, asked) => {
+    const { asked: queries } = await queriesFor({ author });
+
+    expect(queries).toStrictEqual([`bib.author all "${asked}" and bib.doctype any "a"`]);
+  });
+
+  it('finds nothing for initials alone, without asking the whole catalogue', async () => {
+    await expect(queriesFor({ author: 'J.-P.' })).resolves.toStrictEqual({
+      asked: [],
+      answer: { ok: true, value: { records: [] } },
+    });
+  });
+
+  it('asks the title alone when the author is only initials', async () => {
+    const { asked } = await queriesFor({ title: 'La Nausée', author: 'J.' });
+
+    expect(asked).toStrictEqual(['bib.title all "La Nausée" and bib.doctype any "a"']);
+  });
+});
+
 describe('BnfSruCatalogAdapter, how it identifies itself', () => {
   it('names the project in its User-Agent, and hands the caller’s signal to fetch', async () => {
     const bnf = new RecordedBnf();

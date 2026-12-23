@@ -5,7 +5,7 @@ import {
   type CatalogQuery,
   type CatalogUnavailable,
 } from '@pick-a-book/bibliography-domain';
-import { map, unwrap, type Result } from '@pick-a-book/shared-result';
+import { map, ok, unwrap, type Result } from '@pick-a-book/shared-result';
 
 import { fetchSru, searchUrl } from './sru-request.js';
 import { readSearchResponse } from './sru-response.js';
@@ -25,7 +25,11 @@ export class BnfSruCatalogAdapter implements BibliographicCatalogPort {
     query: CatalogQuery,
     signal: AbortSignal,
   ): Promise<Result<CatalogPage, CatalogUnavailable>> {
-    const body = await fetchSru(this.transport, searchUrl(query), signal);
+    const url = searchUrl(query);
+    if (url === undefined) {
+      return ok({ records: [] });
+    }
+    const body = await fetchSru(this.transport, url, signal);
     if (!body.ok) {
       return body;
     }

@@ -14,12 +14,13 @@ const term = (value: string) => `"${value.replaceAll('\\', '\\\\').replaceAll('"
 
 /**
  * The catalogue indexes authors by their full first names, and `all` asks for every word: an
- * initial (« D. Pennac ») would only find records that hold a word « d ».
+ * initial (« D. Pennac », « J.-P. Sartre ») would only find records that hold a word « d ».
  */
 const withoutInitials = (author: string) =>
   author
     .split(/\s+/u)
-    .filter((word) => !/^\p{Letter}\.?$/u.test(word))
+    .map((word) => word.replace(/^(?:\p{Letter}\.-?)+/u, ''))
+    .filter((word) => word.length > 0 && !/^\p{Letter}(?:-\p{Letter})*$/u.test(word))
     .join(' ');
 
 function sruUrl(query: string, recordSchema: string, maximumRecords: number): string {
@@ -33,15 +34,24 @@ function sruUrl(query: string, recordSchema: string, maximumRecords: number): st
   return `${SRU_ENDPOINT}?${parameters.toString()}`;
 }
 
-/** One query of the cascade, printed books only (`bib.doctype any "a"`). */
-export function searchUrl(query: CatalogQuery): string {
+/**
+ * One query of the cascade, printed books only (`bib.doctype any "a"`). `undefined` when nothing is
+ * left to ask, an author read as initials alone: the document type would match the whole catalogue.
+ */
+export function searchUrl(query: CatalogQuery): string | undefined {
   const author = query.author === undefined ? '' : withoutInitials(query.author);
   const clauses = [
     ...(query.title === undefined ? [] : [`bib.title all ${term(query.title)}`]),
     ...(author.length === 0 ? [] : [`bib.author all ${term(author)}`]),
-    'bib.doctype any "a"',
   ];
-  return sruUrl(clauses.join(' and '), SCHEMAS[query.format], query.maxRecords);
+  if (clauses.length === 0) {
+    return undefined;
+  }
+  return sruUrl(
+    [...clauses, 'bib.doctype any "a"'].join(' and '),
+    SCHEMAS[query.format],
+    query.maxRecords,
+  );
 }
 
 /** The authority record numbered as the `$3` of a record's author zone. */
