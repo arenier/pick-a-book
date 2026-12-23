@@ -5,6 +5,7 @@ import { StubAuthorityAdapter } from '@pick-a-book/bibliography-infrastructure';
 import { InMemoryShelfScanRepository } from '@pick-a-book/recognition-application/testing';
 import { afterAll, beforeAll } from 'vitest';
 
+import type { AnswersBooks } from './bind-doubles';
 import { CountingCatalog } from './counting-catalog';
 import { startReconciliationApp } from './reconciliation-app';
 
@@ -34,6 +35,7 @@ export function aRunningReconciliation(
   sources: {
     readonly catalog?: BibliographicCatalogPort;
     readonly authorities?: AuthorityPort;
+    readonly bibliography?: AnswersBooks;
   } = {},
   dailyScanLimit = 50,
 ) {
@@ -49,7 +51,7 @@ export function aRunningReconciliation(
 
   beforeAll(async () => {
     app = await startReconciliationApp(
-      { scans, reconciliations, catalog, authorities },
+      { scans, reconciliations, catalog, authorities, bibliography: sources.bibliography },
       dailyScanLimit,
     );
     baseUrl = await app.getUrl();
