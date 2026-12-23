@@ -55,6 +55,54 @@ describe('matchBook, a volume that has a title of its own (FR-007)', () => {
   });
 });
 
+describe('matchBook, an original and an adaptation that carries a number (FR-005)', () => {
+  const swann = 'Du côté de chez Swann';
+  const proust = by('Proust, Marcel');
+  const novel = aRecord({ id: 'z-novel', title: swann, authors: [proust] });
+  const cosigned = aRecord({
+    id: 'b-cosigned',
+    title: swann,
+    authors: [proust, by('Tadié, Jean-Yves')],
+  });
+  const comic = aRecord({
+    id: 'a-comic',
+    title: swann,
+    authors: [by('Heuet, Stéphane'), by('Proust, Marcel', 'secondary')],
+    context: { series: 'À la recherche du temps perdu', volume: 1 },
+  });
+
+  it.each([
+    ['no author, no number', swann, undefined, false],
+    ['no author, the number', `${swann} (tome 1)`, undefined, true],
+    ['both authors', swann, 'Marcel Proust - Stéphane Heuet', false],
+  ])('leaves both to the user when the reading names %s', (_case, title, author, partial) => {
+    expect(verdictOf(match(title, author, [comic, novel]))).toStrictEqual({
+      verdict: 'ambiguous',
+      retained: ['a-comic', 'z-novel'],
+      partial,
+    });
+  });
+
+  // Neither record is the one read: the smallest ARK would confirm the adaptation.
+  it('leaves both to the user when the author read is but one of those the original names', () => {
+    expect(verdictOf(match(swann, 'Marcel Proust', [comic, cosigned]))).toStrictEqual(
+      ambiguous('a-comic', 'b-cosigned'),
+    );
+  });
+
+  it('retains the original when one of its editions names one more author', () => {
+    expect(verdictOf(match(swann, 'Marcel Proust', [comic, cosigned, novel]))).toStrictEqual(
+      confirmed('z-novel'),
+    );
+  });
+
+  it('retains the original when its author alone is read', () => {
+    expect(verdictOf(match(swann, 'Marcel Proust', [comic, novel]))).toStrictEqual(
+      confirmed('z-novel'),
+    );
+  });
+});
+
 describe('matchBook, a volume whose title is the name of its series (FR-007)', () => {
   const first = numbered('eternels-1', 'Éternels', { series: 'Éternels', volume: 1 });
   const third = numbered('eternels-3', 'Éternels', { series: 'Éternels', volume: 3 });
@@ -95,7 +143,45 @@ describe('matchBook, a volume whose title is the name of its series (FR-007)', (
   });
 });
 
+describe('matchBook, a series the record only names within its title (FR-007)', () => {
+  // « Les Misérables. 1, Fantine »: the field read as the series may hold the volume's own title.
+  const part = (volume: number, series: string) =>
+    numbered(`miserables-${volume}`, 'Les Misérables', { series, isSeriesFromTitle: true, volume });
+
+  it('does not make one work of two volumes', () => {
+    const parts = [part(1, 'Fantine'), part(2, 'Cosette')];
+
+    expect(verdictOf(match('Les Misérables', undefined, parts))).toStrictEqual(
+      ambiguous('miserables-1', 'miserables-2'),
+    );
+  });
+});
+
 describe('matchBook, two volumes never joined (FR-007)', () => {
+  const hugo = 'Œuvres de Victor Hugo';
+  const third = numbered('b-third', 'Les Misérables', { series: hugo, volume: 3 });
+  const fourth = numbered('c-fourth', 'Les Misérables', { series: hugo, volume: 4 });
+
+  it.each([
+    ['a-bare', ['a-bare', 'b-third', 'c-fourth']],
+    ['d-bare', ['b-third', 'c-fourth', 'd-bare']],
+  ])('offers both beside the edition with no number, whatever its rank (%s)', (id, everyone) => {
+    const bare = numbered(id, 'Les Misérables', {});
+
+    expect(verdictOf(match('Les Misérables', undefined, [third, bare, fourth]))).toStrictEqual(
+      ambiguous(...everyone),
+    );
+  });
+
+  // The catalogue may have left its number out: the doubt goes to the user.
+  it('keeps apart a volume and a record of the same series with no number', () => {
+    const unnumbered = numbered('a-unnumbered', 'Les Misérables', { series: hugo });
+
+    expect(verdictOf(match('Les Misérables', undefined, [third, unnumbered]))).toStrictEqual(
+      ambiguous('a-unnumbered', 'b-third'),
+    );
+  });
+
   it('keeps apart two numbers of one series, whatever their title', () => {
     const series = 'Œuvres de Victor Hugo';
     const parts = [3, 4].map((volume) =>
@@ -117,5 +203,23 @@ describe('matchBook, two volumes never joined (FR-007)', () => {
     ];
 
     expect(verdictOf(match('Éternels', undefined, records))).toStrictEqual(ambiguous('a', 'c'));
+  });
+});
+
+describe('matchBook, a work ranked by its best record (research.md §5.6)', () => {
+  it('stays a candidate beside its homonym when a less alike edition stands for it', () => {
+    const title = 'Du côté de chez Swann';
+    const best = aRecord({ id: 'best', title, authors: [by('Proust, Marcel')] });
+    const numberRead = aRecord({
+      id: 'number-read',
+      title: 'Du côté de chez M. Swan',
+      authors: [by('Proust, Marcel')],
+      context: { series: 'À la recherche du temps perdu', volume: 1 },
+    });
+    const homonym = aRecord({ id: 'homonym', title, authors: [by('Dubois, Paul')] });
+
+    expect(
+      verdictOf(match(`${title} (tome 1)`, undefined, [homonym, numberRead, best])),
+    ).toStrictEqual({ verdict: 'ambiguous', retained: ['homonym', 'number-read'], partial: true });
   });
 });

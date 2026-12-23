@@ -7,13 +7,21 @@ import {
   ShelfBookRef,
   type AttemptResult,
   type MatchOutcome,
+  type RecordContext,
   type ReconciliationAttempt,
   type ScoredRecord,
 } from '@pick-a-book/bibliography-domain';
 import { unwrap } from '@pick-a-book/shared-result';
 
+const seriesFromTitle = { series: 'Folio', isSeriesFromTitle: true } as const;
+
 /** A record as the BnF describes one, whole: every field must come back as it went in. */
-function aScoredRecord(id: string, rank: number, retained: boolean): ScoredRecord {
+function aScoredRecord(
+  id: string,
+  rank: number,
+  retained: boolean,
+  series: Pick<RecordContext, 'series' | 'isSeriesFromTitle'> = seriesFromTitle,
+): ScoredRecord {
   return {
     record: unwrap(
       CatalogRecord.of({
@@ -24,7 +32,7 @@ function aScoredRecord(id: string, rank: number, retained: boolean): ScoredRecor
           { name: 'Camus, Albert', role: 'main', authorityId: 'ark:/12148/cb11894767w' },
           { name: 'Tardi, Jacques', role: 'secondary' },
         ],
-        context: { series: 'Folio', volume: 42, collection: 'Folio', publisher: 'Gallimard' },
+        context: { ...series, volume: 42, collection: 'Folio', publisher: 'Gallimard' },
         raw: `<record id="${id}"/>`,
         format: 'unimarc',
       }),
@@ -64,7 +72,8 @@ export const results = {
       ...none,
       verdict: 'confirmed',
       retained: aScoredRecord('ark:/12148/cb1', 1, true),
-      examined: [aScoredRecord('ark:/12148/cb2', 2, false)],
+      // Linked to its series, or stored before the origin of the series was kept: no mark either way.
+      examined: [aScoredRecord('ark:/12148/cb2', 2, false, { series: 'Folio' })],
     },
     'title_and_author',
   ),

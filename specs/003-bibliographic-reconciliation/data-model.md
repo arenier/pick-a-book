@@ -33,7 +33,7 @@ Une notice telle que le catalogue la décrit (research §5.2) :
 - `title` (titre propre, non vide), `titleComplement?` ;
 - `authors: readonly RecordAuthor[]` — `name`, `role` (`main` \| `secondary`), `authorityId?` ;
   éventuellement vide ;
-- `context` — `series?`, `volume?`, `collection?`, `publisher?` ;
+- `context` — `series?`, `isSeriesFromTitle?` (série lue en `200$i`, research §5.6), `volume?`, `collection?`, `publisher?` ;
 - `raw` (la notice telle que reçue, texte) et `format` (`unimarc` \| `dublin-core`), conservés au
   stockage, jamais lus par le domaine.
 
@@ -258,7 +258,7 @@ Index `(scan_ref, position)` ; **index unique partiel** `(scan_ref, position) wh
 | `title` | text | not null |
 | `title_complement` | text | nullable |
 | `authors` | jsonb | not null — `[{ name, role, authorityId? }]`, validé par `zod` à la lecture |
-| `context` | jsonb | not null — `{ series?, volume?, collection?, publisher? }` |
+| `context` | jsonb | not null — `{ series?, isSeriesFromTitle?, volume?, collection?, publisher? }` |
 | `raw` | text | not null — la notice telle que reçue |
 | `format` | text | `in ('unimarc','dublin-core')` |
 | `title_score` | double precision | [0, 1] |

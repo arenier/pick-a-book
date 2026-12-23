@@ -33,6 +33,8 @@ export interface StoredRecordAuthor {
 /** A record's context as stored in `reconciliation_candidates.context`. */
 export interface StoredRecordContext {
   readonly series?: string;
+  /** Absent from the rows written before the adapter told it. */
+  readonly isSeriesFromTitle?: true;
   readonly volume?: number;
   readonly collection?: string;
   readonly publisher?: string;

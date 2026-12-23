@@ -27,6 +27,9 @@ const ROMAN_VOLUME_MARKER = /(?:^|\s)(?:tome|t|vol|volume)(?:\.\s*|\s+)([ivx]+)[
 /** « 2e », « 3ème », « 1er » — at the end of a segment, where a volume is written. */
 const VOLUME_ORDINAL = /(?:^|\s)(\d+)\s*(?:e|ᵉ|ème|eme|er|nd|nde)$/iu;
 
+/** « Folio n° 822 »: beside a title that is only a number, the rank of a book in its collection. */
+const COLLECTION_NUMBER = /(?:^|\s)(?:n°|no\.?)\s*\d/iu;
+
 const LONE_NUMBER = /^\d+$/u;
 
 /** What parentheses hold when it is a volume: « (2) », « (II) » — « (1495) » numbers a collection. */
@@ -110,9 +113,8 @@ interface TitleDecomposition extends TitleReading {
 }
 
 function decomposeTitle(title: string): TitleDecomposition {
-  const volumeInParentheses = [...title.matchAll(PARENTHESISED)]
-    .map(([, inside = '']) => volumeInside(inside.trim()))
-    .find((volume) => volume !== undefined);
+  const mentions = [...title.matchAll(PARENTHESISED)].map(([, inside = '']) => inside.trim());
+  const volumeInParentheses = firstVolumeIn(mentions);
   const whole = withoutParentheses(title);
 
   const written = whole.split(SEGMENT_SEPARATOR).map((segment) => segment.trim());
@@ -127,12 +129,13 @@ function decomposeTitle(title: string): TitleDecomposition {
     }
   }
 
-  // A title that is nothing but a number (« 1984 ») is a title, not a volume of nothing. What its
-  // parentheses hold stays a volume: « 1984 (tome 2) ».
+  // A title that is nothing but a number (« 1984 ») is a title, not a volume of nothing. A volume
+  // beside it stays one: « 1984 (tome 2) », but neither « 1984 (Folio n° 822) » nor « (14) ».
   if (segments.length === 0) {
+    const beside = mentions.filter((inside) => inside !== whole && !COLLECTION_NUMBER.test(inside));
     return {
       segments: [whole],
-      volume: volumeInParentheses,
+      volume: firstVolumeIn(beside),
       numberKept: undefined,
       isVolumeGuessed: false,
     };
@@ -155,6 +158,10 @@ function withoutParentheses(title: string): string {
   const outside = spacesNormalised(title.replaceAll(PARENTHESISED, ' '));
   const everything = spacesNormalised(title.replaceAll(/[()]/gu, ' '));
   return outside || everything || title;
+}
+
+function firstVolumeIn(mentions: readonly string[]): number | undefined {
+  return mentions.map((inside) => volumeInside(inside)).find((volume) => volume !== undefined);
 }
 
 /** The volume a mention in parentheses is, or holds. */

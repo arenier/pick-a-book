@@ -137,6 +137,8 @@ le bench puisse les changer sans toucher aux règles. Valeurs initiales : celles
   **conservée**, comparée au numéro de la notice — jamais retirée. Le contrôle manuel de l'étude l'a
   montré : la retirer fait pointer « Éternels (tome 3) » vers le tome 1. Un nombre seul entre
   parenthèses n'est un tome que jusqu'à deux chiffres : au-delà, c'est le numéro d'une collection.
+  À côté d'un titre qui n'est qu'un nombre, « n° » l'est aussi : « 1984 (Folio n° 822) » n'a pas de
+  tome, « 1984 (tome 2) » en a un.
 - **Un tome peut être écrit sans le dire** (« Olivier Rameau 6 », « Night World 4 - Ange Noir »,
   « Gus - 1. Nathalie ») : faute de mention, un nombre d'un ou deux chiffres qui finit un segment, ou
   l'ouvre suivi d'un point, est **supposé** être un tome. Le titre est alors demandé tel qu'écrit, puis
@@ -214,17 +216,26 @@ c'est elle qui ramène les titres fabriqués confirmés de 7,5 % à 0 %.
   œuvres qui ne partagent qu'un traducteur restent distinctes), **et** si les nombres de leurs
   titres sont égaux (« 17 lunes » ≠ « 18 lunes » ; sans cette condition, 16 à 19 lunes fusionnent
   à 0,875).
-- **Numéro de tome** : deux notices aux numéros différents, ou dont une seule en porte un, sont deux
-  œuvres quand le titre du tome est aussi le nom de la série (« Éternels » tome 1 et tome 3, « La
-  Peste » et les quatre tomes de son manga). Une notice qui porte un numéro sans nommer de série est
-  traitée de même : rien ne dit que son titre est le sien. Quand le tome a son propre titre (« Du
-  côté de chez Swann »), le numéro ne sépare pas : la BnF met aussi dans ce champ le rang d'un livre
-  dans une collection, et « 2001, l'odyssée de l'espace » n'est pas une autre œuvre au n° 26 de la
-  « Collection Science-fiction ». Seule exception : deux numéros différents dans **la même** série
-  restent deux tomes. Et quand la lecture porte un numéro, la notice qui le porte et une notice qui
-  n'en porte pas ne sont réunies que si les auteurs principaux des deux ont été lus, ou d'aucune :
-  sinon l'adaptation numérotée ou l'original disparaîtrait des candidates. Une œuvre ne réunit jamais deux notices que leur numéro sépare, même par une
-  troisième qui ressemble aux deux.
+- **Numéro de tome** : la BnF met dans un même champ le tome d'une série et le rang d'un livre dans une
+  collection. Deux notices aux numéros différents, ou dont une seule en porte un, sont :
+  - **deux œuvres** quand le titre du tome est aussi le nom de la série (« Éternels » tome 1 et
+    tome 3, « La Peste » et les quatre tomes de son manga), ou quand la série n'est pas sûre : la
+    notice n'en nomme pas, ou seulement dans son titre (`200$i`, qui peut être le titre du tome :
+    « Les Misérables. 1, Fantine ») ;
+  - **deux œuvres** quand elles sont de la même série, même sous un titre propre : deux tomes si les
+    deux numéros diffèrent, un doute laissé à l'utilisateur si une seule en porte un ;
+  - **la même œuvre** sinon : le tome a son propre titre (« Du côté de chez Swann »), et « 2001,
+    l'odyssée de l'espace » n'est pas ambigu parce qu'une notice de même titre porte le n° 26 de la
+    « Collection Science-fiction ». Cette notice (`cb399591986`), la seule enregistrée dont le numéro
+    soit un rang de collection, est le DVD du film, pas une édition du roman : que de vraies éditions
+    soient numérotées ainsi en `461$v` n'est pas vérifié.
+- **Un numéro ne cache pas une œuvre** : une œuvre ne réunit jamais deux notices que leur numéro
+  sépare, même par une troisième qui ressemble aux deux. Une notice sans numéro reste alors à part,
+  pour que chaque tome soit proposé.
+- **Original et adaptation numérotée** : deux notices aux numéros différents dont les auteurs
+  principaux diffèrent restent deux candidates, sauf si la lecture désigne les auteurs de l'original :
+  il représente alors l'œuvre, à moins que le numéro lu ne soit celui de l'adaptation. Un titre lu sans
+  auteur reste donc ambigu entre le roman et sa bande dessinée (FR-005).
 - **Série contre tome** : quand une notice de tome nomme dans son contexte la série lue avec elle,
   c'est elle qui est retenue, et la notice de la série seule n'est pas une candidate de plus
   (FR-019). Premier gisement de confirmés au contrôle manuel : 8 ambigus sur 30. Il faut que la
@@ -308,7 +319,7 @@ interface AuthorityPort {
   2026-12-21 ont appris trois choses à l'adapter : l'index auteur exige chaque mot demandé, donc
   les initiales (« D. Pennac », « J.-P. Sartre ») sont retirées du terme, et un auteur lu en
   initiales seules n'est pas demandé ; le tome se lit en `461$v` et, à défaut, en
-  `200$h` (la série en `200$i`) ; l'autorité d'un auteur se demande par le numéro de son `$3`
+  `200$h` (la série en `200$i`, marquée comme venue du titre : §5.6) ; l'autorité d'un auteur se demande par le numéro de son `$3`
   (`aut.recordid`).
 - `format: light` est le Dublin Core, pour l'étape « auteur seul » sur 100 notices : en UNIMARC,
   la même requête renvoie 322 Ko et prend 2,5 s en médiane, contre 91 Ko et 0,26 s.
