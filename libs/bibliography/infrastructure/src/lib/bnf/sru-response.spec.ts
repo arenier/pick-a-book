@@ -161,16 +161,16 @@ describe('readSearchResponse, a Dublin Core record (the light format)', () => {
   });
 });
 
-describe('readSearchResponse, the statements a Dublin Core record joins to its fields', () => {
-  /** The titles of a page that start with some words, each once. */
-  const titlesStarting = async (name: Parameters<typeof recorded>[0], start: string) => [
-    ...new Set(
-      unwrap(readSearchResponse(await recorded(name), 'light'))
-        .map((record) => record.title)
-        .filter((title) => title.startsWith(start)),
-    ),
-  ];
+/** The titles of a page that start with some words, each once. */
+const titlesStarting = async (name: Parameters<typeof recorded>[0], start: string) => [
+  ...new Set(
+    unwrap(readSearchResponse(await recorded(name), 'light'))
+      .map((record) => record.title)
+      .filter((title) => title.startsWith(start)),
+  ),
+];
 
+describe('readSearchResponse, the statements a Dublin Core record joins to its fields', () => {
   it('leaves the edition and the author after it out of the title', async () => {
     await expect(
       titlesStarting('misspelt-author-only', 'Lettres à sa mère'),
