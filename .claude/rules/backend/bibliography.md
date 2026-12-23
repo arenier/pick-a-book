@@ -20,9 +20,9 @@ reconciliation spec, not here.
   reconciliation spec. Its failure is an `Err` of the search port, which gives **unverified**,
   never **not found**.
 - **A complement call (Google Books…) is tolerated.** It goes through an enrichment port distinct
-  from the search port. It is called only after the verdict, for confirmed books only, with a short
-  deadline and no retry within the request. Its failure is an `Err` that marks the enrichment
-  **incomplete**, and the book stays confirmed.
+  from the search port. It is called only for a confirmed book, when the user opens it, with a short
+  deadline and no retry within the request. Its failure is an `Err` that leaves its block out, and
+  the book stays confirmed.
 - **On a shared field, the BnF wins.** A complement fills only an empty field, and each field keeps
   its source, for attribution on display.
 
@@ -47,13 +47,16 @@ reconciliation spec, not here.
   no field, no computation merges the two. A complement does not enter it.
 - **A confirmation without a read author has a lower score** than a confirmation where the author
   matches: a title alone is weak evidence. The status does not change.
-- **The enrichment state is kept per source** (succeeded, failed, no result), without touching the
-  reconciliation score.
-- **The result of each call is stored**: what is kept, the source, the identifier (ARK, Google
-  Books volume), the consultation date and the call's status. For an ambiguous book, the
-  candidates are stored too.
-- **A book already reconciled calls no source** for the history or display. Only an incomplete
-  enrichment, or an unverified reconciliation, is replayed.
+- **The state of the BnF enrichment is kept** (complete or not), without touching the reconciliation
+  score.
+- **The result of each BnF call is stored**: what is kept, the source, the ARK, the consultation
+  date and the call's status. For an ambiguous book, the candidates are stored too.
+- **Nothing Google Books returns is ever stored**, its volume identifier included: not in the
+  database, a cache, a log or a recorded fixture. Its terms forbid permanent copies
+  ([spec 004](../../../specs/004-bibliographic-enrichment/spec.md), FR-011).
+- **Displaying a book already reconciled does not call the BnF.** Only an incomplete enrichment, or
+  an unverified reconciliation, is replayed. Google Books is asked when the user
+  opens a confirmed book whose record lacks a summary or a cover, and at no other time.
 
 ## With the sources
 
@@ -61,8 +64,9 @@ reconciliation spec, not here.
   without personal data.
 - **The Google Books key is a configuration secret**, validated at startup
   ([`adapters.md`](adapters.md)). It never appears in the repo nor in the logs.
-- **Adapters are tested on recorded responses**, BnF and Google Books alike, with their provenance
-  ([`tdd.md`](../tdd.md)). The starting cases are listed in ADR 0014.
+- **Adapters are tested on recorded responses**, with their provenance ([`tdd.md`](../tdd.md)). Those
+  of Google Books are written by hand, with invented content: the repo is public. The
+  starting cases are listed in ADR 0014.
 
 ## Don't
 

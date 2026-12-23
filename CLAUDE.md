@@ -33,8 +33,8 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
   réconciliation (appel critique) ; **Google Books** en complément d'enrichissement (appel toléré,
   ne remplit que les champs vides) ; éditions françaises, traductions comprises ; appariement en
   cascade piloté par `application`, verdict et regroupement par œuvre par une règle du domaine,
-  seuils 0,85 ; score de réconciliation distinct de la confiance du VLM ; résultats des appels
-  stockés ·
+  seuils 0,85 ; score de réconciliation distinct de la confiance du VLM ; résultats des appels à
+  la BnF stockés, ceux de Google Books jamais (ses conditions l'interdisent, spec 004) ·
   [0014](docs/adr/0014-referentiel-bibliographique-bnf.md)
 - **Internationalisation** de `apps/web` — **i18next** + react-i18next, français (source) et anglais,
   langue du navigateur avec repli sur le français, un catalogue par slice. L'API ne renvoie jamais
@@ -112,7 +112,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`error-policy.md`](.claude/rules/backend/error-policy.md) | tout le dépôt | `domain`/`application` ne jettent jamais : échec attendu → `Err` de `Result`, erreur à discriminant `kind`, traduction HTTP par `switch` exhaustif dans `apps/api` |
 | [`domain-modeling.md`](.claude/rules/backend/domain-modeling.md) | `libs/*/{domain,application}` | Value object à constructeur privé et `of()` → `Result` ; port = interface + jeton chaîne ; use case `execute()` qui rend des DTO |
 | [`adapters.md`](.claude/rules/backend/adapters.md) | `libs/*/infrastructure`, `apps/api` | Réponse externe validée par `zod`, tout ou rien ; transport injecté ; fixtures à provenance ; migrations générées ; config validée au démarrage |
-| [`bibliography.md`](.claude/rules/backend/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel stocké |
+| [`bibliography.md`](.claude/rules/backend/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel à la BnF stocké, rien de Google Books |
 | [`controllers.md`](.claude/rules/backend/controllers.md) | `apps/api` | Contrôleur mince : forme HTTP prouvée au bord, sens prouvé par le domaine ; toute taille choisie par la requête a un maximum ; réponse reconstruite champ par champ ; listes en `{ items, nextCursor }` |
 | [`sensitive-data.md`](.claude/rules/backend/sensitive-data.md) | `apps/api`, `infrastructure`, `application` | Des ids dans les logs, jamais de valeurs ; tout nouveau secret entre dans `SENSITIVE_KEYS` avec sa variable ; jamais de secret dans une URL, un message d'erreur, une fixture |
 | [`performance.md`](.claude/rules/backend/performance.md) | `apps/api`, `application`, `infrastructure` | Un ensemble lu en une requête indexée ; pagination keyset bornée ; appels externes à concurrence bornée et avec délai ; rien n'est redemandé à un fournisseur |

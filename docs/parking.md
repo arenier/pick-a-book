@@ -77,7 +77,7 @@ paragraphe *Assumptions* que personne ne relira.
 
 Hors-scope déjà portés par une issue ou un ADR à écrire — ils ne figurent pas dans le parking :
 
-- **Enrichissement bibliographique** (Google Books, champs de la notice BnF, état par source) —
-  ADR 0014, spec 004 à écrire (spec 003, research §14).
+- **Enrichissement bibliographique** (champs de la notice BnF, complément Google Books) — ADR 0014,
+  [spec 004](../specs/004-bibliographic-enrichment/spec.md).
 - **Correspondance avec la bibliothèque, la liste de souhaits et les préférences** — contexte
   `curation`, ADR 0010.
