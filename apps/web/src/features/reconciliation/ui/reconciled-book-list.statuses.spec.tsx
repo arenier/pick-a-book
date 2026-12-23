@@ -86,6 +86,18 @@ describe('ReconciledBookList, when the reconciliation could not be read', () => 
     },
   );
 
+  // A screen reader hears the count and its reason together, not a count it cannot explain.
+  it.each([
+    ['unexpected', 'Le catalogue de la BnF n’a pas répondu'],
+    ['rate_limited', 'Trop de demandes en peu de temps.'],
+  ] as const)('announces why with the summary, when %s', async (failure, reason) => {
+    showAfterScan({ status: 'error', failure });
+
+    await screen.findByText('2 non vérifiés');
+    expect(screen.getByRole('status').textContent).toContain('2 non vérifiés');
+    expect(screen.getByRole('status').textContent).toContain(reason);
+  });
+
   it('asks to wait a minute when the limit by source is reached', async () => {
     showAfterScan({ status: 'error', failure: 'rate_limited' });
 

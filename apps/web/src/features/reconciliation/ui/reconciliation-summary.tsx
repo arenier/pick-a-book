@@ -15,7 +15,7 @@ export interface ReconciliationSummaryProps {
 
 /**
  * The head of the list: one `<output>` that announces the wait, then the count of each status
- * present (`loading-states.md`), and under it why some books could not be verified (FR-008).
+ * present (`loading-states.md`) with, under it, why some books could not be verified (FR-008).
  */
 export function ReconciliationSummary({ books, checking, failure }: ReconciliationSummaryProps) {
   const { t } = useMessages('reconciliation');
@@ -32,8 +32,8 @@ export function ReconciliationSummary({ books, checking, failure }: Reconciliati
     .join(t('summary.separator'));
 
   return (
-    <div className="flex flex-col gap-1">
-      <output className="flex items-center gap-2 font-medium">
+    <output className="flex flex-col gap-1">
+      <span className="flex items-center gap-2 font-medium">
         {checking ? (
           <>
             <Spinner />
@@ -42,13 +42,13 @@ export function ReconciliationSummary({ books, checking, failure }: Reconciliati
         ) : (
           summary
         )}
-      </output>
+      </span>
       {failure === 'rate_limited' ? (
-        <p className="text-sm text-muted-foreground">{t('rateLimited')}</p>
+        <span className="text-sm text-muted-foreground">{t('rateLimited')}</span>
       ) : counts.notVerified > 0 ? (
-        <p className="text-sm text-muted-foreground">{t('unavailable')}</p>
+        <span className="text-sm text-muted-foreground">{t('unavailable')}</span>
       ) : null}
-    </div>
+    </output>
   );
 }
 
