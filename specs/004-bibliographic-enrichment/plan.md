@@ -83,7 +83,7 @@ specs/004-bibliographic-enrichment/
 ├── spec.md, design-brief.md, plan.md, research.md, data-model.md, quickstart.md
 ├── contracts/book-card-api.md
 ├── checklists/requirements.md
-└── tasks.md                    # /speckit-tasks, à venir
+└── tasks.md
 ```
 
 ### Source Code (repository root)
