@@ -221,6 +221,36 @@ describe('RequestLimiter, once closed', () => {
   });
 });
 
+describe('RequestLimiter, once closed with other reconciliations on the same slots', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  // The slots outlive the run: one it kept would slow every later reconciliation of the instance.
+  it('gives back every slot, those its waiting requests would have had included', async () => {
+    const slots = new RequestSlots(4);
+    const failed = new RequestLimiter(limits, slots);
+    const abandoned = new TimedRequests([ok('found')]);
+    const cut = Promise.all(Array.from({ length: 6 }, async () => failed.run(abandoned.request)));
+    await vi.advanceTimersByTimeAsync(500);
+    failed.close();
+    await cut;
+
+    const next = new RequestLimiter(limits, slots);
+    const requests = new TimedRequests([ok('found')]);
+    const outcomes = Promise.all(Array.from({ length: 4 }, async () => next.run(requests.request)));
+    await vi.advanceTimersByTimeAsync(1000);
+    next.close();
+
+    const kinds = (await outcomes).map((outcome) => outcome.kind);
+    expect(kinds).toStrictEqual(['ok', 'ok', 'ok', 'ok']);
+    expect(requests.maxInFlight).toBe(4);
+  });
+});
+
 describe('DEFAULT_RECONCILIATION_LIMITS', () => {
   it('holds the values research.md §7 measured, within the 20 s of SC-003', () => {
     expect(DEFAULT_RECONCILIATION_LIMITS).toStrictEqual({
