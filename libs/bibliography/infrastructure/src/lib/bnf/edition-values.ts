@@ -9,12 +9,17 @@ export function yearIn(text: string): number | undefined {
   return digits === undefined ? undefined : Number(digits);
 }
 
-/** A number before « p. », unless it ends a list: « 473 + 494 p. » counts volumes, not the book. */
-const PAGES = /(?<!\d\]? ?[+,\-–] ?)(?<!\d)(?<pages>\d+) ?p\./gu;
+/** « In-16, » before a page count: its number would pass for the first of a list. */
+const SHEET_FORMAT = /^in-\d+, ?/iu;
 
-/** « 1 vol. (557 p.) », « XIII-386 p. »: the number before « p. », when there is only one. */
+/** A number before « p. » or « pages », unless it ends a list: « 473 + 494 p. », « 861/679 pages » count volumes. */
+const PAGES = /(?<!\d\]? ?[+,/\-–] ?)(?<!\d)(?<pages>\d+) ?p(?:\.|ages\b)/gu;
+
+/** « 1 vol. (557 p.) », « 1 volume/475 pages »: the number of pages, when there is only one. */
 export function pagesIn(text: string): number | undefined {
-  return onlyOne([...text.matchAll(PAGES)].map((found) => Number(found[1])));
+  return onlyOne(
+    [...text.replace(SHEET_FORMAT, '').matchAll(PAGES)].map((found) => Number(found[1])),
+  );
 }
 
 /** « 21 cm », « 18 x 20 cm », as written. */
