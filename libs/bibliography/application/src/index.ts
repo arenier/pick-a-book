@@ -1,4 +1,6 @@
 export * from './lib/book-details.dto.js';
+export * from './lib/confirmed-record.js';
+export * from './lib/get-book-complement.use-case.js';
 export * from './lib/get-book-details.use-case.js';
 export * from './lib/reconciliation.dto.js';
 export * from './lib/reconcile-detected-books.use-case.js';

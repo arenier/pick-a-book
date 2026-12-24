@@ -46,3 +46,8 @@ variable "daily_scan_limit" {
   }
 }
 
+variable "google_books_key_has_value" {
+  description = "Whether the GOOGLE_BOOKS_API_KEY secret holds a value (infra/README.md). False until then: Cloud Run refuses a revision that references an empty secret, and the API does without Google Books. Set it to true in prod.auto.tfvars once the value is added."
+  type        = bool
+  default     = false
+}

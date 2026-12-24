@@ -26,6 +26,8 @@ describe('redactSensitive, at any depth', () => {
     'apiKey',
     'GEMINI_API_KEY',
     'OPENROUTER_API_KEY',
+    'GOOGLE_BOOKS_API_KEY',
+    'googleBooksApiKey',
     'authorization',
     'cookie',
     'bytes',

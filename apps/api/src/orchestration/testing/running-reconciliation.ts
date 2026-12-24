@@ -3,12 +3,20 @@ import {
   InMemoryBookReconciliationRepository,
   InMemoryFullRecordRepository,
 } from '@pick-a-book/bibliography-application/testing';
-import type { AuthorityPort, BibliographicCatalogPort } from '@pick-a-book/bibliography-domain';
-import { StubAuthorityAdapter } from '@pick-a-book/bibliography-infrastructure';
+import type {
+  AuthorityPort,
+  BibliographicCatalogPort,
+  BookComplementPort,
+} from '@pick-a-book/bibliography-domain';
+import {
+  NoComplementAdapter,
+  StubAuthorityAdapter,
+} from '@pick-a-book/bibliography-infrastructure';
 import { InMemoryShelfScanRepository } from '@pick-a-book/recognition-application/testing';
 import { afterAll, beforeAll } from 'vitest';
 
 import type { AnswersBooks } from './bind-doubles';
+import { CapturedLogger } from './captured-logger';
 import { CountingCatalog } from './counting-catalog';
 import { startReconciliationApp } from './reconciliation-app';
 
@@ -44,6 +52,21 @@ function aCaller(baseUrl: () => string) {
   };
 }
 
+/** The routes of an upload, up to the card of one of its books. */
+function routesOver(call: ReturnType<typeof aCaller>) {
+  return {
+    /** A photo uploaded, and the id the API gave it. */
+    upload: async () => idOf(await (await call('/shelf-photos', 'POST', aPhotoForm())).json()),
+    scan: async (id: string) => call(`/shelf-photos/${id}/scan`, 'POST'),
+    reconcile: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'POST'),
+    read: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'GET'),
+    details: async (id: string, position: number | string) =>
+      call(`/shelf-photos/${id}/books/${position}/details`, 'GET'),
+    complement: async (id: string, position: number | string) =>
+      call(`/shelf-photos/${id}/books/${position}/complement`, 'GET'),
+  };
+}
+
 /**
  * The real `AppModule` over real HTTP, its ports on doubles that carry the adapters' rules: the
  * stub scanner, a catalogue chosen by the spec, the scans and the reconciliations in memory.
@@ -56,6 +79,7 @@ export function aRunningReconciliation(
     readonly authorities?: AuthorityPort;
     readonly bibliography?: AnswersBooks;
     readonly fullRecords?: InMemoryFullRecordRepository;
+    readonly complements?: BookComplementPort;
   } = {},
   dailyScanLimit = 50,
 ) {
@@ -64,6 +88,7 @@ export function aRunningReconciliation(
   const fullRecords = sources.fullRecords ?? new InMemoryFullRecordRepository();
   const catalog = new CountingCatalog(sources.catalog);
   const authorities = sources.authorities ?? new StubAuthorityAdapter();
+  const log = new CapturedLogger();
   let app: NestExpressApplication;
   let baseUrl = '';
   beforeAll(async () => {
@@ -74,10 +99,12 @@ export function aRunningReconciliation(
         fullRecords,
         catalog,
         authorities,
+        complements: sources.complements ?? new NoComplementAdapter(),
         bibliography: sources.bibliography,
       },
       dailyScanLimit,
     );
+    app.useLogger(log);
     baseUrl = await app.getUrl();
   });
 
@@ -91,12 +118,8 @@ export function aRunningReconciliation(
     scans,
     reconciliations,
     catalog,
-    /** A photo uploaded, and the id the API gave it. */
-    upload: async () => idOf(await (await call('/shelf-photos', 'POST', aPhotoForm())).json()),
-    scan: async (id: string) => call(`/shelf-photos/${id}/scan`, 'POST'),
-    reconcile: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'POST'),
-    read: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'GET'),
-    details: async (id: string, position: number | string) =>
-      call(`/shelf-photos/${id}/books/${position}/details`, 'GET'),
+    /** What the application logged, its request lines aside. */
+    log,
+    ...routesOver(call),
   };
 }

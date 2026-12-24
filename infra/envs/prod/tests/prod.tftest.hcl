@@ -29,8 +29,8 @@ run "secret_manager_creates_exactly_the_secrets_the_services_consume" {
   command = plan
 
   assert {
-    condition     = toset(module.secret_manager.secret_ids) == toset(["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY"])
-    error_message = "Cross-module contract: cloud_run_api references DATABASE_URL and the VLM keys, the backup job DATABASE_URL_DIRECT — secret_manager must create exactly those. A secret renamed or dropped on one side only fails at deploy time, not at plan time"
+    condition     = toset(module.secret_manager.secret_ids) == toset(["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"])
+    error_message = "Cross-module contract: cloud_run_api references DATABASE_URL, the VLM keys and the Google Books key, the backup job DATABASE_URL_DIRECT — secret_manager must create exactly those. A secret renamed or dropped on one side only fails at deploy time, not at plan time"
   }
 }
 
@@ -39,8 +39,8 @@ run "each_identity_reads_only_the_database_url_it_uses" {
 
   # The API goes through the pooler; only the backup job may hold the direct connection.
   assert {
-    condition     = toset(local.api_secret_ids) == toset(["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY"])
-    error_message = "The API must read the pooled DATABASE_URL and the VLM keys only — never DATABASE_URL_DIRECT"
+    condition     = toset(local.api_secret_ids) == toset(["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"])
+    error_message = "The API must read the pooled DATABASE_URL and the provider keys only — never DATABASE_URL_DIRECT"
   }
 
   assert {
@@ -363,3 +363,24 @@ run "the_api_env_keeps_node_env_production" {
   }
 }
 
+run "the_google_books_key_is_left_out_of_the_api_until_it_has_a_value" {
+  command = plan
+
+  assert {
+    condition     = !contains(keys(local.api_secret_env), "GOOGLE_BOOKS_API_KEY")
+    error_message = "Cloud Run refuses a revision that references a secret with no version: by default, the API must not reference GOOGLE_BOOKS_API_KEY, which is created empty"
+  }
+}
+
+run "the_google_books_key_reaches_the_api_once_it_has_a_value" {
+  command = plan
+
+  variables {
+    google_books_key_has_value = true
+  }
+
+  assert {
+    condition     = local.api_secret_env["GOOGLE_BOOKS_API_KEY"] == "GOOGLE_BOOKS_API_KEY"
+    error_message = "With google_books_key_has_value, the API must read GOOGLE_BOOKS_API_KEY from Secret Manager (specs/004-bibliographic-enrichment)"
+  }
+}

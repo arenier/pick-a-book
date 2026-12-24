@@ -6,6 +6,8 @@ const SENSITIVE_KEYS: ReadonlySet<string> = new Set([
   'apiKey',
   'GEMINI_API_KEY',
   'OPENROUTER_API_KEY',
+  'GOOGLE_BOOKS_API_KEY',
+  'googleBooksApiKey',
   'authorization',
   'cookie',
   'bytes',

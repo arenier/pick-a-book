@@ -1,24 +1,22 @@
-import {
-  BookNotConfirmed,
-  BookReconciliationNotFound,
-  type BibliographicCatalogPort,
-  type BookDetailsReaderPort,
-  type BookReconciliationRepositoryPort,
-  type CatalogRecord,
-  type FullRecordRepositoryPort,
-  type InvalidValue,
+import type {
+  BibliographicCatalogPort,
+  BookDetailsReaderPort,
+  BookReconciliationRepositoryPort,
+  CatalogRecord,
+  FullRecordRepositoryPort,
 } from '@pick-a-book/bibliography-domain';
-import { err, ok, type Result } from '@pick-a-book/shared-result';
+import { ok, type Result } from '@pick-a-book/shared-result';
 
 import { toBookDetailsDto, type BookDetailsDto } from './book-details.dto.js';
-import { parseBooks, storedFor, type DetectedBooksCommand } from './detected-books.js';
+import {
+  confirmedRecordOf,
+  type NoConfirmedRecord,
+  type OneBookCommand,
+} from './confirmed-record.js';
 import type { RequestSlots } from './request-slots.js';
 import { RequestLimiter, type ReconciliationLimits } from './run-with-limits.js';
 
-export interface GetBookDetailsCommand extends DetectedBooksCommand {
-  /** Which of the books: its index on the shelf. */
-  readonly position: number;
-}
+export type GetBookDetailsCommand = OneBookCommand;
 
 /** One request and no second try: the user is looking at the card (specs/004, research.md §3). */
 const COMPLETION_LIMITS = {
@@ -45,22 +43,13 @@ export class GetBookDetailsUseCase {
 
   async execute(
     command: GetBookDetailsCommand,
-  ): Promise<Result<BookDetailsDto, BookNotConfirmed | BookReconciliationNotFound | InvalidValue>> {
-    const parsed = parseBooks(command);
-    if (!parsed.ok) {
-      return parsed;
-    }
-    const book = parsed.value.find(({ ref }) => ref.position === command.position);
-    if (book === undefined) {
-      return err(new BookReconciliationNotFound());
-    }
-    const stored = await this.reconciliations.findByScan(book.ref.scanRef);
-    const current = storedFor(book, stored).current();
-    if (current.status !== 'confirmed') {
-      return err(new BookNotConfirmed());
+  ): Promise<Result<BookDetailsDto, NoConfirmedRecord>> {
+    const confirmed = await confirmedRecordOf(this.reconciliations, command);
+    if (!confirmed.ok) {
+      return confirmed;
     }
 
-    const kept = current.retained.record;
+    const kept = confirmed.value;
     const full = kept.format === 'unimarc' ? kept : await this.fullRecordOf(kept);
     return ok(toBookDetailsDto(this.reader.read(full ?? kept), full !== undefined));
   }

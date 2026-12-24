@@ -7,6 +7,7 @@ import {
   type BibliographicCatalogPort,
   type CatalogPage,
 } from './bibliographic-catalog.port.js';
+import { BOOK_COMPLEMENT_PORT } from './book-complement.port.js';
 import { BOOK_DETAILS_READER_PORT } from './book-details-reader.port.js';
 import type { BookAlreadyReconciled } from './book-already-reconciled.error.js';
 import {
@@ -26,8 +27,9 @@ describe('the ports of the bibliography context', () => {
         BOOK_RECONCILIATION_REPOSITORY_PORT,
         BOOK_DETAILS_READER_PORT,
         FULL_RECORD_REPOSITORY_PORT,
+        BOOK_COMPLEMENT_PORT,
       ]).size,
-    ).toBe(5);
+    ).toBe(6);
     expectTypeOf(BIBLIOGRAPHIC_CATALOG_PORT).toBeString();
   });
 

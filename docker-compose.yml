@@ -25,6 +25,8 @@ services:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       # The stub catalogue answers from memory; `bnf` queries the BnF, `offline` never answers.
       BIBLIOGRAPHIC_CATALOG_PROVIDER: ${BIBLIOGRAPHIC_CATALOG_PROVIDER:-stub}
+      # Optional: without a key, Google Books is never called.
+      GOOGLE_BOOKS_API_KEY: ${GOOGLE_BOOKS_API_KEY:-}
       # Shelf photos land in the emulated bucket below. BUCKET_EMULATOR_HOST is what points
       # the GCS client at it; it is never set in production, where the real API answers.
       BUCKET_NAME: pick-a-book-photos

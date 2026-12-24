@@ -1,6 +1,7 @@
 import { Module, type Provider } from '@nestjs/common';
 import {
   DEFAULT_RECONCILIATION_LIMITS,
+  GetBookComplementUseCase,
   GetBookDetailsUseCase,
   GetShelfReconciliationUseCase,
   MAX_CATALOG_REQUESTS,
@@ -10,12 +11,14 @@ import {
 import {
   AUTHORITY_PORT,
   BIBLIOGRAPHIC_CATALOG_PORT,
+  BOOK_COMPLEMENT_PORT,
   BOOK_DETAILS_READER_PORT,
   BOOK_RECONCILIATION_REPOSITORY_PORT,
   FULL_RECORD_REPOSITORY_PORT,
   MatchingSettings,
   type AuthorityPort,
   type BibliographicCatalogPort,
+  type BookComplementPort,
   type BookDetailsReaderPort,
   type BookReconciliationRepositoryPort,
   type FullRecordRepositoryPort,
@@ -24,6 +27,8 @@ import {
   BnfBookDetailsReaderAdapter,
   DrizzleBookReconciliationRepositoryAdapter,
   DrizzleFullRecordRepositoryAdapter,
+  GoogleBooksComplementAdapter,
+  NoComplementAdapter,
 } from '@pick-a-book/bibliography-infrastructure';
 import type { Pool } from 'pg';
 
@@ -36,6 +41,8 @@ import {
 
 const BIBLIOGRAPHIC_SOURCES = 'BibliographicSources';
 
+type BibliographyEnvironment = Pick<Environment, 'bibliographicCatalog' | 'googleBooksApiKey'>;
+
 /**
  * Composition root of the bibliography context: the only place that knows
  * `bibliography-infrastructure` (ADR 0002). It serves no route of its own; it exports its use
@@ -46,21 +53,26 @@ const BIBLIOGRAPHIC_SOURCES = 'BibliographicSources';
  */
 @Module({})
 export class BibliographyModule {
-  static withEnvironment(environment: Pick<Environment, 'bibliographicCatalog'>) {
+  static withEnvironment(environment: BibliographyEnvironment) {
     return {
       module: BibliographyModule,
-      providers: [...providersOfPorts(environment), ...providersOfUseCases()],
+      providers: [
+        ...providersOfPorts(environment),
+        ...providersOfReconciliation(),
+        ...providersOfCards(),
+      ],
       exports: [
         ReconcileDetectedBooksUseCase,
         GetShelfReconciliationUseCase,
         GetBookDetailsUseCase,
+        GetBookComplementUseCase,
       ],
     };
   }
 }
 
 /** Each port of the context, bound to its adapter, and the slots its requests share. */
-function providersOfPorts(environment: Pick<Environment, 'bibliographicCatalog'>): Provider[] {
+function providersOfPorts(environment: BibliographyEnvironment): Provider[] {
   return [
     {
       provide: BIBLIOGRAPHIC_SOURCES,
@@ -88,13 +100,20 @@ function providersOfPorts(environment: Pick<Environment, 'bibliographicCatalog'>
     },
     // Every catalogue writes its records as the BnF does, the stub included.
     { provide: BOOK_DETAILS_READER_PORT, useFactory: () => new BnfBookDetailsReaderAdapter() },
+    {
+      provide: BOOK_COMPLEMENT_PORT,
+      useFactory: () =>
+        environment.googleBooksApiKey === undefined
+          ? new NoComplementAdapter()
+          : new GoogleBooksComplementAdapter(environment.googleBooksApiKey),
+    },
     // One for the instance: reconciliations and cards share the bound on the BnF.
     { provide: RequestSlots, useFactory: () => new RequestSlots(MAX_CATALOG_REQUESTS) },
   ];
 }
 
-/** The use cases, each over the ports it needs. */
-function providersOfUseCases(): Provider[] {
+/** The use cases that reconcile and read the verdicts, each over the ports it needs. */
+function providersOfReconciliation(): Provider[] {
   return [
     {
       provide: ReconcileDetectedBooksUseCase,
@@ -120,6 +139,18 @@ function providersOfUseCases(): Provider[] {
       ],
     },
     {
+      provide: GetShelfReconciliationUseCase,
+      useFactory: (repository: BookReconciliationRepositoryPort) =>
+        new GetShelfReconciliationUseCase(repository),
+      inject: [BOOK_RECONCILIATION_REPOSITORY_PORT],
+    },
+  ];
+}
+
+/** The use cases behind the card of a confirmed book (specs/004-bibliographic-enrichment). */
+function providersOfCards(): Provider[] {
+  return [
+    {
       provide: GetBookDetailsUseCase,
       useFactory: (
         repository: BookReconciliationRepositoryPort,
@@ -137,10 +168,26 @@ function providersOfUseCases(): Provider[] {
       ],
     },
     {
-      provide: GetShelfReconciliationUseCase,
-      useFactory: (repository: BookReconciliationRepositoryPort) =>
-        new GetShelfReconciliationUseCase(repository),
-      inject: [BOOK_RECONCILIATION_REPOSITORY_PORT],
+      provide: GetBookComplementUseCase,
+      useFactory: (
+        repository: BookReconciliationRepositoryPort,
+        fullRecords: FullRecordRepositoryPort,
+        reader: BookDetailsReaderPort,
+        complements: BookComplementPort,
+      ) =>
+        new GetBookComplementUseCase(
+          repository,
+          fullRecords,
+          reader,
+          complements,
+          MatchingSettings.defaults(),
+        ),
+      inject: [
+        BOOK_RECONCILIATION_REPOSITORY_PORT,
+        FULL_RECORD_REPOSITORY_PORT,
+        BOOK_DETAILS_READER_PORT,
+        BOOK_COMPLEMENT_PORT,
+      ],
     },
   ];
 }

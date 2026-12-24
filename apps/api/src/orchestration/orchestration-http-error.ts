@@ -2,6 +2,7 @@ import { ConflictException, type HttpException } from '@nestjs/common';
 
 import { toHttpException as bibliographyHttpException } from '../bibliography/bibliography-http-error';
 import { toHttpException as recognitionHttpException } from '../recognition/recognition-http-error';
+import type { GetShelfPhotoBookComplementFailure } from './get-shelf-photo-book-complement.use-case';
 import type { GetShelfPhotoBookDetailsFailure } from './get-shelf-photo-book-details.use-case';
 import type { GetShelfPhotoReconciliationFailure } from './get-shelf-photo-reconciliation.use-case';
 import type { ReconcileShelfPhotoFailure } from './reconcile-shelf-photo.use-case';
@@ -10,7 +11,8 @@ import type { ReconcileShelfPhotoFailure } from './reconcile-shelf-photo.use-cas
 export type OrchestrationError =
   | ReconcileShelfPhotoFailure
   | GetShelfPhotoReconciliationFailure
-  | GetShelfPhotoBookDetailsFailure;
+  | GetShelfPhotoBookDetailsFailure
+  | GetShelfPhotoBookComplementFailure;
 
 /**
  * Says the failures of the orchestration's routes in HTTP (specs/003, contracts/reconciliation-api.md
