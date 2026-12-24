@@ -1,5 +1,6 @@
 import {
   CatalogQuery,
+  CatalogRecordId,
   MatchingSettings,
   ReadBook,
   matchBook,
@@ -8,6 +9,7 @@ import {
 import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
+import { BnfBookDetailsReaderAdapter } from '../bnf/bnf-book-details-reader.adapter.js';
 import { StubBibliographicCatalogAdapter } from './stub-bibliographic-catalog.adapter.js';
 
 const catalog = new StubBibliographicCatalogAdapter();
@@ -81,5 +83,39 @@ describe('StubBibliographicCatalogAdapter, the query it answers', () => {
     const records = await search({ title: "L'Amant", maxRecords: 1 });
 
     expect(records).toHaveLength(1);
+  });
+});
+
+// What the card of a book can show, without the BnF (specs/004-bibliographic-enrichment).
+describe('StubBibliographicCatalogAdapter, the details of its books', () => {
+  const reader = new BnfBookDetailsReaderAdapter();
+
+  it('knows « L’Amant » in full, its price in francs', async () => {
+    const records = await search({ title: "L'Amant", maxRecords: 1 });
+
+    const details = records.map((record) => reader.read(record));
+
+    expect(
+      details.map(({ genre, edition }) => [genre, edition.pages, edition.price?.currency]),
+    ).toStrictEqual([['803', 142, 'FRF']]);
+  });
+
+  it('knows « La Place » light, then in full when it is asked', async () => {
+    const light = await search({ author: 'Annie Ernaux' });
+    const id = unwrap(CatalogRecordId.of('ark:/12148/cbstubplace1'));
+
+    const full = unwrap(await catalog.findFull(id, never));
+
+    expect(light.map((record) => record.format)).toStrictEqual(['dublin-core']);
+    expect(full?.format).toBe('unimarc');
+  });
+
+  it('has no full record under an ARK it does not know', async () => {
+    const id = unwrap(CatalogRecordId.of('ark:/12148/cbnothing'));
+
+    await expect(catalog.findFull(id, never)).resolves.toStrictEqual({
+      ok: true,
+      value: undefined,
+    });
   });
 });

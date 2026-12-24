@@ -8,34 +8,18 @@ import {
   type RecordContext,
 } from '@pick-a-book/bibliography-domain';
 import { err, ok, type Result } from '@pick-a-book/shared-result';
-import { XMLParser } from 'fast-xml-parser';
 import { z } from 'zod';
 
-/** The elements that may repeat: read as arrays even when the answer holds one. */
-const REPEATED = new Set([
-  'record',
-  'datafield',
-  'subfield',
-  'title',
-  'creator',
-  'contributor',
-  'publisher',
-  'description',
-]);
+import {
+  cleaned,
+  marcRecord,
+  parsedXml,
+  readKeptRecord,
+  valuesIn,
+  type MarcRecord,
+  type Subfield,
+} from './marc-record.js';
 
-const parser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: '',
-  removeNSPrefix: true,
-  parseTagValue: false,
-  parseAttributeValue: false,
-  isArray: (name) => REPEATED.has(name),
-});
-
-// Narrow schemas: only what the adapter reads (adapters.md). Anything else is ignored.
-const subfield = z.object({ code: z.string(), '#text': z.string().optional() });
-const datafield = z.object({ tag: z.string(), subfield: z.array(subfield).default([]) });
-const marcRecord = z.object({ id: z.string(), datafield: z.array(datafield).default([]) });
 /** A bare text, or one marked with its language: a multilingual record writes `xml:lang`. */
 const dublinCoreText = z.union([
   z.string(),
@@ -70,7 +54,6 @@ const sruResponse = <Data extends z.ZodType>(data: Data) =>
 const unimarcResponse = sruResponse(z.object({ record: z.tuple([marcRecord]) }));
 const dublinCoreResponse = sruResponse(z.object({ dc: dublinCore }));
 
-type MarcRecord = z.infer<typeof marcRecord>;
 type DublinCore = z.infer<typeof dublinCore>;
 
 /** Each record as the answer wrote it, kept with the attempt (research.md §8). */
@@ -110,6 +93,16 @@ export function readSearchResponse(
     records.push(record.value);
   }
   return ok(records);
+}
+
+/** A full record as it was kept, read as the answer that held it; `undefined` when it cannot be. */
+export function recordOfRaw(raw: string): CatalogRecord | undefined {
+  const kept = readKeptRecord(raw);
+  if (kept === undefined) {
+    return undefined;
+  }
+  const record = CatalogRecord.of({ ...fromUnimarc(kept), raw });
+  return record.ok ? record.value : undefined;
 }
 
 /** The rejected forms (4xx zones) of the one authority record an answer holds, if any. */
@@ -154,16 +147,6 @@ function dublinCoreFields(xml: string, maxRecords: number): Read[] | undefined {
   );
 }
 
-function parsedXml(xml: string): unknown {
-  try {
-    const parsed: unknown = parser.parse(xml);
-    return parsed;
-  } catch {
-    // Not XML: the schema refuses `undefined` like any answer off the contract.
-    return undefined;
-  }
-}
-
 /** The records of a page, or `undefined` when it holds fewer or more than its count calls for. */
 function wholePageOf<Item>(
   response: {
@@ -185,12 +168,7 @@ const AUTHOR_ROLES = { '700': 'main', '701': 'main', '702': 'secondary' } as con
 const isAuthorZone = (tag: string): tag is keyof typeof AUTHOR_ROLES => tag in AUTHOR_ROLES;
 
 function fromUnimarc(record: MarcRecord): Read {
-  const first = (tag: string, code: string) =>
-    record.datafield
-      .filter((field) => field.tag === tag)
-      .flatMap((field) => field.subfield.filter((sub) => sub.code === code))
-      .map((sub) => cleaned(sub['#text'] ?? ''))
-      .find((value) => value.length > 0);
+  const first = (tag: string, code: string) => valuesIn(record, tag, code).at(0);
 
   const authors = record.datafield.flatMap((field) => {
     if (!isAuthorZone(field.tag)) {
@@ -255,7 +233,7 @@ function fromDublinCore(id: string, record: DublinCore): Read {
 }
 
 /** « Surname, First names » from the subfields $a and $b of a name zone. */
-function nameOf(subfields: readonly z.infer<typeof subfield>[]): string | undefined {
+function nameOf(subfields: readonly Subfield[]): string | undefined {
   const part = (code: string) =>
     cleaned(subfields.find((sub) => sub.code === code)?.['#text'] ?? '');
   const surname = part('a');
@@ -272,11 +250,6 @@ function nameOf(subfields: readonly z.infer<typeof subfield>[]): string | undefi
  */
 function personOf(statement: string): string {
   return cleaned(statement.split(' (')[0]?.split(/\.\s+\p{Lu}\p{Ll}/u)[0] ?? statement);
-}
-
-/** The catalogue marks the words its sort skips with control characters: never shown. */
-function cleaned(text: string): string {
-  return text.replaceAll(/[\u0088\u0089\u0098\u009C]/gu, '').trim();
 }
 
 function integerIn(text: string | undefined): number | undefined {

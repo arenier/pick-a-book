@@ -1,4 +1,8 @@
-import type { BibliographicCatalogPort, CatalogQuery } from '@pick-a-book/bibliography-domain';
+import type {
+  BibliographicCatalogPort,
+  CatalogQuery,
+  CatalogRecordId,
+} from '@pick-a-book/bibliography-domain';
 import { StubBibliographicCatalogAdapter } from '@pick-a-book/bibliography-infrastructure';
 
 /**
@@ -30,5 +34,9 @@ export class CatalogHeldUntilAskedTwice implements BibliographicCatalogPort {
       this.release?.();
     }
     return this.catalog.search(query, signal);
+  }
+
+  async findFull(id: CatalogRecordId, signal: AbortSignal) {
+    return this.catalog.findFull(id, signal);
   }
 }

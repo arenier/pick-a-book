@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import type {
   BookNotAmbiguous,
+  BookNotConfirmed,
   BookReconciliationNotFound,
   InvalidValue,
   UnknownCandidate,
@@ -19,6 +20,7 @@ import type {
  */
 export type BibliographyError =
   | BookNotAmbiguous
+  | BookNotConfirmed
   | BookReconciliationNotFound
   | InvalidValue
   | UnknownCandidate;
@@ -29,6 +31,7 @@ export type BibliographyError =
  *
  * - `BookReconciliationNotFound` → 404: no such book, or a book never reconciled;
  * - `BookNotAmbiguous` → 409 `BOOK_NOT_AMBIGUOUS`: the book is (or is no longer) ambiguous;
+ * - `BookNotConfirmed` → 409 `BOOK_NOT_CONFIRMED`: only a confirmed book has details;
  * - `UnknownCandidate` → 400 `UNKNOWN_CANDIDATE`: the record chosen is not one of the candidates;
  * - `InvalidValue` → 500: the books come from recognition, which validates them by the same
  *   rules, so an invalid one is a drift between the two contexts and not the caller's mistake.
@@ -44,6 +47,9 @@ export function toHttpException(error: BibliographyError): HttpException {
     }
     case 'book-not-ambiguous': {
       return new ConflictException(coded(409, 'Conflict', error.message, 'BOOK_NOT_AMBIGUOUS'));
+    }
+    case 'book-not-confirmed': {
+      return new ConflictException(coded(409, 'Conflict', error.message, 'BOOK_NOT_CONFIRMED'));
     }
     case 'unknown-candidate': {
       return new BadRequestException(coded(400, 'Bad Request', error.message, 'UNKNOWN_CANDIDATE'));

@@ -1,3 +1,6 @@
+/** The requests to the catalogue at once: polite to a public service (ADR 0014). */
+export const MAX_CATALOG_REQUESTS = 4;
+
 /**
  * The requests that may run at once, whoever launches them: the runs of one instance share it, so
  * that two shelves reconciled together still ask the catalogue `size` requests at most.

@@ -4,11 +4,10 @@ import type {
   ReferenceDto,
   ShelfReconciliationDto,
 } from '@pick-a-book/bibliography-application';
-import type { Result } from '@pick-a-book/shared-result';
 
 import { GetShelfPhotoReconciliationUseCase } from './get-shelf-photo-reconciliation.use-case';
-import { toHttpException, type OrchestrationError } from './orchestration-http-error';
 import { ReconcileShelfPhotoUseCase } from './reconcile-shelf-photo.use-case';
+import { valueOrHttpException } from './value-or-http-exception';
 
 /**
  * The reconciliation of an upload's books (contracts/reconciliation-api.md §1, §2):
@@ -33,29 +32,16 @@ export class ShelfPhotoReconciliationController {
   @Post(':id/reconciliation')
   @HttpCode(200)
   async reconcile(@Param('id') id: string): Promise<ShelfReconciliationDto> {
-    return toResponse(this.orRespondWithError(await this.reconcileShelfPhoto.execute({ id })));
+    return toResponse(
+      valueOrHttpException(await this.reconcileShelfPhoto.execute({ id }), this.logger),
+    );
   }
 
   @Get(':id/reconciliation')
   async read(@Param('id') id: string): Promise<ShelfReconciliationDto> {
     return toResponse(
-      this.orRespondWithError(await this.getShelfPhotoReconciliation.execute({ id })),
+      valueOrHttpException(await this.getShelfPhotoReconciliation.execute({ id }), this.logger),
     );
-  }
-
-  /**
-   * The value of a success, or the HTTP exception of a failure. Books bibliography could not read
-   * are a drift between the contexts: the caller gets a generic 500, the reason goes to the logs.
-   */
-  private orRespondWithError<T>(result: Result<T, OrchestrationError>): T {
-    if (result.ok) {
-      return result.value;
-    }
-    if (result.error.kind === 'invalid-value') {
-      this.logger.error(result.error.message, result.error.stack);
-    }
-
-    throw toHttpException(result.error);
   }
 }
 

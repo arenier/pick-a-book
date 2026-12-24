@@ -7,20 +7,27 @@ import {
   type BibliographicCatalogPort,
   type CatalogPage,
 } from './bibliographic-catalog.port.js';
+import { BOOK_DETAILS_READER_PORT } from './book-details-reader.port.js';
 import type { BookAlreadyReconciled } from './book-already-reconciled.error.js';
 import {
   BOOK_RECONCILIATION_REPOSITORY_PORT,
   type BookReconciliationRepositoryPort,
 } from './book-reconciliation-repository.port.js';
+import { FULL_RECORD_REPOSITORY_PORT } from './full-record-repository.port.js';
 import type { CatalogUnavailable } from './catalog-unavailable.error.js';
 
 describe('the ports of the bibliography context', () => {
   // The domain depends on no container: apps/api binds each token to its adapter.
   it('are injected by plain string tokens, one each', () => {
     expect(
-      new Set([BIBLIOGRAPHIC_CATALOG_PORT, AUTHORITY_PORT, BOOK_RECONCILIATION_REPOSITORY_PORT])
-        .size,
-    ).toBe(3);
+      new Set([
+        BIBLIOGRAPHIC_CATALOG_PORT,
+        AUTHORITY_PORT,
+        BOOK_RECONCILIATION_REPOSITORY_PORT,
+        BOOK_DETAILS_READER_PORT,
+        FULL_RECORD_REPOSITORY_PORT,
+      ]).size,
+    ).toBe(5);
     expectTypeOf(BIBLIOGRAPHIC_CATALOG_PORT).toBeString();
   });
 

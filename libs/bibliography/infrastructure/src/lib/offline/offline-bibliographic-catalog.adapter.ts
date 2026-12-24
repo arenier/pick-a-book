@@ -6,6 +6,8 @@ import {
   type BibliographicCatalogPort,
   type CatalogPage,
   type CatalogQuery,
+  type CatalogRecord,
+  type CatalogRecordId,
 } from '@pick-a-book/bibliography-domain';
 import { err, unwrap, type Result } from '@pick-a-book/shared-result';
 
@@ -20,6 +22,13 @@ export class OfflineBibliographicCatalogAdapter implements BibliographicCatalogP
     _query: CatalogQuery,
     _signal: AbortSignal,
   ): Promise<Result<CatalogPage, CatalogUnavailable>> {
+    return err(new CatalogUnavailable('unavailable'));
+  }
+
+  async findFull(
+    _id: CatalogRecordId,
+    _signal: AbortSignal,
+  ): Promise<Result<CatalogRecord | undefined, CatalogUnavailable>> {
     return err(new CatalogUnavailable('unavailable'));
   }
 

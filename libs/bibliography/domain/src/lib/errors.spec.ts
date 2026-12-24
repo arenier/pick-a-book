@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { BookAlreadyReconciled } from './book-already-reconciled.error.js';
+import { BookNotConfirmed } from './book-not-confirmed.error.js';
 import { BookNotAmbiguous } from './book-not-ambiguous.error.js';
 import { BookReconciliationNotFound } from './book-reconciliation-not-found.error.js';
 import { CatalogUnavailable } from './catalog-unavailable.error.js';
@@ -12,6 +13,7 @@ describe('the errors of the bibliography context', () => {
     [new CatalogUnavailable('unavailable'), 'catalog-unavailable'],
     [new BookAlreadyReconciled(), 'book-already-reconciled'],
     [new BookNotAmbiguous(), 'book-not-ambiguous'],
+    [new BookNotConfirmed(), 'book-not-confirmed'],
     [new UnknownCandidate('ark:/12148/cb1'), 'unknown-candidate'],
     [new BookReconciliationNotFound(), 'book-reconciliation-not-found'],
   ])('tells %s apart by its kind', (error, kind) => {

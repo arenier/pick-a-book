@@ -15,6 +15,7 @@ import {
 } from '../../testing/index.js';
 import type { DetectedBookInput, ShelfReconciliationDto } from '../reconciliation.dto.js';
 import { ReconcileDetectedBooksUseCase } from '../reconcile-detected-books.use-case.js';
+import { MAX_CATALOG_REQUESTS, RequestSlots } from '../request-slots.js';
 import { DEFAULT_RECONCILIATION_LIMITS, type ReconciliationLimits } from '../run-with-limits.js';
 import { SCAN } from './attempt-fixtures.js';
 
@@ -51,6 +52,7 @@ export function aReconciliation(
     authorities?: ScriptedAuthorities;
     repository?: InMemoryBookReconciliationRepository;
     limits?: ReconciliationLimits;
+    slots?: RequestSlots;
   } = {},
 ) {
   const catalog = parts.catalog ?? new ScriptedBibliographicCatalog();
@@ -62,6 +64,7 @@ export function aReconciliation(
     repository,
     MatchingSettings.defaults(),
     parts.limits ?? DEFAULT_RECONCILIATION_LIMITS,
+    parts.slots ?? new RequestSlots(MAX_CATALOG_REQUESTS),
   );
   return { useCase, catalog, authorities, repository };
 }

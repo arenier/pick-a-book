@@ -5,8 +5,6 @@ import type { RequestSlots } from './request-slots.js';
 
 /** The budget of one reconciliation (specs/003-bibliographic-reconciliation/research.md §7). */
 export interface ReconciliationLimits {
-  /** Requests to the catalogue at once: cascade and authorities, all reconciliations together. */
-  readonly maxInFlight: number;
   /** How long one request may run before it is aborted. */
   readonly requestTimeoutMs: number;
   /** More tries for a request the catalogue did not answer; never for an invalid answer. */
@@ -15,9 +13,8 @@ export interface ReconciliationLimits {
   readonly deadlineMs: number;
 }
 
-/** The values of research.md §7: polite to a public service, within SC-003. */
+/** The values of research.md §7, within SC-003. */
 export const DEFAULT_RECONCILIATION_LIMITS = {
-  maxInFlight: 4,
   requestTimeoutMs: 8000,
   retriesOnUnavailable: 1,
   deadlineMs: 18_000,

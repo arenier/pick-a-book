@@ -160,3 +160,14 @@ export const reconciliationDecisions = pgTable(
     ),
   ],
 );
+
+/**
+ * The full records of the books confirmed on a light one (specs/004-bibliographic-enrichment),
+ * as the catalogue wrote them, one row per ARK. The records a reconciliation kept in full stay
+ * where they are, in `reconciliation_candidates`.
+ */
+export const fullRecords = pgTable('full_records', {
+  recordId: text('record_id').primaryKey(),
+  raw: text('raw').notNull(),
+  fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull().defaultNow(),
+});

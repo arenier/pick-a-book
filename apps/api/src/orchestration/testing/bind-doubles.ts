@@ -7,9 +7,11 @@ import {
   AUTHORITY_PORT,
   BIBLIOGRAPHIC_CATALOG_PORT,
   BOOK_RECONCILIATION_REPOSITORY_PORT,
+  FULL_RECORD_REPOSITORY_PORT,
   type AuthorityPort,
   type BibliographicCatalogPort,
   type BookReconciliationRepositoryPort,
+  type FullRecordRepositoryPort,
 } from '@pick-a-book/bibliography-domain';
 import type { ShelfScanRepositoryPort } from '@pick-a-book/recognition-domain';
 
@@ -22,6 +24,7 @@ export type AnswersBooks = Pick<ReconcileDetectedBooksUseCase, 'execute'>;
 export interface ReconciliationDoubles {
   readonly scans: ShelfScanRepositoryPort;
   readonly reconciliations: BookReconciliationRepositoryPort;
+  readonly fullRecords: FullRecordRepositoryPort;
   readonly catalog: BibliographicCatalogPort;
   readonly authorities: AuthorityPort;
   /**
@@ -38,6 +41,8 @@ export function bindDoubles(builder: TestingModuleBuilder, doubles: Reconciliati
     .useValue({ storage: anInMemoryPhotoStorage(), repository: doubles.scans })
     .overrideProvider(BOOK_RECONCILIATION_REPOSITORY_PORT)
     .useValue(doubles.reconciliations)
+    .overrideProvider(FULL_RECORD_REPOSITORY_PORT)
+    .useValue(doubles.fullRecords)
     .overrideProvider(BIBLIOGRAPHIC_CATALOG_PORT)
     .useValue(doubles.catalog)
     .overrideProvider(AUTHORITY_PORT)
