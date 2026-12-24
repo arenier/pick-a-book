@@ -59,8 +59,10 @@ describe('ReconciledBookRow, for a confirmed book', () => {
 
     fireEvent.click(row());
 
-    await expect(screen.findByText(SUMMARY)).resolves.not.toBeNull();
+    const summary = await screen.findByText(SUMMARY);
     expect(row().getAttribute('aria-expanded')).toBe('true');
+    const card = document.getElementById(String(row().getAttribute('aria-controls')));
+    expect(card?.contains(summary)).toBe(true);
     expect(load.mock.calls).toStrictEqual([['scan-1', 4]]);
 
     fireEvent.click(row());

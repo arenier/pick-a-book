@@ -43,7 +43,7 @@
     "originalTitle": "Original title: ",
     "summarySource": "Summary: {{source}}",
     "bare": "The BnF record says nothing more about this book.",
-    "incomplete": "The BnF did not answer: this card is incomplete. The missing details will be asked for again the next time you open it.",
+    "incomplete": "This card is incomplete: the rest of the record could not be read. It will be asked for again the next time you open it.",
     "source": "Source: general catalogue of the BnF.",
     "sourceUpdatedOn": "Source: general catalogue of the BnF, record updated on {{date, datetime(dateStyle: long; timeZone: UTC)}}.",
     "record": "See the BnF record (new tab)"

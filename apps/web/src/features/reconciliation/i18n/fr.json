@@ -47,7 +47,7 @@
     "originalTitle": "Titre d’origine : ",
     "summarySource": "Résumé : {{source}}",
     "bare": "La notice de la BnF n’en dit pas plus sur ce livre.",
-    "incomplete": "La BnF n’a pas répondu : cette fiche est incomplète. Les détails manquants seront redemandés à la prochaine ouverture.",
+    "incomplete": "Cette fiche est incomplète : le reste de la notice n’a pas pu être consulté. Il sera redemandé à la prochaine ouverture.",
     "source": "Source : catalogue général de la BnF.",
     "sourceUpdatedOn": "Source : catalogue général de la BnF, notice mise à jour le {{date, datetime(dateStyle: long; timeZone: UTC)}}.",
     "record": "Voir la notice de la BnF (nouvel onglet)"

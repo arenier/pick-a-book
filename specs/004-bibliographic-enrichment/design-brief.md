@@ -72,8 +72,8 @@ jusqu'à 60 caractères.
 |---|---|
 | Fermée | La ligne telle qu'aujourd'hui, avec un chevron à droite. |
 | Ouverte, notice complète | La fiche entière, aussitôt. |
-| Ouverte, notice à compléter | Ce qui est connu, et à la place de l'édition une ligne d'attente (« Consultation de la notice… »). |
-| Notice restée incomplète | Ce qui est connu, puis une phrase : la BnF n'a pas répondu, les détails manquants seront redemandés à la prochaine ouverture. Ni alerte rouge, ni bouton : le livre reste confirmé. |
+| Ouverte, notice à compléter | Ce qui est connu, édition comprise, puis une ligne d'attente (« Consultation de la notice… »). |
+| Notice restée incomplète | Ce qui est connu, puis une phrase : la fiche est incomplète, le reste sera redemandé à la prochaine ouverture. Elle ne met pas en cause la BnF : la panne peut venir du téléphone. Ni alerte rouge, ni bouton : le livre reste confirmé. |
 | Google Books cherche | « Recherche d'un résumé… » |
 | Google Books a trouvé | Le bloc remplace la ligne d'attente. |
 | Google Books n'a rien, tarde ou échoue | La ligne disparaît. Aucun message (FR-015). |

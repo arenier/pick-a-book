@@ -14,7 +14,7 @@ repli, handlers stricts, React), jamais les catalogues. Ceux-ci restent dans cha
 | Export | Rôle |
 |---|---|
 | `createI18n(catalogues, { language?, strict? })` | Une instance neuve, chargée de tous les catalogues. Suit `navigator.languages` (`fr-CA` → `fr`), retombe sur le français. `language` fixe la langue ; `strict` fait lever sur une clé inconnue ou un paramètre d'interpolation manquant — pour les specs. |
-| `useMessages('<namespace>')` | `{ t }` pour un namespace : la seule API que voient les slices. Les clés sont typées par la déclaration `CustomTypeOptions` de l'app. |
+| `useMessages('<namespace>')` | `{ t, language }` pour un namespace : la seule API que voient les slices. `language` est la langue des textes, pour ce que le navigateur nomme lui-même (`Intl.DisplayNames`). Les clés sont typées par la déclaration `CustomTypeOptions` de l'app. |
 | `I18nProvider` | Fournit une instance aux `useMessages` en dessous. |
 | `setDefaultI18n(i18n)` | L'instance utilisée sans provider — ce que fait `test-setup.ts` du front. |
 | `syncDocumentLanguage(i18n, html)` | Tient `<html lang>` sur la langue active. |

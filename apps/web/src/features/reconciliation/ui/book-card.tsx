@@ -7,7 +7,7 @@ import { WorkLine } from './work-line';
 
 export interface BookCardProps {
   readonly details: BookDetails;
-  /** The rest of an incomplete record is being asked again: a wait takes the edition's place. */
+  /** The rest of an incomplete record is being asked again: a wait follows what is known. */
   readonly isCompleting?: boolean;
 }
 
@@ -17,24 +17,25 @@ export interface BookCardProps {
  * last. What the record does not say leaves no trace (FR-003).
  */
 export function BookCard({ details, isCompleting = false }: BookCardProps) {
-  const { t } = useMessages('reconciliation');
-
   return (
     <>
       <WorkLine details={details} />
       {details.summary === undefined ? null : <Summary summary={details.summary} />}
-      {isCompleting ? (
-        <CardWait />
-      ) : (
-        <>
-          <EditionSection edition={details.edition} />
-          {details.isComplete ? null : <p>{t('card.incomplete')}</p>}
-          {details.isComplete && saysNothing(details) ? <p>{t('card.bare')}</p> : null}
-        </>
-      )}
+      <EditionSection edition={details.edition} />
+      {isCompleting ? <CardWait /> : <WhatIsMissing details={details} />}
       <Source details={details} />
     </>
   );
+}
+
+/** Why the card says so little: the rest could not be read, or the record holds nothing more. */
+function WhatIsMissing({ details }: { readonly details: BookDetails }) {
+  const { t } = useMessages('reconciliation');
+  if (!details.isComplete) {
+    return <p>{t('card.incomplete')}</p>;
+  }
+
+  return saysNothing(details) ? <p>{t('card.bare')}</p> : null;
 }
 
 /** The wait for the catalogue, announced politely (`loading-states.md`). */

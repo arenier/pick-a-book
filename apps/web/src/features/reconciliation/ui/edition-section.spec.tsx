@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import type { EditionDetails } from '../model/book-details';
@@ -20,6 +20,12 @@ describe('EditionSection', () => {
     const { container } = render(<EditionSection edition={EMPTY} />);
 
     expect(container.textContent).toBe('');
+  });
+
+  it('has a heading a screen reader can jump to', () => {
+    render(<EditionSection edition={ISBN_ALONE} />);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Édition de référence' })).not.toBeNull();
   });
 
   // FR-004: nobody reads a price before knowing whose it is.

@@ -10,7 +10,7 @@ import { BookCard } from './book-card';
 /** The lines of the card, in reading order. */
 const linesOf = (details: BookDetails) => {
   const { container } = render(<BookCard details={details} />);
-  return [...container.querySelectorAll('p, dt, dd, a')].map((line) => line.textContent);
+  return [...container.querySelectorAll('h2, p, dt, dd, a')].map((line) => line.textContent);
 };
 
 describe('BookCard, for a record that says everything', () => {
@@ -41,7 +41,9 @@ describe('BookCard, for what a reader does with it', () => {
   it('links to the public record', () => {
     render(<BookCard details={FULL_DETAILS} />);
 
-    expect(screen.getByRole('link').getAttribute('href')).toBe(FULL_DETAILS.recordUrl);
+    const link = screen.getByRole('link', { name: 'Voir la notice de la BnF (nouvel onglet)' });
+    expect(link.getAttribute('href')).toBe(FULL_DETAILS.recordUrl);
+    expect(link.getAttribute('target')).toBe('_blank');
   });
 
   // A screen reader would otherwise read them with the voice of the interface.
@@ -88,6 +90,12 @@ describe('BookCard, for a record that says less', () => {
     expect(linesOf({ ...BARE_DETAILS, ...fields })).toStrictEqual([line, ...SOURCE]);
   });
 
+  it('never shows the raw code of a language that has no name', () => {
+    const details = { ...BARE_DETAILS, genre: '805', language: 'xyz' } as const;
+
+    expect(linesOf(details)).toStrictEqual(['Bandes dessinées', ...SOURCE]);
+  });
+
   it('shows a summary with no source as it is', () => {
     expect(linesOf({ ...BARE_DETAILS, summary: { text: 'Un résumé.' } })).toStrictEqual([
       'Un résumé.',
@@ -116,17 +124,17 @@ describe('BookCard, for a record the BnF did not complete', () => {
     expect(screen.getByText('Gallimard')).not.toBeNull();
     expect(
       screen.getByText(
-        'La BnF n’a pas répondu : cette fiche est incomplète. Les détails manquants seront redemandés à la prochaine ouverture.',
+        'Cette fiche est incomplète : le reste de la notice n’a pas pu être consulté. Il sera redemandé à la prochaine ouverture.',
       ),
     ).not.toBeNull();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
-  it('puts a wait in place of the edition while it is asked again', () => {
+  it('keeps what is known on screen, the wait after it, while it is asked again', () => {
     render(<BookCard details={INCOMPLETE} isCompleting />);
 
     expect(screen.getByRole('status').textContent).toBe('Consultation de la notice…');
-    expect(screen.queryByText('Gallimard')).toBeNull();
-    expect(screen.queryByText(/n’a pas répondu/u)).toBeNull();
+    expect(screen.getByText('Gallimard')).not.toBeNull();
+    expect(screen.queryByText(/incomplète/u)).toBeNull();
   });
 });

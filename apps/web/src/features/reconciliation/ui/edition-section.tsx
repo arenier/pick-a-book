@@ -17,7 +17,7 @@ export function EditionSection({ edition }: { readonly edition: EditionDetails }
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <p className="font-medium">{t('edition.title')}</p>
+        <h2 className="font-medium">{t('edition.title')}</h2>
         <p className="text-sm text-muted-foreground">{t('edition.warning')}</p>
       </div>
       <DescriptionList>
