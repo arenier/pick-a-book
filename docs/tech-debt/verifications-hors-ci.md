@@ -38,20 +38,20 @@ PR #103 (spec 003).
 finissent en `invalid_response`, et rejouer sa requête. Si la BnF annonce bien trop, ne refuser que la
 page vide, ou lue comme une preuve d'absence.
 
-## Le workflow de déploiement, jamais lancé
+## Les autres chemins de déploiement, jamais rejoués
 
-`deploy.yml` et `infra/envs/prod-identities` sont prouvés sans Google Cloud : tests Terraform avec un
-provider simulé, étapes rejouées une à une contre l'émulateur de bucket et l'API de GitHub. Restent
-trois choses que seul un vrai run montre, suivies par l'issue #95 : les claims du jeton de GitHub, la
-liste des rôles de `plan` et d'`apply` (déduite du type de chaque ressource), le verrou de l'état.
+Le workflow **Deploy** est éprouvé en production depuis le 2026-12-24 : déploiement complet, refus d'une
+autre branche, verrou de l'état, plan périmé, retour du trafic vers une révision précédente (résultats dans
+les issues #95, #33 et #32). Deux chemins de `infra/README.md` ne l'ont pas été : redéployer un commit plus
+ancien (`-f sha=<commit>`), seul moyen de ramener aussi le front et le job, et les `yarn deploy:*` de
+secours, depuis que la CI déploie.
 
-**À faire** : après la mise en service (`infra/README.md`), un déploiement complet ; un lancement depuis
-une autre branche, que Google doit refuser ; deux plans simultanés, dont le second doit échouer sur le
-verrou ; un retour arrière du trafic. Consigner les résultats dans #95.
+**À faire** : jouer chacun une fois, vérifier que l'API et le front répondent, puis redéployer `main`.
+Suivi par l'issue #32.
 
 ## À reprendre quand
 
-La mise en service du déploiement par la CI est faite, pour le workflow.
+L'issue #32 est sur le point d'être fermée, pour les autres chemins de déploiement.
 
 La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
 BnF, quand elle porte la spec 003.
