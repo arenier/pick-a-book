@@ -126,7 +126,8 @@ L'API rend le code, l'écran le traduit (ADR 0011). Les libellés français sont
 - **20 volumes, pas 5** : en production, le 24/12/2026, « Paroles » de Prévert n'a eu son résumé qu'une
   fois sur onze, sans erreur dans les logs, alors que le même appel lancé d'un poste en France le trouvait
   dix fois sur dix, au troisième rang. `country` n'y change rien. Google semble classer autrement selon le
-  serveur qui demande ; la liste reçue par la production n'a pas été vue. D'un poste en France, 42
+  serveur qui demande ; la liste reçue par la production n'a pas été vue. Avec 20 volumes déployés, le même
+  jour, le résumé vient dix fois sur dix. D'un poste en France, 42
   livres du jeu de référence sans résumé de la BnF : 33 en reçoivent un, tous du bon titre et du bon
   auteur, autant avec 5 volumes qu'avec 20. Le gain attendu est donc en production seulement.
 - **80 caractères au moins** : le premier volume de « L'étranger » porte pour tout résumé une étiquette de
@@ -154,6 +155,21 @@ L'API rend le code, l'écran le traduit (ADR 0011). Les libellés français sont
   voit donc l'adresse IP du téléphone ; la relayer par l'API en ferait une copie.
 - **Quota** : à lire dans la console Google, une fois la clé créée ; les chiffres publics se
   contredisent (1 000 par jour, ou bien plus). Un appel par fiche ouverte reste sous 1 000.
+
+### Contrôles de SC-004 et SC-005 (24/12/2026)
+
+- **SC-004, tenu** : 40 blocs, aucun d'un autre livre. Le contrôle a été fait par Claude, pas par une
+  personne : début et fin de chaque texte lus à côté de la notice BnF. Les réponses de Google venaient d'un
+  poste en France, pas de la production.
+- **Qualité des mêmes textes** : 38 utiles, un en espagnol, une citation de presse. En production, un texte en
+  anglais déclaré français par Google et une ligne sur l'auteur ont aussi été vus. Laissé tel quel : rien ne
+  dit que c'est fréquent. À reprendre si l'usage montre le contraire.
+- **SC-005, tenu** : des extraits et des identifiants pris dans les blocs affichés en production ont été
+  cherchés dans une sauvegarde de la base faite après leur affichage, et dans les logs du projet. Aucun
+  trouvé, alors que l'envoi et les notices BnF y sont bien. Google répondant parfois un autre texte, la
+  sauvegarde a aussi été fouillée pour ses adresses : aucune.
+- **Écarté : préférer un texte d'au moins 200 caractères.** Essayé sur les 40 livres, il ne change aucun
+  résumé : deux textes sont plus courts, et Google n'a rien de plus long pour ces livres.
 
 ## 8. Deux routes, pas une
 

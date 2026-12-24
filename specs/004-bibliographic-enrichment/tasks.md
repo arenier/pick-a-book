@@ -245,7 +245,7 @@ et sombre. La fiche est livrable sans Google.
       `/impeccable document`, `libs/bibliography/*/README.md`
 - [x] T045 Mesurer SC-001 avec l'extraction livrée, et le consigner dans
       `specs/004-bibliographic-enrichment/research.md`
-- [ ] T046 Contrôle manuel de 40 blocs Google (SC-004) et recherche d'un résumé dans un `pg_dump` et les logs
+- [x] T046 Contrôle manuel de 40 blocs Google (SC-004) et recherche d'un résumé dans un `pg_dump` et les logs
       (SC-005) ; « Paroles » de Prévert rouvert dix fois en production, pour savoir si 20 volumes suffisent
       (research § 7) ; résultat dans `specs/004-bibliographic-enrichment/research.md`
 - [ ] T047 Vérifier sur un iPhone que le texte lu ne saute pas à l'arrivée du bloc ; sinon, ouvrir une fiche dans
