@@ -73,7 +73,7 @@ l'ancien ne marche plus.
 **Acceptance Scenarios**:
 
 1. **Given** deux appareils reconnus, **When** le code est changé, **Then** aucun n'accède plus au contenu sans le
-   nouveau code.
+   nouveau code, y compris aux photos qu'il avait déjà affichées.
 2. **Given** un appareil reconnu, **When** l'utilisateur se déconnecte, **Then** le contenu disparaît de l'écran et le
    code est redemandé, sur cet appareil seulement.
 
@@ -99,23 +99,27 @@ l'ancien ne marche plus.
   contrôle de bonne santé, qui ne dit rien du contenu.
 - **FR-002**: Un refus NE DOIT PAS permettre de savoir si ce qui est demandé existe.
 - **FR-003**: Une adresse ajoutée à l'avenir DOIT être protégée d'office ; l'ouvrir DOIT être un choix explicite.
-- **FR-004**: Le bon code DOIT faire reconnaître l'appareil. Il le reste tant qu'il sert, et est oublié après 180 jours
-  sans usage.
-- **FR-005**: Le code DOIT faire au moins 16 caractères, et être tiré au hasard plutôt que choisi.
+- **FR-004**: Le bon code DOIT faire reconnaître l'appareil. Il le reste tant qu'il sert, et est oublié après 180
+  jours sans usage.
+- **FR-005**: Le code DOIT être tiré au hasard par un outil du projet, qui en fait au moins 16 caractères et donne
+  l'empreinte à configurer : l'application, qui ne connaît que l'empreinte, ne peut pas vérifier sa longueur.
 - **FR-006**: Le système DOIT limiter les essais : 5 codes faux par source en 15 minutes, puis refus jusqu'à la fin de
   ces 15 minutes. L'écran DOIT le dire. Un appareil reconnu n'en est jamais gêné.
-- **FR-007**: Le code et ce qui prouve qu'un appareil est reconnu NE DOIVENT apparaître ni dans une adresse, ni dans les
-  journaux, ni dans le dépôt. Le code NE DOIT PAS être gardé sur l'appareil par l'application.
+- **FR-007**: Le code et ce qui prouve qu'un appareil est reconnu NE DOIVENT apparaître ni dans une adresse, ni
+  dans les journaux, ni dans le dépôt. Le code NE DOIT PAS être gardé sur l'appareil par l'application.
 - **FR-008**: Le système NE DOIT garder ni le code, ni ce qui prouve qu'un appareil est reconnu, sous une forme qui
   permette de les retrouver : seulement une empreinte à sens unique. Qui lirait la base, une sauvegarde ou la
   configuration ne DOIT PAS pouvoir entrer dans l'application.
 - **FR-009**: Changer le code DOIT faire oublier tous les appareils.
-- **FR-010**: L'utilisateur DOIT pouvoir se déconnecter d'un appareil.
-- **FR-011**: L'écran du code DOIT accepter le collage et les gestionnaires de mots de passe, et permettre d'afficher ce
-  qui est saisi.
-- **FR-012**: Code faux, trop d'essais, réseau absent et panne DOIVENT avoir chacun leur message.
-- **FR-013**: En production, l'application NE DOIT PAS démarrer sans code. En développement, un code factice suffit.
-- **FR-014**: Le contenu DOIT rester rattaché à son propriétaire, comme aujourd'hui, pour que d'autres façons de se
+- **FR-010**: Après un changement de code ou une déconnexion, l'application NE DOIT PLUS afficher une photo ou une
+  vignette gardée par le navigateur sans vérifier d'abord que l'appareil est reconnu.
+- **FR-011**: L'utilisateur DOIT pouvoir se déconnecter d'un appareil.
+- **FR-012**: L'écran du code DOIT accepter le collage et les gestionnaires de mots de passe, et permettre
+  d'afficher ce qui est saisi.
+- **FR-013**: Code faux, trop d'essais, réseau absent et panne DOIVENT avoir chacun leur message.
+- **FR-014**: Une photo choisie et pas encore envoyée DOIT survivre à la saisie du code quand l'accès expire.
+- **FR-015**: En production, l'application NE DOIT PAS démarrer sans code. En développement, un code factice suffit.
+- **FR-016**: Le contenu DOIT rester rattaché à son propriétaire, comme aujourd'hui, pour que d'autres façons de se
   connecter puissent remplacer le code sans déplacer les données.
 
 ### Key Entities
@@ -130,7 +134,8 @@ l'ancien ne marche plus.
 ### Measurable Outcomes
 
 - **SC-001**: Sans code, 100 % des adresses qui donnent un contenu ou déclenchent une action sont refusées.
-- **SC-002**: Sur un appareil utilisé au moins une fois par mois, le code n'est jamais redemandé, sauf s'il a changé.
+- **SC-002**: Sur un appareil utilisé au moins une fois par mois, le code n'est jamais redemandé, sauf s'il a
+  changé, si l'utilisateur s'est déconnecté ou si le navigateur a effacé ses données.
 - **SC-003**: Avec un gestionnaire de mots de passe, un nouvel appareil est ouvert en moins de 15 secondes.
 - **SC-004**: Après un changement de code, plus aucun appareil n'accède au contenu au bout d'une minute.
 - **SC-005**: Une recherche du code dans les journaux, les adresses, la base, une sauvegarde et la configuration ne
@@ -140,13 +145,15 @@ l'ancien ne marche plus.
 
 ## Assumptions
 
-- **Un seul propriétaire, un seul code.** Le nom de la feature laisse la place à la suite (comptes, connexion par un
-  service tiers) ; cette spec ne la décrit pas (parking, « Comptes utilisateurs réels »).
+- **Un seul propriétaire, un seul code.** Le nom de la feature laisse la place à la suite (comptes, connexion par
+  un service tiers) ; cette spec ne la décrit pas (parking, « Comptes utilisateurs réels, et suites de
+  l'authentification »).
 - **Le code se pose et se change hors de l'application**, comme les autres secrets du projet. Pas d'écran « code
   oublié » : le propriétaire en pose un nouveau.
 - **Cette spec remplace l'accès ouvert** décidé dans la spec 002 (FR-012) : le risque y était jugé acceptable pour des
   photos d'étagères, il ne l'est plus pour une bibliothèque et des envies.
 - **Elle est livrée avant la spec 006**, qui apporte les premières données personnelles.
+- **Les photos sont aujourd'hui gardées un an par le navigateur** (spec 002) : FR-010 oblige à revoir cette règle.
 - **À étudier au plan** : la page et le reste de l'application n'ont pas la même adresse, et les photos sont chargées
   directement par le navigateur ; la façon de reconnaître un appareil doit marcher dans ces deux cas, sur Safari et
   Chrome. Le choix est transverse et touche la sécurité : il passe par un ADR.

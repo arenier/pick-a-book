@@ -69,7 +69,8 @@ que seul le second fait foi.
   l'utilisateur cherche sans doute une autre édition.
 - **Livre de l'étagère non confirmé par la BnF** (ambigu, inconnu, non vérifié) : il est comparé à la liste de
   souhaits et à la bibliothèque d'après ce qui a été lu sur la tranche, avec une mention qui dit que c'est à
-  vérifier. Il n'est pas suggéré pour son auteur.
+  vérifier. Il n'est pas suggéré pour son auteur. Si aucun auteur n'a été lu, seul un titre identique
+  compte, et la mention dit que l'auteur n'a pas été vérifié.
 - **Tomes d'une série** : posséder le tome 1 ne fait pas dire que le tome 2 est possédé.
 - **Même titre, autre auteur** : ce n'est pas le même livre.
 - **Titre brouillon dans l'export** : série et numéro entre parenthèses (« Titre (Série, #7) »), « (French
@@ -92,10 +93,12 @@ que seul le second fait foi.
   attendre l'accord de l'utilisateur.
 - **FR-003**: Un import confirmé DOIT remplacer entièrement le précédent. Un import refusé ou interrompu NE DOIT
   RIEN changer.
-- **FR-004**: L'utilisateur DOIT pouvoir effacer sa bibliothèque et sa liste de souhaits.
+- **FR-004**: L'utilisateur DOIT pouvoir effacer sa bibliothèque et sa liste de souhaits. Elles disparaissent des
+  sauvegardes de la base à mesure que celles-ci sont remplacées (ADR 0006).
 - **FR-005**: Le système DOIT demander à la BnF le titre et les auteurs de référence de chaque livre importé, par son
   ISBN. Un livre qu'elle ne connaît pas garde le titre et les auteurs de l'export. Une BnF en panne NE DOIT PAS faire
-  échouer l'import : les livres restants servent avec les données de l'export, et sont redemandés plus tard.
+  échouer l'import : les livres restants servent avec les données de l'export, et sont redemandés
+  à l'ouverture suivante de l'écran de la bibliothèque.
 
 **Rapprochement avec l'étagère**
 
@@ -138,8 +141,10 @@ que seul le second fait foi.
 ### Measurable Outcomes
 
 - **SC-001**: Sur un jeu de contrôle construit pour cela, au moins 95 % des livres possédés ou recherchés présents
-  sur l'étagère et confirmés sont signalés, et aucun livre d'un autre auteur ne l'est à tort.
-- **SC-002**: L'export réel de l'utilisateur est importé sans ligne perdue, en moins de 30 secondes et trois gestes.
+  sur l'étagère et confirmés sont signalés, et aucun ne l'est à tort : ni un livre d'un autre auteur, ni un autre
+  livre ou un autre tome du même.
+- **SC-002**: L'export réel de l'utilisateur est importé sans ligne perdue, en trois gestes au plus. Il est
+  utilisable en moins de 5 secondes, sans attendre la BnF, dont les réponses arrivent en moins d'une minute.
 - **SC-003**: Les mentions s'affichent moins d'une seconde après les statuts des livres, pour une étagère de 40
   livres.
 - **SC-004**: Une recherche dans les journaux ne retrouve aucun titre de la bibliothèque.
@@ -151,8 +156,9 @@ que seul le second fait foi.
 - **Export vu le 24/12/2026** : un fichier CSV, une ligne par livre, avec titre, auteurs, ISBN et une colonne qui
   distingue les livres recherchés. Les colonnes de note et de lecture existent, mais sont vides : rien ne s'appuie
   dessus. Le format n'est pas documenté et peut changer ; un fichier qui n'a pas les colonnes attendues est refusé.
-- **À trancher au plan** : comparer un livre non confirmé (FR-010) dépasse la frontière tracée par l'ADR 0010, qui ne
-  prévoyait que les livres résolus.
+- **Un ADR est nécessaire avant le plan**, sur deux points : demander à la BnF les livres importés (FR-005), alors
+  que l'ADR 0014 ne prévoit de l'appeler qu'à la réconciliation ; et comparer un livre non confirmé (FR-010) alors
+  que l'ADR 0010 ne prévoit de transmettre à `curation` que les livres résolus.
 - **L'interface passe par `/impeccable shape`** avant le plan.
-- **Hors scope** : gérer sa bibliothèque dans l'application (parking) ; se connecter à BookShelf sans export ; les
-  envies et les thématiques (spec 007).
+- **Hors scope** : gérer sa bibliothèque dans l'application (parking) ; se connecter à BookShelf sans export
+  (écarté : un export suffit) ; les envies et les thématiques (spec 007).
