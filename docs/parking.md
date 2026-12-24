@@ -66,10 +66,18 @@ paragraphe *Assumptions* que personne ne relira.
   capture d'une page de résultats leboncoin (catégorie Livres). *Reprise* : quand l'enrichissement
   bibliographique (spec 004) et `curation` existent, car l'extension n'a de valeur qu'avec eux.
 
+### Bibliothèque personnelle
+
+- **Gérer sa bibliothèque dans l'application** — ajouter, ranger et noter ses livres, et tenir sa liste de
+  souhaits, sans passer par BookShelf. *Origine* : discussion du 24/12/2026, spec 006, Assumptions. *Raison du
+  report* : un second produit, qui n'aide pas devant l'étagère ; un export suffit. *Reprise* : quand refaire
+  l'export devient pénible, ou que ses données ne suffisent pas.
+
 ### Comptes et données
 
 - **Comptes utilisateurs réels et authentification** — aujourd'hui un identifiant technique fixe
-  isole les données. *Origine* : spec 001, décision du 21/09/2026.
+  isole les données. *Origine* : spec 001, décision du 21/09/2026. Un code d'accès unique vient d'abord
+  ([spec 005](../specs/005-authentication/spec.md)). *Reprise* : quand quelqu'un d'autre s'en sert.
 - **Politique de rétention et de purge** des photos et des analyses conservées. *Origine* : spec
   001, Assumptions ; question déjà ouverte par l'ADR 0006. *Reprise* : au vu du volume réel.
 
@@ -80,4 +88,5 @@ Hors-scope déjà portés par une issue ou un ADR à écrire — ils ne figurent
 - **Enrichissement bibliographique** (champs de la notice BnF, complément Google Books) — ADR 0014,
   [spec 004](../specs/004-bibliographic-enrichment/spec.md).
 - **Correspondance avec la bibliothèque, la liste de souhaits et les préférences** — contexte
-  `curation`, ADR 0010.
+  `curation`, ADR 0010, [spec 006](../specs/006-personal-library/spec.md) et
+  [spec 007](../specs/007-reading-wishes/spec.md).

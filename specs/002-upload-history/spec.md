@@ -157,7 +157,8 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
   l'analyse a abouti. Une photo ne porte jamais plus d'un résultat d'analyse abouti.
 - **FR-012**: L'historique et le détail sont accessibles sans authentification, comme l'envoi
   aujourd'hui : quiconque connaît l'adresse de l'application peut les consulter. Risque assumé et
-  consigné (Assumptions) ; il est borné par FR-014 à FR-016.
+  consigné (Assumptions) ; il est borné par FR-014 à FR-016. Vaut jusqu'à la livraison de la
+  [spec 005](../005-authentication/spec.md), qui ferme cet accès.
 - **FR-013**: Cette feature NE DOIT modifier aucun envoi existant par elle-même : consulter
   l'historique ou un détail ne change ni la photo, ni son résultat, ni sa date. Seule la relance
   (FR-011) pose un résultat, et uniquement sur un envoi qui n'en avait pas.
