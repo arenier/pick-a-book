@@ -23,7 +23,7 @@ export interface BookComplement {
   readonly language?: string;
 }
 
-/** Under it, what a source calls a summary is a label: « Analyse : Roman psychologique (intime). » */
+/** Under it, what a source calls a summary is a label, a genre for instance. */
 const SHORTEST_SUMMARY = 80;
 
 /**

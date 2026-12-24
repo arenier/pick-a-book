@@ -202,10 +202,10 @@ et sombre. La fiche est livrable sans Google.
 ### API
 
 - [X] T033 [P] [US3] `DOM/book-complement.ts`, `DOM/complement-unavailable.error.ts` et
-      `DOM/book-complement.port.ts` (+ specs), avec les contraintes de data-model.md : « `summary` (non
-      vide), `coverUrl?` (`https`), `link` (`https`) »
+      `DOM/book-complement.port.ts` (+ specs), avec les contraintes de data-model.md : « `summary` (80
+      caractères au moins), `coverUrl?` (`https`), `link` (`https`) »
 - [X] T034 [US3] `DOM/match-complement.ts` (+ spec) : juge les volumes par `matchBook`, la notice BnF tenant
-      lieu de lecture. **Rouge** : même titre et auteur → retenu ; autre auteur, autre tome, rapprochement
+      lieu de catalogue. **Rouge** : même titre et auteur → retenu ; autre auteur, autre tome, rapprochement
       partiel → aucun ; volume sans résumé → écarté
 - [X] T035 [P] [US3] Réponses Google **écrites à la main, avec un livre inventé**, dans
       `libs/bibliography/infrastructure/src/lib/google-books/fixtures/`, et leur `README.md`
@@ -246,7 +246,8 @@ et sombre. La fiche est livrable sans Google.
 - [x] T045 Mesurer SC-001 avec l'extraction livrée, et le consigner dans
       `specs/004-bibliographic-enrichment/research.md`
 - [ ] T046 Contrôle manuel de 40 blocs Google (SC-004) et recherche d'un résumé dans un `pg_dump` et les logs
-      (SC-005) ; résultat dans `specs/004-bibliographic-enrichment/research.md`
+      (SC-005) ; « Paroles » de Prévert rouvert dix fois en production, pour savoir si 20 volumes suffisent
+      (research § 7) ; résultat dans `specs/004-bibliographic-enrichment/research.md`
 - [ ] T047 Vérifier sur un iPhone que le texte lu ne saute pas à l'arrivée du bloc ; sinon, ouvrir une fiche dans
       `docs/tech-debt/`
 
