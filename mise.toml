@@ -7,7 +7,7 @@
 # on purpose: mise builds it from source — see tools/db-backup/README.md for how to get it.
 
 [tools]
-node = "26.5.1"
+node = "26.15.1"
 # Yarn 4, from the package CLAUDE.md, CI and the images all name: on npm, `yarn` is Yarn Classic.
 "npm:@yarnpkg/cli-dist" = "4.18.0"
 terraform = "1.15.9"

@@ -28,15 +28,13 @@ paths:
 - `nodeLinker: node-modules` in `.yarnrc.yml` — no Plug'n'Play.
 - The Postgres client (`psql`, `pg_dump`) stays outside mise: `brew install libpq`.
 
-Three traps:
+Two traps:
 
 - on npm, `yarn@latest` is **1.22.22** (Yarn Classic). The modern line is published as
   `@yarnpkg/cli`, and the ready-to-use binary as `@yarnpkg/cli-dist`;
 - **Node 26 no longer ships Corepack.** The `packageManager` field is not enough: `mise.toml`
   declares Yarn by its npm package (`"npm:@yarnpkg/cli-dist"`), and the Docker images install it
-  explicitly (`npm i -g @yarnpkg/cli-dist@<version>`);
-- **Node 26 is not LTS yet** (expected around October 2026), to reconfirm before the first
-  deployment.
+  explicitly (`npm i -g @yarnpkg/cli-dist@<version>`).
 
 ## Build and test: Vite and Vitest everywhere
 
