@@ -1,9 +1,11 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
 
+import { readBookDetails } from '../api/book-details-api';
 import { readReconciliation, reconcileBooks } from '../api/reconciliation-api';
 import type { ReadBook, ReconciledBook } from '../model/reconciled-book';
 import type { ReconciliationState } from '../model/reconciliation-state';
 import { ReconciledBookRow } from './reconciled-book-row';
+import type { LoadBookDetails } from './use-book-card';
 import { ReconciliationSummary } from './reconciliation-summary';
 import {
   useReconciliation,
@@ -18,10 +20,12 @@ export interface ReconciledBookListProps {
   readonly mode: ReconciliationMode;
   readonly reconcile?: AskReconciliation;
   readonly read?: AskReconciliation;
+  readonly loadDetails?: LoadBookDetails;
 }
 
 const reconcileOnApi: AskReconciliation = async (scanId) => reconcileBooks(scanId);
 const readOnApi: AskReconciliation = async (scanId) => readReconciliation(scanId);
+const detailsOnApi: LoadBookDetails = async (scanId, position) => readBookDetails(scanId, position);
 
 /**
  * The books of a shelf photo, each with its reconciliation against the BnF catalogue
@@ -34,6 +38,7 @@ export function ReconciledBookList({
   mode,
   reconcile = reconcileOnApi,
   read = readOnApi,
+  loadDetails = detailsOnApi,
 }: ReconciledBookListProps) {
   const { t } = useMessages('reconciliation');
   const state = useReconciliation({ scanId, mode, reconcile, read });
@@ -48,7 +53,12 @@ export function ReconciledBookList({
       />
       <ol role="list" className="flex flex-col">
         {shown.map((book) => (
-          <ReconciledBookRow key={book.position} book={book} />
+          <ReconciledBookRow
+            key={book.position}
+            book={book}
+            scanId={scanId}
+            loadDetails={loadDetails}
+          />
         ))}
       </ol>
       {shown.some((book) => book.status === 'confirmed') ? (

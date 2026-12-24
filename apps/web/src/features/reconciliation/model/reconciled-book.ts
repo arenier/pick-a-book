@@ -35,6 +35,8 @@ export type ReconciledBook = { readonly position: number; readonly read: ReadBoo
   | { readonly status: 'checking' }
 );
 
+export type ConfirmedBook = Extract<ReconciledBook, { readonly status: 'confirmed' }>;
+
 export type ReconciliationStatus = ReconciledBook['status'];
 
 /** The most candidates an ambiguous book offers (FR-010: a phone screen). */

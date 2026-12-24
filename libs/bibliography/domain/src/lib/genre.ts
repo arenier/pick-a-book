@@ -1,7 +1,8 @@
 /**
  * The subject codes of the BnF's « Cadre de classement – Livres », the ones it publishes a label
  * for (specs/004-bibliographic-enrichment, research.md §5). Records also carry codes of an older
- * classification, which nothing labels.
+ * classification, which nothing labels. The web words them: `model/genre.ts` of its reconciliation
+ * slice is the twin of this list.
  */
 export const GENRES = [
   '000',

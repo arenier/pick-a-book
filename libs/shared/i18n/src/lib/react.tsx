@@ -2,7 +2,7 @@ import type { Namespace, TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { I18nextProvider, setI18n, useTranslation } from 'react-i18next';
 
-import type { I18n } from './create-i18n';
+import { FALLBACK_LANGUAGE, type I18n } from './create-i18n';
 
 export interface I18nProviderProps {
   readonly i18n: I18n;
@@ -24,9 +24,12 @@ export function setDefaultI18n(i18n: I18n): void {
 
 /**
  * The messages of one namespace — the only i18n API a slice uses (ADR 0011). `t` is typed from the
- * French catalogs the app registers: a misspelt key fails the typecheck.
+ * French catalogs the app registers: a misspelt key fails the typecheck. `language` is the one the
+ * texts are in, for what the browser words itself (`Intl.DisplayNames`).
  */
-export function useMessages<const N extends Namespace>(namespace: N): { readonly t: TFunction<N> } {
-  const { t } = useTranslation(namespace);
-  return { t };
+export function useMessages<const N extends Namespace>(
+  namespace: N,
+): { readonly t: TFunction<N>; readonly language: string } {
+  const { t, i18n } = useTranslation(namespace);
+  return { t, language: i18n.resolvedLanguage ?? FALLBACK_LANGUAGE };
 }

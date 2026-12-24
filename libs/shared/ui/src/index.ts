@@ -1,6 +1,12 @@
 export { Alert, AlertDescription, AlertTitle } from './components/alert.js';
 export { BookTitle, type BookTitleProps } from './components/book-title.js';
 export { Button, buttonVariants, type ButtonProps } from './components/button.js';
+export {
+  DescriptionItem,
+  DescriptionList,
+  type DescriptionItemProps,
+  type DescriptionListProps,
+} from './components/description-list.js';
 export { FallbackImage, type FallbackImageProps } from './components/fallback-image.js';
 export { Input } from './components/input.js';
 export { PhotoPicker, type PhotoPickerProps } from './components/photo-picker.js';
