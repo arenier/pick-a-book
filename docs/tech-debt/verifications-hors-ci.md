@@ -49,8 +49,20 @@ PR #103 (spec 003).
 finissent en `invalid_response`, et rejouer sa requête. Si la BnF annonce bien trop, ne refuser que la
 page vide, ou lue comme une preuve d'absence.
 
+## Gemini sur les photos du jeu de validation
+
+Le jeu de validation de l'ADR 0014 compte 8 photos d'annonces (issue #20). Gemini n'en a lu que 3 : une
+surcharge, puis le quota du jour, ont arrêté l'essai. Les photos n'ont pas été conservées. Le témoin négatif
+du bench est donc fabriqué, à partir d'une photo de référence dégradée, et n'est pas une vraie étagère
+photographiée de loin. Ouverte par l'issue #85.
+
+**À faire** : lancer le bench avec Gemini sur des photos jamais vues, dont une étagère prise de trop loin.
+La clé locale partage son quota avec la production si c'est la même : espacer les appels, ou prendre la clé
+d'un autre projet. Noter le résultat sur #20. Si Gemini invente des livres sur la photo illisible, rouvrir la
+note [0001](../decisions/0001-fournisseur-vlm-par-defaut.md).
+
 ## À reprendre quand
 
 La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
 BnF, quand elle porte la spec 003 ; pour T076 et T047, dès qu'un iPhone est disponible, ou qu'un utilisateur
-sur iPhone signale le défaut.
+sur iPhone signale le défaut ; pour Gemini, dès que de nouvelles photos d'étagères sont disponibles.
