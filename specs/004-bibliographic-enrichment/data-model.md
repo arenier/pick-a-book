@@ -35,14 +35,16 @@ Séparer `edition` dans le type empêche l'écran de mélanger les deux par inad
 | `BookComplementPort` | `find(record, signal)` → volumes candidats | `ComplementUnavailable` |
 
 Nouvelles erreurs : `BookNotConfirmed` (`book-not-confirmed`), `ComplementUnavailable`
-(`complement-unavailable`, jamais rendue au client).
+(`complement-unavailable`, cause `unavailable`, `quota`, `refused` ou `invalid_response`, jamais rendue au
+client).
 
 ## Application
 
 - `GetBookDetailsUseCase.execute({ books, position })` → `Result<BookDetailsDto, …>` : retrouve la
   réconciliation, exige `confirmed`, complète la notice allégée si besoin, lit les champs.
-- `GetBookComplementUseCase.execute({ books, position })` → `Result<BookComplementDto | null, …>` :
-  `null` sans clé, sans besoin, sans réponse ou sans correspondance.
+- `GetBookComplementUseCase.execute({ books, position })` → `Result<BookComplementOutcome, …>` : `found`,
+  `none` (sans clé, sans besoin, sans correspondance, ou notice complète inconnue) ou `unavailable` avec sa
+  cause, que l'API journalise et que le client ne distingue pas.
 
 `BookDetailsDto` ajoute `isComplete` (faux tant que seule une notice allégée est disponible) et
 `recordUrl`.

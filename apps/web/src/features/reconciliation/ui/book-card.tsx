@@ -1,26 +1,37 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
 import { Spinner } from '@pick-a-book/shared-ui';
 
+import type { ComplementState } from '../model/book-card-state';
 import type { BookDetails } from '../model/book-details';
 import { EditionSection } from './edition-section';
+import { GoogleBooksBlock } from './google-books-block';
 import { WorkLine } from './work-line';
 
 export interface BookCardProps {
   readonly details: BookDetails;
+  /** What Google Books brings in place of a summary the BnF has not. */
+  readonly complement?: ComplementState;
   /** The rest of an incomplete record is being asked again: a wait follows what is known. */
   readonly isCompleting?: boolean;
 }
+
+const NOT_NEEDED: ComplementState = { status: 'not_needed' };
 
 /**
  * What the catalogue says of a confirmed book (specs/004-bibliographic-enrichment,
  * design-brief.md §3): the work and its summary first, the edition after its warning, the source
  * last. What the record does not say leaves no trace (FR-003).
  */
-export function BookCard({ details, isCompleting = false }: BookCardProps) {
+export function BookCard({
+  details,
+  complement = NOT_NEEDED,
+  isCompleting = false,
+}: BookCardProps) {
   return (
     <>
       <WorkLine details={details} />
       {details.summary === undefined ? null : <Summary summary={details.summary} />}
+      <GoogleBooksBlock state={complement} />
       <EditionSection edition={details.edition} />
       {isCompleting ? <CardWait /> : <WhatIsMissing details={details} />}
       <Source details={details} />

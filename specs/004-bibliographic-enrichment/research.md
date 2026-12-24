@@ -108,7 +108,11 @@ L'API rend le code, l'écran le traduit (ADR 0011). Les libellés français sont
   (`sensitive-data.md`). La variable `GOOGLE_BOOKS_API_KEY` est **facultative** : absente, aucun appel
   (FR-016). Elle entre dans `SENSITIVE_KEYS`.
 - **Correspondance** : chaque volume devient un `CatalogRecord`, et `matchBook` juge la notice BnF comme
-  une lecture. Seul un verdict `confirmed` compte. Aucune seconde règle.
+  une lecture. Seul un verdict `confirmed` compte. Deux précautions, parce que personne ne vérifie ici : un
+  volume dont le titre annonce un autre tome que la notice est écarté, et une notice sans auteur principal
+  n'a pas de complément (le titre seul ne suffit pas).
+- **Pays** : `country` n'est pas documenté pour `volumes.list` (description publique de l'API, lue le
+  24/12/2026), donc pas envoyé. Si Google refuse les appels venus de Cloud Run, les logs disent `refused`.
 - **Délai de 5 s** (SC-003), sans nouvelle tentative. Toute erreur, un 429 compris, donne « pas de
   complément ».
 - **Rien n'est conservé** : réponse `Cache-Control: no-store`, aucun log du contenu, réponses de test
