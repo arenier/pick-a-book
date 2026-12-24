@@ -38,20 +38,20 @@ PR #103 (spec 003).
 finissent en `invalid_response`, et rejouer sa requête. Si la BnF annonce bien trop, ne refuser que la
 page vide, ou lue comme une preuve d'absence.
 
-## Le workflow de déploiement, jamais lancé
+## Le retour arrière en production, jamais joué
 
-`deploy.yml` et `infra/envs/prod-identities` sont prouvés sans Google Cloud : tests Terraform avec un
-provider simulé, étapes rejouées une à une contre l'émulateur de bucket et l'API de GitHub. Restent
-trois choses que seul un vrai run montre, suivies par l'issue #95 : les claims du jeton de GitHub, la
-liste des rôles de `plan` et d'`apply` (déduite du type de chaque ressource), le verrou de l'état.
+`infra/README.md` (« Revenir en arrière ») décrit deux chemins : renvoyer le trafic de l'API vers une
+révision précédente, ou redéployer un commit plus ancien par le workflow **Deploy**. Aucun n'a été joué
+contre la production. Le reste du workflow l'a été le 2026-12-24 : déploiement complet, refus d'une autre
+branche par Google, échec sur le verrou de l'état (résultats dans l'issue #95).
 
-**À faire** : après la mise en service (`infra/README.md`), un déploiement complet ; un lancement depuis
-une autre branche, que Google doit refuser ; deux plans simultanés, dont le second doit échouer sur le
-verrou ; un retour arrière du trafic. Consigner les résultats dans #95.
+**À faire** : jouer une fois le retour du trafic, vérifier que l'API répond, puis redéployer et vérifier
+que la nouvelle révision reprend le trafic. Suivi par l'issue #32.
 
 ## À reprendre quand
 
-La mise en service du déploiement par la CI est faite, pour le workflow.
+Le prochain déploiement par la CI est fait, pour le retour arrière : la production a alors deux révisions
+qu'elle a publiées.
 
 La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
 BnF, quand elle porte la spec 003.
