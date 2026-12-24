@@ -6,6 +6,7 @@ import {
   ScriptedBibliographicCatalog,
 } from '../testing/index.js';
 import { SCAN } from './testing/attempt-fixtures.js';
+import { RequestSlots } from './request-slots.js';
 import {
   aCatalogRecord,
   aReconciliation,
@@ -94,11 +95,11 @@ describe('ReconcileDetectedBooksUseCase, the books past the deadline (research.m
     const { useCase, repository } = aReconciliation({
       catalog,
       limits: {
-        maxInFlight: 1,
         requestTimeoutMs: 8000,
         retriesOnUnavailable: 1,
         deadlineMs: 18_000,
       },
+      slots: new RequestSlots(1),
     });
     const books = ['Un', 'Deux', 'Trois', 'Quatre'].map((title, position) => ({
       position,

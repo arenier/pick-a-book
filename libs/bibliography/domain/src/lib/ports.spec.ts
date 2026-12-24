@@ -13,6 +13,7 @@ import {
   BOOK_RECONCILIATION_REPOSITORY_PORT,
   type BookReconciliationRepositoryPort,
 } from './book-reconciliation-repository.port.js';
+import { FULL_RECORD_REPOSITORY_PORT } from './full-record-repository.port.js';
 import type { CatalogUnavailable } from './catalog-unavailable.error.js';
 
 describe('the ports of the bibliography context', () => {
@@ -24,8 +25,9 @@ describe('the ports of the bibliography context', () => {
         AUTHORITY_PORT,
         BOOK_RECONCILIATION_REPOSITORY_PORT,
         BOOK_DETAILS_READER_PORT,
+        FULL_RECORD_REPOSITORY_PORT,
       ]).size,
-    ).toBe(4);
+    ).toBe(5);
     expectTypeOf(BIBLIOGRAPHIC_CATALOG_PORT).toBeString();
   });
 

@@ -1,13 +1,15 @@
 import {
   CatalogName,
+  CatalogUnavailable,
   type BibliographicCatalogPort,
   type CatalogPage,
   type CatalogQuery,
-  type CatalogUnavailable,
+  type CatalogRecord,
+  type CatalogRecordId,
 } from '@pick-a-book/bibliography-domain';
-import { map, ok, unwrap, type Result } from '@pick-a-book/shared-result';
+import { err, map, ok, unwrap, type Result } from '@pick-a-book/shared-result';
 
-import { fetchSru, searchUrl } from './sru-request.js';
+import { fetchSru, recordUrl, searchUrl } from './sru-request.js';
 import { readSearchResponse } from './sru-response.js';
 
 /**
@@ -34,5 +36,24 @@ export class BnfSruCatalogAdapter implements BibliographicCatalogPort {
       return body;
     }
     return map(readSearchResponse(body.value, query), (records) => ({ records }));
+  }
+
+  async findFull(
+    id: CatalogRecordId,
+    signal: AbortSignal,
+  ): Promise<Result<CatalogRecord | undefined, CatalogUnavailable>> {
+    const body = await fetchSru(this.transport, recordUrl(id), signal);
+    if (!body.ok) {
+      return body;
+    }
+    const found = readSearchResponse(body.value, { format: 'full', maxRecords: 1 });
+    if (!found.ok) {
+      return found;
+    }
+    const record = found.value.at(0);
+    // Another record under this ARK would be kept, and shown, for a book it does not describe.
+    return record === undefined || record.id.equals(id)
+      ? ok(record)
+      : err(new CatalogUnavailable('invalid_response'));
   }
 }

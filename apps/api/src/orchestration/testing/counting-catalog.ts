@@ -1,4 +1,8 @@
-import type { BibliographicCatalogPort, CatalogQuery } from '@pick-a-book/bibliography-domain';
+import type {
+  BibliographicCatalogPort,
+  CatalogQuery,
+  CatalogRecordId,
+} from '@pick-a-book/bibliography-domain';
 import { StubBibliographicCatalogAdapter } from '@pick-a-book/bibliography-infrastructure';
 
 /**
@@ -7,6 +11,7 @@ import { StubBibliographicCatalogAdapter } from '@pick-a-book/bibliography-infra
  */
 export class CountingCatalog implements BibliographicCatalogPort {
   readonly asked: CatalogQuery[] = [];
+  readonly fullRecordsAsked: string[] = [];
 
   constructor(
     private readonly catalog: BibliographicCatalogPort = new StubBibliographicCatalogAdapter(),
@@ -19,5 +24,10 @@ export class CountingCatalog implements BibliographicCatalogPort {
   async search(query: CatalogQuery, signal: AbortSignal) {
     this.asked.push(query);
     return this.catalog.search(query, signal);
+  }
+
+  async findFull(id: CatalogRecordId, signal: AbortSignal) {
+    this.fullRecordsAsked.push(id.value);
+    return this.catalog.findFull(id, signal);
   }
 }

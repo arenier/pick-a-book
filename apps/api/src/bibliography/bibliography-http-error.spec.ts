@@ -1,5 +1,6 @@
 import {
   BookNotAmbiguous,
+  BookNotConfirmed,
   BookReconciliationNotFound,
   InvalidValue,
   UnknownCandidate,
@@ -34,6 +35,18 @@ describe('toHttpException', () => {
     });
   });
 
+  it('says BookNotConfirmed as 409 BOOK_NOT_CONFIRMED', () => {
+    const http = toHttpException(new BookNotConfirmed());
+
+    expect(http.getStatus()).toBe(409);
+    expect(http.getResponse()).toStrictEqual({
+      statusCode: 409,
+      message: 'The book is not confirmed',
+      error: 'Conflict',
+      code: 'BOOK_NOT_CONFIRMED',
+    });
+  });
+
   it('says UnknownCandidate as 400 UNKNOWN_CANDIDATE', () => {
     const http = toHttpException(new UnknownCandidate('ark:/12148/cb00000000x'));
 
@@ -45,7 +58,9 @@ describe('toHttpException', () => {
       code: 'UNKNOWN_CANDIDATE',
     });
   });
+});
 
+describe('toHttpException, for a drift between the contexts', () => {
   // The books come from recognition, which validates them by the same rules: an invalid one is a
   // drift between the two contexts, never the caller's mistake, and its reason stays in the log.
   it('says InvalidValue as a generic 500', () => {

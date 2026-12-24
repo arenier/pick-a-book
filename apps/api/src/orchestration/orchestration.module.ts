@@ -1,15 +1,10 @@
 import { type DynamicModule, Module } from '@nestjs/common';
-import {
-  GetShelfReconciliationUseCase,
-  ReconcileDetectedBooksUseCase,
-} from '@pick-a-book/bibliography-application';
-import { GetShelfScanUseCase } from '@pick-a-book/recognition-application';
 
 import { BibliographyModule } from '../bibliography/bibliography.module';
 import type { Environment } from '../config/environment';
 import { RecognitionModule } from '../recognition/recognition.module';
-import { GetShelfPhotoReconciliationUseCase } from './get-shelf-photo-reconciliation.use-case';
-import { ReconcileShelfPhotoUseCase } from './reconcile-shelf-photo.use-case';
+import { ORCHESTRATION_USE_CASES } from './orchestration-use-cases';
+import { ShelfPhotoBookController } from './shelf-photo-book.controller';
 import { ShelfPhotoReconciliationController } from './shelf-photo-reconciliation.controller';
 
 /**
@@ -29,25 +24,8 @@ export class OrchestrationModule {
         RecognitionModule.withEnvironment(environment),
         BibliographyModule.withEnvironment(environment),
       ],
-      controllers: [ShelfPhotoReconciliationController],
-      providers: [
-        {
-          provide: ReconcileShelfPhotoUseCase,
-          useFactory: (
-            recognition: GetShelfScanUseCase,
-            bibliography: ReconcileDetectedBooksUseCase,
-          ) => new ReconcileShelfPhotoUseCase(recognition, bibliography),
-          inject: [GetShelfScanUseCase, ReconcileDetectedBooksUseCase],
-        },
-        {
-          provide: GetShelfPhotoReconciliationUseCase,
-          useFactory: (
-            recognition: GetShelfScanUseCase,
-            bibliography: GetShelfReconciliationUseCase,
-          ) => new GetShelfPhotoReconciliationUseCase(recognition, bibliography),
-          inject: [GetShelfScanUseCase, GetShelfReconciliationUseCase],
-        },
-      ],
+      controllers: [ShelfPhotoReconciliationController, ShelfPhotoBookController],
+      providers: ORCHESTRATION_USE_CASES,
     };
   }
 }

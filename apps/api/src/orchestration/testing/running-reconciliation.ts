@@ -1,5 +1,8 @@
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { InMemoryBookReconciliationRepository } from '@pick-a-book/bibliography-application/testing';
+import {
+  InMemoryBookReconciliationRepository,
+  InMemoryFullRecordRepository,
+} from '@pick-a-book/bibliography-application/testing';
 import type { AuthorityPort, BibliographicCatalogPort } from '@pick-a-book/bibliography-domain';
 import { StubAuthorityAdapter } from '@pick-a-book/bibliography-infrastructure';
 import { InMemoryShelfScanRepository } from '@pick-a-book/recognition-application/testing';
@@ -26,6 +29,22 @@ function idOf(body: unknown): string {
 }
 
 /**
+ * Calls the API, each time from a source of its own: the limit by source is not what these specs
+ * are about.
+ */
+function aCaller(baseUrl: () => string) {
+  let sourceCount = 0;
+  return async (path: string, method: 'GET' | 'POST', body?: FormData) => {
+    sourceCount += 1;
+    return fetch(`${baseUrl()}${path}`, {
+      method,
+      headers: { 'x-forwarded-for': `203.0.113.${sourceCount}` },
+      ...(body === undefined ? {} : { body }),
+    });
+  };
+}
+
+/**
  * The real `AppModule` over real HTTP, its ports on doubles that carry the adapters' rules: the
  * stub scanner, a catalogue chosen by the spec, the scans and the reconciliations in memory.
  * The adapters have their own specs, against Postgres and the recorded BnF answers. Excluded from
@@ -41,17 +60,21 @@ export function aRunningReconciliation(
 ) {
   const scans = new InMemoryShelfScanRepository();
   const reconciliations = new InMemoryBookReconciliationRepository();
+  const fullRecords = new InMemoryFullRecordRepository();
   const catalog = new CountingCatalog(sources.catalog);
   const authorities = sources.authorities ?? new StubAuthorityAdapter();
   let app: NestExpressApplication;
   let baseUrl = '';
-  // Each call comes from a source of its own: the write tier of the limit by source (10 a
-  // minute) is not what these specs are about.
-  let sourceCount = 0;
-
   beforeAll(async () => {
     app = await startReconciliationApp(
-      { scans, reconciliations, catalog, authorities, bibliography: sources.bibliography },
+      {
+        scans,
+        reconciliations,
+        fullRecords,
+        catalog,
+        authorities,
+        bibliography: sources.bibliography,
+      },
       dailyScanLimit,
     );
     baseUrl = await app.getUrl();
@@ -61,14 +84,7 @@ export function aRunningReconciliation(
     await app.close();
   });
 
-  const call = async (path: string, method: 'GET' | 'POST', body?: FormData) => {
-    sourceCount += 1;
-    return fetch(`${baseUrl}${path}`, {
-      method,
-      headers: { 'x-forwarded-for': `203.0.113.${sourceCount}` },
-      ...(body === undefined ? {} : { body }),
-    });
-  };
+  const call = aCaller(() => baseUrl);
 
   return {
     scans,
@@ -79,5 +95,7 @@ export function aRunningReconciliation(
     scan: async (id: string) => call(`/shelf-photos/${id}/scan`, 'POST'),
     reconcile: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'POST'),
     read: async (id: string) => call(`/shelf-photos/${id}/reconciliation`, 'GET'),
+    details: async (id: string, position: number | string) =>
+      call(`/shelf-photos/${id}/books/${position}/details`, 'GET'),
   };
 }

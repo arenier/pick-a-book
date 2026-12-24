@@ -1,4 +1,4 @@
-import type { AuthorityId, CatalogQuery } from '@pick-a-book/bibliography-domain';
+import type { AuthorityId, CatalogQuery, CatalogRecordId } from '@pick-a-book/bibliography-domain';
 import { err, ok, type Result } from '@pick-a-book/shared-result';
 import { CatalogUnavailable } from '@pick-a-book/bibliography-domain';
 
@@ -52,6 +52,11 @@ export function searchUrl(query: CatalogQuery): string | undefined {
     SCHEMAS[query.format],
     query.maxRecords,
   );
+}
+
+/** The one record of an ARK, whole. */
+export function recordUrl(id: CatalogRecordId): string {
+  return sruUrl(`bib.persistentid any ${term(id.value)}`, SCHEMAS.full, 1);
 }
 
 /** The authority record numbered as the `$3` of a record's author zone. */

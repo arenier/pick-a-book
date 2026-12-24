@@ -30,7 +30,7 @@ const aRecord = (...zones: readonly [tag: string, ...subfields: [string, string]
 
 /** The details with their value objects as plain values. */
 const plain = (record: CatalogRecord) => {
-  const { edition, ...work } = reader.read(record);
+  const { edition, recordUrl: _address, ...work } = reader.read(record);
   const { isbn, price, ...rest } = edition;
   return {
     ...work,
@@ -84,6 +84,10 @@ function fieldsOf(record: CatalogRecord | undefined) {
 }
 
 describe('BnfBookDetailsReaderAdapter, on what a record may hold', () => {
+  it('gives the public address of the record', () => {
+    expect(reader.read(aRecord()).recordUrl).toBe('https://catalogue.bnf.fr/ark:/12148/cbtest');
+  });
+
   it('reads a translation: its language, the original one and the original title', () => {
     const record = aRecord(
       ['101', ['a', 'fre'], ['c', 'eng']],

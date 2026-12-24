@@ -1,8 +1,12 @@
-import { CatalogQuery, type CatalogFormat } from '@pick-a-book/bibliography-domain';
+import {
+  CatalogQuery,
+  CatalogRecordId,
+  type CatalogFormat,
+} from '@pick-a-book/bibliography-domain';
 import { unwrap } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
-import { RECORDINGS, RecordedBnf } from '../testing/bnf-recordings.js';
+import { recorded, RECORDINGS, RecordedBnf } from '../testing/bnf-recordings.js';
 import { causeOf } from '../testing/causes.js';
 import { BnfSruCatalogAdapter } from './bnf-sru-catalog.adapter.js';
 
@@ -192,5 +196,43 @@ describe('BnfSruCatalogAdapter, a request the caller gives up', () => {
     const result = await searching;
 
     expect(causeOf(result)).toBe('unavailable');
+  });
+});
+
+const ARK = unwrap(CatalogRecordId.of('ark:/12148/cb46889296x'));
+
+/** What asking for a full record answered: its ARK and format, nothing, or why it failed. */
+async function fullRecordOf(catalog: BnfSruCatalogAdapter, id = ARK) {
+  const result = await catalog.findFull(id, never);
+  return result.ok ? [result.value?.id.value, result.value?.format] : result.error.cause;
+}
+
+describe('BnfSruCatalogAdapter, one full record by its ARK', () => {
+  it('asks the record in UNIMARC, and reads it', async () => {
+    const bnf = new RecordedBnf();
+
+    const found = await fullRecordOf(new BnfSruCatalogAdapter(bnf.fetch));
+
+    expect(found).toStrictEqual(['ark:/12148/cb46889296x', 'unimarc']);
+    expect(bnf.requests.map((request) => request.url)).toStrictEqual([RECORDINGS['record-by-ark']]);
+  });
+
+  it('finds nothing under an ARK the catalogue no longer has', async () => {
+    const catalog = answering(async () => new Response(EMPTY_PAGE));
+
+    await expect(fullRecordOf(catalog)).resolves.toStrictEqual([undefined, undefined]);
+  });
+
+  it('refuses another record than the one asked', async () => {
+    const other = unwrap(CatalogRecordId.of('ark:/12148/cb00000000x'));
+    const catalog = answering(async () => new Response(await recorded('record-by-ark')));
+
+    await expect(fullRecordOf(catalog, other)).resolves.toBe('invalid_response');
+  });
+
+  it('says the catalogue is unavailable when it does not answer', async () => {
+    const catalog = answering(async () => new Response('', { status: 503 }));
+
+    await expect(fullRecordOf(catalog)).resolves.toBe('unavailable');
   });
 });

@@ -39,7 +39,7 @@ US4 passe avant l'écran parce que sa part est côté API. US2 est livrée avec 
 
 ## Phase 1: Setup
 
-- [ ] T001 Enregistrer une réponse réelle de la BnF pour la notice complète d'un ARK connu
+- [X] T001 Enregistrer une réponse réelle de la BnF pour la notice complète d'un ARK connu
       (`bib.persistentid any "<ark>"`, `unimarcXchange`, 1 notice) dans
       `libs/bibliography/infrastructure/src/lib/bnf/fixtures/record-by-ark.xml` ; ajouter sa ligne de
       provenance datée à `fixtures/README.md` et son URL à `INF/testing/bnf-recordings.ts`
@@ -50,26 +50,26 @@ US4 passe avant l'écran parce que sa part est côté API. US2 est livrée avec 
 
 **But** : le vocabulaire de la fiche et la lecture d'une notice. Rien de visible.
 
-- [ ] T002 [P] `DOM/genre.ts` (+ spec) : `GENRES`, tableau `as const` des codes de la table officielle
+- [X] T002 [P] `DOM/genre.ts` (+ spec) : `GENRES`, tableau `as const` des codes de la table officielle
       (research § 5, livres), et son type guard. **Rouge** : `803` reconnu ; `823`, `83`, `83 ` et `''`
       refusés
-- [ ] T003 [P] `DOM/isbn.ts` (+ spec) : `Isbn.of()` → `Result<Isbn, InvalidValue>`, « 10 ou 13 chiffres, clé
+- [X] T003 [P] `DOM/isbn.ts` (+ spec) : `Isbn.of()` → `Result<Isbn, InvalidValue>`, « 10 ou 13 chiffres, clé
       vérifiée », tirets retirés, `X` final accepté en ISBN-10
-- [ ] T004 [P] `DOM/price.ts` (+ spec) : `Price.of({ amount, currency })`, « `currency: 'EUR' | 'FRF'`
+- [X] T004 [P] `DOM/price.ts` (+ spec) : `Price.of({ amount, currency })`, « `currency: 'EUR' | 'FRF'`
       (montant > 0) »
-- [ ] T005 `DOM/book-details.ts` (+ spec) : `BookDetails` et `EditionDetails` de data-model.md, avec leurs
+- [X] T005 `DOM/book-details.ts` (+ spec) : `BookDetails` et `EditionDetails` de data-model.md, avec leurs
       contraintes : `year` « entier, 1400 à 2100 », `pages` « entier > 0 », `summary.text` « non vide,
       inchangé », `updatedOn` « `AAAA-MM-JJ` ». Un champ absent n'est pas une clé
-- [ ] T006 `DOM/book-details-reader.port.ts` : `BookDetailsReaderPort` et son jeton ; compléter
+- [X] T006 `DOM/book-details-reader.port.ts` : `BookDetailsReaderPort` et son jeton ; compléter
       `DOM/ports.spec.ts` ; exporter depuis `libs/bibliography/domain/src/index.ts`
-- [ ] T007 [P] `INF/bnf/edition-values.ts` (+ spec) : fonctions pures `yearIn`, `pagesIn`, `formatIn`,
+- [X] T007 [P] `INF/bnf/edition-values.ts` (+ spec) : fonctions pures `yearIn`, `pagesIn`, `formatIn`,
       `priceIn`. **Rouge**, une ligne par valeur de research § 4 : `DL 2010`, `impr. 2007`, `01/10/2026` ;
       `1 vol. (557 p.)`, `XIII-386 p.` → 386, `In-8° (21 cm), 379 p.` → 379, deux nombres → omis ;
       `16,95 EUR`, `42 F`, `75 fr.`, `Prix : 95 F : 14,50 EUR` → 14,50 EUR, deux montants d'une même
       devise → omis
-- [ ] T008 [P] `INF/bnf/language-codes.ts` (+ spec) : ISO 639-2/B vers code court (`fre` → `fr`, `ger` →
+- [X] T008 [P] `INF/bnf/language-codes.ts` (+ spec) : ISO 639-2/B vers code court (`fre` → `fr`, `ger` →
       `de`) ; code inconnu → omis
-- [ ] T009 `INF/bnf/bnf-book-details-reader.adapter.ts` (+ spec) : lit une notice UNIMARC brute selon les
+- [X] T009 `INF/bnf/bnf-book-details-reader.adapter.ts` (+ spec) : lit une notice UNIMARC brute selon les
       zones de research § 1, sans jamais échouer. Partager le parseur de `INF/bnf/sru-response.ts` plutôt
       que le recopier. **Rouge**, sur `fixtures/pennac-ferrandez.xml` : résumé avec sa source `330$2`,
       genre `809`, prix 9,95 EUR, 115 pages, 21 cm, date `801$c` ; notice sans résumé ni prix → champs
@@ -85,23 +85,23 @@ US4 passe avant l'écran parce que sa part est côté API. US2 est livrée avec 
 
 **Independent Test** : quickstart § 1, avec `curl`.
 
-- [ ] T010 [P] [US1] `DOM/book-not-confirmed.error.ts` : `kind = 'book-not-confirmed'` ; compléter
+- [X] T010 [P] [US1] `DOM/book-not-confirmed.error.ts` : `kind = 'book-not-confirmed'` ; compléter
       `DOM/errors.spec.ts`
-- [ ] T011 [US1] `APP/lib/get-book-details.use-case.ts` et `APP/lib/book-details.dto.ts` (+ spec), doubles en
+- [X] T011 [US1] `APP/lib/get-book-details.use-case.ts` et `APP/lib/book-details.dto.ts` (+ spec), doubles en
       mémoire. **Rouge** : livre confirmé → champs de sa notice, `recordUrl`, `isComplete: true` ; ambigu
       levé par l'utilisateur → notice choisie ; ambigu, non trouvé, non vérifié, jamais cherché →
       `BookNotConfirmed` ; position hors de la liste → erreur de livre inconnu ; notice allégée →
       `isComplete: false`
-- [ ] T012 [US1] Réutiliser `BookReconciliationNotFound` pour la position inconnue, ou dire en commentaire de
+- [X] T012 [US1] Réutiliser `BookReconciliationNotFound` pour la position inconnue, ou dire en commentaire de
       `APP/lib/get-book-details.use-case.ts` pourquoi une autre erreur est nécessaire
-- [ ] T013 [US1] `apps/api/src/orchestration/get-shelf-photo-book-details.use-case.ts` (+ spec) : lit
+- [X] T013 [US1] `apps/api/src/orchestration/get-shelf-photo-book-details.use-case.ts` (+ spec) : lit
       l'envoi par `detectedBooksOf`, puis délègue ; aucune règle propre
-- [ ] T014 [US1] `apps/api/src/orchestration/shelf-photo-book.controller.ts` et
+- [X] T014 [US1] `apps/api/src/orchestration/shelf-photo-book.controller.ts` et
       `shelf-photo-book.details.http.spec.ts`, en vrai HTTP. **Rouge**, une spec par ligne du contrat § 1 et
       de ses échecs communs : 200 champ par champ, champs inconnus absents, 400, 404 (envoi inconnu, autre
       propriétaire, position hors liste), 409 `SCAN_NOT_COMPLETED`, 409 `BOOK_NOT_CONFIRMED`. Étendre le
       `switch` de `orchestration-http-error.ts` (+ spec)
-- [ ] T015 [US1] Câbler le lecteur et les use cases dans `apps/api/src/bibliography/bibliography.module.ts` et
+- [X] T015 [US1] Câbler le lecteur et les use cases dans `apps/api/src/bibliography/bibliography.module.ts` et
       `apps/api/src/orchestration/orchestration.module.ts` (+ specs de module) ; donner au catalogue `stub`
       des notices UNIMARC lisibles (`INF/stub/stub-bibliographic-catalog.adapter.ts`) : une complète, une
       sans prix ni résumé
@@ -117,26 +117,26 @@ récents.
 
 **Independent Test** : quickstart § 2.
 
-- [ ] T016 [US4] Étendre `DOM/bibliographic-catalog.port.ts` de `findFull(id, signal)` →
+- [X] T016 [US4] Étendre `DOM/bibliographic-catalog.port.ts` de `findFull(id, signal)` →
       `Promise<Result<CatalogRecord | undefined, CatalogUnavailable>>`, et tous ceux qui l'implémentent :
       `INF/stub/`, `INF/offline/`, `APP/testing/scripted-bibliographic-catalog.ts`,
       `apps/api/src/orchestration/testing/{counting-catalog,catalog-held-until-asked-twice}.ts`
-- [ ] T017 [US4] `findFull` dans `INF/bnf/bnf-sru-catalog.adapter.ts` et son URL dans `INF/bnf/sru-request.ts`
+- [X] T017 [US4] `findFull` dans `INF/bnf/bnf-sru-catalog.adapter.ts` et son URL dans `INF/bnf/sru-request.ts`
       (+ specs). **Rouge** : la notice de T001 ; aucune notice → `undefined` ; panne → `unavailable` ; une
       notice d'un autre ARK → `invalid_response`
-- [ ] T018 [P] [US4] `DOM/full-record-repository.port.ts` et son double en mémoire
+- [X] T018 [P] [US4] `DOM/full-record-repository.port.ts` et son double en mémoire
       `APP/testing/in-memory-full-record-repository.ts` (+ spec)
-- [ ] T019 [US4] Table `full_records` de data-model.md dans `INF/drizzle/schema.ts`, migration par
+- [X] T019 [US4] Table `full_records` de data-model.md dans `INF/drizzle/schema.ts`, migration par
       `yarn db:generate`, et `INF/drizzle-full-record-repository.adapter.ts` (+ spec contre Postgres).
       **Rouge** : relire ce qu'on a gardé ; deux écritures simultanées du même ARK → une ligne, aucune erreur
-- [ ] T020 [US4] Sortir `RequestSlots` de `ReconcileDetectedBooksUseCase` : construit dans
+- [X] T020 [US4] Sortir `RequestSlots` de `ReconcileDetectedBooksUseCase` : construit dans
       `bibliography.module.ts` et injecté aux deux use cases. **Rouge** : 4 requêtes au plus, réconciliation
       et complétion ensemble
-- [ ] T021 [US4] Compléter la notice dans `APP/lib/get-book-details.use-case.ts` (+ spec, faux timers).
+- [X] T021 [US4] Compléter la notice dans `APP/lib/get-book-details.use-case.ts` (+ spec, faux timers).
       **Rouge** : notice allégée → une demande, conservée, `isComplete: true` ; seconde ouverture → aucune
       demande ; panne, ou plus de **4 s** → `isComplete: false`, rien de conservé, statut inchangé ;
       ouverture suivante → nouvelle demande
-- [ ] T022 [US4] Spec HTTP `apps/api/src/orchestration/shelf-photo-book.completion.http.spec.ts` : catalogue
+- [X] T022 [US4] Spec HTTP `apps/api/src/orchestration/shelf-photo-book.completion.http.spec.ts` : catalogue
       injoignable et notice complète en base → 200 entier (US4, scénario 2) ; notice allégée du `stub` →
       complétée une seule fois
 

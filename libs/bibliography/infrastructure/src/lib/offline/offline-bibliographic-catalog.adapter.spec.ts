@@ -1,4 +1,4 @@
-import { AuthorityId, CatalogQuery } from '@pick-a-book/bibliography-domain';
+import { AuthorityId, CatalogQuery, CatalogRecordId } from '@pick-a-book/bibliography-domain';
 import { unwrap, type Result } from '@pick-a-book/shared-result';
 import { describe, expect, it } from 'vitest';
 
@@ -19,6 +19,12 @@ describe('OfflineBibliographicCatalogAdapter', () => {
     const query = unwrap(CatalogQuery.of({ title: 'La Peste', maxRecords: 20, format: 'full' }));
 
     expect(causeOf(await catalog.search(query, never))).toBe('unavailable');
+  });
+
+  it('fails every full record as unavailable', async () => {
+    const id = unwrap(CatalogRecordId.of('ark:/12148/cb46889296x'));
+
+    expect(causeOf(await catalog.findFull(id, never))).toBe('unavailable');
   });
 
   it('fails every authority as unavailable', async () => {

@@ -21,6 +21,8 @@ export interface EditionDetails {
 
 /** What a catalogue record says of a book, beyond what reconciled it. */
 export interface BookDetails {
+  /** Where the catalogue shows the record to the public. */
+  readonly recordUrl: string;
   readonly genre?: Genre;
   /** BCP 47: « fr ». */
   readonly language?: string;
@@ -45,8 +47,10 @@ const LAST_YEAR = 2100;
  * record is written by people over decades, and one bad field says nothing against the others.
  */
 export function bookDetailsOf(fields: BookDetailsFields): BookDetails {
-  const { genre, language, originalLanguage, originalTitle, summary, updatedOn } = fields;
+  const { recordUrl, genre, language, originalLanguage, originalTitle, summary, updatedOn } =
+    fields;
   return {
+    recordUrl,
     ...(isGenre(genre) ? { genre } : {}),
     ...(isSaid(language) ? { language } : {}),
     ...(isSaid(originalLanguage) ? { originalLanguage } : {}),

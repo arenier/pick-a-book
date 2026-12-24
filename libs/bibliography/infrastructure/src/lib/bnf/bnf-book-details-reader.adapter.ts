@@ -21,11 +21,16 @@ import { readKeptRecord, valuesIn, type MarcRecord } from './marc-record.js';
 export class BnfBookDetailsReaderAdapter implements BookDetailsReaderPort {
   read(record: CatalogRecord): BookDetails {
     const kept = record.format === 'unimarc' ? readKeptRecord(record.raw) : undefined;
-    return bookDetailsOf(kept === undefined ? knownOf(record) : fieldsOf(kept));
+    return bookDetailsOf({
+      recordUrl: `https://catalogue.bnf.fr/${record.id.value}`,
+      ...(kept === undefined ? knownOf(record) : fieldsOf(kept)),
+    });
   }
 }
 
-function knownOf({ context }: CatalogRecord): BookDetailsFields {
+type FieldsRead = Omit<BookDetailsFields, 'recordUrl'>;
+
+function knownOf({ context }: CatalogRecord): FieldsRead {
   return {
     edition: defined({
       publisher: context.publisher,
@@ -34,7 +39,7 @@ function knownOf({ context }: CatalogRecord): BookDetailsFields {
   };
 }
 
-function fieldsOf(record: MarcRecord): BookDetailsFields {
+function fieldsOf(record: MarcRecord): FieldsRead {
   const first = (tag: string, code: string) => valuesIn(record, tag, code).at(0);
   const text = first('330', 'a');
   return {

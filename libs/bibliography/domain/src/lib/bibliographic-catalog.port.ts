@@ -3,6 +3,7 @@ import type { Result } from '@pick-a-book/shared-result';
 import type { CatalogName } from './catalog-name.js';
 import type { CatalogQuery } from './catalog-query.js';
 import type { CatalogRecord } from './catalog-record.js';
+import type { CatalogRecordId } from './catalog-record-id.js';
 import type { CatalogUnavailable } from './catalog-unavailable.error.js';
 
 export const BIBLIOGRAPHIC_CATALOG_PORT = 'BibliographicCatalogPort';
@@ -24,4 +25,12 @@ export interface BibliographicCatalogPort {
     query: CatalogQuery,
     signal: AbortSignal,
   ): Promise<Result<CatalogPage, CatalogUnavailable>>;
+  /**
+   * One record whole, by its identifier; `undefined` when the catalogue no longer has it. For a
+   * book confirmed on a light record: it never takes part in a verdict.
+   */
+  findFull(
+    id: CatalogRecordId,
+    signal: AbortSignal,
+  ): Promise<Result<CatalogRecord | undefined, CatalogUnavailable>>;
 }

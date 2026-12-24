@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { bookDetailsOf } from './book-details.js';
 
+const recordUrl = 'https://catalogue.test/ark:/1';
+
 describe('bookDetailsOf', () => {
   it('keeps what a record says, the edition apart from the work', () => {
     const details = bookDetailsOf({
+      recordUrl,
       genre: '803',
       language: 'fr',
       originalLanguage: 'en',
@@ -15,6 +18,7 @@ describe('bookDetailsOf', () => {
     });
 
     expect(details).toStrictEqual({
+      recordUrl,
       genre: '803',
       language: 'fr',
       originalLanguage: 'en',
@@ -26,7 +30,10 @@ describe('bookDetailsOf', () => {
   });
 
   it('leaves out what the record does not say', () => {
-    expect(bookDetailsOf({ edition: {} })).toStrictEqual({ edition: {} });
+    expect(bookDetailsOf({ recordUrl, edition: {} })).toStrictEqual({
+      recordUrl,
+      edition: {},
+    });
   });
 
   // A doubtful value is worse than none (spec, Edge Cases).
@@ -42,6 +49,6 @@ describe('bookDetailsOf', () => {
     ['a blank publisher', { edition: { publisher: '' } }],
     ['a collection without a name', { edition: { collection: { name: ' ', number: '3' } } }],
   ])('leaves out %s', (_case, read) => {
-    expect(bookDetailsOf(read)).toStrictEqual({ edition: {} });
+    expect(bookDetailsOf({ recordUrl, ...read })).toStrictEqual({ recordUrl, edition: {} });
   });
 });

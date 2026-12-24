@@ -14,6 +14,7 @@ import {
   cleaned,
   marcRecord,
   parsedXml,
+  readKeptRecord,
   valuesIn,
   type MarcRecord,
   type Subfield,
@@ -92,6 +93,16 @@ export function readSearchResponse(
     records.push(record.value);
   }
   return ok(records);
+}
+
+/** A full record as it was kept, read as the answer that held it; `undefined` when it cannot be. */
+export function recordOfRaw(raw: string): CatalogRecord | undefined {
+  const kept = readKeptRecord(raw);
+  if (kept === undefined) {
+    return undefined;
+  }
+  const record = CatalogRecord.of({ ...fromUnimarc(kept), raw });
+  return record.ok ? record.value : undefined;
 }
 
 /** The rejected forms (4xx zones) of the one authority record an answer holds, if any. */

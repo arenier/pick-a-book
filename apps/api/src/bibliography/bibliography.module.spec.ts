@@ -1,6 +1,7 @@
 import { Inject } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import {
+  GetBookDetailsUseCase,
   GetShelfReconciliationUseCase,
   ReconcileDetectedBooksUseCase,
 } from '@pick-a-book/bibliography-application';
@@ -19,6 +20,7 @@ class Orchestrator {
   constructor(
     @Inject(ReconcileDetectedBooksUseCase) readonly reconcile: ReconcileDetectedBooksUseCase,
     @Inject(GetShelfReconciliationUseCase) readonly read: GetShelfReconciliationUseCase,
+    @Inject(GetBookDetailsUseCase) readonly details: GetBookDetailsUseCase,
   ) {}
 }
 
@@ -34,13 +36,14 @@ async function importedBy(provider: 'bnf' | 'stub' | 'offline') {
 }
 
 describe('BibliographyModule', () => {
-  it('exports the two use cases of the reconciliation to the modules that import it', async () => {
+  it('exports its use cases to the modules that import it', async () => {
     const testing = await importedBy('stub');
 
     const orchestrator = testing.get(Orchestrator);
 
     expect(orchestrator.reconcile).toBeInstanceOf(ReconcileDetectedBooksUseCase);
     expect(orchestrator.read).toBeInstanceOf(GetShelfReconciliationUseCase);
+    expect(orchestrator.details).toBeInstanceOf(GetBookDetailsUseCase);
   });
 
   it('binds the catalogue and its authorities from the configuration', async () => {

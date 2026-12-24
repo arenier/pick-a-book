@@ -10,7 +10,6 @@ import {
 } from './run-with-limits.js';
 
 const limits = {
-  maxInFlight: 4,
   requestTimeoutMs: 8000,
   retriesOnUnavailable: 1,
   deadlineMs: 18_000,
@@ -62,7 +61,7 @@ function aLimiter(): () => RequestLimiter {
   let limiter: RequestLimiter | undefined;
   beforeEach(() => {
     vi.useFakeTimers();
-    limiter = new RequestLimiter(limits, new RequestSlots(limits.maxInFlight));
+    limiter = new RequestLimiter(limits, new RequestSlots(4));
   });
   afterEach(() => {
     limiter?.close();
@@ -254,7 +253,6 @@ describe('RequestLimiter, once closed with other reconciliations on the same slo
 describe('DEFAULT_RECONCILIATION_LIMITS', () => {
   it('holds the values research.md §7 measured, within the 20 s of SC-003', () => {
     expect(DEFAULT_RECONCILIATION_LIMITS).toStrictEqual({
-      maxInFlight: 4,
       requestTimeoutMs: 8000,
       retriesOnUnavailable: 1,
       deadlineMs: 18_000,

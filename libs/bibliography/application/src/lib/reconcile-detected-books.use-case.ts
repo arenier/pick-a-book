@@ -16,7 +16,7 @@ import {
 } from './detected-books.js';
 import { ReconciliationCascade } from './reconciliation-cascade.js';
 import { toBookReconciliationDto, type ShelfReconciliationDto } from './reconciliation.dto.js';
-import { RequestSlots } from './request-slots.js';
+import type { RequestSlots } from './request-slots.js';
 import { RequestLimiter, type ReconciliationLimits } from './run-with-limits.js';
 
 export type ReconcileDetectedBooksCommand = DetectedBooksCommand;
@@ -37,18 +37,15 @@ type BookOutcome =
  * the only `Err` is an input recognition could not have produced.
  */
 export class ReconcileDetectedBooksUseCase {
-  /** Shared by every run: the bound on the catalogue is the instance's, not one shelf's. */
-  private readonly slots: RequestSlots;
-
   constructor(
     private readonly catalog: BibliographicCatalogPort,
     private readonly authorities: AuthorityPort,
     private readonly repository: BookReconciliationRepositoryPort,
     private readonly settings: MatchingSettings,
     private readonly limits: ReconciliationLimits,
-  ) {
-    this.slots = new RequestSlots(limits.maxInFlight);
-  }
+    /** Shared by every run: the bound on the catalogue is the instance's, not one shelf's. */
+    private readonly slots: RequestSlots,
+  ) {}
 
   async execute(
     command: ReconcileDetectedBooksCommand,

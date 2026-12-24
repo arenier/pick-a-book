@@ -6,6 +6,7 @@ import {
   type CatalogPage,
   type CatalogQuery,
   type CatalogRecord,
+  type CatalogRecordId,
   type CatalogUnavailableCause,
 } from '@pick-a-book/bibliography-domain';
 import { err, ok, unwrap, type Result } from '@pick-a-book/shared-result';
@@ -23,6 +24,8 @@ type Answer =
   | { readonly kind: 'records'; readonly records: readonly CatalogRecord[] }
   | { readonly kind: 'failure'; readonly cause: CatalogUnavailableCause }
   | { readonly kind: 'silence' };
+
+type FullRecordAnswer = CatalogRecord | 'failure' | 'silence';
 
 interface Script {
   readonly terms: QueryTerms;
@@ -47,6 +50,9 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
   readonly name: CatalogName;
   private readonly scripts: Script[] = [];
   private readonly asked: CatalogQuery[] = [];
+  private readonly fullRecords = new Map<string, FullRecordAnswer[]>();
+  /** The records asked whole, by identifier, in order. */
+  readonly fullRecordsAsked: string[] = [];
   private inFlight = 0;
   private highestInFlight = 0;
 
@@ -69,6 +75,21 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
   /** Never answers: the query ends when the caller aborts it. */
   staysSilent(terms: QueryTerms): this {
     return this.script(terms, { kind: 'silence' });
+  }
+
+  /** Has this record whole. */
+  holds(record: CatalogRecord): this {
+    return this.scriptFull(record.id.value, record);
+  }
+
+  /** Fails once to give this record whole, then answers what is scripted next. */
+  failsToHold(id: string): this {
+    return this.scriptFull(id, 'failure');
+  }
+
+  /** Never answers for this record: the request ends when the caller aborts it. */
+  neverHolds(id: string): this {
+    return this.scriptFull(id, 'silence');
   }
 
   /** Every query received, in order. */
@@ -108,6 +129,26 @@ export class ScriptedBibliographicCatalog implements BibliographicCatalogPort {
     } finally {
       this.inFlight -= 1;
     }
+  }
+
+  async findFull(
+    id: CatalogRecordId,
+    signal: AbortSignal,
+  ): Promise<Result<CatalogRecord | undefined, CatalogUnavailable>> {
+    this.fullRecordsAsked.push(id.value);
+    const answers = this.fullRecords.get(id.value) ?? [];
+    const answer = answers.length > 1 ? answers.shift() : answers.at(0);
+    if (answer === 'silence') {
+      await aborted(signal);
+      return err(new CatalogUnavailable('unavailable'));
+    }
+    await delay(this.latencyMs);
+    return answer === 'failure' ? err(new CatalogUnavailable('unavailable')) : ok(answer);
+  }
+
+  private scriptFull(id: string, answer: FullRecordAnswer): this {
+    this.fullRecords.set(id, [...(this.fullRecords.get(id) ?? []), answer]);
+    return this;
   }
 
   private script(terms: QueryTerms, answer: Answer): this {
