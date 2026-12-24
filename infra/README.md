@@ -56,8 +56,8 @@ export NEON_API_KEY=…
 ## Le state
 
 Le bucket `pick-a-book-tfstate` (backend `gcs`, préfixe `prod`) a été créé **à la main, hors
-Terraform**, avant que cette configuration existe — il ne peut pas se gérer lui-même. Il est privé
-et versionné. `terraform init` s'y connecte automatiquement via `infra/envs/prod/versions.tf`, sans
+Terraform**, avant que cette configuration existe — il ne peut pas se gérer lui-même. Il est privé ;
+son versioning se pose à la main (« Déploiement par la CI », mise en service). `terraform init` s'y connecte automatiquement via `infra/envs/prod/versions.tf`, sans
 configuration supplémentaire côté local.
 
 ## Workflow courant
@@ -118,9 +118,11 @@ module sans test passerait inaperçu. Elle compte les blocs `run`, pas les fichi
 ```
 infra/modules/           un module par ressource : project, bucket, static-site,
                           secret-manager, service-account, artifact-registry,
-                          cloud-run-service, cloud-run-job, job-freshness-alert, neon
+                          cloud-run-service, cloud-run-job, job-freshness-alert, neon,
+                          github-oidc, ci-identity
 infra/modules/*/tests/   *.tftest.hcl — mock_provider, hermétique
 infra/envs/prod/         seul environnement à ce jour ; assemble les modules
+infra/envs/prod-identities/  les identités de la CI, appliquées à la main seulement
 infra/envs/*/tests/      *.tftest.hcl — tests de câblage entre modules
 ```
 
@@ -132,8 +134,88 @@ une sortie de ressource gérée, pas une valeur saisie à la main, et peut donc 
 `GEMINI_API_KEY` et `OPENROUTER_API_KEY` restent vides, posés hors-bande avec
 `gcloud secrets versions add`.
 
-Seule la config racine (`infra/envs/prod/main.tf`) câble les modules entre eux — un module ne
+Seule une config racine (`infra/envs/*/main.tf`) câble les modules entre eux — un module ne
 dépend jamais directement d'un autre.
+
+## Déploiement par la CI
+
+Le chemin normal vers la production : le workflow **Deploy**
+([`deploy.yml`](../.github/workflows/deploy.yml)), lancé à la main depuis `main`. Il publie l'API, le
+job de sauvegarde et le front **du même commit**. Le pourquoi est dans
+l'[ADR 0015](../docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md) et la
+[note 0005](../docs/decisions/0005-deploiement-en-deux-lancements.md). Les `yarn deploy:*` décrits plus
+bas restent en secours.
+
+### Déployer
+
+```bash
+gh workflow run deploy.yml                              # 1. planifie ; déploie si le plan est vide
+gcloud storage cat gs://pick-a-book-tfstate/plans/<nom>/plan.txt   # 2. sinon, lire le plan
+gh workflow run deploy.yml -f apply_plan=<nom>          # 3. applique ce plan, puis déploie
+```
+
+Le résumé du premier run donne `<nom>` (`<id du run>-<tentative>-<commit>`). Un plan expire au bout de 7 jours,
+et Terraform refuse celui dont l'état a changé depuis : relancer alors l'étape 1.
+
+### Revenir en arrière
+
+- **API, tout de suite** : renvoyer le trafic vers une révision précédente. Le déploiement suivant
+  reprend le trafic de lui-même.
+
+  ```bash
+  gcloud run revisions list --service=pick-a-book-api --region=europe-west1
+  gcloud run services update-traffic pick-a-book-api --region=europe-west1 --to-revisions=<révision>=100
+  ```
+
+- **API, job et front** : redéployer un commit plus ancien de `main`, dont l'image existe déjà.
+  L'infrastructure, elle, reste celle de `main`. Si Terraform a des changements, le nom du plan porte
+  ce commit : le second lancement le déploie bien. Un commit antérieur à ce workflow est refusé, son
+  front serait une page blanche : revenir alors par le trafic.
+
+  ```bash
+  gh workflow run deploy.yml -f sha=<commit>
+  ```
+
+Aucun des deux ne défait une migration de la base : voir « Restaurer ».
+
+### Quand le plan détruit ou remplace une ressource
+
+Le run échoue et ne garde pas le fichier de plan. Lire `plan.txt`, puis agir depuis un poste : un
+`terraform state mv` si la ressource n'a fait que changer d'adresse, sinon `terraform plan` et
+`terraform apply` après relecture. Il en va de même de ce que l'identité d'`apply` n'a pas le droit de
+faire : modifier ou supprimer un compte de service, faire tourner un service sous un nouveau compte.
+
+### Mise en service (une fois)
+
+Les identités de la CI vivent dans une racine à part, [`envs/prod-identities`](envs/prod-identities) :
+appliquée par la CI, elle lui permettrait de réécrire ses propres droits. **Elle s'applique toujours à la
+main**, après `envs/prod`, dont elle nomme les ressources.
+
+```bash
+# 1. Bucket d'état : versioning, et expiration des plans (7 jours) et des anciennes versions (30 jours)
+gcloud storage buckets update gs://pick-a-book-tfstate --versioning --lifecycle-file=infra/state-bucket-lifecycle.json
+
+# 2. Identités — relire le plan avant l'apply
+cd infra/envs/prod-identities && terraform init && terraform plan && terraform apply
+
+# 3. Variables du dépôt (non secrètes)
+gh variable set GCP_WORKLOAD_IDENTITY_PROVIDER --body "$(terraform output -raw workload_identity_provider)"
+gh variable set GCP_PROJECT_ID --body pick-a-book-505922
+gh variable set GCP_REGION --body europe-west1
+terraform -chdir=../prod init
+gh variable set PROD_API_URL --body "$(terraform -chdir=../prod output -raw api_url)"
+
+# 4. Environnements GitHub, ouverts à main seule
+for environment in prod-plan prod-apply prod-deploy; do
+  gh api --method PUT "repos/{owner}/{repo}/environments/$environment" --input - <<< '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}'
+  gh api --method POST "repos/{owner}/{repo}/environments/$environment/deployment-branch-policies" -f name=main
+done
+
+# 5. Secrets (gh demande la valeur, elle ne passe pas par la ligne de commande)
+gh secret set NEON_API_KEY --env prod-plan
+gh secret set NEON_API_KEY --env prod-apply
+gh secret set ALERT_EMAIL --env prod-plan
+```
 
 ## Front `apps/web` — bucket statique public
 

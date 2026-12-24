@@ -46,7 +46,8 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
 - **Déploiement par la CI** — **Workload Identity Federation** (aucune clé de service account),
   une identité par rôle (déploiement, `plan`, `apply`) ; workflow déclenché à la main : build,
   `plan`, `apply` sur le plan relu (transmis par bucket privé, jamais en artefact), puis déploiement ·
-  [0015](docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md)
+  [0015](docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md),
+  [note 0005](docs/decisions/0005-deploiement-en-deux-lancements.md)
 - **Politique d'erreur** — `Result` aux frontières de `domain` et `application`, exceptions
   cantonnées à `infrastructure` et `apps` ·
   [0013](docs/adr/0013-politique-d-erreur-result-aux-frontieres.md)
@@ -96,7 +97,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`delegation.md`](.claude/rules/delegation.md) | tout le dépôt | Recherche, vérifications, audits i18n, config, index de doc et infra **délégués aux sous-agents Haiku** (`.claude/agents/`) ; conception, code et décisions gardés par le modèle principal |
 | [`always-work-in-a-worktree.md`](.claude/rules/always-work-in-a-worktree.md) | tout le dépôt | Un worktree `wt` par tâche, jamais sur `main` |
 | [`toolchain.md`](.claude/rules/toolchain.md) | configs, `docker/`, CI | Versions dans `mise.toml` seul, à l'exact ; Vite/Vitest, SWC pour l'API ; oxlint type-aware, ESLint pour les frontières ; suppression : directive de l'outil qui porte la règle, raison sur la ligne |
-| [`infra.md`](.claude/rules/infra.md) | `infra/` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
+| [`infra.md`](.claude/rules/infra.md) | `infra/`, `deploy.yml` | Un module par ressource, câblés par l'env seul ; tests `plan` hermétiques d'abord ; secrets vides ; jamais d'`apply` sans `plan` relu ; CI : WIF, plan par bucket, jamais en artefact |
 | [`github-actions.md`](.claude/rules/github-actions.md) | `.github/` | Actions **épinglées par SHA** (garde dans `ci.yml`), tenues à jour par Dependabot ; `permissions:` minimales ; valeur d'événement par `env:`, jamais `${{ }}` dans `run:` ; une garde par étape, `set -euo pipefail`, jamais `\|\| true` pour passer ; `!cancelled()` |
 
 ### Partagées — [`shared/`](.claude/rules/shared/)
@@ -196,6 +197,11 @@ le corps des erreurs (`statusCode`, `message`, `timestamp`, `path`), respecte le
 La **CI** (`.github/workflows/ci.yml`) tourne sur chaque PR et push `main`, et vérifie les mêmes
 cibles que `yarn check` sur les seuls projets touchés — détail dans
 [`toolchain.md`](.claude/rules/toolchain.md).
+
+Le **déploiement** (`.github/workflows/deploy.yml`) se lance à la main depuis `main` :
+`gh workflow run deploy.yml`. Il s'arrête si Terraform a des changements, et se relance avec le nom du
+plan relu — mode d'emploi, retour arrière et mise en service dans
+[`infra/README.md`](infra/README.md#déploiement-par-la-ci).
 
 ## Architecture
 

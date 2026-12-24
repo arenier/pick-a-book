@@ -2,6 +2,7 @@
 paths:
   - "infra/**"
   - "cloudbuild.yaml"
+  - ".github/workflows/deploy.yml"
 ---
 
 # Terraform infrastructure
@@ -14,7 +15,7 @@ budget), [ADR 0009](../../docs/adr/0009-outillage-iac-terraform.md) (Terraform).
 
 - **One module per resource** under `infra/modules/<name>/`: `main.tf`, `variables.tf`,
   `outputs.tf`, `versions.tf`, `tests/`. The main resource is named `this`.
-- **Only the root config (`infra/envs/prod/main.tf`) wires modules together.** A module never
+- **Only a root config (`infra/envs/*/main.tf`) wires modules together.** A module never
   depends directly on another one.
 - Nothing hard-coded in the deployment scripts: project, region, bucket are read from
   `terraform output`. Only the `deploy:*` scripts run from a workstation do so: a CI deployment
@@ -52,7 +53,16 @@ Systematic TDD ([`tdd.md`](tdd.md)): the assertion is written before the resourc
 
 ## Deploying through the CI
 
-Why: [ADR 0015](../../docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md).
+Why: [ADR 0015](../../docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.md), and
+[note 0005](../../docs/decisions/0005-deploiement-en-deux-lancements.md) for the two runs that leave
+time to read the plan. The workflow is `.github/workflows/deploy.yml`.
+
+- **The CI's own identities live in `infra/envs/prod-identities`, applied by hand only.** Never move
+  them to `envs/prod`, nor grant the CI that state's prefix: it could rewrite its own rights. A new
+  resource type or runtime account in `envs/prod` needs its role there first.
+- **The logs and summaries are public**: print addresses and actions of a plan, never its text.
+- **Never let the CI start a Cloud Build**: it runs as the default compute account, an editor of
+  the project.
 
 - **No service account key** in a GitHub secret: Workload Identity Federation, one identity per
   role (deployment, `plan`, `apply`), each bound to its environment and to `main`.
