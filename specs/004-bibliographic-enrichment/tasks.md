@@ -249,7 +249,8 @@ et sombre. La fiche est livrable sans Google.
       (SC-005) ; « Paroles » de Prévert rouvert dix fois en production, pour savoir si 20 volumes suffisent
       (research § 7) ; résultat dans `specs/004-bibliographic-enrichment/research.md`
 - [ ] T047 Vérifier sur un iPhone que le texte lu ne saute pas à l'arrivée du bloc ; sinon, ouvrir une fiche dans
-      `docs/tech-debt/`
+      `docs/tech-debt/`. Reporté, faute d'iPhone :
+      [`verifications-hors-ci.md`](../../docs/tech-debt/verifications-hors-ci.md)
 
 **Checkpoint, PR 3** : `/impeccable audit` sur le bloc, `config-sync-auditor` et `infra-checker` verts.
 
