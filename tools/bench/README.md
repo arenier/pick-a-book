@@ -28,8 +28,8 @@ Un couple est « correct » si **auteur ET titre** correspondent, à la faute d'
 (`shared-text-match`, seuil 0.85). Une tranche illisible non détectée est un **faux négatif**,
 pas une erreur ; une photo sans livre lisible se lit en **tableau vide**.
 
-`shelf-fixture-11.jpg` est un **témoin négatif** : une étagère photographiée de trop loin, sans
-aucune tranche lisible. Toute détection y est une hallucination. Un VLM qui y « lit » des livres
+`shelf-fixture-11.jpg` est un **témoin négatif** : `shelf-fixture-1.jpg` réduite à 200 px puis
+agrandie, sans aucune tranche lisible. Toute détection y est une hallucination. Un VLM qui y « lit » des livres
 en invente de vrais, que la réconciliation confirme puisqu'ils existent (issue #20) : c'est la
 photo qui écarte un tel fournisseur.
 
@@ -37,7 +37,7 @@ photo qui écarte un tel fournisseur.
 
 1. **Photos de référence** dans `fixtures/reference-photos/` (gitignoré). Source de vérité : le
    bucket GCS `pick-a-book-505922-reference-photos` (voir le commentaire du 31/08 sur #10). Les
-   10 JPEG font ~54 Mo.
+   10 JPEG font ~50 Mo.
 2. **Vérité terrain** dans `tools/bench/ground-truth.yaml` — copier
    [`ground-truth.template.yaml`](ground-truth.template.yaml) et la remplir **à la main**. Sans
    elle, le bench tourne quand même mais ne mesure que le contrat, le coût et la latence : ni
