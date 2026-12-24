@@ -8,14 +8,16 @@ const VOLUME = {
   summary: 'Un résumé inventé.',
   coverUrl: 'https://books.example/cover.jpg',
   link: 'https://books.example/volume',
+  language: 'fr',
 };
 
 describe('bookComplementOf', () => {
-  it('keeps the summary, the cover and the link, and nothing else of the volume', () => {
+  it('keeps the summary, its language, the cover and the link, and nothing else of the volume', () => {
     expect(bookComplementOf(VOLUME)).toStrictEqual({
       summary: 'Un résumé inventé.',
       coverUrl: 'https://books.example/cover.jpg',
       link: 'https://books.example/volume',
+      language: 'fr',
     });
   });
 
@@ -33,6 +35,12 @@ describe('bookComplementOf', () => {
     expect(bookComplementOf({ ...VOLUME, coverUrl: 'http://books.example/c.jpg' })).toStrictEqual({
       summary: 'Un résumé inventé.',
       link: 'https://books.example/volume',
+      language: 'fr',
     });
+  });
+
+  // A browser ignores what is not a language tag, and a screen reader then guesses.
+  it('goes without a language that is not a tag', () => {
+    expect(bookComplementOf({ ...VOLUME, language: 'français' })).not.toHaveProperty('language');
   });
 });

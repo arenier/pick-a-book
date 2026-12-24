@@ -5,6 +5,7 @@
         "title": "Les jardins de sel",
         "subtitle": "roman",
         "authors": ["Odile Varenne"],
+        "language": "fr",
         "description": "<p>Sur l&#39;île, <b>Marthe</b> compte les marées.<br>Un soir, la mer &amp; le vent se taisent&nbsp;: 3 < 5.</p><p>Elle part.</p>",
         "imageLinks": { "thumbnail": "http://books.example/cover?id=1&zoom=1" },
         "infoLink": "http://books.example/volume?id=1"

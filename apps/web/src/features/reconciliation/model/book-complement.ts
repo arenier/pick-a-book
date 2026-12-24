@@ -9,6 +9,8 @@ export interface BookComplement {
   readonly coverUrl?: string;
   /** The page of the book on Google Books. */
   readonly link: string;
+  /** The language of the volume, as a tag: what its summary is read aloud in. */
+  readonly language?: string;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -17,6 +19,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isHttps = (value: unknown): boolean =>
   typeof value === 'string' && value.startsWith('https://');
 
+const isLanguageTag = (value: unknown): boolean =>
+  typeof value === 'string' && /^[a-z]{2,3}(?:-[a-z\d]{2,8})*$/iu.test(value);
+
 /** Whether a parsed JSON value is the complement of the contract: whole, or not at all. */
 export function isWireBookComplement(value: unknown): value is BookComplement {
   return (
@@ -24,11 +29,19 @@ export function isWireBookComplement(value: unknown): value is BookComplement {
     typeof value['summary'] === 'string' &&
     value['summary'].trim() !== '' &&
     (value['coverUrl'] === undefined || isHttps(value['coverUrl'])) &&
-    isHttps(value['link'])
+    isHttps(value['link']) &&
+    (value['language'] === undefined || isLanguageTag(value['language']))
   );
 }
 
 /** Rebuilt field by field: what the guard did not look at stays out. */
-export function toBookComplement({ summary, coverUrl, link }: BookComplement): BookComplement {
-  return { summary, ...(coverUrl === undefined ? {} : { coverUrl }), link };
+export function toBookComplement(complement: BookComplement): BookComplement {
+  const { summary, coverUrl, link, language } = complement;
+
+  return {
+    summary,
+    ...(coverUrl === undefined ? {} : { coverUrl }),
+    link,
+    ...(language === undefined ? {} : { language }),
+  };
 }

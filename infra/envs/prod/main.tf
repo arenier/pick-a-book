@@ -150,8 +150,7 @@ module "service_account_api" {
   depends_on = [module.secret_manager]
 }
 
-# apps/api. Plain variables in local.api_env; The secrets are in
-# local.api_secret_env.
+# apps/api. Plain variables in local.api_env, secrets in local.api_secret_env.
 module "cloud_run_api" {
   source = "../../modules/cloud-run-service"
 

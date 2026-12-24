@@ -23,7 +23,7 @@ Séparer `edition` dans le type empêche l'écran de mélanger les deux par inad
 
 ### `BookComplement` — jamais conservé (FR-011)
 
-`summary` (non vide), `coverUrl?` (`https`), `link` (`https`).
+`summary` (non vide), `coverUrl?` (`https`), `link` (`https`), `language?` (étiquette de langue).
 
 ### Ports
 

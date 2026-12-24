@@ -7,6 +7,7 @@ const COMPLEMENT = {
   summary: 'Un résumé inventé.',
   coverUrl: 'https://books.example/cover.jpg',
   link: 'https://books.example/volume',
+  language: 'fr',
 };
 
 /** What `readBookComplement` answers to `response`. */
@@ -31,8 +32,8 @@ describe('readBookComplement', () => {
     expect(complement).toStrictEqual(COMPLEMENT);
   });
 
-  it('keeps only the fields of the contract, and goes without a cover', async () => {
-    const { coverUrl: _none, ...bare } = COMPLEMENT;
+  it('keeps only the fields of the contract, and goes without a cover nor a language', async () => {
+    const { coverUrl: _cover, language: _language, ...bare } = COMPLEMENT;
 
     await expect(answerTo(Response.json({ ...bare, rating: 5 }))).resolves.toStrictEqual(bare);
   });
@@ -44,6 +45,7 @@ describe('readBookComplement', () => {
     ['no summary', Response.json({ link: COMPLEMENT.link })],
     ['a blank summary', Response.json({ ...COMPLEMENT, summary: ' ' })],
     ['a link that is not https', Response.json({ ...COMPLEMENT, link: 'javascript:alert(1)' })],
+    ['a language that is not a tag', Response.json({ ...COMPLEMENT, language: 'le français' })],
     ['a cover that is not https', Response.json({ ...COMPLEMENT, coverUrl: 'http://x.test/a' })],
   ])('has none for %s', async (_case, response) => {
     await expect(answerTo(response)).resolves.toBeUndefined();

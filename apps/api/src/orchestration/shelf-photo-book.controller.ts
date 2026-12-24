@@ -100,9 +100,14 @@ function toDetailsResponse(details: BookDetailsDto): BookDetailsDto {
 }
 
 function toComplementResponse(complement: BookComplementDto): BookComplementDto {
-  const { summary, coverUrl, link } = complement;
+  const { summary, coverUrl, link, language } = complement;
 
-  return { summary, ...(coverUrl === undefined ? {} : { coverUrl }), link };
+  return {
+    summary,
+    ...(coverUrl === undefined ? {} : { coverUrl }),
+    link,
+    ...(language === undefined ? {} : { language }),
+  };
 }
 
 function toEditionResponse(edition: EditionDetailsDto): EditionDetailsDto {

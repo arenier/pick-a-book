@@ -41,11 +41,11 @@ dans la liste. Elles ne concernent que les envois du propriétaire. L'API ne ren
 ### 200
 
 ```json
-{ "summary": "…", "coverUrl": "https://…", "link": "https://books.google.com/…" }
+{ "summary": "…", "coverUrl": "https://…", "link": "https://books.google.com/…", "language": "fr" }
 ```
 
 `summary` est toujours présent : du texte brut, à afficher comme tel. `coverUrl` est absent quand Google n'a
-pas de couverture.
+pas de couverture, `language` (étiquette de langue du volume) quand il ne la donne pas.
 
 ### 204
 

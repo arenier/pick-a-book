@@ -12,13 +12,15 @@ import { plainTextOf } from './plain-text.js';
 const ENDPOINT = 'https://www.googleapis.com/books/v1/volumes';
 
 /** What the card shows or the matching compares, and nothing else: not even the identifier. */
-const FIELDS = 'items/volumeInfo(title,subtitle,authors,description,imageLinks/thumbnail,infoLink)';
+const FIELDS =
+  'items/volumeInfo(title,subtitle,authors,description,language,imageLinks/thumbnail,infoLink)';
 
 const volumeInfo = z.object({
   title: z.string(),
   subtitle: z.string().optional(),
   authors: z.array(z.string()).default([]),
   description: z.string().optional(),
+  language: z.string().optional(),
   imageLinks: z.object({ thumbnail: z.string().optional() }).optional(),
   infoLink: z.string().optional(),
 });
@@ -99,7 +101,7 @@ function causeOf(status: number) {
 }
 
 function toVolume(info: z.infer<typeof volumeInfo>): ComplementVolume {
-  const { title, subtitle, authors, description, imageLinks, infoLink } = info;
+  const { title, subtitle, authors, description, language, imageLinks, infoLink } = info;
   return {
     title,
     ...(subtitle === undefined ? {} : { subtitle }),
@@ -107,6 +109,7 @@ function toVolume(info: z.infer<typeof volumeInfo>): ComplementVolume {
     ...(description === undefined ? {} : { summary: plainTextOf(description) }),
     ...(imageLinks?.thumbnail === undefined ? {} : { coverUrl: inHttps(imageLinks.thumbnail) }),
     ...(infoLink === undefined ? {} : { link: inHttps(infoLink) }),
+    ...(language === undefined ? {} : { language }),
   };
 }
 

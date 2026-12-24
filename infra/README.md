@@ -273,7 +273,7 @@ valide.
 Sans clé, l'API n'appelle jamais Google Books et les fiches viennent de la BnF seule (spec 004). Cloud Run
 refuse une révision qui cite un secret vide : la clé se pose donc **avant** d'être attachée à l'API.
 
-1. Déployer une fois : Terraform crée le secret `GOOGLE_BOOKS_API_KEY`, vide.
+1. Déployer une fois : Terraform active l'API Google Books et crée le secret `GOOGLE_BOOKS_API_KEY`, vide.
 2. Créer la clé dans la console Google Cloud, restreinte à l'API « Books », et y lire le quota par jour.
 3. Lui donner sa valeur, lue au clavier pour ne pas la laisser dans l'historique du shell :
 
@@ -285,7 +285,8 @@ refuse une révision qui cite un secret vide : la clé se pose donc **avant** d'
 4. Mettre `google_books_key_has_value = true` dans `infra/envs/prod/prod.auto.tfvars`, par une PR, puis
    déployer.
 5. Ouvrir la fiche d'un livre sans résumé de la BnF. Si rien ne vient, l'API dit pourquoi dans ses logs
-   (« No complement for book… ») : `refused` pour une clé refusée, `quota` pour un quota épuisé.
+   (« No complement for book… ») : `quota` pour un quota épuisé, `refused` pour une clé fausse, restreinte à une
+   autre API ou à d'autres adresses, une API non activée, ou un appel que Google refuse depuis Cloud Run.
 
 Prérequis Cloud Build, une seule fois sur un projet neuf :
 

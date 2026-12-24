@@ -54,7 +54,8 @@ describe('GoogleBooksComplementAdapter, the request it sends', () => {
       q: 'Les jardins de sel Varenne, Odile',
       maxResults: '5',
       printType: 'books',
-      fields: 'items/volumeInfo(title,subtitle,authors,description,imageLinks/thumbnail,infoLink)',
+      fields:
+        'items/volumeInfo(title,subtitle,authors,description,language,imageLinks/thumbnail,infoLink)',
     });
   });
 
@@ -106,6 +107,7 @@ describe('GoogleBooksComplementAdapter, what it reads', () => {
           "Sur l'île, Marthe compte les marées.\nUn soir, la mer & le vent se taisent\u00A0: 3 < 5.\n\nElle part.",
         coverUrl: 'https://books.example/cover?id=1&zoom=1',
         link: 'https://books.example/volume?id=1',
+        language: 'fr',
       },
       { title: 'Les jardins de sel', authors: [] },
     ]);

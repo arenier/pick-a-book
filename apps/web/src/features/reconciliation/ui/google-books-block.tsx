@@ -51,7 +51,9 @@ function Found({ complement }: { readonly complement: BookComplement }) {
         {complement.coverUrl === undefined ? null : (
           <Cover key={complement.coverUrl} url={complement.coverUrl} />
         )}
-        <p className="whitespace-pre-line">{complement.summary}</p>
+        <p lang={complement.language} className="whitespace-pre-line">
+          {complement.summary}
+        </p>
       </div>
       <div className="flex flex-wrap items-center gap-x-4">
         <img

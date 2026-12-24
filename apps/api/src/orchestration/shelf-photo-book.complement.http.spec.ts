@@ -18,6 +18,7 @@ const VOLUME: ComplementVolume = {
   summary: 'Un résumé inventé pour ce test.',
   coverUrl: 'https://books.example/cover.jpg',
   link: 'https://books.example/volume',
+  language: 'fr',
 };
 
 async function aReconciledUpload(api: ReturnType<typeof aRunningReconciliation>) {
@@ -48,6 +49,7 @@ describe('GET /shelf-photos/:id/books/:position/complement', () => {
       summary: 'Un résumé inventé pour ce test.',
       coverUrl: 'https://books.example/cover.jpg',
       link: 'https://books.example/volume',
+      language: 'fr',
     });
   });
 

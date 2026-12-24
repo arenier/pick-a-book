@@ -10,6 +10,7 @@ const FOUND: ComplementState = {
     summary: 'Un résumé inventé.\n\nSa fin.',
     coverUrl: 'https://books.example/cover.jpg',
     link: 'https://books.example/volume',
+    language: 'en',
   },
 };
 const FOUND_WITHOUT_COVER: ComplementState = {
@@ -46,6 +47,21 @@ describe('GoogleBooksBlock', () => {
     const link = screen.getByRole('link', { name: 'Voir sur Google Books (nouvel onglet)' });
     expect(link.getAttribute('href')).toBe('https://books.example/volume');
     expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noreferrer');
+  });
+
+  // A French voice reading English is no reading (WCAG 3.1.2).
+  it('says the language of the summary', () => {
+    const { container } = render(<GoogleBooksBlock state={FOUND} />);
+
+    expect(container.querySelector('p')?.getAttribute('lang')).toBe('en');
+  });
+
+  // Its grey letters disappear on the dark theme, and its terms forbid changing the file.
+  it('keeps a light ground under the logo in both themes', () => {
+    render(<GoogleBooksBlock state={FOUND} />);
+
+    expect(screen.getByRole('img', { name: 'Powered by Google' }).className).toContain('bg-white');
   });
 });
 

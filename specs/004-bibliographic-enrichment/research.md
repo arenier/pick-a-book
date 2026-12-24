@@ -107,10 +107,16 @@ L'API rend le code, l'écran le traduit (ADR 0011). Les libellés français sont
 - **Clé dans l'en-tête `X-Goog-Api-Key`**, vérifié : l'API la lit. Jamais dans l'URL
   (`sensitive-data.md`). La variable `GOOGLE_BOOKS_API_KEY` est **facultative** : absente, aucun appel
   (FR-016). Elle entre dans `SENSITIVE_KEYS`.
-- **Correspondance** : chaque volume devient un `CatalogRecord`, et `matchBook` juge la notice BnF comme
-  une lecture. Seul un verdict `confirmed` compte. Deux précautions, parce que personne ne vérifie ici : un
-  volume dont le titre annonce un autre tome que la notice est écarté, et une notice sans auteur principal
-  n'a pas de complément (le titre seul ne suffit pas).
+- **Correspondance** : c'est le volume de Google qui tient lieu de lecture, et la notice BnF de catalogue.
+  Google écrit ses titres aussi librement qu'une tranche (« Percy Jackson - Tome 2 - La mer des monstres ») ;
+  seule la notice dit ce qui est une série ou un numéro. `matchBook` juge chaque volume seul, et seul un
+  verdict `confirmed` compte. Personne ne vérifie ensuite, donc un volume est aussi écarté si :
+  - son premier auteur n'est pas un auteur principal de la notice (une adaptation cite l'auteur d'origine
+    après le sien) ; une notice sans auteur principal n'a pas de complément ;
+  - il annonce un autre tome, dans son titre ou son sous-titre, ou n'en annonce aucun quand seul le numéro
+    distingue les tomes (« Éternels ») ;
+  - il est seul, ou la notice est seule, à être une intégrale, une adaptation ou une étude, ou à porter
+    ces années-là (« Journal, 1931-1934 »).
 - **Pays** : `country` n'est pas documenté pour `volumes.list` (description publique de l'API, lue le
   24/12/2026), donc pas envoyé. Si Google refuse les appels venus de Cloud Run, les logs disent `refused`.
 - **Délai de 5 s** (SC-003), sans nouvelle tentative. Toute erreur, un 429 compris, donne « pas de

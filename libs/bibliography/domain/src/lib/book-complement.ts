@@ -10,6 +10,8 @@ export interface ComplementVolume {
   readonly coverUrl?: string;
   /** Where the source shows the book. */
   readonly link?: string;
+  /** The language of the volume, as a tag: « fr », « pt-BR ». */
+  readonly language?: string;
 }
 
 /** What the card shows of a complement source, word for word (FR-012, FR-013). */
@@ -17,6 +19,8 @@ export interface BookComplement {
   readonly summary: string;
   readonly coverUrl?: string;
   readonly link: string;
+  /** What its summary is read aloud in. */
+  readonly language?: string;
 }
 
 /**
@@ -25,13 +29,22 @@ export interface BookComplement {
  * only https is let through.
  */
 export function bookComplementOf(volume: ComplementVolume): BookComplement | undefined {
-  const { summary, coverUrl, link } = volume;
+  const { summary, coverUrl, link, language } = volume;
   if (summary === undefined || summary.trim().length === 0 || !isHttps(link)) {
     return undefined;
   }
-  return { summary, ...(isHttps(coverUrl) ? { coverUrl } : {}), link };
+  return {
+    summary,
+    ...(isHttps(coverUrl) ? { coverUrl } : {}),
+    link,
+    ...(isLanguageTag(language) ? { language } : {}),
+  };
 }
 
 function isHttps(address: string | undefined): address is string {
   return address !== undefined && URL.parse(address)?.protocol === 'https:';
+}
+
+function isLanguageTag(language: string | undefined): language is string {
+  return language !== undefined && /^[a-z]{2,3}(?:-[a-z\d]{2,8})*$/iu.test(language);
 }
