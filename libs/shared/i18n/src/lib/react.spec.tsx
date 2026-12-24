@@ -5,6 +5,10 @@ import { createI18n } from './create-i18n';
 import { catalogs } from './fixtures';
 import { I18nProvider, setDefaultI18n, useMessages } from './react';
 
+function Language() {
+  return <p>{useMessages('demo').language}</p>;
+}
+
 function Greeting() {
   const { t } = useMessages('demo');
   return <p>{t('greeting', { name: 'Ada' })}</p>;
@@ -30,5 +34,18 @@ describe('useMessages', () => {
     render(<Greeting />);
 
     expect(screen.getByText('Bonjour Ada')).toBeDefined();
+  });
+
+  // What the browser words itself (the name of a language) follows the texts around it.
+  it('gives the language its texts are in', async () => {
+    const english = await createI18n(catalogs, { language: 'en-GB' });
+
+    render(
+      <I18nProvider i18n={english}>
+        <Language />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByText('en')).toBeDefined();
   });
 });

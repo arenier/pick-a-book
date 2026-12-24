@@ -151,27 +151,27 @@ récents.
 
 **Independent Test** : quickstart § 1 dans le navigateur.
 
-- [ ] T023 [P] [US1] `libs/shared/ui/src/components/description-list.tsx` (+ spec de contrat d'abord) : `<dl>`,
+- [X] T023 [P] [US1] `libs/shared/ui/src/components/description-list.tsx` (+ spec de contrat d'abord) : `<dl>`,
       paires libellé et valeur, parties en exports plats, valeurs longues qui reviennent à la ligne
-- [ ] T024 [P] [US1] `WEB/model/book-details.ts` (+ spec) : types et gardes de la réponse du contrat § 1, tout ou
+- [X] T024 [P] [US1] `WEB/model/book-details.ts` (+ spec) : types et gardes de la réponse du contrat § 1, tout ou
       rien ; un genre inconnu refuse la réponse
-- [ ] T025 [US1] `WEB/api/book-details-api.ts` (+ spec) : `fetch` et `timeout` injectés, **10 s** demandées ;
+- [X] T025 [US1] `WEB/api/book-details-api.ts` (+ spec) : `fetch` et `timeout` injectés, **10 s** demandées ;
       échecs `offline`, `rate_limited`, `unexpected`. Sortir la fonction `ask` commune de
       `WEB/api/reconciliation-api.ts` vers `WEB/api/http.ts`
-- [ ] T026 [US1] `WEB/ui/use-book-card.ts` (+ spec) : états `closed`, `loading`, `failed`, `open` de
+- [X] T026 [US1] `WEB/ui/use-book-card.ts` (prouvé par la spec de la ligne, `confirmed-book.spec.tsx`) : états `closed`, `loading`, `failed`, `open` de
       data-model.md ; une réponse arrivée après la fermeture est ignorée ; rouvrir réaffiche la notice sans
       la redemander, sauf si elle était incomplète
-- [ ] T027 [US1] Textes de la fiche dans `WEB/i18n/{fr,en}.json` : libellés de T002 (ceux de la BnF en
+- [X] T027 [US1] Textes de la fiche dans `WEB/i18n/{fr,en}.json` : libellés de T002 (ceux de la BnF en
       français), attente, notice incomplète, notice très pauvre, source, échecs. Passe
       `/impeccable clarify` sur la phrase de l'édition de référence et celle du prix
-- [ ] T028 [US1] `WEB/ui/book-card.tsx` (+ spec) : genre, langue et titre d'origine, puis résumé avec sa source
+- [X] T028 [US1] `WEB/ui/book-card.tsx` (+ spec) : genre, langue et titre d'origine, puis résumé avec sa source
       et son `lang`, puis source et lien. **Rouge** : chaque absence ne laisse aucun libellé ; notice
       incomplète → la phrase, sans alerte ; `Intl.DisplayNames` pour les langues
-- [ ] T029 [US1] `WEB/ui/reconciled-book-row.tsx` (+ spec) : pour un livre confirmé, titre, auteurs et statut
+- [X] T029 [US1] `WEB/ui/reconciled-book-row.tsx` et `WEB/ui/confirmed-book.tsx` (+ spec) : pour un livre confirmé, titre, auteurs et statut
       forment un `<button aria-expanded>` avec chevron ; « Lu sur la tranche » reste dehors ; les autres
       statuts sont inchangés ; deux fiches ouvertes à la fois ; « Refermer » en bas rend le focus à la
       ligne ; échec → `Alert` avec « Réessayer »
-- [ ] T030 [US4] Spec du shell `apps/web/src/app/app.book-card.spec.tsx` : la fiche s'ouvre depuis l'écran de
+- [X] T030 [US4] Spec du shell `apps/web/src/app/app.book-card.spec.tsx` : la fiche s'ouvre depuis l'écran de
       résultat et depuis le détail d'un envoi, avec le même contenu
 
 ---
@@ -182,10 +182,10 @@ récents.
 
 **Independent Test** : ouvrir une fiche et vérifier que l'avertissement précède toute valeur d'édition.
 
-- [ ] T031 [US2] `WEB/ui/edition-section.tsx` (+ spec) : intitulé « Édition de référence », l'avertissement
+- [X] T031 [US2] `WEB/ui/edition-section.tsx` (+ spec) : intitulé « Édition de référence », l'avertissement
       **avant** les valeurs, puis la `DescriptionList`. **Rouge** : `edition` vide → pas de section ; prix
       présenté comme neuf à la parution ; `FRF` → « 42 F », jamais converti
-- [ ] T032 [US2] Formats selon la langue dans `WEB/ui/edition-section.tsx` : prix, nombre de pages au pluriel
+- [X] T032 [US2] Formats selon la langue dans `WEB/ui/edition-section.tsx` : prix, nombre de pages au pluriel
       i18next (`_one`, `_many`, `_other` en français)
 
 **Checkpoint, PR 2** : `/impeccable audit` sur la fiche, `translations-auditor`, 360 px, texte à 200 %, clair

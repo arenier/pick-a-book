@@ -62,5 +62,6 @@ Google Books n'a de table.
 
 ## Front (`features/reconciliation`)
 
-`BookCardState` : `closed` · `loading` · `failed { failure }` · `open { details, complement }`, où
-`complement` vaut `not_needed` · `searching` · `none` · `found { … }`.
+`BookCardState` : `closed` · `loading { known }` · `failed { failure }` · `open { details, complement }`, où
+`complement` vaut `not_needed` · `searching` · `none` · `found { … }`. `known` est la notice
+incomplète d'une ouverture précédente, gardée à l'écran pendant qu'elle est redemandée.
