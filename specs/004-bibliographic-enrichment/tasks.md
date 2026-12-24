@@ -210,7 +210,7 @@ et sombre. La fiche est livrable sans Google.
 - [X] T035 [P] [US3] Réponses Google **écrites à la main, avec un livre inventé**, dans
       `libs/bibliography/infrastructure/src/lib/google-books/fixtures/`, et leur `README.md`
 - [X] T036 [US3] `INF/google-books/google-books-complement.adapter.ts` (+ spec), selon research § 7. **Rouge** :
-      clé dans l'en-tête `X-Goog-Api-Key`, absente de l'URL ; texte libre, 5 volumes, champs réduits ; mise
+      clé dans l'en-tête `X-Goog-Api-Key`, absente de l'URL ; texte libre, 20 volumes, champs réduits ; mise
       en forme HTML rendue en texte brut sans perte de mots ; image en `http` passée en `https` ; 429, 5xx,
       hors contrat, délai → `ComplementUnavailable`
 - [X] T037 [US3] `APP/lib/get-book-complement.use-case.ts` (+ spec). **Rouge** : résumé BnF présent → `null`

@@ -24,6 +24,9 @@ import {
   SCAN,
 } from './testing/attempt-fixtures.js';
 
+const SUMMARY =
+  'Un résumé inventé, assez long pour dire de quoi parle le livre : une île, ses marées et ceux qui les comptent.';
+
 const command = {
   scanRef: SCAN,
   books: [{ position: 0, title: 'La Peste', author: 'Albert Camus' }],
@@ -33,12 +36,12 @@ const command = {
 const VOLUME: ComplementVolume = {
   title: 'La peste',
   authors: ['Albert Camus'],
-  summary: 'Un résumé inventé.',
+  summary: SUMMARY,
   link: 'https://books.example/volume',
 };
 const FOUND = {
   kind: 'found',
-  complement: { summary: 'Un résumé inventé.', link: 'https://books.example/volume' },
+  complement: { summary: SUMMARY, link: 'https://books.example/volume' },
 };
 
 /** Reads a summary in the records whose identifiers are given, and nothing in the others. */

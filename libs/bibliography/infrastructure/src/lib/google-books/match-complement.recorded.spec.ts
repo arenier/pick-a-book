@@ -11,6 +11,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { readSearchResponse } from '../bnf/sru-response.js';
 import { recorded } from '../testing/bnf-recordings.js';
 
+const SUMMARY =
+  'Un résumé inventé, assez long pour dire de quoi parle le livre : une île, ses marées et ceux qui les comptent.';
+
 /**
  * How a volume of a series is found whichever way Google Books writes it, over the BnF records
  * recorded for the matching: the ones that have a series, a number and a title of their own. The
@@ -80,7 +83,7 @@ describe('matchComplement, on the recorded volumes of series', () => {
         ({ volume, google }) =>
           matchComplement(
             volume.record,
-            [{ ...google, authors: [volume.author], summary: 'Inventé.', link: 'https://x.test/' }],
+            [{ ...google, authors: [volume.author], summary: SUMMARY, link: 'https://x.test/' }],
             MatchingSettings.defaults(),
           ) === undefined,
       )

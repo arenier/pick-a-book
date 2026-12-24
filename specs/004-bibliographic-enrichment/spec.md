@@ -184,7 +184,9 @@ détail d'un envoi réconcilié avant cette feature, puis la fiche d'un de ses l
   BnF, sans modification du contenu, avec l'attribution et le logo exigés par Google et un lien bien
   visible vers la page du livre chez Google Books.
 - **FR-013**: Le bloc DOIT porter un résumé ; il montre aussi la couverture quand Google Books en a une.
-  Un résumé de la BnF l'emporte toujours : le bloc n'apparaît alors pas.
+  Un résumé de la BnF l'emporte toujours : le bloc n'apparaît alors pas. Un texte de moins de
+  80 caractères ne compte pas comme un résumé : le système DOIT alors passer au volume suivant qui
+  correspond.
 - **FR-014**: Le système NE DOIT afficher le bloc que si le livre rendu par Google Books correspond à la
   notice confirmée, selon la même règle que la réconciliation (spec 003, FR-003).
 - **FR-015**: L'absence de réponse, l'erreur, le quota épuisé ou l'absence de correspondance chez

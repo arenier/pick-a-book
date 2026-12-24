@@ -7,6 +7,9 @@ import { errorBodyOf } from '../http/testing/error-body';
 import { aRunningReconciliation } from './testing/running-reconciliation';
 import { someoneElsesAnalysedUpload } from './testing/someone-elses-upload';
 
+const SUMMARY =
+  'Un résumé inventé, assez long pour dire de quoi parle le livre : une île, ses marées et ceux qui les comptent.';
+
 /**
  * What Google Books brings to a card, over real HTTP (specs/004-bibliographic-enrichment,
  * contracts/book-card-api.md §2), on the stub catalogue: position 0 has a BnF summary, 1 has none,
@@ -15,7 +18,7 @@ import { someoneElsesAnalysedUpload } from './testing/someone-elses-upload';
 const VOLUME: ComplementVolume = {
   title: 'Les choses',
   authors: ['Georges Perec'],
-  summary: 'Un résumé inventé pour ce test.',
+  summary: SUMMARY,
   coverUrl: 'https://books.example/cover.jpg',
   link: 'https://books.example/volume',
   language: 'fr',
@@ -46,7 +49,7 @@ describe('GET /shelf-photos/:id/books/:position/complement', () => {
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('no-store');
     await expect(response.json()).resolves.toStrictEqual({
-      summary: 'Un résumé inventé pour ce test.',
+      summary: SUMMARY,
       coverUrl: 'https://books.example/cover.jpg',
       link: 'https://books.example/volume',
       language: 'fr',

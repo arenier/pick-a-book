@@ -122,7 +122,15 @@ L'API rend le code, l'écran le traduit (ADR 0011). Les libellés français sont
 - **Conditions** (lues le 23/12/2026) : pas de copie permanente, pas de modification, logo et lien
   exigés. D'où FR-010 à FR-013.
 - **Requête** : texte libre, titre et premier auteur principal de la notice (la recherche par champ
-  est en panne, ADR 0014), 5 volumes, champs demandés réduits à ce qui s'affiche.
+  est en panne, ADR 0014), 20 volumes, champs demandés réduits à ce qui s'affiche.
+- **20 volumes, pas 5** : en production, le 24/12/2026, « Paroles » de Prévert n'a eu son résumé qu'une
+  fois sur onze, sans erreur dans les logs, alors que le même appel lancé d'un poste en France le trouvait
+  dix fois sur dix, au troisième rang. `country` n'y change rien. Google semble classer autrement selon le
+  serveur qui demande ; la liste reçue par la production n'a pas été vue. D'un poste en France, 42
+  livres du jeu de référence sans résumé de la BnF : 33 en reçoivent un, tous du bon titre et du bon
+  auteur, autant avec 5 volumes qu'avec 20. Le gain attendu est donc en production seulement.
+- **80 caractères au moins** : le premier volume de « L'étranger » porte pour tout résumé une étiquette de
+  39 caractères. Un vrai résumé court (91 caractères vus pour « Manon Lescaut ») reste accepté.
 - **Clé dans l'en-tête `X-Goog-Api-Key`**, vérifié : l'API la lit. Jamais dans l'URL
   (`sensitive-data.md`). La variable `GOOGLE_BOOKS_API_KEY` est **facultative** : absente, aucun appel
   (FR-016). Elle entre dans `SENSITIVE_KEYS`.
