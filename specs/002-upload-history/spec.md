@@ -157,7 +157,8 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
   l'analyse a abouti. Une photo ne porte jamais plus d'un résultat d'analyse abouti.
 - **FR-012**: L'historique et le détail sont accessibles sans authentification, comme l'envoi
   aujourd'hui : quiconque connaît l'adresse de l'application peut les consulter. Risque assumé et
-  consigné (Assumptions) ; il est borné par FR-014 à FR-016.
+  consigné (Assumptions) ; il est borné par FR-014 à FR-016. Vaut jusqu'à la livraison de la
+  [spec 005](../005-authentication/spec.md), qui ferme cet accès.
 - **FR-013**: Cette feature NE DOIT modifier aucun envoi existant par elle-même : consulter
   l'historique ou un détail ne change ni la photo, ni son résultat, ni sa date. Seule la relance
   (FR-011) pose un résultat, et uniquement sur un envoi qui n'en avait pas.
@@ -222,7 +223,8 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
 - Usage mono-utilisateur, toujours sans compte : l'historique est celui de l'identifiant technique
   fixe déjà posé par la spec 001, et contient donc tous les envois conservés à ce jour — y compris
   ceux faits avant la mise en service de cette feature.
-- **Accès ouvert, risque assumé** — décision actée avec le porteur du projet le 27/09/2026. L'API
+- **Accès ouvert, risque assumé** — décision actée avec le porteur du projet le 27/09/2026, jusqu'à la
+  livraison de la [spec 005](../005-authentication/spec.md). L'API
   est publique et sans authentification ; jusqu'ici
   une photo n'était atteignable qu'en connaissant son identifiant, l'historique les rend toutes
   consultables par quiconque connaît l'adresse de l'application. Le risque est jugé acceptable pour
