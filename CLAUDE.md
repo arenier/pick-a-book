@@ -18,7 +18,8 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
   [0003](docs/adr/0003-orchestration-sans-event-bus.md)
 - **Hébergement** Cloud Run + bucket (sauf le front : 0016) · [0004](docs/adr/0004-hebergement-cloud-run.md)
 - **Front et API à la même adresse** — **Firebase Hosting** sert le front et relaie `/api/**` à Cloud Run ; réponse
-  coupée à 60 s, un seul cookie relayé (`__session`), jamais de réponse d'API `public` (à construire, spec 005) ·
+  coupée à 60 s, un seul cookie relayé (`__session`), `Cache-Control` privé sur toute réponse de l'API (à construire,
+  spec 005) ·
   [0016](docs/adr/0016-front-et-api-a-la-meme-adresse.md)
 - **Authentification** — connexion **Google** une fois par appareil, comptes autorisés en configuration, puis session
   de l'API gardée en base (empreinte seule) et cookie `HttpOnly` ; toute route fermée par défaut (à construire,

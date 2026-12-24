@@ -26,33 +26,43 @@ adresse, sur `web.app` : le front appelle l'API par un chemin relatif, jamais pa
 
 ## Conséquences
 
-- Un cookie posé par l'API est accepté partout et accompagne les photos. Le CORS et `WEB_ORIGIN` n'ont plus de raison
-  d'être en production.
-- La page s'affiche sans attendre le réveil de Cloud Run (6 s mesurées), qui se fait pendant la prise de photo.
+- Un cookie posé par l'API est un cookie de première partie, et accompagne les photos. Le CORS n'a plus de raison d'être
+  en production.
+- **L'API connaît son adresse publique par sa configuration** (`WEB_ORIGIN` garde ce rôle), jamais par l'en-tête `Host` :
+  le retour de connexion en dépend. Le site répond aussi sur `firebaseapp.com` ; la page ouverte là mène à la bonne
+  adresse.
+- La page s'affiche sans attendre le réveil de Cloud Run (environ 6 s mesurées), mais **elle ne sait qu'ensuite si
+  l'appareil est reconnu** : elle montre une attente, jamais l'écran de connexion par défaut.
 - **Une réponse de plus de 60 secondes est coupée.** L'analyse continue côté API, et l'écran doit en retrouver le résultat
-  (spec 005, FR-018). Un `POST` coupé n'est pas rejoué ; un `GET` l'est, plusieurs fois : aucune lecture ne doit
-  approcher ce délai.
+  (spec 005, FR-018). Hosting répond alors 502, comme l'API quand le fournisseur échoue : l'écran les distingue par le
+  corps de la réponse, pas par le statut. Un `POST` coupé n'est pas rejoué ; un `GET` l'est, plusieurs fois : aucune
+  lecture ne doit approcher ce délai.
 - **Un seul cookie traverse, `__session`** : tout ce que l'API veut retrouver dans un cookie passe par celui-là.
-- **Un intermédiaire de plus** : `X-Forwarded-For` porte deux adresses par Hosting, une seule en direct. Le réglage
-  `trust proxy` et la limite par source (spec 002) sont à revoir.
-- L'adresse `run.app` reste joignable : la protection est dans l'API, jamais dans Hosting.
-- Une réponse de l'API n'est jamais marquée `public` : Hosting la garderait et la servirait à d'autres.
+- **L'adresse `run.app` reste joignable**, car Hosting l'exige : la protection est dans l'API, jamais dans Hosting.
+- **La limite de requêtes par adresse (spec 002) ne tient plus** : derrière Hosting, l'API ne voit qu'un relais commun à
+  tous, ou une adresse que l'appelant peut inventer en passant par `run.app`. La limite se compte par session pour un
+  appareil reconnu, et par un plafond commun à tous les inconnus. Au pire, un abus retarde une nouvelle connexion ; il
+  ne gêne pas un appareil reconnu.
+- **Toute réponse de l'API porte un `Cache-Control` privé, erreurs comprises** : Hosting garde sinon un 404 dix minutes,
+  et une réponse `public` resterait servie à un appareil déconnecté.
 - L'identité de déploiement de la CI reçoit le droit de publier sur Hosting ; les principes de l'ADR
   [0015](0015-deploiement-par-la-ci-wif-et-apply-approuve.md) ne changent pas.
-- **Firebase ne se retire pas d'un projet Google** une fois ajouté. Seul le site se supprime.
+- **Firebase ne se retire pas d'un projet Google** une fois ajouté. Il y active des API et y crée deux comptes de service,
+  dont les droits sont à réduire. Le projet n'héberge aujourd'hui que pick-a-book.
+- Terraform a besoin du provider `google-beta` pour décrire le site, en plus de `google`.
 - Dépendance de plus à Google, pour le front seulement : ailleurs, n'importe quel serveur qui sert des fichiers et relaie
   `/api` le remplace.
 
 Essai du 24/12/2026, dans un projet jetable : envois de 88 et 147 secondes acceptés, 25 Mo acceptés, 50 secondes de
-traitement acceptées, 70 coupées ; environ 20 ms ajoutées par requête. Le
+traitement acceptées, 70 coupées à l'écran mais menées à leur terme par le service ; environ 20 ms ajoutées par requête. Le
 cookie `__session` a fait l'aller-retour avec `curl` ; il reste à le vérifier dans Safari et Chrome, à la livraison de la
 spec 005 (SC-002).
 
 ### Ce qui la rouvrirait
 
-- Plus d'une analyse sur cent dépasse 60 secondes → rendre l'analyse asynchrone, ce qui touche l'ADR
+- Plus d'une analyse sur cent dépasse 60 secondes, sur 30 jours → rendre l'analyse asynchrone, ce qui touche l'ADR
   [0003](0003-orchestration-sans-event-bus.md), ou faire servir le front par l'API.
-- Le trafic dépasse durablement le palier gratuit de Hosting (360 Mo par jour, photos comprises) → faire servir le front
+- Hosting est facturé deux mois de suite (palier gratuit : 360 Mo par jour, photos comprises) → faire servir le front
   par l'API.
 
 ## Alternatives écartées

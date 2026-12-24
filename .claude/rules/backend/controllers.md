@@ -19,8 +19,8 @@ change that delivers spec 005: until then every route is open (spec 002, FR-012)
   one forgotten is the open one.
 - **A refusal is the same whether the resource exists or not.**
 - **No `GET` changes what the user owns or starts paid work**: `SameSite=Lax` lets another site trigger one.
-- **No API response is `public` in `Cache-Control`**: Firebase Hosting would keep it and serve it to
-  others ([ADR 0016](../../../docs/adr/0016-front-et-api-a-la-meme-adresse.md)).
+- **Every API response carries a private `Cache-Control`, errors included**: Firebase Hosting keeps a
+  bare 404 for ten minutes, and would serve a `public` answer to a device signed out since ([ADR 0016](../../../docs/adr/0016-front-et-api-a-la-meme-adresse.md)).
 
 ## Thin
 

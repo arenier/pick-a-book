@@ -36,7 +36,9 @@ redemande rien.
    qu'il avait demandée.
 3. **Given** un appareil reconnu, **When** il rouvre l'application, **Then** elle s'ouvre sans rien demander ni passer
    par Google.
-4. **Given** la page de Google, **When** il renonce, **Then** il revient à l'écran de connexion, sans message
+4. **Given** un appareil reconnu et une application en veille, **When** il la rouvre, **Then** la page dit qu'elle se
+   prépare ; elle ne montre pas l'écran de connexion en attendant de savoir.
+5. **Given** la page de Google, **When** il renonce, **Then** il revient à l'écran de connexion, sans message
    d'erreur.
 
 ---
@@ -95,6 +97,8 @@ reconnecter.
   l'écran invite à ouvrir l'adresse dans le navigateur.
 - **Retour en arrière, ou page de retour rechargée** après la connexion : l'utilisateur arrive dans l'application ou
   sur l'écran de connexion, jamais sur une erreur sans issue.
+- **Connexion abandonnée ou lancée deux fois** : une connexion inachevée ne ferme pas l'accès d'un appareil déjà
+  reconnu.
 - **Plusieurs onglets** : se déconnecter dans l'un ferme aussi l'accès des autres à leur prochaine demande.
 - **Aucun compte autorisé configuré** en production : l'application ne démarre pas, plutôt que de s'ouvrir à tous.
 - **Navigation privée, ou stockage effacé** : l'appareil redevient inconnu, sans message d'erreur.
@@ -110,7 +114,8 @@ reconnecter.
 - **FR-001**: Tout contenu et toute action de l'application DOIVENT être refusés à un appareil non reconnu : envois,
   photos, vignettes, livres, fiches, analyses et relances, par quelque adresse qu'on les demande. Restent ouverts la
   page elle-même, la connexion et le contrôle de bonne santé, qui ne dit rien du contenu.
-- **FR-002**: Un refus NE DOIT PAS permettre de savoir si ce qui est demandé existe.
+- **FR-002**: Un refus NE DOIT PAS permettre de savoir si ce qui est demandé existe : la réponse est la même dans les
+  deux cas.
 - **FR-003**: Une adresse ajoutée à l'avenir DOIT être protégée d'office ; l'ouvrir DOIT être un choix explicite.
 
 **Se connecter**
@@ -138,6 +143,10 @@ reconnecter.
 - **FR-013**: En production, l'application NE DOIT PAS démarrer sans compte autorisé ni sans de quoi parler à Google. En
   développement, une connexion factice suffit ; elle NE DOIT PAS pouvoir être activée en production.
 
+- **FR-020**: Ce que fait un inconnu NE DOIT PAS gêner un appareil reconnu : les limites de requêtes d'un appareil
+  reconnu ne sont pas partagées avec les autres visiteurs. Les demandes des inconnus, connexions comprises, DOIVENT
+  rester plafonnées, même si leur origine est falsifiée.
+
 **Reprendre la main**
 
 - **FR-014**: L'utilisateur DOIT pouvoir se déconnecter d'un appareil, ou de tous à la fois.
@@ -150,7 +159,8 @@ reconnecter.
 - **FR-017**: L'application DOIT avoir une adresse courte, à son nom, qu'elle ne partage avec aucun autre site.
   L'ancienne DOIT mener à la nouvelle.
 - **FR-018**: Une analyse trop longue pour que sa réponse revienne à l'écran NE DOIT PAS être annoncée comme une panne :
-  l'écran DOIT retrouver le résultat une fois l'analyse finie, sans en lancer une seconde.
+  l'écran DOIT continuer d'attendre et montrer le résultat dès qu'il existe, sans lancer une seconde analyse, dans la
+  limite des 2 minutes de la spec 001 (FR-004). Au-delà, il dit que l'analyse prend trop de temps, comme aujourd'hui.
 - **FR-019**: Le contenu DOIT rester rattaché à son propriétaire, comme aujourd'hui, pour que d'autres façons de se
   connecter puissent s'ajouter sans déplacer les données.
 
@@ -175,8 +185,8 @@ reconnecter.
 - **SC-004**: Après une déconnexion de tous les appareils, plus aucun n'accède au contenu au bout d'une minute.
 - **SC-005**: Une recherche de la preuve d'un appareil reconnu dans les journaux, les adresses, la base et une sauvegarde
   ne trouve rien ; celle de l'adresse d'un compte autorisé dans le dépôt et les journaux non plus.
-- **SC-006**: Sur un appareil reconnu, aucun écran ne s'ouvre plus lentement qu'avant de façon perceptible (moins de
-  100 millisecondes d'écart).
+- **SC-006**: Sur un appareil reconnu, et une fois l'application réveillée, aucun écran ne s'ouvre plus lentement
+  qu'avant de façon perceptible (moins de 100 millisecondes d'écart).
 
 ## Assumptions
 
@@ -192,6 +202,8 @@ reconnecter.
   photos d'étagères, il ne l'est plus pour une bibliothèque et des envies.
 - **Elle est livrée avant la spec 006**, qui apporte les premières données personnelles.
 - **Les photos sont aujourd'hui gardées un an par le navigateur** (spec 002) : FR-016 oblige à revoir cette règle.
+- **Le réveil de l'application** (environ 6 secondes après une pause) existe déjà aujourd'hui ; il retarde désormais le
+  moment où l'on sait si l'appareil est reconnu. Le raccourcir est un sujet à part.
 - **FR-018 vient du changement d'adresse** : le nouvel hébergement coupe une réponse au bout de 60 secondes
   ([ADR 0016](../../docs/adr/0016-front-et-api-a-la-meme-adresse.md)). L'analyse la plus longue des sept jours
   précédant cette spec a pris 33 secondes : le cas est rare.

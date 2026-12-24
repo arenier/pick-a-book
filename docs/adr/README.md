@@ -66,6 +66,9 @@ le fichier en conflit à chaque PR parallèle, et le premier à dériver.
 | **Déprécié** | Ne s'applique plus, sans remplaçant (fonctionnalité retirée, technologie abandonnée). |
 | **Remplacé par [NNNN]** | Une décision plus récente prend le dessus. Le nouveau porte « Remplace [NNNN] », dans la même PR. |
 
+Quand un ADR n'en remplace un autre qu'en partie, l'ancien reste accepté et sa ligne de statut dit ce qui ne vaut plus :
+« accepté, sauf X, remplacé par [NNNN] ».
+
 Il n'y a pas de statut « proposé » : tant que la décision se discute, elle vit dans l'issue et la
 PR, pas sur `main`. Ce qui reste à éprouver après la décision (un essai, une mesure) est une
 conséquence, suivie par une issue ou une fiche de dette, pas un état de l'ADR.

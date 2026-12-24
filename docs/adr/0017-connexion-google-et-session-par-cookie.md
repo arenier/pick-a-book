@@ -15,25 +15,39 @@ il ne doit presque jamais se reconnecter. Un appareil perdu doit pouvoir être f
 garde en base.**
 
 - **Connexion** par OpenID Connect, menée côté API (code d'autorisation, avec PKCE), limitée à l'identité du compte. Seuls
-  entrent les comptes d'une liste posée en configuration, dont l'adresse est vérifiée par Google.
+  entrent les comptes dont l'adresse, vérifiée par Google, est dans une liste posée en configuration.
 - **Session** : un identifiant tiré au hasard, dans le cookie `__session` (`HttpOnly`, `Secure`, `SameSite=Lax`). La base
-  n'en garde que l'empreinte, avec le compte et la date du dernier usage. Elle expire après 180 jours sans usage.
-- **Vérification** à chaque requête, dans l'API : la session existe, n'a pas expiré, et son compte est toujours autorisé.
+  n'en garde que l'empreinte, avec celle de l'adresse du compte et la date du dernier usage. Elle expire après 180 jours
+  sans usage.
+- **Connexion en cours** : Hosting ne relaie qu'un cookie, `__session` porte donc aussi cet état. C'est un enregistrement
+  distinct en base, valable dix minutes, à usage unique et lié au navigateur, qui garde ce que le retour de Google doit
+  prouver (`state`, `nonce`, vérificateur PKCE) et l'adresse demandée. Il n'ouvre aucun accès. L'identifiant est toujours
+  renouvelé à la réussite. Un appareil déjà reconnu garde sa session : on ne lui ouvre pas de connexion.
+- **Vérification** à chaque requête, dans l'API : la session existe, n'a pas expiré, et l'adresse de son compte est
+  toujours dans la liste.
 - **Toute route est fermée par défaut.** En ouvrir une est une déclaration explicite sur la route, avec sa raison.
 - Aucun jeton de Google n'est gardé, ni envoyé au front.
+
+C'est une seule décision : Google sans session obligerait à y repasser sans cesse, une session sans connexion n'identifie
+personne, et les deux ne protègent que si aucune route n'y échappe.
 
 ## Conséquences
 
 - Fermer un appareil, ou tous, c'est supprimer des lignes : l'effet est immédiat.
-- Une lecture en base de plus par requête, par clé indexée. La base devient nécessaire pour servir une photo.
+- Une lecture en base de plus par requête, par clé indexée. La date du dernier usage et le cookie ne sont renouvelés
+  qu'une fois par jour au plus : 180 jours glissants, à un jour près, sans une écriture par requête. La base devient
+  nécessaire pour servir une photo.
 - Si Google est en panne, les appareils reconnus continuent ; seules les nouvelles connexions attendent.
 - **Un client OAuth est à créer à la main** dans la console de Google, par nous et par quiconque installe le projet. Son
-  secret va dans Secret Manager ; la liste des comptes, donnée personnelle, n'entre jamais dans le dépôt.
+  secret va dans Secret Manager ; la liste des comptes, donnée personnelle, n'entre jamais dans le dépôt. Google
+  recommande d'identifier un compte par son `sub` plutôt que par son adresse ; la liste étant faite d'adresses, le garder
+  n'apporterait rien ici.
 - Le développement et les tests se connectent par un double, que la configuration de production refuse.
 - `SameSite=Lax` empêche un autre site d'agir au nom de l'utilisateur, à condition qu'**aucun `GET` ne modifie le
   contenu ni ne lance un travail payant**.
 - Les photos ne peuvent plus être gardées un an sans question : le navigateur redemande à l'API avant de les réafficher.
-- Le contenu reste rattaché à `OWNER_ID`, pas au compte Google : un autre service de connexion s'ajoute sans migration.
+- Le contenu reste rattaché à `OWNER_ID`, pas au compte Google : un autre service de connexion s'ajoute derrière la
+  même session, sans migration.
 - Rules modifiées : [`controllers.md`](../../.claude/rules/backend/controllers.md) (routes fermées par défaut) et
   [`sensitive-data.md`](../../.claude/rules/backend/sensitive-data.md) (session et comptes).
 
@@ -41,7 +55,8 @@ garde en base.**
 
 - Un second propriétaire, avec son propre contenu → une notion de compte dans le modèle, et la question d'un service
   d'identité complet.
-- Un utilisateur sans compte Google → un second service de connexion derrière la même session.
+- La lecture de la session ajoute plus de 100 ms à une requête sur vingt, sur 7 jours, application réveillée → une
+  session signée, avec une liste des sessions fermées.
 
 ## Alternatives écartées
 
