@@ -24,6 +24,8 @@ avant le code — `specs/NNN-nom-feature/` en reste la source de vérité durabl
         │
 /speckit-implement       exécute tasks.md — TDD, une tâche à la fois
         │
+/simplify               (lancé par le hook after_implement) nettoie le code écrit, à comportement constant
+        │
 /impeccable audit       (interface seulement) relecture de l'écran, détecteur compris, avant la PR
         │
 /speckit-taskstoissues   (optionnel) convertit tasks.md en issues GitHub, pour un suivi partagé
@@ -105,8 +107,26 @@ frontières de bounded context au fil de l'exécution, pas en rattrapage après 
 
 Une tâche qui dessine un écran passe par `/impeccable`, sous les rules du dépôt
 ([`.claude/rules/frontend/impeccable.md`](../.claude/rules/frontend/impeccable.md)). Avant la PR,
-l'écran touché passe par `/impeccable audit`, qui lance aussi le détecteur du skill ; ce qu'il
-trouve se corrige dans la PR.
+et après le `/simplify` de l'étape 7 bis, l'écran touché passe par `/impeccable audit`, qui lance
+aussi le détecteur du skill ; ce qu'il trouve se corrige dans la PR.
+
+### 7 bis. `/simplify` — le code écrit, avant la PR
+
+`/speckit-implement` le lance de lui-même à la fin de chaque exécution, par le hook
+`after_implement` de [`.specify/extensions.yml`](../.specify/extensions.yml). Une feature livrée en
+plusieurs PR y passe donc à chaque PR. Le skill est fourni par Claude Code ; il cherche les
+réutilisations manquées, la complexité inutile et le travail superflu, puis applique ses
+corrections. Il ne cherche pas les bugs : c'est le rôle de la revue de PR.
+
+- **Périmètre** : le code de la branche depuis `origin/main`, commits compris. Une exécution qui n'a
+  changé que de la doc ou des specs s'en passe.
+- **À comportement constant** : c'est le *refactor* du cycle TDD. Les tests existants restent verts
+  sans qu'on change ce qu'ils affirment. Une correction qui demande un autre comportement repasse
+  par la spec.
+- **Les rules du dépôt l'emportent.** En particulier, les copies voulues ne se fusionnent pas :
+  contrat d'API recopié dans une slice, types semblables de deux contextes
+  ([`fix-twins.md`](../.claude/rules/shared/fix-twins.md), « Look-alikes that are not twins »).
+- **Après lui**, `yarn check` repasse, puis `/impeccable audit` si un écran a changé.
 
 ### 8. `/speckit-taskstoissues` — optionnel
 

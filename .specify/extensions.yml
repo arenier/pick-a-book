@@ -1,0 +1,14 @@
+# Hooks read by the generated speckit-* skills. They live here because a Spec Kit update
+# overwrites the skills themselves.
+installed: []
+
+hooks:
+  after_implement:
+    # `simplify` ships with Claude Code: nothing to install.
+    - extension: simplify
+      command: simplify
+      enabled: true
+      optional: false
+      description: >-
+        Clean up the code this run changed, before the PR. Frame and limits:
+        docs/spec-driven-development.md, step 7 bis.

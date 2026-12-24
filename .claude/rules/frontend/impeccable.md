@@ -19,7 +19,7 @@ rules win over the skill's reflexes.
 |---|---|---|
 | After `/speckit-specify`, before `/speckit-plan` | `/impeccable shape <surface>` | The confirmed brief, saved as `specs/NNN-*/design-brief.md`; the « Design Brief » line of `.specify/templates/plan-template.md` makes the plan read it |
 | `/speckit-implement`, a task that draws a screen | `/impeccable` with the task's request | The screen's code, tests first |
-| Before the PR, on the changed UI | `/impeccable audit <surface>` — it also runs the skill's bundled detector | Findings fixed in the PR, or a written exception |
+| Before the PR, after the `/simplify` that ends `/speckit-implement`, on the changed UI | `/impeccable audit <surface>` — it also runs the skill's bundled detector | Findings fixed in the PR, or a written exception |
 | On request | `critique`, `polish`, `clarify`, `harden`, `adapt`, `layout`, `typeset` | A pass on one named screen |
 
 - **The plan reads the brief, new or existing.** `setup-plan.sh` copies the template only when
