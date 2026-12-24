@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T22:44:20.152Z",
+  "generatedAt": "2026-12-24T09:30:52.000Z",
   "title": "Design System: pick-a-book",
   "extensions": {
     "colorMeta": {
@@ -177,7 +177,7 @@
       },
       "book-title": {
         "displayName": "Titre de livre",
-        "purpose": "Le titre d’un livre détecté, et rien d’autre."
+        "purpose": "Le titre d’un livre, lu ou donné par la BnF, et son titre d’origine ; rien d’autre."
       },
       "body": {
         "displayName": "Body",
@@ -186,6 +186,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Boutons, dates, textes secondaires ; plancher de 14 px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Intertitre d’une fiche, décompte de la liste, statut d’un livre ambigu."
       }
     },
     "shadows": [
@@ -257,6 +261,29 @@
       "description": "Le titre d’un livre détecté en Literata 600, suivi de l’auteur.",
       "html": "<ul class=\"ds-books\" role=\"list\"><li><span class=\"ds-book-title\">La Peste</span> — Albert Camus</li><li><span class=\"ds-book-title\">Les Misérables</span></li></ul>",
       "css": ".ds-books { margin: 0; padding-left: 20px; list-style: disc; font: 400 1rem/1.5 system-ui, sans-serif; color: var(--foreground, oklch(0.145 0 0)); overflow-wrap: anywhere; } .ds-book-title { font-family: Literata, ui-serif, Georgia, serif; font-weight: 600; }"
+    },
+    {
+      "name": "Statut d’un livre",
+      "kind": "custom",
+      "refersTo": "status-label",
+      "description": "Un mot après une icône, sans couleur ; l’encre pour le seul statut qui attend un choix.",
+      "html": "<div class=\"ds-statuses\"><span class=\"ds-status\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Confirmé</span><span class=\"ds-status ds-status-attention\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>Ambigu</span></div>",
+      "css": ".ds-statuses { display: flex; flex-direction: column; gap: 8px; } .ds-status { display: inline-flex; align-items: flex-start; gap: 6px; font: 400 1rem/1.5 system-ui, sans-serif; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-status svg { margin-top: 4px; flex-shrink: 0; } .ds-status-attention { font-weight: 500; color: var(--foreground, oklch(0.145 0 0)); }"
+    },
+    {
+      "name": "Ligne d’un livre confirmé",
+      "kind": "custom",
+      "refersTo": "book-row",
+      "description": "La forme de la BnF et le statut ; la ligne entière déplie la fiche.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-row-button\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-row-text\"><span><span class=\"ds-row-title\">Les choses</span> — Perec, Georges</span><span class=\"ds-status\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Confirmé</span></span><svg class=\"ds-row-chevron\" aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div>",
+      "css": ".ds-row { padding: 12px 0; border-bottom: 1px solid var(--border, oklch(0.922 0 0)); } .ds-row-button { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: none; border-radius: 8px; background: transparent; color: var(--foreground, oklch(0.145 0 0)); font: 400 1rem/1.5 system-ui, sans-serif; text-align: left; } .ds-row-button:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.6 0 0)) 50%, transparent); } .ds-row-text { display: flex; flex-direction: column; gap: 4px; } .ds-row-title { font-family: Literata, ui-serif, Georgia, serif; font-weight: 600; } .ds-row-chevron { margin-top: 2px; flex-shrink: 0; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-status { display: inline-flex; align-items: flex-start; gap: 6px; font: 400 1rem/1.5 system-ui, sans-serif; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-status svg { margin-top: 4px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Édition de référence",
+      "kind": "custom",
+      "description": "L’avertissement, puis les valeurs que la notice donne, et elles seules.",
+      "html": "<section class=\"ds-edition\"><h2>Édition de référence</h2><p>Le livre de l’étagère peut être d’une autre édition : son prix, son format et son nombre de pages peuvent différer.</p><dl><div><dt>Éditeur</dt><dd>Julliard, 1965</dd></div></dl></section>",
+      "css": ".ds-edition { font: 400 1rem/1.5 system-ui, sans-serif; color: var(--foreground, oklch(0.145 0 0)); } .ds-edition h2 { margin: 0 0 4px; font: 500 1rem/1.5 system-ui, sans-serif; } .ds-edition p { margin: 0 0 12px; font-size: 0.875rem; line-height: 1.43; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-edition dl { display: flex; flex-direction: column; gap: 8px; margin: 0; } .ds-edition dl > div { display: flex; flex-wrap: wrap; column-gap: 12px; } .ds-edition dt { width: 8rem; color: var(--muted-foreground, oklch(0.52 0 0)); } .ds-edition dd { flex: 1 1 10rem; margin: 0; overflow-wrap: anywhere; }"
     }
   ],
   "narrative": {
@@ -273,32 +300,32 @@
     "rules": [
       {
         "name": "La règle de la seule voix",
-        "body": "Une seule action primaire par écran, en encre de catalogue ; les",
+        "body": "Une seule action primaire par écran, en encre de catalogue ; les autres sont en contour ou fantôme.",
         "section": "colors"
       },
       {
         "name": "La règle du mot écrit",
-        "body": "Une couleur redouble toujours un texte, elle ne le remplace jamais :",
+        "body": "Une couleur redouble toujours un texte, elle ne le remplace jamais : un niveau de confiance s'écrit en toutes lettres (« Confiance élevée »), un échec se dit. Le statut d'un livre n'a même pas de couleur : un mot, une icône, et l'encre pour celui qui demande un choix.",
         "section": "colors"
       },
       {
         "name": "La règle des deux thèmes",
-        "body": "Toute couleur se vérifie en clair et en sombre ; une valeur qui",
+        "body": "Toute couleur se vérifie en clair et en sombre ; une valeur qui échoue à WCAG 2.2 AA dans l'un des deux est corrigée dans la note 0002 avant d'être utilisée.",
         "section": "colors"
       },
       {
         "name": "La règle de la notice",
-        "body": "Literata est réservée aux titres de livres. Un intitulé d'écran, un",
+        "body": "Literata est réservée aux titres de livres. Un intitulé d'écran, un bouton ou un message en serif brouillerait le seul repère typographique de la liste.",
         "section": "typography"
       },
       {
         "name": "La règle des 14 px",
-        "body": "Aucun texte à lire sous 14 px ; un composant copié qui descend plus bas",
+        "body": "Aucun texte à lire sous 14 px ; un composant copié qui descend plus bas (le `Badge` de shadcn/ui, à 12 px) remonte à 14 px à l'import.",
         "section": "typography"
       },
       {
         "name": "La règle de la fiche à plat",
-        "body": "Pas d'ombre portée pour hiérarchiser : une information plus",
+        "body": "Pas d'ombre portée pour hiérarchiser : une information plus importante l'est par sa place, sa graisse ou son texte, jamais par son élévation.",
         "section": "elevation"
       }
     ],
@@ -309,12 +336,14 @@
       "**Do** écrire en toutes lettres tout statut ou niveau de confiance porté par une couleur.",
       "**Do** réserver Literata 600 aux titres de livres.",
       "**Do** vérifier chaque écran en clair et en sombre.",
+      "**Do** dire d'où vient une information, à côté d'elle : la BnF, Google Books ou la tranche.",
       "**Do** dimensionner en `min-h-*` ce qui peut s'allonger (une traduction, un titre long)."
     ],
     "donts": [
       "**Don't** emprunter les codes de la librairie en ligne : bandeaux promo, étoiles, prix barrés, carrousels de couvertures.",
       "**Don't** habiller l'écran en bouquinerie d'autrefois : fond crème, texture de papier jauni, ornements.",
       "**Don't** mettre en avant jauges, pourcentages, scores ou graphiques comme dans un tableau de bord.",
+      "**Don't** colorer le statut d'un livre, ni mettre un prix ou une couverture en vedette.",
       "**Don't** introduire une couleur d'accent hors de `primary`, ni une couleur qui ne dit rien.",
       "**Don't** utiliser une ombre pour hiérarchiser.",
       "**Don't** charger une police ou une icône depuis un CDN.",

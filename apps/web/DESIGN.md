@@ -43,6 +43,11 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.025em"
+  title:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.5
   book-title:
     fontFamily: "Literata, ui-serif, Georgia, serif"
     fontWeight: 600
@@ -105,6 +110,20 @@ components:
     textColor: "{colors.foreground}"
     rounded: "{rounded.lg}"
     padding: "12px"
+  book-row:
+    textColor: "{colors.foreground}"
+    typography: "{typography.body}"
+    padding: "12px 0"
+  status-label:
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.body}"
+  status-label-attention:
+    textColor: "{colors.foreground}"
+    typography: "{typography.title}"
+  google-books-block:
+    textColor: "{colors.foreground}"
+    typography: "{typography.body}"
+    padding: "16px 0"
 ---
 
 # Design System: pick-a-book
@@ -179,8 +198,10 @@ couleur existe en clair et en sombre (clé suffixée `-dark` dans l'en-tête) ; 
 - **Papier** (`background`, `card`) : le fond de page et des cartes ; en sombre, la carte se détache
   d'un cran plus clair que la page.
 - **Gris de marge** (`muted`, `muted-foreground`) : le fond des emplacements vides (vignette
-  indisponible) et le texte secondaire (date d'envoi, accroche sous le titre de l'application).
-- **Filet** (`border`) : la bordure décorative des cartes ; aucun sens ne repose sur elle.
+  indisponible) et le texte secondaire (date d'envoi, accroche sous le titre de l'application,
+  statut d'un livre, intitulés et source d'une fiche).
+- **Filet** (`border`) : la bordure décorative des cartes, et le trait entre deux livres ou autour
+  du bloc Google Books ; aucun sens ne repose sur elle.
 - **Trait de champ** (`input`) : la bordure d'un champ, assez contrastée (3:1) pour qu'on le voie.
 - **Anneau de focus** (`ring`) : l'anneau de 3 px du focus clavier, à 50 % d'opacité.
 
@@ -190,7 +211,8 @@ couleur existe en clair et en sombre (clé suffixée `-dark` dans l'en-tête) ; 
 autres sont en contour ou fantôme.
 
 **La règle du mot écrit.** Une couleur redouble toujours un texte, elle ne le remplace jamais :
-un niveau de confiance s'écrit en toutes lettres (« Confiance élevée »), un échec se dit.
+un niveau de confiance s'écrit en toutes lettres (« Confiance élevée »), un échec se dit. Le statut
+d'un livre n'a même pas de couleur : un mot, une icône, et l'encre pour celui qui demande un choix.
 
 **La règle des deux thèmes.** Toute couleur se vérifie en clair et en sombre ; une valeur qui
 échoue à WCAG 2.2 AA dans l'un des deux est corrigée dans la note 0002 avant d'être utilisée.
@@ -209,8 +231,11 @@ Le contraste entre les deux suffit à hiérarchiser la liste.
 
 - **Headline** (700, 1,875 rem, interligne serré, approche −0,025 em) : le nom de l'application en
   tête du cadre, l'unique `<h1>`.
-- **Book title** (Literata 600, taille du texte qui l'entoure) : le titre d'un livre détecté, en
-  ligne dans sa phrase (« *La Peste* — Albert Camus »).
+- **Title** (500, 1 rem, interligne 1,5) : l'intertitre d'une fiche (« Édition de référence »), le
+  décompte en tête de la liste et le statut d'un livre ambigu.
+- **Book title** (Literata 600, taille du texte qui l'entoure) : le titre d'un livre, lu sur la
+  tranche ou donné par la BnF, et son titre d'origine, en ligne dans sa phrase (« *La Peste* —
+  Albert Camus »).
 - **Body** (400, 1 rem, interligne 1,5) : le texte courant, les listes de livres, les messages.
   Un champ de saisie garde 16 px sur mobile, sans quoi Safari iOS zoome à la mise au point.
 - **Label** (500, 0,875 rem) : les boutons, les dates, les textes secondaires. Jamais moins de
@@ -252,8 +277,9 @@ importante l'est par sa place, sa graisse ou son texte, jamais par son élévati
 
 Des coins doucement arrondis, dérivés d'un rayon unique de 10 px : 8 px pour les boutons et les
 champs, 10 px pour les cartes et les alertes, 6 px pour les vignettes. Aucune forme décorative, ni
-pastille, ni silhouette propre : les seules images sont les photos d'étagères, recadrées au format
-3:2 dans l'historique et affichées en entier, sans recadrage, à l'aperçu et au détail.
+pastille, ni silhouette propre. Les photos d'étagères sont recadrées au format 3:2 dans l'historique
+et affichées en entier, sans recadrage, à l'aperçu et au détail. Deux autres images existent, toutes
+deux dans le bloc Google Books : la couverture d'un livre et le logo de Google.
 
 ## Components
 
@@ -268,7 +294,9 @@ Des boutons nets et sans effet, qui disent l'action en un ou deux mots.
   Les transitions s'arrêtent sous `prefers-reduced-motion`.
 - **Outline :** filet et fond papier, pour les actions secondaires et la navigation (un lien
   `<a>` qui prend l'allure d'un bouton reste un lien).
-- **Ghost, secondary, link, destructive :** déclarés, pour les actions de troisième rang.
+- **Ghost :** sans fond ni filet, pour une action de troisième rang : « Refermer » au bas d'une
+  fiche.
+- **Secondary, link, destructive :** déclarés, pas encore employés.
 
 ### Inputs / Fields
 
@@ -302,6 +330,27 @@ Des boutons nets et sans effet, qui disent l'action en un ou deux mots.
 - **Spinner :** une icône qui tourne, à 16 px, purement décorative ; elle s'arrête sous
   `prefers-reduced-motion`. Elle accompagne toujours une phrase qui dit ce qu'on attend, jamais
   seule.
+- **Attente d'un complément :** une seule ligne en texte secondaire à 14 px, qui s'efface sans un mot
+  si rien ne vient (« Recherche d'un résumé… »).
+
+### Status label
+
+Le statut d'un livre, dit en mots après une icône de 16 px à la silhouette propre à chaque statut.
+
+- **Quiet :** gris de marge, pour ce qui ne demande rien (« Confirmé », « Inconnu du
+  catalogue », « Non vérifié »).
+- **Attention :** encre et graisse 500, pour le seul statut qui attend un choix, l'ambigu.
+- **Jamais de couleur**, et l'icône reste décorative : le mot dit tout.
+
+### Book row
+
+Une ligne par livre, dans l'ordre de l'étagère, séparée de la suivante par un filet ; 12 px d'air en
+haut et en bas, sans carte.
+
+- **Livre confirmé :** la forme de la BnF d'abord, puis le statut. Ce qui a été lu sur la tranche
+  vient dessous, en texte secondaire, seulement s'il diffère. La ligne entière est le bouton qui
+  déplie la fiche, avec un chevron de 20 px qui se retourne.
+- **Autre livre :** la lecture et son statut, sans rien à ouvrir.
 
 ### Navigation
 
@@ -311,8 +360,32 @@ Des boutons nets et sans effet, qui disent l'action en un ou deux mots.
 ### Book title (signature)
 
 Le titre d'un livre, en Literata 600, en ligne dans sa phrase et suivi de l'auteur quand la
-tranche l'a montré. C'est la seule marque typographique propre au produit : la liste des livres
-détectés se lit par ses titres.
+tranche ou la BnF le donne. C'est la seule marque typographique propre au produit : la liste des
+livres se lit par ses titres.
+
+### Book card (signature)
+
+La fiche d'un livre confirmé se déplie sous sa ligne, sans cadre ni changement de page. Ses parties
+se suivent à 16 px : l'œuvre (genre, langue, titre d'origine) et son résumé, puis l'édition de
+référence, puis la source.
+
+- **Ce que la notice ne dit pas ne laisse aucune trace :** ni ligne vide, ni « inconnu ».
+- **Édition de référence :** son avertissement, en texte secondaire, précède toujours ses valeurs, car
+  le livre de l'étagère peut être d'une autre édition.
+- **Liste de valeurs :** l'intitulé en gris de marge sur 8 rem, la valeur à côté ; elle passe dessous
+  quand le texte est agrandi, sans point de rupture.
+- **Prix :** tel qu'imprimé, francs compris, dans le texte courant ; jamais mis en avant.
+- **Source :** en texte secondaire à 14 px, avec un lien souligné vers la notice, haut de 44 px.
+
+### Google Books block
+
+Le résumé de Google Books, quand la BnF n'en a pas, est tenu à part entre deux filets.
+
+- **Couverture :** 5 rem de large, coins de 6 px, à gauche du début du résumé ; au-dessus quand le
+  texte est agrandi, absente si elle ne se charge pas.
+- **Logo :** le fichier de Google sans modification (62 × 30 px), sur un fond blanc même en sombre,
+  car ses lettres grises ne se lisent pas sur l'encre. C'est le seul blanc fixe du système.
+- **Lien :** souligné, haut de 44 px, vers la page du livre chez Google.
 
 ## Do's and Don'ts
 
@@ -326,6 +399,7 @@ détectés se lit par ses titres.
 - **Do** écrire en toutes lettres tout statut ou niveau de confiance porté par une couleur.
 - **Do** réserver Literata 600 aux titres de livres.
 - **Do** vérifier chaque écran en clair et en sombre.
+- **Do** dire d'où vient une information, à côté d'elle : la BnF, Google Books ou la tranche.
 - **Do** dimensionner en `min-h-*` ce qui peut s'allonger (une traduction, un titre long).
 
 ### Don't:
@@ -336,6 +410,7 @@ détectés se lit par ses titres.
   ornements.
 - **Don't** mettre en avant jauges, pourcentages, scores ou graphiques comme dans un tableau de
   bord.
+- **Don't** colorer le statut d'un livre, ni mettre un prix ou une couverture en vedette.
 - **Don't** introduire une couleur d'accent hors de `primary`, ni une couleur qui ne dit rien.
 - **Don't** utiliser une ombre pour hiérarchiser.
 - **Don't** charger une police ou une icône depuis un CDN.
