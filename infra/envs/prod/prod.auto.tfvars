@@ -7,3 +7,7 @@
 project_id  = "pick-a-book-505922"
 region      = "europe-west1"
 neon_org_id = "org-jolly-fire-32376830"
+
+# The secret GOOGLE_BOOKS_API_KEY holds a value: without one, Cloud Run refuses the revision
+# (infra/README.md, « Activer Google Books »).
+google_books_key_has_value = true
