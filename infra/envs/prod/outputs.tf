@@ -9,7 +9,7 @@ output "web_url" {
 }
 
 output "web_bucket_name" {
-  description = "Static-site bucket the built front is uploaded to (`gsutil rsync ./dist gs://<name>`)."
+  description = "Static-site bucket the built front is uploaded to (`gcloud storage rsync ./dist gs://<name>`)."
   value       = module.static_site.bucket_name
 }
 
@@ -29,7 +29,7 @@ output "backups_bucket_name" {
 }
 
 output "reference_photos_bucket_name" {
-  description = "Bucket holding the recognition bench's reference shelf photos (issue #10) — upload with `gsutil cp`, never committed."
+  description = "Bucket holding the recognition bench's reference shelf photos (issue #10) — upload with `gcloud storage cp`, never committed."
   value       = module.bucket_reference_photos.bucket_name
 }
 

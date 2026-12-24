@@ -23,7 +23,7 @@ dette, jamais avant.
 | [`type-de-photo-declare-non-verifie.md`](type-de-photo-declare-non-verifie.md) | Le type d'une photo envoyée est cru sur parole |
 | [`photo-orpheline-apres-vignette.md`](photo-orpheline-apres-vignette.md) | Une écriture qui échoue en cours d'envoi laisse la photo, voire la vignette, sans ligne en base |
 | [`hook-de-session-web-non-teste.md`](hook-de-session-web-non-teste.md) | Le hook de session web n'est couvert par aucun test ni par la CI |
-| [`verifications-hors-ci.md`](verifications-hors-ci.md) | T076 (iPhone), `X-Forwarded-For` sur une révision déployée, page de la BnF plus courte que son annonce, chemins de déploiement de secours |
+| [`verifications-hors-ci.md`](verifications-hors-ci.md) | T076 (iPhone), `X-Forwarded-For` sur une révision déployée, page de la BnF plus courte que son annonce |
 | [`plafond-bnf-par-instance.md`](plafond-bnf-par-instance.md) | Le plafond de 4 requêtes vers la BnF vaut par instance de l'API, et un 429 est retenté sans délai |
 | [`reconciliations-simultanees-d-une-analyse.md`](reconciliations-simultanees-d-une-analyse.md) | Deux réconciliations simultanées de la même analyse posent deux fois les mêmes questions à la BnF |
 | [`contrat-shelf-photos-par-appel-direct.md`](contrat-shelf-photos-par-appel-direct.md) | Une spec de `ShelfPhotosController` prouve le contrat en appelant ses méthodes, pas en HTTP |

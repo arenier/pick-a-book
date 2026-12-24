@@ -38,20 +38,7 @@ PR #103 (spec 003).
 finissent en `invalid_response`, et rejouer sa requête. Si la BnF annonce bien trop, ne refuser que la
 page vide, ou lue comme une preuve d'absence.
 
-## Les autres chemins de déploiement, jamais rejoués
-
-Le workflow **Deploy** est éprouvé en production depuis le 2026-12-24 : déploiement complet, refus d'une
-autre branche, verrou de l'état, plan périmé, retour du trafic vers une révision précédente (résultats dans
-les issues #95, #33 et #32). Deux chemins de `infra/README.md` ne l'ont pas été : redéployer un commit plus
-ancien (`-f sha=<commit>`), seul moyen de ramener aussi le front et le job, et les `yarn deploy:*` de
-secours, depuis que la CI déploie.
-
-**À faire** : jouer chacun une fois, vérifier que l'API et le front répondent, puis redéployer `main`.
-Suivi par l'issue #32.
-
 ## À reprendre quand
-
-L'issue #32 est sur le point d'être fermée, pour les autres chemins de déploiement.
 
 La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
 BnF, quand elle porte la spec 003.

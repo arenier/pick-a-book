@@ -236,11 +236,12 @@ Déploiement du front (hors Terraform, comme l'image de l'API) : construire le b
 synchroniser dans le bucket avec les ADC de l'opérateur, sans service account dédié.
 
 ```bash
-yarn deploy:web                                        # nx build web + gsutil rsync vers le bucket
+yarn deploy:web                                        # nx build web, puis envoi vers le bucket
 terraform -chdir=infra/envs/prod output -raw web_url   # URL publique à ouvrir
 ```
 
-`deploy:web` lit le nom du bucket depuis `terraform output` — rien de codé en dur, portable à l'env
+`deploy:web` publie comme la CI : les fichiers à nom haché d'abord, sans supprimer les anciens, puis la page,
+en `no-cache`. Il lit le nom du bucket depuis `terraform output` — rien de codé en dur, portable à l'env
 d'un tiers.
 
 ## Déploiement de l'API — Cloud Build
@@ -249,7 +250,8 @@ d'un tiers.
 Docker local requis) via [`cloudbuild.yaml`](../cloudbuild.yaml) — le Dockerfile étant à un chemin
 non standard (`docker/api.Dockerfile`), `gcloud builds submit --tag` ne peut pas le cibler, d'où ce
 fichier de config. Puis `gcloud run deploy` remplace l'image du service ; le module `cloud-run-service`
-fait `ignore_changes` sur l'image, donc un futur `terraform apply` ne réécrase pas le déploiement.
+fait `ignore_changes` sur l'image, donc un futur `terraform apply` ne réécrase pas le déploiement. Le script
+finit par renvoyer le trafic vers la nouvelle révision : après un retour arrière, il reste sinon sur l'ancienne.
 
 ```bash
 yarn deploy:api
@@ -333,7 +335,7 @@ export NEON_API_KEY=… TF_VAR_alert_email=…
 cd infra/envs/prod && terraform plan && terraform apply && cd -
 yarn deploy:db-backup
 gcloud run jobs execute pick-a-book-db-backup --region=europe-west1 --wait
-gsutil ls "gs://$(terraform -chdir=infra/envs/prod output -raw backups_bucket_name)/postgres/"
+gcloud storage ls "gs://$(terraform -chdir=infra/envs/prod output -raw backups_bucket_name)/postgres/"
 ```
 
 - Ce que le `plan` doit montrer : les APIs Cloud Scheduler et Monitoring ; le secret
@@ -366,8 +368,8 @@ libpq`, ou l'image `postgres:18.6`).
 
 ```bash
 BUCKET=$(terraform -chdir=infra/envs/prod output -raw backups_bucket_name)
-gsutil ls "gs://${BUCKET}/postgres/"                       # le plus récent est le dernier
-gsutil cp "gs://${BUCKET}/postgres/<snapshot>.dump" ./restore.dump
+gcloud storage ls "gs://${BUCKET}/postgres/"                       # le plus récent est le dernier
+gcloud storage cp "gs://${BUCKET}/postgres/<snapshot>.dump" ./restore.dump
 
 # Essai de restauration, dans le Postgres local (docker compose up db)
 psql postgresql://pick_a_book:pick_a_book@localhost:5433/pick_a_book -c 'CREATE DATABASE restore_check'
@@ -394,8 +396,8 @@ dédié : accès via les ADC de l'opérateur, comme pour `terraform apply` (voir
 ci-dessus).
 
 ```bash
-gsutil cp mes-photos/*.jpg gs://$(terraform -chdir=infra/envs/prod output -raw reference_photos_bucket_name)/
-gsutil ls gs://$(terraform -chdir=infra/envs/prod output -raw reference_photos_bucket_name)/
+gcloud storage cp mes-photos/*.jpg gs://$(terraform -chdir=infra/envs/prod output -raw reference_photos_bucket_name)/
+gcloud storage ls gs://$(terraform -chdir=infra/envs/prod output -raw reference_photos_bucket_name)/
 ```
 
 La vérité terrain (YAML) reste commitée dans le dépôt à côté du protocole de bench — seules les
