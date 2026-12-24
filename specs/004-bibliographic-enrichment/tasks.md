@@ -241,9 +241,9 @@ et sombre. La fiche est livrable sans Google.
 
 ## Phase 8: Polish
 
-- [ ] T044 [P] Mettre à jour `apps/web/PRODUCT.md` (« Livré »), `apps/web/DESIGN.md` et son sidecar par
+- [x] T044 [P] Mettre à jour `apps/web/PRODUCT.md` (« Livré »), `apps/web/DESIGN.md` et son sidecar par
       `/impeccable document`, `libs/bibliography/*/README.md`
-- [ ] T045 Mesurer SC-001 avec l'extraction livrée, et le consigner dans
+- [x] T045 Mesurer SC-001 avec l'extraction livrée, et le consigner dans
       `specs/004-bibliographic-enrichment/research.md`
 - [ ] T046 Contrôle manuel de 40 blocs Google (SC-004) et recherche d'un résumé dans un `pg_dump` et les logs
       (SC-005) ; résultat dans `specs/004-bibliographic-enrichment/research.md`

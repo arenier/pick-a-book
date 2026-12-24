@@ -9,10 +9,10 @@ export function yearIn(text: string): number | undefined {
   return digits === undefined ? undefined : Number(digits);
 }
 
-/** A number before « p. », unless it ends a list: « 473 + 494 p. » counts volumes, not the book. */
-const PAGES = /(?<!\d\]? ?[+,\-–] ?)(?<!\d)(?<pages>\d+) ?p\./gu;
+/** A number before « p. » or « pages », unless it ends a list: « 473 + 494 p. » counts volumes, not the book. */
+const PAGES = /(?<!\d\]? ?[+,\-–] ?)(?<!\d)(?<pages>\d+) ?p(?:\.|ages\b)/gu;
 
-/** « 1 vol. (557 p.) », « XIII-386 p. »: the number before « p. », when there is only one. */
+/** « 1 vol. (557 p.) », « 1 volume/475 pages »: the number of pages, when there is only one. */
 export function pagesIn(text: string): number | undefined {
   return onlyOne([...text.matchAll(PAGES)].map((found) => Number(found[1])));
 }

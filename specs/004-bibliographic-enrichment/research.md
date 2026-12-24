@@ -23,6 +23,26 @@ par le code de `libs/bibliography` contre la BnF, sans rien conserver. 84 sont c
 Éditeur, année et pages ensemble : 80 sur 84 livres confirmés, soit 95 % avant toute complétion. SC-001
 est tenable, sans marge ; la complétion (§ 3) la donne.
 
+### Mesure de SC-001 avec l'extraction livrée (24/12/2026)
+
+La fiche rendue par `GetBookDetailsUseCase`, complétion comprise, sur 200 livres du jeu de référence à
+l'auteur connu, en deux tirages de 100 sans livre commun. 169 sont confirmés.
+
+| Critère | Livres confirmés | Part | Seuil |
+|---|---:|---:|---:|
+| Éditeur, année et pages | 163 sur 169 | 96,4 % | 95 % |
+| Prix | 153 sur 169 | 90,5 % | 80 % |
+
+**SC-001 est tenu**, de peu pour le premier critère, et grâce à une correction faite ici : trois notices
+écrivent « 1 volume/475 pages », que l'extraction ne lisait pas. Sans elle, ce serait 160 livres sur
+169, soit 94,7 %.
+
+- Éditeur et année sont toujours là. Aux six livres restants, il ne manque que les pages : notice sans
+  pagination, livre non paginé, un compte par volume, ou « In-16, 159 p. », où la virgule est prise pour
+  une liste.
+- 50 des 153 prix sont en francs : le prix neuf de l'époque, affiché tel qu'imprimé.
+- Quatre notices allégées ont été complétées, sans échec.
+
 ## 2. Extraire à la lecture, ne pas stocker les champs
 
 **Décision** : les champs de la fiche sont lus dans la notice brute conservée (`raw`) à chaque
@@ -55,7 +75,7 @@ périodique (aucun ordonnanceur, et des appels pour des fiches jamais ouvertes).
 | Donnée | Vu | Règle |
 |---|---|---|
 | Année | `DL 2010`, `impr. 2007`, `cop. 1975`, `01/10/2026` | Le premier nombre de quatre chiffres entre 1400 et 2100 |
-| Pages | `1 vol. (557 p.)`, `XIII-386 p.`, `In-8° (21 cm), 379 p.` | Le nombre en chiffres arabes juste avant ` p.` ; plusieurs, ou un par volume (`473 + 494 p.`) : omis |
+| Pages | `1 vol. (557 p.)`, `XIII-386 p.`, `1 volume/475 pages`, `In-8° (21 cm), 379 p.` | Le nombre en chiffres arabes juste avant ` p.` ou ` pages` ; plusieurs, ou un par volume (`473 + 494 p.`) : omis |
 | Format | `21 cm`, `18 x 20 cm` | Tel quel, s'il finit par `cm` |
 | Prix | `16,95 EUR`, `42 F`, `75 fr.`, `Prix : 95 F : 14,50 EUR` | Montant et devise (`EUR` ou `FRF`) ; les deux : l'euro, c'est le même prix ; deux montants d'une même devise : omis |
 | Titre et langue d'origine | un par œuvre dans un recueil | Un seul distinct : affiché ; plusieurs : omis |

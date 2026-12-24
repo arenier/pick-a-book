@@ -26,11 +26,14 @@ describe('pagesIn', () => {
     ['128 p.', 128],
     ['In-8° (21 cm), 379 p. [D. L. 1462-62]', 379],
     ['283 p.-[8] p. de pl.', 283],
+    ['1 volume/475 pages', 475],
     ['120 p., 340 p.', undefined],
     ['2 vol.', undefined],
     // One count by volume: none is the book's.
     ['4 vol., 473 + 494 + 459 + 485 p.', undefined],
     ['3 vol., 352 + 350 + 323 p.', undefined],
+    ['2 vol. (317, 397 p.)', undefined],
+    ['317, 397 pages', undefined],
     ['5 parties en 1 vol. (154-136-122-176-145 p.)', undefined],
   ])('reads "%s"', (text, pages) => {
     expect(pagesIn(text)).toBe(pages);
