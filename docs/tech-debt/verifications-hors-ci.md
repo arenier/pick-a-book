@@ -38,20 +38,20 @@ PR #103 (spec 003).
 finissent en `invalid_response`, et rejouer sa requête. Si la BnF annonce bien trop, ne refuser que la
 page vide, ou lue comme une preuve d'absence.
 
-## Le retour arrière en production, jamais joué
+## Les autres chemins de déploiement, jamais rejoués
 
-`infra/README.md` (« Revenir en arrière ») décrit deux chemins : renvoyer le trafic de l'API vers une
-révision précédente, ou redéployer un commit plus ancien par le workflow **Deploy**. Aucun n'a été joué
-contre la production. Le reste du workflow l'a été le 2026-12-24 : déploiement complet, refus d'une autre
-branche par Google, échec sur le verrou de l'état (résultats dans l'issue #95).
+Le workflow **Deploy** est éprouvé en production depuis le 2026-12-24 : déploiement complet, refus d'une
+autre branche, verrou de l'état, plan périmé, retour du trafic vers une révision précédente (résultats dans
+les issues #95, #33 et #32). Deux chemins de `infra/README.md` ne l'ont pas été : redéployer un commit plus
+ancien (`-f sha=<commit>`), seul moyen de ramener aussi le front et le job, et les `yarn deploy:*` de
+secours, depuis que la CI déploie.
 
-**À faire** : jouer une fois le retour du trafic, vérifier que l'API répond, puis redéployer et vérifier
-que la nouvelle révision reprend le trafic. Suivi par l'issue #32.
+**À faire** : jouer chacun une fois, vérifier que l'API et le front répondent, puis redéployer `main`.
+Suivi par l'issue #32.
 
 ## À reprendre quand
 
-Le prochain déploiement par la CI est fait, pour le retour arrière : la production a alors deux révisions
-qu'elle a publiées.
+L'issue #32 est sur le point d'être fermée, pour les autres chemins de déploiement.
 
 La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
 BnF, quand elle porte la spec 003.
