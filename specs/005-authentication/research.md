@@ -1,0 +1,143 @@
+# Research : authentification
+
+Les deux grandes décisions sont dans les ADR [0016](../../docs/adr/0016-front-et-api-a-la-meme-adresse.md) (adresse) et
+[0017](../../docs/adr/0017-connexion-google-et-session-par-cookie.md) (connexion et session), avec les mesures de l'essai du
+24/12/2026. Ce document règle ce qu'ils laissent au plan. « À vérifier » marque ce que rien n'a encore prouvé.
+
+## 1. Où vit le code
+
+**Décision** : un contexte `access`, en trois libs ([ADR 0018](../../docs/adr/0018-contexte-access.md)). Dans `apps/api` : le
+cookie, les gardes, les routes, le câblage. Dans `apps/web` : une slice `access`, et l'état d'accès dans le shell.
+
+## 2. Parler à Google
+
+**Décision** : la bibliothèque **`openid-client`** (v6), derrière un port `IdentityProviderPort`. Les adresses de Google sont
+fournies en dur, sans découverte à chaque réveil. Portée demandée : `openid email`. `prompt=select_account`, pour pouvoir
+changer de compte après un refus. Délai : 10 secondes par échange.
+
+**Raison** : `state`, `nonce`, PKCE, émetteur, destinataire et expiration sont autant de contrôles dont l'oubli ne se voit
+pas. Mieux vaut un code relu par d'autres. La seule liste à nous est celle des comptes, avec `email_verified` exigé.
+
+**À vérifier au premier test** : la configuration sans découverte et l'injection de `fetch`, que son README ne décrit pas. Si
+l'une manque, écrire l'échange à la main, contre les mêmes tests.
+
+**Écarté** : Passport et Auth.js apportent leur propre session ; `google-auth-library` laisse `state`, `nonce` et PKCE à notre
+charge.
+
+**Tests** : un faux serveur OpenID local, en vrai HTTP, qui signe ses jetons. Un test par contrôle : mauvais `nonce`, mauvais
+destinataire, jeton expiré, adresse non vérifiée, réponse lente.
+
+**Statut de l'application chez Google** : « En production », pas « Test ». En test, c'est Google qui refuse les autres comptes,
+avec son propre écran, et le scénario 3 de US2 ne serait plus le nôtre. La page de Google réserve l'avertissement
+« application non validée » aux portées sensibles, dont `openid email` ne fait pas partie ; **à vérifier** à la création.
+
+## 3. La connexion factice
+
+**Décision** : `SIGN_IN_PROVIDER` vaut `google` ou `stub`. `stub` est la valeur par défaut hors production et y est refusé, comme
+`SHELF_SCANNER_PROVIDER`. Il renvoie aussitôt vers le retour de connexion, avec le compte `dev@example.test`. Tout le reste
+du parcours est le vrai : cookie, enregistrement en cours, session. Mettre une autre adresse dans `ALLOWED_ACCOUNTS`
+montre le refus.
+
+## 4. Ce que garde la base
+
+- L'identifiant de session : 32 octets au hasard. La base n'en garde que le SHA-256, qui suffit pour une valeur
+  impossible à deviner.
+- L'adresse du compte se devine, elle : un SHA-256 seul permettrait de vérifier une hypothèse. **Son empreinte est un HMAC
+  dont la clé est l'identifiant de session**, que la base n'a pas. À chaque requête, l'API la recalcule pour chaque compte
+  autorisé et compare : c'est ainsi qu'un compte retiré perd l'accès.
+- La connexion en cours est consommée par un `DELETE … RETURNING`, **avant** l'appel à Google : un retour rejoué ne trouve
+  rien. Aucun appel réseau dans une transaction.
+- Les lignes expirées sont effacées à chaque début de connexion. Pas de tâche planifiée.
+
+**La sauvegarde exclut ces deux tables** (`pg_dump --exclude-table-data`) : restaurer une vieille sauvegarde rouvrirait
+sinon des appareils déconnectés depuis. Après une restauration, tout le monde se reconnecte. Une restauration faite côté
+Neon ne passe pas par là : le mode d'emploi dit de vider les sessions.
+
+## 5. Le cookie
+
+`__session`, `HttpOnly`, `SameSite=Lax`, `Path=/`, 180 jours. `Secure` dès que `WEB_ORIGIN` est en `https` ; pas en développement,
+où tous les navigateurs ne l'acceptent pas sur `http://localhost`. Sa valeur commence par `s.` (session) ou `p.` (connexion en
+cours) : une seule table est lue.
+
+`SameSite=Lax` laisse passer le retour de Google, qui est une navigation. Il n'empêche pas une page étrangère de **faire
+poser** un cookie : elle pourrait lancer une connexion et remplacer la session en place. **Les requêtes qui modifient exigent
+donc un en-tête `Origin` égal à `WEB_ORIGIN`.** **À vérifier** : que Hosting relaie bien cet en-tête, dès la PR 1.
+
+## 6. Trois gardes, dans cet ordre
+
+1. **Reconnaître** l'appareil : lit le cookie et la base, note le résultat, ne refuse rien.
+2. **Limiter** : par session si l'appareil est reconnu ; sinon dans un seau commun à tous les inconnus. Mêmes valeurs
+   qu'aujourd'hui : 300 par minute, 10 pour ce qui modifie.
+3. **Refuser** : 401 `SIGN_IN_REQUIRED`, sauf route déclarée ouverte avec sa raison.
+
+L'ordre compte : refuser avant de limiter laisserait les inconnus frapper sans être comptés. Limiter avant de reconnaître les
+mettrait dans le même seau que l'utilisateur. Contrepartie assumée : un faux cookie bien formé coûte une lecture en base.
+
+**Une route est testée comme fermée par énumération** : un test parcourt toutes les routes de l'application et échoue si l'une
+répond sans session, hors d'une liste écrite dans le test.
+
+Le refus arrive avant la lecture du corps d'un envoi. Le navigateur peut alors voir une coupure plutôt qu'un 401 : l'écran
+attend donc la fin de la vérification avant d'envoyer, et la refait après un échec réseau.
+
+## 7. Les images
+
+**Décision** : `private, no-cache` avec un `ETag` tiré de l'identifiant. Le navigateur redemande avant de réafficher ; la garde
+passe, puis l'API répond 304 sans lire le bucket. Les autres réponses portent `private, no-store`, posé avant le routage
+pour couvrir aussi les 404.
+
+Les images déjà gardées un an par les navigateurs le sont sous l'adresse `run.app`, que le nouveau front ne demande plus.
+
+## 8. Une analyse de plus de 60 secondes (FR-018)
+
+Hosting répond alors 502 avec un corps à lui. L'API répond en JSON avec un `statusCode` : c'est ce qui les distingue. L'écran
+relit alors `GET /api/shelf-photos/{id}` toutes les 3 secondes, dans la limite des 2 minutes comptées depuis le début.
+
+**Il manque une information** : pendant une relance, l'envoi reste « en échec » jusqu'au résultat. Le détail gagne un champ
+`analysing` (une analyse est ouverte), sans quoi l'écran annoncerait un échec déjà ancien. Jamais de second `POST` : il
+lancerait une analyse payante. Le même traitement vaut pour l'envoi et pour la relance depuis l'historique.
+
+Aucune autre route n'approche 60 secondes : la réconciliation s'arrête à 18 secondes, une fiche à 5.
+
+## 9. L'état d'accès dans le front
+
+- Le shell demande `GET /api/session` à l'ouverture. Une marque dans `localStorage` choisit l'écran d'attente (FR-021).
+- Le shell passe aux slices leurs fonctions d'API déjà liées à un `fetch` qui signale les 401. Aucune slice ne connaît
+  l'accès, et il n'y a pas d'état global.
+- Au premier 401, le shell démonte le contenu et montre la connexion.
+
+**Photo gardée** : en mémoire tant que la page vit ; écrite dans IndexedDB seulement au départ vers Google, en octets et non
+en `File`, dont la tenue dans Safari est moins sûre. Une marque dans `sessionStorage` dit qu'une photo était attendue, pour
+pouvoir annoncer sa perte. **Limite** : une page fermée n'efface rien. Passé une heure, la photo n'est plus proposée, et
+elle est effacée à l'ouverture suivante ; FR-022 le dit ainsi.
+
+## 10. Le bouton de Google
+
+Google admet un bouton adapté au style de l'application, avec son logo en couleurs, inchangé, et un libellé traduit.
+**Décision** : ses deux versions, claire (fond blanc) et sombre (fond `#131314`), à la hauteur et à l'arrondi de nos boutons.
+C'est la seule couleur hors tokens, imposée par la marque, avec sa raison dans le code. Il tient la place de l'action
+primaire : l'écran n'en a pas d'autre. La police demandée est Google Sans ; on garde la nôtre, **écart à
+relire** avec les règles de marque avant la PR 3.
+
+## 11. Publier le front sur Hosting
+
+**Décision** : un petit outil du dépôt, `tools/site-publisher`, qui appelle l'API REST de Hosting : créer une version avec
+sa configuration, déclarer les fichiers, envoyer ceux qui manquent, finaliser, publier. L'essai a suivi ce chemin, sans
+fichiers.
+
+**Raison** : `firebase-tools` fait la même chose avec un très grand arbre de dépendances, lancé avec l'identité de
+production. Terraform décrit le site mais ne sait pas envoyer de fichiers.
+
+**Configuration** : `/api/**` relayé vers Cloud Run ; `/assets/**` gardé un an ; la page en `no-cache` ; `frame-ancestors 'none'`
+et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c'est republier la précédente.
+
+## 12. Terraform et Firebase
+
+- **Ajouter Firebase au projet** est définitif et demande des droits larges : `google_firebase_project` va dans
+  `infra/envs/prod-identities`, appliqué à la main. La CI n'a pas ces droits.
+- **Le site** est un module `firebase-site`, dans `infra/envs/prod`. L'identité d'`apply` reçoit `firebasehosting.admin`, celle de
+  `plan` `firebasehosting.viewer`, celle de déploiement le droit de publier.
+- Les droits des deux comptes créés par Firebase sont relevés après l'ajout, puis réduits dans `prod-identities`.
+- Le nom du site est unique au monde. **À vérifier en tout premier**, il fixe l'adresse de retour déclarée chez Google.
+- Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur
+  ne démarre pas. La liste des comptes autorisés est un secret elle aussi, jamais une variable Terraform.
+- Changer la liste demande une nouvelle révision du service : la configuration est lue au démarrage.

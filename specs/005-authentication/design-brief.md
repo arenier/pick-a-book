@@ -1,8 +1,8 @@
 # Design Brief : se connecter, attendre, se déconnecter
 
-> Brief issu de `/impeccable shape` (skill épinglé `skill-v4.8.0`), pour la [spec 005](spec.md) (US1 à US3). À confirmer
-> par l'auteur ; deux choix déjà faits par lui le 2026-12-24 : l'écran d'envoi disponible pendant la vérification, et un
-> petit écran « Accès » pour se déconnecter. Contexte produit : [`PRODUCT.md`](../../apps/web/PRODUCT.md) ; système
+> Brief issu de `/impeccable shape` (skill épinglé `skill-v4.8.0`), pour la [spec 005](spec.md) (US1 à US3).
+> **Confirmé par l'auteur le 2026-12-25** ; il avait choisi la veille l'écran d'envoi disponible pendant la vérification
+> et un petit écran « Accès » pour se déconnecter. Contexte produit : [`PRODUCT.md`](../../apps/web/PRODUCT.md) ; système
 > visuel : [`DESIGN.md`](../../apps/web/DESIGN.md) ; autorité sur les tokens :
 > [note 0002](../../docs/decisions/0002-grandes-lignes-du-design-system.md). Aucun token ni couleur n'est créé.
 

@@ -136,7 +136,8 @@ reconnecter.
   NE DOIT montrer aucun contenu. Se souvenir qu'on s'y est connecté n'est pas une preuve d'accès : cela ne choisit que
   l'écran affiché en premier. Tout autre appareil montre une attente, puis l'écran de connexion.
 - **FR-022**: Une photo gardée le temps de se connecter reste sur l'appareil. Elle DOIT être oubliée une fois envoyée,
-  remplacée ou abandonnée, à la déconnexion, et au plus tard au bout d'une heure.
+  remplacée ou abandonnée, et à la déconnexion. Passé une heure, elle NE DOIT PLUS être proposée ; elle est effacée à
+  l'ouverture suivante de l'application.
 
 **Protéger l'accès**
 

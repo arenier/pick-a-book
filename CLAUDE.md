@@ -62,6 +62,8 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
   `bibliography` (réconciliation + enrichissement, un seul contexte pour l'instant) et `curation`
   (correspondance avec la bibliothèque, la liste de souhaits et les préférences de l'utilisateur) ·
   [0010](docs/adr/0010-decoupage-bounded-contexts.md)
+- **Contexte `access`** — la connexion et les sessions forment un contexte à part, qui ne connaît ni livre, ni photo ; le
+  cookie et la garde des routes restent dans `apps/api` · [0018](docs/adr/0018-contexte-access.md)
 
 ## Où vit quoi
 
