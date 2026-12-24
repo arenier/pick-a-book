@@ -51,6 +51,10 @@ a URL, a log or a response. The repo is public: what is written once is publishe
 - **Secrets live in Secret Manager, created empty** ([`infra.md`](../infra.md)), and reach the API
   through the environment, validated at startup ([`adapters.md`](adapters.md)). Never in
   `.env.example`, a fixture, a recorded response or a test.
+- **A session is a secret** ([ADR 0017](../../../docs/adr/0017-connexion-google-et-session-par-cookie.md)):
+  its value lives in the cookie alone, the database keeps its hash, and no token from Google is stored.
+- **The address of an allowed account is personal data**: never in the repo, a Terraform variable
+  file, a fixture or a log line.
 - **A recorded provider response is scrubbed before commit**: no key, no account id, no signed URL
   in `recorded/`.
 - An outgoing `User-Agent` names the project, never a person or an e-mail

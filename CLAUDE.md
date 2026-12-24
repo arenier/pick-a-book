@@ -16,7 +16,14 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
   [0002](docs/adr/0002-ddd-et-architecture-hexagonale.md)
 - **Orchestration** inter-contextes par un use case de `apps/api`. **Pas d'event bus** ·
   [0003](docs/adr/0003-orchestration-sans-event-bus.md)
-- **Hébergement** Cloud Run + bucket · [0004](docs/adr/0004-hebergement-cloud-run.md)
+- **Hébergement** Cloud Run + bucket (sauf le front : 0016) · [0004](docs/adr/0004-hebergement-cloud-run.md)
+- **Front et API à la même adresse** — **Firebase Hosting** sert le front et relaie `/api/**` à Cloud Run ; réponse
+  coupée à 60 s, un seul cookie relayé (`__session`), `Cache-Control` privé sur toute réponse de l'API (à construire,
+  spec 005) ·
+  [0016](docs/adr/0016-front-et-api-a-la-meme-adresse.md)
+- **Authentification** — connexion **Google** une fois par appareil, comptes autorisés en configuration, puis session
+  de l'API gardée en base (empreinte seule) et cookie `HttpOnly` ; toute route fermée par défaut (à construire,
+  spec 005) · [0017](docs/adr/0017-connexion-google-et-session-par-cookie.md)
 - **Reconnaissance** par VLM seul pour le MVP, derrière `ShelfScannerPort`. Le filet
   anti-hallucination est la réconciliation en aval, pas l'OCR ·
   [0005](docs/adr/0005-reconnaissance-livres-photo-etagere.md)
@@ -114,8 +121,8 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`domain-modeling.md`](.claude/rules/backend/domain-modeling.md) | `libs/*/{domain,application}` | Value object à constructeur privé et `of()` → `Result` ; port = interface + jeton chaîne ; use case `execute()` qui rend des DTO |
 | [`adapters.md`](.claude/rules/backend/adapters.md) | `libs/*/infrastructure`, `apps/api` | Réponse externe validée par `zod`, tout ou rien ; transport injecté ; fixtures à provenance ; migrations générées ; config validée au démarrage |
 | [`bibliography.md`](.claude/rules/backend/bibliography.md) | `libs/bibliography` | La **BnF seule tranche** (appel critique, échec → non vérifié) ; compléments tolérés, après le verdict, champs vides seulement ; cascade dans `application`, verdict dans `domain` ; score de réconciliation jamais fusionné avec la confiance du VLM ; résultat de chaque appel à la BnF stocké, rien de Google Books |
-| [`controllers.md`](.claude/rules/backend/controllers.md) | `apps/api` | Contrôleur mince : forme HTTP prouvée au bord, sens prouvé par le domaine ; toute taille choisie par la requête a un maximum ; réponse reconstruite champ par champ ; listes en `{ items, nextCursor }` |
-| [`sensitive-data.md`](.claude/rules/backend/sensitive-data.md) | `apps/api`, `infrastructure`, `application` | Des ids dans les logs, jamais de valeurs ; tout nouveau secret entre dans `SENSITIVE_KEYS` avec sa variable ; jamais de secret dans une URL, un message d'erreur, une fixture |
+| [`controllers.md`](.claude/rules/backend/controllers.md) | `apps/api` | Route fermée par défaut (spec 005) ; contrôleur mince : forme HTTP prouvée au bord, sens prouvé par le domaine ; toute taille choisie par la requête a un maximum ; réponse reconstruite champ par champ ; listes en `{ items, nextCursor }` |
+| [`sensitive-data.md`](.claude/rules/backend/sensitive-data.md) | `apps/api`, `infrastructure`, `application` | Des ids dans les logs, jamais de valeurs ; tout nouveau secret entre dans `SENSITIVE_KEYS` avec sa variable ; la session est un secret, l'adresse d'un compte une donnée personnelle ; jamais de secret dans une URL, un message d'erreur, une fixture |
 | [`performance.md`](.claude/rules/backend/performance.md) | `apps/api`, `application`, `infrastructure` | Un ensemble lu en une requête indexée ; pagination keyset bornée ; appels externes à concurrence bornée et avec délai ; rien n'est redemandé à un fournisseur |
 | [`transactions.md`](.claude/rules/backend/transactions.md) | `domain`, `application`, `infrastructure` | Transaction courte, dans une méthode d'adapter, invisible d'`application` ; course qui coûte fermée en base ; **aucun appel réseau dans une transaction** |
 | [`storage.md`](.claude/rules/backend/storage.md) | contextes, `apps/api`, `tools/` | Le bucket derrière un port qui ne construit pas les clés ; objet écrit une fois ; envoi borné avant tampon ; purge par clés nommées ; identité ambiante, tests sur l'émulateur |

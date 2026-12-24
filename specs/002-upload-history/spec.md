@@ -165,7 +165,8 @@ désormais la liste des livres détectés, dans le détail comme dans l'historiq
 - **FR-014**: Le système DOIT limiter le nombre de requêtes qu'une même source peut adresser à
   l'application sur une courte période, pour qu'un usage abusif ou automatisé (rafale, tentative de
   saturation) soit refusé au lieu d'être servi. Au-delà de la limite, l'utilisateur voit un message
-  l'invitant à réessayer un peu plus tard, distinct d'une panne.
+  l'invitant à réessayer un peu plus tard, distinct d'une panne. Vaut par source
+  jusqu'à la livraison de la [spec 005](../005-authentication/spec.md), dont FR-020 change le décompte.
 - **FR-015**: Le système DOIT plafonner le nombre d'analyses déclenchées par jour — envois et
   relances (FR-011) confondus, puisque chacune est facturée par le service de reconnaissance. Le
   plafond couvre largement l'usage attendu (Assumptions) ; une fois atteint, une nouvelle analyse

@@ -1,6 +1,6 @@
 # ADR 0004 — Hébergement sur Cloud Run + bucket
 
-Statut : accepté · Date : 2026-07-29 · Socle · Rédigé a posteriori
+Statut : accepté, sauf l'hébergement du front, remplacé par [0016](0016-front-et-api-a-la-meme-adresse.md) · Date : 2026-07-29 · Socle · Rédigé a posteriori
 
 > Consigne une contrainte actée avant l'ouverture du repo. Les sections « Alternatives » et
 > « Conséquences » sont une reconstitution du raisonnement, à valider ou corriger.

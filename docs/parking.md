@@ -85,9 +85,9 @@ paragraphe *Assumptions* que personne ne relira.
 ### Comptes et données
 
 - **Comptes utilisateurs réels, et suites de l'authentification** (plusieurs utilisateurs, partage d'un envoi, liste
-  des appareils reconnus, second facteur) — aujourd'hui un identifiant technique fixe
-  isole les données. *Origine* : spec 001, décision du 21/09/2026. Un code d'accès unique vient d'abord
-  ([spec 005](../specs/005-authentication/spec.md)). *Reprise* : quand quelqu'un d'autre s'en sert.
+  des appareils reconnus, autres services de connexion que Google) — aujourd'hui un identifiant technique fixe
+  isole les données. *Origine* : spec 001, décision du 21/09/2026. Une connexion Google réservée au propriétaire
+  vient d'abord ([spec 005](../specs/005-authentication/spec.md)). *Reprise* : quand quelqu'un d'autre s'en sert.
 - **Politique de rétention et de purge** des photos et des analyses conservées. *Origine* : spec
   001, Assumptions ; question déjà ouverte par l'ADR 0006. *Reprise* : au vu du volume réel.
 
