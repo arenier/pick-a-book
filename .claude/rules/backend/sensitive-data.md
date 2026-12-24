@@ -21,7 +21,7 @@ a URL, a log or a response. The repo is public: what is written once is publishe
   Redaction goes by key, so it never sees a secret inside a string.
 - **A new secret is added to `SENSITIVE_KEYS` in the same change as its variable**, with a case in
   `redact-sensitive.spec.ts`. The list names provider keys one by one: a key it does not name
-  (`GOOGLE_BOOKS_API_KEY`, the next provider's) goes through.
+  (the next provider's) goes through.
 - **A hand-written log line carries ids, never values**: the scan id, the owner id, a kind, a byte
   count — not a book title, an author, the photo's bytes, what a provider read in the photo.
 - **In `apps/api`, log with Nest's `Logger`**, never `console.*`: `console` bypasses pino and its

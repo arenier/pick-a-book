@@ -201,39 +201,39 @@ et sombre. La fiche est livrable sans Google.
 
 ### API
 
-- [ ] T033 [P] [US3] `DOM/book-complement.ts`, `DOM/complement-unavailable.error.ts` et
+- [X] T033 [P] [US3] `DOM/book-complement.ts`, `DOM/complement-unavailable.error.ts` et
       `DOM/book-complement.port.ts` (+ specs), avec les contraintes de data-model.md : « `summary` (non
       vide), `coverUrl?` (`https`), `link` (`https`) »
-- [ ] T034 [US3] `DOM/match-complement.ts` (+ spec) : juge les volumes par `matchBook`, la notice BnF tenant
+- [X] T034 [US3] `DOM/match-complement.ts` (+ spec) : juge les volumes par `matchBook`, la notice BnF tenant
       lieu de lecture. **Rouge** : même titre et auteur → retenu ; autre auteur, autre tome, rapprochement
       partiel → aucun ; volume sans résumé → écarté
-- [ ] T035 [P] [US3] Réponses Google **écrites à la main, avec un livre inventé**, dans
+- [X] T035 [P] [US3] Réponses Google **écrites à la main, avec un livre inventé**, dans
       `libs/bibliography/infrastructure/src/lib/google-books/fixtures/`, et leur `README.md`
-- [ ] T036 [US3] `INF/google-books/google-books-complement.adapter.ts` (+ spec), selon research § 7. **Rouge** :
+- [X] T036 [US3] `INF/google-books/google-books-complement.adapter.ts` (+ spec), selon research § 7. **Rouge** :
       clé dans l'en-tête `X-Goog-Api-Key`, absente de l'URL ; texte libre, 5 volumes, champs réduits ; mise
       en forme HTML rendue en texte brut sans perte de mots ; image en `http` passée en `https` ; 429, 5xx,
       hors contrat, délai → `ComplementUnavailable`
-- [ ] T037 [US3] `APP/lib/get-book-complement.use-case.ts` (+ spec). **Rouge** : résumé BnF présent → `null`
+- [X] T037 [US3] `APP/lib/get-book-complement.use-case.ts` (+ spec). **Rouge** : résumé BnF présent → `null`
       sans appeler Google ; pas de clé → `null` ; **5 s** dépassées → `null` ; rien n'est écrit dans aucun
       dépôt
-- [ ] T038 [US3] `GOOGLE_BOOKS_API_KEY` facultative : `apps/api/src/config/environment.ts` (+ spec),
+- [X] T038 [US3] `GOOGLE_BOOKS_API_KEY` facultative : `apps/api/src/config/environment.ts` (+ spec),
       `.env.example`, `docker-compose.yml`, `SENSITIVE_KEYS` de `apps/api/src/logging/redact-sensitive.ts`
       (+ spec). Une valeur vide vaut une absence
-- [ ] T039 [US3] Route `complement` dans `apps/api/src/orchestration/shelf-photo-book.controller.ts` et
+- [X] T039 [US3] Route `complement` dans `apps/api/src/orchestration/shelf-photo-book.controller.ts` et
       `shelf-photo-book.complement.http.spec.ts` : 200, 204 pour chaque cas du contrat § 2,
       `Cache-Control: no-store` sur les deux ; aucun extrait du résumé dans les logs capturés
-- [ ] T040 [P] [US3] Secret `GOOGLE_BOOKS_API_KEY` dans `infra/envs/prod/main.tf`, assertion d'abord dans
+- [X] T040 [P] [US3] Secret `GOOGLE_BOOKS_API_KEY` dans `infra/envs/prod/main.tf`, assertion d'abord dans
       `infra/envs/prod/tests/prod.tftest.hcl` ; écrire dans `infra/README.md` l'ordre à suivre : créer le
-      secret, lui donner une valeur, puis l'attacher à l'API
+      secret, lui donner une valeur, puis l'attacher à l'API (`google_books_key_has_value`)
 
 ### Écran
 
-- [ ] T041 [P] [US3] `WEB/model/book-complement.ts` et `WEB/api/book-complement-api.ts` (+ specs) : 204 et tout
+- [X] T041 [P] [US3] `WEB/model/book-complement.ts` et `WEB/api/book-complement-api.ts` (+ specs) : 204 et tout
       échec → `none` ; **8 s** demandées ; liens et images en `https` seulement
-- [ ] T042 [US3] Étendre `WEB/ui/use-book-card.ts` : `complement` vaut `not_needed`, `searching`, `none` ou
+- [X] T042 [US3] Étendre `WEB/ui/use-book-card.ts` : `complement` vaut `not_needed`, `searching`, `none` ou
       `found`. **Rouge** : Google demandé seulement sans résumé BnF ; redemandé à chaque réouverture ; la
       réponse d'une fiche refermée est ignorée
-- [ ] T043 [US3] `WEB/ui/google-books-block.tsx` (+ spec) : « Recherche d'un résumé… » dans un `<output>`, puis
+- [X] T043 [US3] `WEB/ui/google-books-block.tsx` (+ spec) : « Recherche d'un résumé… » dans un `<output>`, puis
       résumé entier, couverture décorative (`referrerPolicy="no-referrer"`) qui se retire si elle échoue,
       logo officiel servi par l'application, lien « Voir sur Google Books ». Rien quand `none`
 

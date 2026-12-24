@@ -67,13 +67,12 @@ Dire, devant une étagère, **quels livres valent d'être pris**. La chaîne pro
 ## Capabilities and Constraints
 
 **Livré** : envoi d'une photo et liste des livres détectés (spec 001) ; historique des envois,
-détail d'un envoi et relance d'une analyse (spec 002).
+détail d'un envoi et relance d'une analyse (spec 002) ; réconciliation bibliographique, où chaque livre
+reçoit un statut : « confirmé », « ambigu », « non trouvé », ou « non vérifié » quand le catalogue ne
+répond pas (spec 003, US1) ; fiche d'un livre confirmé, avec un résumé de Google Books quand la BnF n'en a
+pas (spec 004).
 
-**Spécifié, pas encore livré** : réconciliation bibliographique (spec 003). Chaque livre y reçoit
-un statut : « confirmé », « ambigu », « non trouvé », ou « non vérifié » quand le catalogue ne
-répond pas.
-
-**À venir** : enrichissement (spec 004, à planifier) ; curation, encore sans spec, qui rapproche un
+**À venir** : curation, encore sans spec, qui rapproche un
 livre de la bibliothèque, de la liste de souhaits et des préférences en texte libre de
 l'utilisateur (ADR 0010).
 

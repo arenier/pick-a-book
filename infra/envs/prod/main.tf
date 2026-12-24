@@ -71,13 +71,13 @@ module "secret_manager" {
 
   project_id = var.project_id
 
-  secret_ids = ["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY"]
+  secret_ids = ["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"]
 
   # The two database URLs are the secrets Terraform fills directly: Neon-managed resource
   # outputs, not hand-entered secrets, so letting them transit the state is the accepted
   # exception (issue #12, decisions comment, point 4). DATABASE_URL is the pooled connection
   # the API uses; DATABASE_URL_DIRECT the unpooled one pg_dump needs (issue #22).
-  # GEMINI_API_KEY and OPENROUTER_API_KEY stay empty, filled out-of-band with
+  # The provider keys (GEMINI_API_KEY, OPENROUTER_API_KEY, GOOGLE_BOOKS_API_KEY) stay empty, filled out-of-band with
   # `gcloud secrets versions add`.
   secret_values = {
     DATABASE_URL        = module.neon.database_url
@@ -88,8 +88,20 @@ module "secret_manager" {
 }
 
 locals {
-  # The pooled DATABASE_URL and the VLM keys — never DATABASE_URL_DIRECT, the backup job's.
-  api_secret_ids = ["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY"]
+  # The pooled DATABASE_URL and the provider keys — never DATABASE_URL_DIRECT, the backup job's.
+  api_secret_ids = ["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"]
+
+  # Cloud Run refuses a revision that references a secret with no version, and GOOGLE_BOOKS_API_KEY
+  # is created empty: the API, which does without it (specs/004-bibliographic-enrichment, FR-016),
+  # only gets it once told that it has a value.
+  api_secret_env = merge(
+    {
+      DATABASE_URL       = "DATABASE_URL"
+      GEMINI_API_KEY     = "GEMINI_API_KEY"
+      OPENROUTER_API_KEY = "OPENROUTER_API_KEY"
+    },
+    var.google_books_key_has_value ? { GOOGLE_BOOKS_API_KEY = "GOOGLE_BOOKS_API_KEY" } : {},
+  )
 
   # On the shelf-photos bucket, create (store) and read (scan), no delete: a stored photo is
   # never replaced — the adapter writes with ifGenerationMatch: 0. Nothing on the backups
@@ -138,8 +150,7 @@ module "service_account_api" {
   depends_on = [module.secret_manager]
 }
 
-# apps/api. Plain variables in local.api_env; DATABASE_URL and the VLM keys are injected as
-# secrets below.
+# apps/api. Plain variables in local.api_env, secrets in local.api_secret_env.
 module "cloud_run_api" {
   source = "../../modules/cloud-run-service"
 
@@ -155,11 +166,7 @@ module "cloud_run_api" {
 
   env = local.api_env
 
-  secret_env = {
-    DATABASE_URL       = "DATABASE_URL"
-    GEMINI_API_KEY     = "GEMINI_API_KEY"
-    OPENROUTER_API_KEY = "OPENROUTER_API_KEY"
-  }
+  secret_env = local.api_secret_env
 }
 
 # apps/web. Served as a static site straight from a public GCS bucket, not a second Cloud Run

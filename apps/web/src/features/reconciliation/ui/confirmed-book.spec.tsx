@@ -5,6 +5,7 @@ import type { BookDetailsAnswer } from '../model/book-card-state';
 import type { ReconciledBook } from '../model/reconciled-book';
 import { BARE_DETAILS, FULL_DETAILS } from '../testing/book-details';
 import { ReconciledBookRow } from './reconciled-book-row';
+import type { BookCardApi } from './use-book-card';
 
 type LoadDetails = (scanId: string, position: number) => Promise<BookDetailsAnswer>;
 
@@ -33,16 +34,23 @@ function answering(...answers: readonly [BookDetailsAnswer, ...BookDetailsAnswer
   return load;
 }
 
+/** An API whose cards need no complement: Google Books has its own spec. */
+const over = (details: LoadDetails): BookCardApi => ({
+  details,
+  complement: async () => {
+    // Never asked of a record with a summary, or of an incomplete one.
+  },
+});
+
 function showRows(loadDetails: LoadDetails, ...books: readonly ReconciledBook[]) {
+  renderRows(over(loadDetails), books);
+}
+
+function renderRows(cards: BookCardApi, books: readonly ReconciledBook[]) {
   render(
     <ol>
       {books.map((book) => (
-        <ReconciledBookRow
-          key={book.position}
-          book={book}
-          scanId="scan-1"
-          loadDetails={loadDetails}
-        />
+        <ReconciledBookRow key={book.position} book={book} scanId="scan-1" cards={cards} />
       ))}
     </ol>,
   );

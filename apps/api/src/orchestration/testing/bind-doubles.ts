@@ -6,10 +6,12 @@ import {
 import {
   AUTHORITY_PORT,
   BIBLIOGRAPHIC_CATALOG_PORT,
+  BOOK_COMPLEMENT_PORT,
   BOOK_RECONCILIATION_REPOSITORY_PORT,
   FULL_RECORD_REPOSITORY_PORT,
   type AuthorityPort,
   type BibliographicCatalogPort,
+  type BookComplementPort,
   type BookReconciliationRepositoryPort,
   type FullRecordRepositoryPort,
 } from '@pick-a-book/bibliography-domain';
@@ -27,6 +29,7 @@ export interface ReconciliationDoubles {
   readonly fullRecords: FullRecordRepositoryPort;
   readonly catalog: BibliographicCatalogPort;
   readonly authorities: AuthorityPort;
+  readonly complements: BookComplementPort;
   /**
    * In place of both use cases of bibliography, for an answer the real ones never give: a field
    * the contract does not name, books they refuse.
@@ -46,7 +49,9 @@ export function bindDoubles(builder: TestingModuleBuilder, doubles: Reconciliati
     .overrideProvider(BIBLIOGRAPHIC_CATALOG_PORT)
     .useValue(doubles.catalog)
     .overrideProvider(AUTHORITY_PORT)
-    .useValue(doubles.authorities);
+    .useValue(doubles.authorities)
+    .overrideProvider(BOOK_COMPLEMENT_PORT)
+    .useValue(doubles.complements);
   if (doubles.bibliography !== undefined) {
     builder
       .overrideProvider(ReconcileDetectedBooksUseCase)

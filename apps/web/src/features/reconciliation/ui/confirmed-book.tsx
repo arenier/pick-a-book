@@ -7,12 +7,12 @@ import { readsAsReference } from '../model/read-as-reference';
 import type { ConfirmedBook as Confirmed, ReadBook, Reference } from '../model/reconciled-book';
 import { BookStatus } from './book-status';
 import { CardContent } from './card-content';
-import { useBookCard, type LoadBookDetails } from './use-book-card';
+import { useBookCard, type BookCardApi } from './use-book-card';
 
 export interface ConfirmedBookProps {
   readonly book: Confirmed;
   readonly scanId: string;
-  readonly loadDetails: LoadBookDetails;
+  readonly cards: BookCardApi;
 }
 
 /**
@@ -20,9 +20,9 @@ export interface ConfirmedBookProps {
  * differs (specs/003, FR-009): a reading never passes for a fact. The row is the button that
  * unfolds its card (specs/004, design-brief.md §6).
  */
-export function ConfirmedBook({ book, scanId, loadDetails }: ConfirmedBookProps) {
+export function ConfirmedBook({ book, scanId, cards }: ConfirmedBookProps) {
   const { t } = useMessages('reconciliation');
-  const { state, open, close } = useBookCard(async () => loadDetails(scanId, book.position));
+  const { state, open, close } = useBookCard(cards, scanId, book.position);
   const row = useRef<HTMLButtonElement>(null);
   const cardId = useId();
   const isOpen = state.status !== 'closed';

@@ -52,6 +52,11 @@
     "sourceUpdatedOn": "Source : catalogue général de la BnF, notice mise à jour le {{date, datetime(dateStyle: long; timeZone: UTC)}}.",
     "record": "Voir la notice de la BnF (nouvel onglet)"
   },
+  "google": {
+    "searching": "Recherche d’un résumé…",
+    "poweredBy": "Powered by Google",
+    "link": "Voir sur Google Books (nouvel onglet)"
+  },
   "edition": {
     "title": "Édition de référence",
     "warning": "Le livre de l’étagère peut être d’une autre édition : son prix, son format et son nombre de pages peuvent différer.",

@@ -24,7 +24,7 @@ export function CardContent({ state, onRetry }: CardContentProps) {
       return <CardFailure failure={state.failure} onRetry={onRetry} />;
     }
     case 'open': {
-      return <BookCard details={state.details} />;
+      return <BookCard details={state.details} complement={state.complement} />;
     }
     default: {
       const unhandled: never = state;

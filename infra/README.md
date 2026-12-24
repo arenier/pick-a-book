@@ -131,7 +131,7 @@ d'`europe-west1` — Neon tourne sur des régions AWS/Azure, pas GCP) et expose 
 sortie. `envs/prod` la câble directement dans `secret_manager` via `secret_values` : c'est la seule
 exception au principe « secrets créés vides » (issue #12, décisions, point 4) — `DATABASE_URL` est
 une sortie de ressource gérée, pas une valeur saisie à la main, et peut donc transiter par le state.
-`GEMINI_API_KEY` et `OPENROUTER_API_KEY` restent vides, posés hors-bande avec
+`GEMINI_API_KEY`, `OPENROUTER_API_KEY` et `GOOGLE_BOOKS_API_KEY` restent vides, posés hors-bande avec
 `gcloud secrets versions add`.
 
 Seule une config racine (`infra/envs/*/main.tf`) câble les modules entre eux — un module ne
@@ -267,6 +267,26 @@ production, par exemple) ne démarre pas ; le journal de la révision nomme la v
 service payant, et l'API refuse de démarrer sans la clé du scanner choisi.
 Elle ne vérifie que sa présence : après le déploiement, analyser une vraie photo prouve que la clé est
 valide.
+
+### Activer Google Books (facultatif)
+
+Sans clé, l'API n'appelle jamais Google Books et les fiches viennent de la BnF seule (spec 004). Cloud Run
+refuse une révision qui cite un secret vide : la clé se pose donc **avant** d'être attachée à l'API.
+
+1. Déployer une fois : Terraform active l'API Google Books et crée le secret `GOOGLE_BOOKS_API_KEY`, vide.
+2. Créer la clé dans la console Google Cloud, restreinte à l'API « Books », et y lire le quota par jour.
+3. Lui donner sa valeur, lue au clavier pour ne pas la laisser dans l'historique du shell :
+
+   ```bash
+   read -rs GOOGLE_BOOKS_KEY && printf %s "$GOOGLE_BOOKS_KEY" |
+     gcloud secrets versions add GOOGLE_BOOKS_API_KEY --data-file=- ; unset GOOGLE_BOOKS_KEY
+   ```
+
+4. Mettre `google_books_key_has_value = true` dans `infra/envs/prod/prod.auto.tfvars`, par une PR, puis
+   déployer.
+5. Ouvrir la fiche d'un livre sans résumé de la BnF. Si rien ne vient, l'API dit pourquoi dans ses logs
+   (« No complement for book… ») : `quota` pour un quota épuisé, `refused` pour une clé fausse, restreinte à une
+   autre API ou à d'autres adresses, une API non activée, ou un appel que Google refuse depuis Cloud Run.
 
 Prérequis Cloud Build, une seule fois sur un projet neuf :
 

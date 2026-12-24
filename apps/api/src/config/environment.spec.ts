@@ -255,3 +255,14 @@ describe('loadEnvironment, bibliographic catalogue selection (ADR 0014)', () => 
     );
   });
 });
+
+// FR-016 of specs/004-bibliographic-enrichment: the cards do without Google Books.
+describe('loadEnvironment, the Google Books key', () => {
+  it.each([undefined, '', '  '])('starts without one: %o', (key) => {
+    expect(load({ GOOGLE_BOOKS_API_KEY: key }).googleBooksApiKey).toBeUndefined();
+  });
+
+  it('reads it, without the spaces a paste leaves', () => {
+    expect(load({ GOOGLE_BOOKS_API_KEY: ' a-key\n' }).googleBooksApiKey).toBe('a-key');
+  });
+});

@@ -34,6 +34,8 @@ export interface Environment {
   readonly shelfScanner: ShelfScannerConfiguration;
   /** Which catalogue judges a reconciliation (ADR 0014). */
   readonly bibliographicCatalog: BibliographicCatalogConfiguration;
+  /** Optional: without it, the cards come from the BnF alone (specs/004, FR-016). */
+  readonly googleBooksApiKey: string | undefined;
   /** Bucket that keeps the shelf photos (ADR 0004). */
   readonly bucketName: string;
   /**
@@ -154,6 +156,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     databaseUrl,
     shelfScanner,
     bibliographicCatalog,
+    googleBooksApiKey: readOptional('GOOGLE_BOOKS_API_KEY'),
     ...photoStorage,
     ...dailyLimits,
     webOrigin,

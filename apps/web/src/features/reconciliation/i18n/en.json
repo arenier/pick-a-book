@@ -48,6 +48,11 @@
     "sourceUpdatedOn": "Source: general catalogue of the BnF, record updated on {{date, datetime(dateStyle: long; timeZone: UTC)}}.",
     "record": "See the BnF record (new tab)"
   },
+  "google": {
+    "searching": "Looking for a summary…",
+    "poweredBy": "Powered by Google",
+    "link": "See on Google Books (new tab)"
+  },
   "edition": {
     "title": "Reference edition",
     "warning": "The book on the shelf may be another edition: its price, format and number of pages may differ.",

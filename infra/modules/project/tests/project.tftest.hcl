@@ -30,9 +30,10 @@ run "enables_the_apis_this_project_actually_needs" {
         "cloudresourcemanager.googleapis.com",
         "cloudscheduler.googleapis.com",
         "monitoring.googleapis.com",
+        "books.googleapis.com",
       ] : contains([for s in google_project_service.this : s.service], api)
     ])
-    error_message = "Default API list must cover Cloud Run, Artifact Registry, Cloud Build, Secret Manager, GCS, IAM, Resource Manager, and Cloud Scheduler + Monitoring for the weekly backup job and its freshness alert (issue #22)"
+    error_message = "Default API list must cover Cloud Run, Artifact Registry, Cloud Build, Secret Manager, GCS, IAM, Resource Manager, and Cloud Scheduler + Monitoring for the weekly backup job and its freshness alert (issue #22), and Google Books for the summaries (specs/004-bibliographic-enrichment)"
   }
 }
 

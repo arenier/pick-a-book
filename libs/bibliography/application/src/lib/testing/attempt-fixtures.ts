@@ -73,6 +73,29 @@ export const attemptResults = {
   not_verified: { kind: 'not_verified', cause: 'unavailable' },
 } satisfies Record<string, AttemptResult>;
 
+const LIGHT_RECORD = unwrap(
+  CatalogRecord.of({
+    id: 'ark:/1',
+    title: 'La peste',
+    authors: [{ name: 'Camus, Albert', role: 'main' }],
+    context: {},
+    raw: '<dc/>',
+    format: 'dublin-core',
+  }),
+);
+
+/** A book confirmed on a light record, and the full one it may be completed with. */
+export const aLightAttempt = {
+  result: {
+    ...attemptResults.confirmed,
+    outcome: {
+      ...attemptResults.confirmed.outcome,
+      retained: { ...aScoredRecord('ark:/1'), record: LIGHT_RECORD },
+    },
+  } satisfies AttemptResult,
+  fullRecord: aRecord('ark:/1'),
+};
+
 export function anAttempt(
   result: AttemptResult,
   bookRef = aBookRef(),
