@@ -27,6 +27,8 @@ describe('pagesIn', () => {
     ['In-8° (21 cm), 379 p. [D. L. 1462-62]', 379],
     ['283 p.-[8] p. de pl.', 283],
     ['1 volume/475 pages', 475],
+    // The 16 is the format of the sheet, not the first count of a list.
+    ['In-16, 159 p.', 159],
     ['120 p., 340 p.', undefined],
     ['2 vol.', undefined],
     // One count by volume: none is the book's.
@@ -34,6 +36,8 @@ describe('pagesIn', () => {
     ['3 vol., 352 + 350 + 323 p.', undefined],
     ['2 vol. (317, 397 p.)', undefined],
     ['317, 397 pages', undefined],
+    ['2 volumes/861/679 pages', undefined],
+    ['3 volumes/288/288 pages', undefined],
     ['5 parties en 1 vol. (154-136-122-176-145 p.)', undefined],
   ])('reads "%s"', (text, pages) => {
     expect(pagesIn(text)).toBe(pages);

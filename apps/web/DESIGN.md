@@ -295,7 +295,7 @@ Des boutons nets et sans effet, qui disent l'action en un ou deux mots.
 - **Outline :** filet et fond papier, pour les actions secondaires et la navigation (un lien
   `<a>` qui prend l'allure d'un bouton reste un lien).
 - **Ghost :** sans fond ni filet, pour une action de troisième rang : « Refermer » au bas d'une
-  fiche.
+  fiche, et le lien de retour à l'historique en tête d'un envoi.
 - **Secondary, link, destructive :** déclarés, pas encore employés.
 
 ### Inputs / Fields
@@ -337,8 +337,8 @@ Des boutons nets et sans effet, qui disent l'action en un ou deux mots.
 
 Le statut d'un livre, dit en mots après une icône de 16 px à la silhouette propre à chaque statut.
 
-- **Quiet :** gris de marge, pour ce qui ne demande rien (« Confirmé », « Inconnu du
-  catalogue », « Non vérifié »).
+- **Quiet :** gris de marge, pour ce qui ne demande rien (« Confirmé », « Confirmé sur le
+  titre seul », « Inconnu du catalogue », « Non vérifié »).
 - **Attention :** encre et graisse 500, pour le seul statut qui attend un choix, l'ambigu.
 - **Jamais de couleur**, et l'icône reste décorative : le mot dit tout.
 
@@ -384,7 +384,7 @@ Le résumé de Google Books, quand la BnF n'en a pas, est tenu à part entre deu
 - **Couverture :** 5 rem de large, coins de 6 px, à gauche du début du résumé ; au-dessus quand le
   texte est agrandi, absente si elle ne se charge pas.
 - **Logo :** le fichier de Google sans modification (62 × 30 px), sur un fond blanc même en sombre,
-  car ses lettres grises ne se lisent pas sur l'encre. C'est le seul blanc fixe du système.
+  car ses lettres grises ne se lisent pas sur l'encre. C'est le seul blanc fixe à l'écran.
 - **Lien :** souligné, haut de 44 px, vers la page du livre chez Google.
 
 ## Do's and Don'ts
