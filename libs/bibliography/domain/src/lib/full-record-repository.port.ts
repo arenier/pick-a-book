@@ -10,6 +10,6 @@ export const FULL_RECORD_REPOSITORY_PORT = 'FullRecordRepositoryPort';
  */
 export interface FullRecordRepositoryPort {
   find(id: CatalogRecordId): Promise<CatalogRecord | undefined>;
-  /** Keeps the first one saved: a second save of the same record changes nothing. */
+  /** Keeps one per identifier, the last one saved: it replaces one that no longer reads. */
   save(record: CatalogRecord): Promise<void>;
 }

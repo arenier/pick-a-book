@@ -11,7 +11,7 @@ import {
 
 import { formatIn, pagesIn, priceIn, yearIn } from './edition-values.js';
 import { languageOf } from './language-codes.js';
-import { readKeptRecord, valuesIn, type MarcRecord } from './marc-record.js';
+import { firstZoneWith, readKeptRecord, valuesIn, type MarcRecord } from './marc-record.js';
 
 /**
  * Reads the details of a book in the UNIMARC record the reconciliation kept (specs/004,
@@ -41,14 +41,13 @@ function knownOf({ context }: CatalogRecord): FieldsRead {
 
 function fieldsOf(record: MarcRecord): FieldsRead {
   const first = (tag: string, code: string) => valuesIn(record, tag, code).at(0);
-  const text = first('330', 'a');
   return {
     ...defined({
       genre: first('686', 'a'),
       language: languageOf(first('101', 'a') ?? ''),
-      originalLanguage: languageOf(first('101', 'c') ?? ''),
-      originalTitle: first('454', 't'),
-      summary: text === undefined ? undefined : { text, ...defined({ source: first('330', '2') }) },
+      originalLanguage: languageOf(agreed(record, '101', 'c') ?? ''),
+      originalTitle: agreed(record, '454', 't'),
+      summary: summaryOf(record),
       updatedOn: first('801', 'c')?.replace(/^(\d{4})(\d{2})(\d{2})$/u, '$1-$2-$3'),
     }),
     edition: editionOf(record, first),
@@ -59,17 +58,39 @@ function editionOf(
   record: MarcRecord,
   first: (tag: string, code: string) => string | undefined,
 ): EditionDetails {
-  const name = first('225', 'a');
   return defined({
     publisher: first('210', 'c') ?? first('214', 'c'),
     year: yearIn(first('210', 'd') ?? first('214', 'd') ?? ''),
     pages: pagesIn(first('215', 'a') ?? ''),
     format: formatIn(first('215', 'd') ?? ''),
-    collection:
-      name === undefined ? undefined : { name, ...defined({ number: first('225', 'v') }) },
+    collection: collectionOf(record),
     price: priceOf(record),
     isbn: isbnOf(record),
   });
+}
+
+/** The first summary, with the source its own zone gives. */
+function summaryOf(record: MarcRecord): FieldsRead['summary'] {
+  const zone = firstZoneWith(record, '330', 'a');
+  const text = valuesIn(zone, '330', 'a').at(0);
+  return text === undefined
+    ? undefined
+    : { text, ...defined({ source: valuesIn(zone, '330', '2').at(0) }) };
+}
+
+/** The first collection, with its own number: a series may come before the publisher's one. */
+function collectionOf(record: MarcRecord): EditionDetails['collection'] {
+  const zone = firstZoneWith(record, '225', 'a');
+  const name = valuesIn(zone, '225', 'a').at(0);
+  return name === undefined
+    ? undefined
+    : { name, ...defined({ number: valuesIn(zone, '225', 'v').at(0) }) };
+}
+
+/** The value every zone agrees on: an omnibus has the original title of each of its works. */
+function agreed(record: MarcRecord, tag: string, code: string): string | undefined {
+  const values = new Set(valuesIn(record, tag, code));
+  return values.size === 1 ? [...values].at(0) : undefined;
 }
 
 /** The price every zone agrees on: a record with two bindings has two prices. */

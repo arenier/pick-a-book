@@ -54,6 +54,17 @@ export function valuesIn(record: MarcRecord, tag: string, code: string): string[
     .filter((value) => value.length > 0);
 }
 
+/**
+ * The record cut down to the first zone of `tag` that holds `code`: subfields that qualify each
+ * other are read in one zone, never put together from two.
+ */
+export function firstZoneWith(record: MarcRecord, tag: string, code: string): MarcRecord {
+  const zones = record.datafield.map((field) => ({ id: record.id, datafield: [field] }));
+  return (
+    zones.find((zone) => valuesIn(zone, tag, code).length > 0) ?? { id: record.id, datafield: [] }
+  );
+}
+
 const keptRecord = z.object({ record: z.tuple([marcRecord]) });
 
 /** One record as it was kept, out of the answer that held it; `undefined` when it does not parse. */

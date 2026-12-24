@@ -3,15 +3,18 @@ import { Price, type Currency } from '@pick-a-book/bibliography-domain';
 // What cataloguers wrote by hand, read back: specs/004-bibliographic-enrichment, research.md §4.
 // Each function answers `undefined` to what it does not recognise, never a guess.
 
-/** « DL 2010 », « impr. 2007 », « 01/10/2026 »: the first number of four digits. */
+/** « DL 2010 », « impr. 2007 », « 5757 [1997] »: the first number from 1400 to 2100. */
 export function yearIn(text: string): number | undefined {
-  const digits = /(?<!\d)\d{4}(?!\d)/u.exec(text)?.[0];
+  const digits = /(?<!\d)(?:1[4-9]\d{2}|20\d{2}|2100)(?!\d)/u.exec(text)?.[0];
   return digits === undefined ? undefined : Number(digits);
 }
 
+/** A number before « p. », unless it ends a list: « 473 + 494 p. » counts volumes, not the book. */
+const PAGES = /(?<!\d\]? ?[+,\-–] ?)(?<!\d)(?<pages>\d+) ?p\./gu;
+
 /** « 1 vol. (557 p.) », « XIII-386 p. »: the number before « p. », when there is only one. */
 export function pagesIn(text: string): number | undefined {
-  return onlyOne([...text.matchAll(/(?<pages>\d+) ?p\./gu)].map((found) => Number(found[1])));
+  return onlyOne([...text.matchAll(PAGES)].map((found) => Number(found[1])));
 }
 
 /** « 21 cm », « 18 x 20 cm », as written. */
@@ -20,9 +23,12 @@ export function formatIn(text: string): string | undefined {
   return /^\d+(?: ?[x×-] ?\d+)* ?cm$/u.test(trimmed) ? trimmed : undefined;
 }
 
-/** An amount, its thousands apart by a space, then euros or French francs — no other francs. */
+/**
+ * An amount, its thousands apart by a space, then euros or French francs — no other francs. Three
+ * digits after a point may be thousands or decimals: that amount is not read.
+ */
 const PRICES =
-  /(?<amount>\d{1,3}(?:[ \u00A0\u202F]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?) ?(?:(?<euro>EUR|€)|(?:F|fr)(?!\p{L})(?!\.? ?(?:suisse|belge|CFA)))/giu;
+  /(?<![\d.,])(?<amount>\d{1,3}(?:[ \u00A0\u202F]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?) ?(?:(?<euro>EUR|€)|(?:F|fr)(?!\p{L})(?!\.? ?(?:suisse|belge|CFA|CH(?!\p{L})|s\.)))/giu;
 
 /**
  * « 16,95 EUR », « 42 F », « 75 fr. ». A price in both currencies is one price, given in francs and

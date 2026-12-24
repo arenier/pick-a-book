@@ -40,6 +40,20 @@ describe('DrizzleFullRecordRepositoryAdapter', () => {
     await expect(read(id)).resolves.toBeUndefined();
   });
 
+  // A reader grown stricter would otherwise ask the catalogue again at every opening.
+  it('replaces a record that no longer reads', async () => {
+    const record = await aFullRecord();
+    await pool.query('insert into full_records (record_id, raw) values ($1, $2)', [
+      record.id.value,
+      '<not a record',
+    ]);
+    await expect(read(record.id)).resolves.toBeUndefined();
+
+    await repository.save(record);
+
+    await expect(read(record.id)).resolves.toStrictEqual(record);
+  });
+
   // Two cards of one work opened at once complete the same record.
   it('keeps one row when the same record is saved twice at once', async () => {
     const record = await aFullRecord();

@@ -132,9 +132,22 @@ describe('GET /shelf-photos/:id/books/:position/details, on a light record', () 
     const first: unknown = await (await api.details(id, 2)).json();
     const second: unknown = await (await api.details(id, 2)).json();
 
-    expect(first).toMatchObject({
+    expect(first).toStrictEqual({
       isComplete: true,
-      edition: { pages: 113, collection: { name: 'Collection de test', number: '12' } },
+      recordUrl: 'https://catalogue.bnf.fr/ark:/12148/cbstubplace1',
+      updatedOn: '2021-10-11',
+      genre: '803',
+      language: 'fr',
+      originalLanguage: 'en',
+      originalTitle: 'An Invented Title',
+      edition: {
+        publisher: 'Gallimard',
+        year: 1983,
+        pages: 113,
+        format: '21 cm',
+        collection: { name: 'Collection de test', number: '12' },
+        price: { amount: 6.5, currency: 'EUR' },
+      },
     });
     expect(second).toStrictEqual(first);
     expect(api.catalog.fullRecordsAsked).toStrictEqual(['ark:/12148/cbstubplace1']);

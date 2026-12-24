@@ -55,12 +55,13 @@ export function aRunningReconciliation(
     readonly catalog?: BibliographicCatalogPort;
     readonly authorities?: AuthorityPort;
     readonly bibliography?: AnswersBooks;
+    readonly fullRecords?: InMemoryFullRecordRepository;
   } = {},
   dailyScanLimit = 50,
 ) {
   const scans = new InMemoryShelfScanRepository();
   const reconciliations = new InMemoryBookReconciliationRepository();
-  const fullRecords = new InMemoryFullRecordRepository();
+  const fullRecords = sources.fullRecords ?? new InMemoryFullRecordRepository();
   const catalog = new CountingCatalog(sources.catalog);
   const authorities = sources.authorities ?? new StubAuthorityAdapter();
   let app: NestExpressApplication;

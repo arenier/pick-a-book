@@ -45,10 +45,12 @@ const LIGHT_PLACE = unwrap(
 
 const FULL_PLACE = record(PLACE, [
   ['010', { d: '6,50 EUR' }],
-  ['101', { a: 'fre' }],
+  // Not a translation in truth: the one book here that shows what a translation holds.
+  ['101', { a: 'fre', c: 'eng' }],
   ['210', { c: 'Gallimard', d: 'DL 1983' }],
   ['215', { a: '1 vol. (113 p.)', d: '21 cm' }],
   ['225', { a: 'Collection de test', v: '12' }],
+  ['454', { t: 'An Invented Title' }],
   ['686', { a: '803' }],
   ['801', { c: '20211011' }],
 ]);

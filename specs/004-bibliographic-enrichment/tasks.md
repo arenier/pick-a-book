@@ -136,7 +136,7 @@ récents.
       **Rouge** : notice allégée → une demande, conservée, `isComplete: true` ; seconde ouverture → aucune
       demande ; panne, ou plus de **4 s** → `isComplete: false`, rien de conservé, statut inchangé ;
       ouverture suivante → nouvelle demande
-- [X] T022 [US4] Spec HTTP `apps/api/src/orchestration/shelf-photo-book.completion.http.spec.ts` : catalogue
+- [X] T022 [US4] Spec HTTP, dans `apps/api/src/orchestration/shelf-photo-book.details.http.spec.ts` : catalogue
       injoignable et notice complète en base → 200 entier (US4, scénario 2) ; notice allégée du `stub` →
       complétée une seule fois
 

@@ -11,6 +11,7 @@ describe('yearIn', () => {
     ['impr. 2012-', 2012],
     ['01/10/2026', 2026],
     ['DL 1998, cop. 1996', 1998],
+    ['5757 [1997]', 1997],
     ['[198-?]', undefined],
     ['20101', undefined],
   ])('reads "%s"', (text, year) => {
@@ -27,6 +28,10 @@ describe('pagesIn', () => {
     ['283 p.-[8] p. de pl.', 283],
     ['120 p., 340 p.', undefined],
     ['2 vol.', undefined],
+    // One count by volume: none is the book's.
+    ['4 vol., 473 + 494 + 459 + 485 p.', undefined],
+    ['3 vol., 352 + 350 + 323 p.', undefined],
+    ['5 parties en 1 vol. (154-136-122-176-145 p.)', undefined],
   ])('reads "%s"', (text, pages) => {
     expect(pagesIn(text)).toBe(pages);
   });
@@ -69,6 +74,9 @@ describe('priceIn', () => {
     ['two prices in one currency', '12 EUR (br.), 20 EUR (rel.)'],
     ['a currency it does not know', '250 FB'],
     ['francs of another country', '30 F suisses'],
+    ['Swiss francs, by their code', '30 F CH'],
+    ['Swiss francs, abbreviated', '12 fr. s.'],
+    ['a point that may set thousands apart', '1.200 F'],
     ['no price', 'gratuit'],
   ])('leaves out %s', (_case, text) => {
     expect(printed(text)).toBeUndefined();

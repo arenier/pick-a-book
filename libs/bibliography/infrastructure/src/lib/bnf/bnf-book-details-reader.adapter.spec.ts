@@ -107,6 +107,30 @@ describe('BnfBookDetailsReaderAdapter, on what a record may hold', () => {
 
     expect(plain(record).edition).toStrictEqual({ collection: { name: 'Folio', number: '822' } });
   });
+});
+
+describe('BnfBookDetailsReaderAdapter, on zones that repeat', () => {
+  // A record names a series, then the publisher's collection: each has its own number.
+  it('never gives a collection the number of another', () => {
+    const record = aRecord(['225', ['a', 'Folio junior']], ['225', ['a', 'Série X'], ['v', '3']]);
+
+    expect(plain(record).edition).toStrictEqual({ collection: { name: 'Folio junior' } });
+  });
+
+  it('never credits a summary to the source of another', () => {
+    const record = aRecord(
+      ['330', ['a', 'Un premier résumé']],
+      ['330', ['a', 'Un second résumé'], ['2', 'Electre']],
+    );
+
+    expect(plain(record)).toStrictEqual({ summary: { text: 'Un premier résumé' }, edition: {} });
+  });
+
+  it('reads the year the catalogue writes apart from the publisher', () => {
+    const record = aRecord(['214', ['c', 'Taschen France']], ['214', ['d', 'C 2019']]);
+
+    expect(plain(record).edition).toStrictEqual({ publisher: 'Taschen France', year: 2019 });
+  });
 
   it('reads the older zone of the publisher, and the newer one', () => {
     const older = aRecord(['210', ['c', 'Gallimard'], ['d', '1972']]);
@@ -133,6 +157,17 @@ describe('BnfBookDetailsReaderAdapter, on what a record leaves unsure', () => {
     const record = aRecord(['010', ['a', '2-07-036002-4']], ['010', ['a', '978-2-07-036002-4']]);
 
     expect(plain(record).edition).toStrictEqual({ isbn: '2070360024' });
+  });
+
+  // An omnibus: the title and the language of its first work are not those of the book.
+  it('leaves the original title and language out when the record has several', () => {
+    const record = aRecord(
+      ['101', ['a', 'fre'], ['c', 'eng'], ['c', 'ger']],
+      ['454', ['t', 'A First Title']],
+      ['454', ['t', 'A Second Title']],
+    );
+
+    expect(plain(record)).toStrictEqual({ language: 'fr', edition: {} });
   });
 
   it('leaves the price out when two zones disagree', () => {

@@ -55,15 +55,20 @@ périodique (aucun ordonnanceur, et des appels pour des fiches jamais ouvertes).
 | Donnée | Vu | Règle |
 |---|---|---|
 | Année | `DL 2010`, `impr. 2007`, `cop. 1975`, `01/10/2026` | Le premier nombre de quatre chiffres entre 1400 et 2100 |
-| Pages | `1 vol. (557 p.)`, `XIII-386 p.`, `In-8° (21 cm), 379 p.` | Le nombre en chiffres arabes juste avant ` p.` ; plusieurs : omis |
+| Pages | `1 vol. (557 p.)`, `XIII-386 p.`, `In-8° (21 cm), 379 p.` | Le nombre en chiffres arabes juste avant ` p.` ; plusieurs, ou un par volume (`473 + 494 p.`) : omis |
 | Format | `21 cm`, `18 x 20 cm` | Tel quel, s'il finit par `cm` |
 | Prix | `16,95 EUR`, `42 F`, `75 fr.`, `Prix : 95 F : 14,50 EUR` | Montant et devise (`EUR` ou `FRF`) ; les deux : l'euro, c'est le même prix ; deux montants d'une même devise : omis |
+| Titre et langue d'origine | un par œuvre dans un recueil | Un seul distinct : affiché ; plusieurs : omis |
 | ISBN | un ou plusieurs | Un seul distinct : affiché ; plusieurs : omis |
 
 Une valeur que la règle ne reconnaît pas est omise (spec, Edge Cases). Les cas ci-dessus sont les
 premiers tests.
 
-**Le prix en francs reste en francs** (« 42 F ») : le convertir serait déjà une estimation (FR-005).
+Des sous-zones qui se qualifient l'une l'autre (collection et numéro, résumé et source) se lisent dans une
+même zone. L'année fait exception : la notice la met parfois dans une autre zone que l'éditeur.
+
+**Le prix en francs reste en francs** (« 42 F ») : le convertir serait déjà une estimation (FR-005). C'est
+vrai aussi des anciens francs : une édition de 1955 à « 900 fr. » donne 900 F, le prix imprimé.
 
 ## 5. Genre : 58 % des livres, pas 85 %
 
