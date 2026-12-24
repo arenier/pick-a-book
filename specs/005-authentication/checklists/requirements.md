@@ -31,6 +31,8 @@
 
 ## Notes
 
-- Aucun point ouvert. Trois valeurs confirmées par le porteur du projet le 24/12/2026 : 180 jours sans usage,
-  16 caractères, 5 essais par quart d'heure.
-- La façon de reconnaître un appareil relève d'un ADR, avant le plan.
+- Aucun point ouvert. Le 24/12/2026, le porteur du projet a remplacé le code d'accès par une connexion Google et
+  choisi l'adresse `web.app` ; les 180 jours sans usage, confirmés le même jour, restent.
+- Google est nommé dans la spec : c'est ce que l'utilisateur voit et choisit, pas un détail d'implémentation. Le
+  délai de 60 secondes n'y figure qu'en hypothèse, pour expliquer FR-018.
+- L'adresse et la connexion relèvent des ADR 0016 et 0017.
