@@ -86,7 +86,8 @@ function searchUrl({ title, authors, context }: CatalogRecord): string {
   const author = authors.find(({ role }) => role === 'main')?.name.replaceAll(/\([^)]*\)/gu, '');
   const parameters = new URLSearchParams({
     q: [title, context.volume, author?.trim()].filter((term) => term !== undefined).join(' '),
-    maxResults: '5',
+    // The order seems to change with the server that asks (specs/004, research.md §7).
+    maxResults: '20',
     printType: 'books',
     fields: FIELDS,
   });

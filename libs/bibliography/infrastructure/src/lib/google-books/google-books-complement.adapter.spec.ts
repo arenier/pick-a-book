@@ -46,13 +46,13 @@ describe('GoogleBooksComplementAdapter, the request it sends', () => {
     return { url: new URL(url), headers };
   };
 
-  it('searches the title and the first main author as free text, five volumes at most', async () => {
+  it('searches the title and the first main author as free text, twenty volumes at most', async () => {
     const { url } = await asked();
 
     expect(url.origin + url.pathname).toBe('https://www.googleapis.com/books/v1/volumes');
     expect(Object.fromEntries(url.searchParams)).toStrictEqual({
       q: 'Les jardins de sel Varenne, Odile',
-      maxResults: '5',
+      maxResults: '20',
       printType: 'books',
       fields:
         'items/volumeInfo(title,subtitle,authors,description,language,imageLinks/thumbnail,infoLink)',

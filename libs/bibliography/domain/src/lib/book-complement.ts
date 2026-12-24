@@ -23,6 +23,9 @@ export interface BookComplement {
   readonly language?: string;
 }
 
+/** Under it, what a source calls a summary is a label, a genre for instance. */
+const SHORTEST_SUMMARY = 80;
+
 /**
  * What a volume brings to the card, or `undefined`: without a summary there is nothing to
  * complete, and without a link its terms forbid showing it. The browser loads both addresses:
@@ -30,7 +33,7 @@ export interface BookComplement {
  */
 export function bookComplementOf(volume: ComplementVolume): BookComplement | undefined {
   const { summary, coverUrl, link, language } = volume;
-  if (summary === undefined || summary.trim().length === 0 || !isHttps(link)) {
+  if (summary === undefined || summary.trim().length < SHORTEST_SUMMARY || !isHttps(link)) {
     return undefined;
   }
   return {

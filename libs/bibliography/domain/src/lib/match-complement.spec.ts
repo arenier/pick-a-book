@@ -6,7 +6,8 @@ import { matchComplement } from './match-complement.js';
 import { MatchingSettings } from './matching-settings.js';
 import { aRecord, by } from './testing/a-record.js';
 
-const SUMMARY = 'Un résumé inventé.';
+const SUMMARY =
+  'Un résumé inventé, assez long pour dire de quoi parle le livre : une île, ses marées et ceux qui les comptent.';
 
 const aVolume = (fields: Partial<ComplementVolume> = {}): ComplementVolume => ({
   title: 'Les jardins de sel',
@@ -64,9 +65,9 @@ describe('matchComplement, for the same book', () => {
 
   it('retains the first that has a summary, among the editions of the book', () => {
     const { summary: _none, ...bare } = aVolume();
-    const [first, second] = [aVolume({ summary: 'Le premier.' }), aVolume({ summary: 'L’autre.' })];
+    const second = aVolume({ summary: `${SUMMARY} Et la suite.` });
 
-    expect(summaryFor(JARDINS, bare, first, second)).toBe('Le premier.');
+    expect(summaryFor(JARDINS, bare, aVolume(), second)).toBe(SUMMARY);
   });
 });
 
@@ -132,6 +133,12 @@ describe('matchComplement, for another book', () => {
     const graphicNovel = aVolume({ authors: ['Paul Martin', 'Odile Varenne'] });
 
     expect(summaryFor(JARDINS, novel, graphicNovel)).toBeUndefined();
+  });
+
+  it('passes over a volume whose summary is only a label', () => {
+    const labelled = aVolume({ summary: 'Analyse : roman inventé.' });
+
+    expect(summaryFor(JARDINS, labelled, aVolume())).toBe(SUMMARY);
   });
 
   // A title alone is weak evidence, and nothing here asks the user to confirm it.

@@ -39,4 +39,5 @@ Clé dans `.env`, catalogue `bnf`. Ouvrir un livre sans résumé BnF :
 
 - SC-001 : refaire la mesure de [research § 1](research.md) avec l'extraction livrée.
 - SC-004 : contrôler 40 blocs Google, moins de 5 % d'un autre livre.
+- En production : rouvrir dix fois « Paroles » de Prévert ; le résumé vient à chaque fois (research § 7).
 - iPhone : le texte lu ne saute pas à l'arrivée du bloc ; 360 px, texte à 200 %, clair et sombre.

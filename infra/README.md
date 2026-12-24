@@ -286,9 +286,10 @@ refuse une révision qui cite un secret vide : la clé se pose donc **avant** d'
 
 4. Mettre `google_books_key_has_value = true` dans `infra/envs/prod/prod.auto.tfvars`, par une PR, puis
    déployer.
-5. Ouvrir la fiche d'un livre sans résumé de la BnF. Si rien ne vient, l'API dit pourquoi dans ses logs
-   (« No complement for book… ») : `quota` pour un quota épuisé, `refused` pour une clé fausse, restreinte à une
+5. Ouvrir la fiche d'un livre sans résumé de la BnF. Si l'appel échoue, l'API dit pourquoi dans ses
+   logs (« No complement for book… ») : `quota` pour un quota épuisé, `refused` pour une clé fausse, restreinte à une
    autre API ou à d'autres adresses, une API non activée, ou un appel que Google refuse depuis Cloud Run.
+   Sans bloc ni ligne de log, Google a répondu, mais sans volume qui corresponde.
 
 Prérequis Cloud Build, une seule fois sur un projet neuf :
 
