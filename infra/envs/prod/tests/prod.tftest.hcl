@@ -366,9 +366,13 @@ run "the_api_env_keeps_node_env_production" {
 run "the_google_books_key_is_left_out_of_the_api_until_it_has_a_value" {
   command = plan
 
+  variables {
+    google_books_key_has_value = false
+  }
+
   assert {
     condition     = !contains(keys(module.cloud_run_api.secret_env), "GOOGLE_BOOKS_API_KEY")
-    error_message = "Cloud Run refuses a revision that references a secret with no version: by default, the API must not reference GOOGLE_BOOKS_API_KEY, which is created empty"
+    error_message = "Cloud Run refuses a revision that references a secret with no version: without google_books_key_has_value, the API must not reference GOOGLE_BOOKS_API_KEY, which is created empty"
   }
 }
 
