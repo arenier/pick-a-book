@@ -228,7 +228,7 @@ docs/parking.md                  # idées et hors-scope en attente, sans issue n
 docs/tech-debt/                  # dette connue et acceptée, une fiche par sujet
 infra/                           # infrastructure GCP en Terraform — voir infra/README.md
 .claude/rules/                   # règles d'écriture du code : le quoi (voir « Rules » plus haut)
-.specify/                        # Spec Kit : constitution, templates, scripts (voir plus bas)
+.specify/                        # Spec Kit : constitution, templates, scripts, hooks (voir plus bas)
 specs/                           # une spec par feature, gardée durablement (Spec Kit)
 ```
 
@@ -253,7 +253,7 @@ reste le point d'entrée de discussion et de suivi ; elle référence la spec sa
 /speckit-plan           # produit plan.md, respecte la constitution et les ADR
 /speckit-tasks          # découpe plan.md en tasks.md, ordonnées par dépendance
 /speckit-analyze        # (optionnel) vérifie la cohérence spec/plan/tasks avant d'implémenter
-/speckit-implement      # exécute tasks.md
+/speckit-implement      # exécute tasks.md, puis lance /simplify (hook after_implement de .specify/extensions.yml)
 /speckit-taskstoissues  # (optionnel) convertit tasks.md en issues GitHub
 ```
 
