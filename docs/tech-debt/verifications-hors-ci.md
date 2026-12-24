@@ -14,6 +14,17 @@ vignette (scénario 7 du quickstart, qui, lui, est passé).
 **À faire** : envoyer une photo portrait depuis un iPhone, ouvrir `#/historique`, constater que la
 vignette est droite. Cocher T076 dans `specs/002-upload-history/tasks.md`.
 
+## T047 — la lecture d'une fiche quand le bloc Google Books arrive, sur iPhone
+
+Le bloc Google Books (spec 004) arrive après la fiche de la BnF, et se place au-dessus de l'édition de
+référence : ce texte descend. Quelqu'un qui le lit déjà peut perdre sa ligne si le navigateur ne compense
+pas. Non vérifié sur Safari (iOS), faute d'iPhone.
+
+**À faire** : sur un iPhone, ouvrir la fiche d'un livre sans résumé de la BnF (« Paroles » de Prévert), faire
+défiler jusqu'à l'édition de référence avant l'arrivée du bloc, et constater que le texte lu ne bouge pas.
+S'il ne bouge pas, cocher T047 dans `specs/004-bibliographic-enrichment/tasks.md` ; s'il saute, le corriger ou
+en faire une fiche.
+
 ## `X-Forwarded-For` forgé sur une révision déployée
 
 La limite de requêtes compte la source par le **dernier** élément de `X-Forwarded-For`
@@ -41,4 +52,5 @@ page vide, ou lue comme une preuve d'absence.
 ## À reprendre quand
 
 La première révision de production porte la spec 002 (prérequis de déploiement : #68) ; pour la page de la
-BnF, quand elle porte la spec 003.
+BnF, quand elle porte la spec 003 ; pour T076 et T047, dès qu'un iPhone est disponible, ou qu'un utilisateur
+sur iPhone signale le défaut.
