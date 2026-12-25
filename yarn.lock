@@ -4164,6 +4164,40 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@pick-a-book/access-application@workspace:*, @pick-a-book/access-application@workspace:libs/access/application":
+  version: 0.0.0-use.local
+  resolution: "@pick-a-book/access-application@workspace:libs/access/application"
+  dependencies:
+    "@pick-a-book/access-domain": "workspace:*"
+    "@pick-a-book/shared-result": "workspace:*"
+    tslib: "npm:^2.3.0"
+  languageName: unknown
+  linkType: soft
+
+"@pick-a-book/access-domain@workspace:*, @pick-a-book/access-domain@workspace:libs/access/domain":
+  version: 0.0.0-use.local
+  resolution: "@pick-a-book/access-domain@workspace:libs/access/domain"
+  dependencies:
+    "@pick-a-book/shared-result": "workspace:*"
+    tslib: "npm:^2.3.0"
+  languageName: unknown
+  linkType: soft
+
+"@pick-a-book/access-infrastructure@workspace:*, @pick-a-book/access-infrastructure@workspace:libs/access/infrastructure":
+  version: 0.0.0-use.local
+  resolution: "@pick-a-book/access-infrastructure@workspace:libs/access/infrastructure"
+  dependencies:
+    "@pick-a-book/access-domain": "workspace:*"
+    "@pick-a-book/shared-result": "workspace:*"
+    "@pick-a-book/shared-sql-migrations": "workspace:*"
+    drizzle-orm: "npm:^0.45.3"
+    openid-client: "npm:6.9.1"
+    pg: "npm:^8.23.0"
+    tslib: "npm:^2.3.0"
+    zod: "npm:^4.5.4"
+  languageName: unknown
+  linkType: soft
+
 "@pick-a-book/api@workspace:apps/api":
   version: 0.0.0-use.local
   resolution: "@pick-a-book/api@workspace:apps/api"
@@ -4173,6 +4207,9 @@ __metadata:
     "@nestjs/platform-express": "npm:^11.0.0"
     "@nestjs/testing": "npm:^11.0.0"
     "@nestjs/throttler": "npm:^6.7.1"
+    "@pick-a-book/access-application": "workspace:*"
+    "@pick-a-book/access-domain": "workspace:*"
+    "@pick-a-book/access-infrastructure": "workspace:*"
     "@pick-a-book/bibliography-application": "workspace:*"
     "@pick-a-book/bibliography-domain": "workspace:*"
     "@pick-a-book/bibliography-infrastructure": "workspace:*"
@@ -11518,6 +11555,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jose@npm:^6.2.18":
+  version: 6.3.1
+  resolution: "jose@npm:6.3.1"
+  checksum: 10c0/3d5389b9de826b1ec2a51677ba41b986f2c034ee5505c39290ba8d5f925c46cd23e563c1fee39891b129060aeea99102ffabb0ad37ab3510d48cdd28479c15df
+  languageName: node
+  linkType: hard
+
 "joycon@npm:^3.1.1":
   version: 3.1.1
   resolution: "joycon@npm:3.1.1"
@@ -12871,6 +12915,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"oauth4webapi@npm:^3.8.9":
+  version: 3.8.9
+  resolution: "oauth4webapi@npm:3.8.9"
+  checksum: 10c0/04567cc375142acfc25fafbbf78b4cb1e5145185cb603d5694c5085f9fabb18474438fedd93531b04d5561ab1153a7a582b3f2767329724a09c5f10fc9c846a1
+  languageName: node
+  linkType: hard
+
 "object-assign@npm:^4, object-assign@npm:^4.1.1":
   version: 4.1.1
   resolution: "object-assign@npm:4.1.1"
@@ -13020,6 +13071,16 @@ __metadata:
   bin:
     opener: bin/opener-bin.js
   checksum: 10c0/dd56256ab0cf796585617bc28e06e058adf09211781e70b264c76a1dbe16e90f868c974e5bf5309c93469157c7d14b89c35dc53fe7293b0e40b4d2f92073bc79
+  languageName: node
+  linkType: hard
+
+"openid-client@npm:6.9.1":
+  version: 6.9.1
+  resolution: "openid-client@npm:6.9.1"
+  dependencies:
+    jose: "npm:^6.2.18"
+    oauth4webapi: "npm:^3.8.9"
+  checksum: 10c0/9a3c90e9368420b345b06572432090267decae11b8253b07c4e4364b57f1165f49ea97040e5e498e0a1f90ab3b1173ea924b51e8d67fbc4083039f049ae7a3f0
   languageName: node
   linkType: hard
 

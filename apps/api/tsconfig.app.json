@@ -45,6 +45,15 @@
     },
     {
       "path": "../../libs/bibliography/application/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/access/infrastructure/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/access/domain/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/access/application/tsconfig.lib.json"
     }
   ]
 }

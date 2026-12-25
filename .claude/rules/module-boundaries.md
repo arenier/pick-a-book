@@ -36,9 +36,9 @@ the Nx `tags` and `@nx/enforce-module-boundaries` in `eslint.config.mjs`: a forb
 - `curation` (matching with the user's library, wish list and preferences) has its boundary
   decided but **no lib yet**: it arrives with its first implementation. Do not create it on a
   hunch before then.
-- `access` (sign-in and sessions, [ADR 0018](../../docs/adr/0018-contexte-access.md)) is decided too, with
-  **no lib yet**: it arrives with spec 005. It knows no book, no photo, no owner of the content; the cookie and
-  the route guards stay in `apps/api`.
+- `access` (sign-in and sessions, [ADR 0018](../../docs/adr/0018-contexte-access.md)) knows no book, no
+  photo, no owner of the content, and no context of the books knows it. The cookie and the route guards are
+  HTTP: they stay in `apps/api/src/access/`.
 
 ## New Nx project
 
@@ -50,7 +50,7 @@ the Nx `tags` and `@nx/enforce-module-boundaries` in `eslint.config.mjs`: a forb
 | Dimension | Values |
 |---|---|
 | `type:` | `domain`, `application`, `infrastructure`, `shared`, `app` |
-| `context:` | `recognition`, `bibliography`, `curation`, `none` (shared libs) |
+| `context:` | `recognition`, `bibliography`, `access`, `curation`, `none` (shared libs) |
 | `scope:` | `api`, `web`, `shared` |
 
 - After moving a project: `yarn nx sync` to resynchronise the TypeScript references.
