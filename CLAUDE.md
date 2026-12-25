@@ -64,6 +64,8 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
   [0010](docs/adr/0010-decoupage-bounded-contexts.md)
 - **Contexte `access`** — la connexion et les sessions forment un contexte à part, qui ne connaît ni livre, ni photo ; le
   cookie et la garde des routes restent dans `apps/api` · [0018](docs/adr/0018-contexte-access.md)
+- **Livres importés** (spec 006) — demandés à la BnF par leur seul ISBN, appel toléré et sans statut ; la réponse est gardée
+  par `curation`, jamais par `bibliography` · [0019](docs/adr/0019-demander-a-la-bnf-les-livres-importes.md)
 
 ## Où vit quoi
 

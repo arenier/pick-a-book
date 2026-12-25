@@ -156,9 +156,13 @@ que seul le second fait foi.
 - **Export vu le 24/12/2026** : un fichier CSV, une ligne par livre, avec titre, auteurs, ISBN et une colonne qui
   distingue les livres recherchés. Les colonnes de note et de lecture existent, mais sont vides : rien ne s'appuie
   dessus. Le format n'est pas documenté et peut changer ; un fichier qui n'a pas les colonnes attendues est refusé.
-- **Un ADR est nécessaire avant le plan**, sur deux points : demander à la BnF les livres importés (FR-005), alors
-  que l'ADR 0014 ne prévoit de l'appeler qu'à la réconciliation ; et comparer un livre non confirmé (FR-010) alors
-  que l'ADR 0010 ne prévoit de transmettre à `curation` que les livres résolus.
+- **La BnF est interrogée à l'import**, par ISBN seulement :
+  [ADR 0019](../../docs/adr/0019-demander-a-la-bnf-les-livres-importes.md).
+- **Comparer aussi les livres non confirmés** (FR-010) élargit ce que l'ADR 0010 dit en passant : il ne cite, vers
+  `curation`, que les livres résolus. La découpe en contextes ne change pas, et le choix se défait en changeant un filtre :
+  il reste dans cette spec, et le plan en donnera le détail.
+- **Mesure du 25/12/2026** : la BnF connaît 81 des 95 livres de l'export réel par leur ISBN. Les 14 autres sont comparés avec
+  les données de l'export.
 - **L'interface passe par `/impeccable shape`** avant le plan.
 - **Hors scope** : gérer sa bibliothèque dans l'application (parking) ; se connecter à BookShelf sans export
   (écarté : un export suffit) ; les envies et les thématiques (spec 007).

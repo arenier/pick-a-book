@@ -58,6 +58,17 @@ reconciliation spec, not here.
   an unverified reconciliation, is replayed. Google Books is asked when the user
   opens a confirmed book whose record lacks a summary, and at no other time.
 
+## Books the user imports (spec 006)
+
+Why: [ADR 0019](../../../docs/adr/0019-demander-a-la-bnf-les-livres-importes.md).
+
+- **Asked by ISBN alone**, both its forms (13 then 10 digits), never by title or author.
+- **It is not a reconciliation**: no status, no cascade. A tolerated call: without an answer, the book keeps the data of
+  the export.
+- **Nothing of it is stored here**, neither the ISBN asked nor the answer: `curation` keeps it with the book. The
+  exception to « the result of each BnF call is stored ».
+- It yields to a reconciliation in progress, within the same 4 parallel requests.
+
 ## With the sources
 
 - **At most 4 parallel requests to the BnF**, and a `User-Agent` that identifies the project,
