@@ -50,12 +50,12 @@ export async function refusalOf(
 }
 
 /** An attempt still open, started less than a lease ago. */
-async function hasRunningAttempt(
-  tx: Transaction,
+export async function hasRunningAttempt(
+  db: NodePgDatabase | Transaction,
   id: ShelfScanId,
   lease: number,
 ): Promise<boolean> {
-  const running = await tx
+  const running = await db
     .select({ id: scanAttempts.id })
     .from(scanAttempts)
     .where(

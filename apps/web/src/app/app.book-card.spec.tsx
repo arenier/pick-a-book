@@ -31,6 +31,7 @@ const ANSWERS: Record<string, unknown> = {
     createdAt: '2026-09-27T14:03:12.481Z',
     outcome: 'completed',
     hasThumbnail: false,
+    analysing: false,
     books: [{ ...READ, confidence: 0.9 }],
   },
   [`GET /shelf-photos/${anId}/reconciliation`]: RECONCILED,

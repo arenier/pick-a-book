@@ -12,43 +12,12 @@ import { describe, expect, it } from 'vitest';
 import { errorBodyOf } from '../http/testing/error-body';
 import { defaultPolicy } from './testing/shelf-photos-controller.fixture';
 import { aJpeg, aRunningApi, idOf } from './testing/running-api';
+import { aSlowScanner } from './testing/slow-scanner';
 
 /**
  * The refusals of `POST /shelf-photos/{id}/scan` that carry a stable `code`, over real HTTP
  * (specs/002-upload-history, contracts/shelf-photos-history-api.md, « Erreurs communes »).
  */
-
-/** A promise and the way to settle it, from outside — a gate that a test opens when it wants. */
-function aGate() {
-  const resolvers: (() => void)[] = [];
-  const opened = new Promise<void>((resolve) => {
-    resolvers.push(resolve);
-  });
-
-  return {
-    opened,
-    open: () => {
-      resolvers.forEach((resolve) => {
-        resolve();
-      });
-    },
-  };
-}
-
-/** A scanner that holds its answer until told: an analysis that is still running. */
-function aSlowScanner() {
-  const started = aGate();
-  const released = aGate();
-  const scanner: ShelfScannerPort = {
-    scan: async () => {
-      started.open();
-      await released.opened;
-      return ok<DetectedBook[]>([]);
-    },
-  };
-
-  return { scanner, hasStarted: started.opened, release: released.open };
-}
 
 describe('POST /shelf-photos/:id/scan, past the daily cap', () => {
   const { upload, scan } = aRunningApi(undefined, { ...defaultPolicy, dailyLimit: 1 });

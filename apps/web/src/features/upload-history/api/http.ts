@@ -11,7 +11,12 @@ export interface ApiOptions {
   readonly fetch?: typeof fetch;
   /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
   readonly timeout?: (ms: number) => AbortSignal;
+  /** Waits between two reads of an analysis whose answer was lost; injected by the specs. */
+  readonly pause?: (ms: number) => Promise<void>;
 }
+
+export const timeoutOf = (options: ApiOptions, ms: number): AbortSignal =>
+  options.timeout?.(ms) ?? AbortSignal.timeout(ms);
 
 /** One request, told apart from no answer at all. A body that is not JSON reads as `null`. */
 export type Answer =
@@ -20,17 +25,16 @@ export type Answer =
 
 /**
  * `fetch` rejects only when nothing came back — a cut connection, a server out of reach, or one
- * that took longer than `timeoutMs`, its body included — and a response that is not JSON is not an
+ * that had not answered, its body included, when `signal` fired — and a response that is not JSON is not an
  * error of the transport: it is a body no guard accepts.
  */
 export async function ask(
   options: ApiOptions,
   path: string,
   init: RequestInit = {},
-  timeoutMs: number = READ_TIMEOUT_MS,
+  signal: AbortSignal = timeoutOf(options, READ_TIMEOUT_MS),
 ): Promise<Answer> {
   const send = options.fetch ?? fetch;
-  const signal = options.timeout?.(timeoutMs) ?? AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
     response = await send(`${API_ROOT}${path}`, { ...init, signal });

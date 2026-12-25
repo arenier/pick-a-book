@@ -48,7 +48,7 @@ async function aStoredScan() {
     await new StoreShelfPhotoUseCase(owner, storage, repository, uploadPolicy).execute(aJpeg),
   );
 
-  return { id, repository, useCase: new GetShelfScanUseCase(owner, repository) };
+  return { id, repository, useCase: new GetShelfScanUseCase(owner, repository, policy) };
 }
 
 // What the detail of an upload shows (specs/002-upload-history, US2): the books as the analysis
@@ -69,6 +69,7 @@ describe('GetShelfScanUseCase, a completed analysis', () => {
         { author: undefined, title: 'Les Choses', confidence: 0.71 },
       ],
       hasThumbnail: false,
+      analysing: false,
     });
     expect(new Date(detail.createdAt).toISOString()).toBe(detail.createdAt);
   });
@@ -102,6 +103,51 @@ describe('GetShelfScanUseCase, an analysis with no books', () => {
   });
 });
 
+// The answer of an analysis can be lost on its way (specs/005-authentication, FR-018): the screen
+// then reads the detail until it knows.
+describe('GetShelfScanUseCase, while an analysis runs', () => {
+  it('says so on a first analysis', async () => {
+    const { id, repository, useCase } = await aStoredScan();
+    expect(unwrap(await useCase.execute({ id })).analysing).toBe(false);
+
+    await anAttemptOn(repository, id);
+
+    expect(unwrap(await useCase.execute({ id }))).toMatchObject({
+      outcome: 'pending',
+      analysing: true,
+    });
+  });
+
+  it('says so on a new analysis, the outcome being that of the one before', async () => {
+    const { id, repository, useCase } = await aStoredScan();
+    await repository.markFailed(...(await anAttemptOn(repository, id)));
+    expect(unwrap(await useCase.execute({ id })).analysing).toBe(false);
+
+    await anAttemptOn(repository, id);
+
+    expect(unwrap(await useCase.execute({ id }))).toMatchObject({
+      outcome: 'failed',
+      analysing: true,
+    });
+  });
+
+  // Read as « failed, and nothing running », it would be told as a failure, books in hand.
+  it('answers the books of an analysis that ends while it is reading', async () => {
+    const { id, repository, useCase } = await aStoredScan();
+    const running = await anAttemptOn(repository, id);
+    const hasRunningAttempt = repository.hasRunningAttempt.bind(repository);
+    repository.hasRunningAttempt = async (...asked) => {
+      await repository.markCompleted(...running, books);
+      return hasRunningAttempt(...asked);
+    };
+
+    expect(unwrap(await useCase.execute({ id }))).toMatchObject({
+      outcome: 'completed',
+      analysing: false,
+    });
+  });
+});
+
 describe('GetShelfScanUseCase, what it keeps back and what it does not find', () => {
   // FR-009: not the file name, not the key in the bucket, not the owner.
   it('says nothing of the file, the bucket or the owner', async () => {
@@ -123,7 +169,11 @@ describe('GetShelfScanUseCase, what it keeps back and what it does not find', ()
 
   it("answers ShelfScanNotFound for another owner's scan", async () => {
     const { id, repository } = await aStoredScan();
-    const stranger = new GetShelfScanUseCase(unwrap(OwnerId.of('someone-else')), repository);
+    const stranger = new GetShelfScanUseCase(
+      unwrap(OwnerId.of('someone-else')),
+      repository,
+      policy,
+    );
 
     await expect(stranger.execute({ id })).resolves.toStrictEqual(err(new ShelfScanNotFound(id)));
   });

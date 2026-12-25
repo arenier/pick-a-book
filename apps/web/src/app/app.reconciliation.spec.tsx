@@ -88,6 +88,7 @@ const completedUploadApi =
       createdAt: '2026-09-27T14:03:12.481Z',
       outcome: 'completed',
       hasThumbnail: false,
+      analysing: false,
       books: [{ ...LA_PESTE_READ, confidence: 0.9 }],
     });
   };

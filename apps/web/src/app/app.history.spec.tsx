@@ -163,6 +163,7 @@ const failedUploadApi = (url: string, init?: RequestInit) => {
     createdAt: '2026-09-27T14:03:12.481Z',
     outcome: 'failed',
     hasThumbnail: false,
+    analysing: false,
   });
 };
 

@@ -78,12 +78,16 @@ GET /shelf-photos?limit=20&cursor=<opaque>
     { "author": "Albert Camus", "title": "La Peste", "confidence": 0.92 },
     { "title": "Les Choses", "confidence": 0.71 }
   ],
-  "hasThumbnail": true
+  "hasThumbnail": true,
+  "analysing": false
 }
 ```
 
 - `books` est présent si et seulement si `outcome === "completed"` (éventuellement vide). Les livres
   sont dans l'ordre où l'analyse les a rendus (FR-007). `confidence` est transmis mais pas affiché.
+- `analysing` ([spec 005](../../005-authentication/spec.md), FR-018) : une analyse de cet envoi est ouverte depuis moins de
+  5 minutes, la durée de son bail. `outcome` parle alors de la précédente, ou vaut `pending`. Toujours `false` avec
+  `completed`.
 - 404 si l'envoi n'existe pas.
 
 ## 3. `GET /shelf-photos/{id}/photo` : la photo d'origine

@@ -2,7 +2,8 @@ import { isRecord, isWireSummary, toHistoryEntry, type WireSummary } from '../mo
 import { isWireDetail, toEntryDetail } from '../model/entry-detail';
 import { isWireBook, toDetectedBook, type WireBook } from '../model/detected-book';
 import type { DetailAnswer, PageAnswer, RescanAnswer, RescanFailure } from '../model/history-state';
-import { API_ROOT, ask, codeOf, failureOf, type Answer, type ApiOptions } from './http';
+import { API_ROOT, ask, codeOf, failureOf, timeoutOf, type Answer, type ApiOptions } from './http';
+import { awaitLostRescan, isLost, pauseFor } from './lost-rescan';
 
 /** How many uploads a page asks for; the API caps it at 50 (contracts §1). */
 const PAGE_SIZE = 20;
@@ -64,12 +65,17 @@ export async function getShelfScan(id: string, options: ApiOptions = {}): Promis
  * sentence.
  */
 export async function rescanShelfScan(id: string, options: ApiOptions = {}): Promise<RescanAnswer> {
-  const answer = await ask(
-    options,
-    `/shelf-photos/${encodeURIComponent(id)}/scan`,
-    { method: 'POST' },
-    RESCAN_TIMEOUT_MS,
-  );
+  const path = `/shelf-photos/${encodeURIComponent(id)}`;
+  // One deadline for the analysis, however its end is learnt.
+  const deadline = timeoutOf(options, RESCAN_TIMEOUT_MS);
+  const answer = await ask(options, `${path}/scan`, { method: 'POST' }, deadline);
+  if (isLost(answer)) {
+    return awaitLostRescan(
+      async () => ask(options, path, {}, deadline),
+      deadline,
+      options.pause ?? pauseFor,
+    );
+  }
   if (answer.reached && answer.status === 200 && isWireBooks(answer.body)) {
     return { status: 'completed', books: answer.body.books.map((book) => toDetectedBook(book)) };
   }

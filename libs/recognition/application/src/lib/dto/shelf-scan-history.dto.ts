@@ -32,6 +32,11 @@ export interface ShelfScanDetailDto {
   /** Present if and only if `outcome` is `completed`, in the order the analysis gave them. */
   readonly books?: readonly DetectedBookDto[];
   readonly hasThumbnail: boolean;
+  /**
+   * Whether an analysis of the upload is running: `outcome` is then that of the one before, or
+   * `pending`. Never with `completed`, which is final.
+   */
+  readonly analysing: boolean;
 }
 
 /** An image read back from the bucket, to be served as it is. */

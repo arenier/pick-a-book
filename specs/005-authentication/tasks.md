@@ -127,20 +127,21 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 **But** : FR-018. Une réponse coupée à 60 secondes n'est pas annoncée comme une panne, et ne relance rien.
 
-- [ ] T021 `hasRunningAttempt(id, lease)` dans le port `libs/recognition/domain/src/lib/scan/shelf-scan-repository.port.ts`, son
+- [X] T021 `hasRunningAttempt(id, lease)` dans le port `libs/recognition/domain/src/lib/scan/shelf-scan-repository.port.ts`, son
       double `libs/recognition/application/src/testing/in-memory-shelf-scan-repository.ts` et l'adapter Drizzle, qui réutilise
       la requête de `start-attempt.ts`. **Rouge**, contre Postgres : analyse ouverte → vrai ; fermée → faux ; ouverte depuis
       plus que son bail (5 minutes) → faux
-- [ ] T022 `analysing` dans `GetShelfScanUseCase` et `ShelfScanDetailDto` (+ specs), le bail injecté par
-      `API/recognition/recognition.module.ts` ; demandé seulement si l'analyse n'a pas abouti. Contrat prouvé dans
+- [X] T022 `analysing` dans `GetShelfScanUseCase` et `ShelfScanDetailDto` (+ specs), le bail injecté par
+      `API/recognition/recognition.module.ts` ; demandé seulement si l'analyse n'a pas abouti, puis l'envoi est relu : elle a pu
+      finir entre les deux. Contrat prouvé dans
       `API/recognition/shelf-photos.detail.http.spec.ts` ; mettre à jour
       `specs/002-upload-history/contracts/shelf-photos-history-api.md`
-- [ ] T023 [P] Attente de l'envoi, dans `WEB/features/photo-upload/api/lost-scan.ts` (+ spec, attente injectée) et
+- [X] T023 [P] Attente de l'envoi, dans `WEB/features/photo-upload/api/lost-scan.ts` (+ spec, attente injectée) et
       `scan-shelf-photo.ts`. Une réponse est **perdue** si c'est un 5xx dont le corps n'a pas le `statusCode` de l'API. **Rouge** :
       502 et 504 de Hosting → lecture du détail toutes les 3 s ; `completed` → les livres ; `failed` sans `analysing` →
       `upstream` ; toujours en cours à 120 s du départ → `overdue` ; 502 de l'API → `upstream`, sans attente ; **jamais un
       second `POST`**
-- [ ] T024 [P] Même règle pour la relance, dans `WEB/features/upload-history/api/lost-rescan.ts` (+ spec), `history-api.ts` et le
+- [X] T024 [P] Même règle pour la relance, dans `WEB/features/upload-history/api/lost-rescan.ts` (+ spec), `history-api.ts` et le
       garde de `model/entry-detail.ts`. **Rouge** en plus : un envoi `failed` avec `analysing` n'est pas un échec. Une phrase
       dit pourquoi les deux slices ont chacune leur copie
 
