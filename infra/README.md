@@ -78,7 +78,7 @@ terraform plan
 Pas de `-var-file` : les variables non secrètes vivent dans `prod.auto.tfvars`, que Terraform
 charge **automatiquement** (tout fichier `*.auto.tfvars` ou `terraform.tfvars`). Lancer `plan`/`apply`
 sans ce fichier chargé ferait retomber Terraform sur des **prompts interactifs** pour `project_id`,
-`region` et `neon_org_id` — le nom `*.auto.tfvars` supprime ce piège. Le secret, lui, ne passe pas
+`region`, `neon_org_id` et `web_site_id` — le nom `*.auto.tfvars` supprime ce piège. Le secret, lui, ne passe pas
 par là : `NEON_API_KEY` est lu dans l'environnement par le provider `neon` (voir *Authentification*),
 donc il **faut** l'avoir exporté, sans quoi `plan`/`apply` échoue sur `authorization key must be
 provided` — tous les providers se chargent, même pour un `apply` qui ne toucherait que du GCP.
@@ -129,7 +129,7 @@ infra/modules/           un module par ressource : project, bucket, static-site,
                           github-oidc, ci-identity, firebase-project, firebase-site
 infra/modules/*/tests/   *.tftest.hcl — mock_provider, hermétique
 infra/envs/prod/         seul environnement à ce jour ; assemble les modules
-infra/envs/prod-identities/  les identités de la CI, appliquées à la main seulement
+infra/envs/prod-identities/  les identités de la CI et l'ajout de Firebase, appliqués à la main seulement
 infra/envs/*/tests/      *.tftest.hcl — tests de câblage entre modules
 ```
 
@@ -200,7 +200,10 @@ faire : modifier ou supprimer un compte de service, faire tourner un service sou
 
 Les identités de la CI vivent dans une racine à part, [`envs/prod-identities`](envs/prod-identities) :
 appliquée par la CI, elle lui permettrait de réécrire ses propres droits. **Elle s'applique toujours à la
-main**, après `envs/prod`, dont elle nomme les ressources.
+main**, après `envs/prod`, dont elle nomme les ressources. Une exception : elle ajoute aussi Firebase au projet, dont
+`envs/prod` a besoin pour créer le site. Sur un projet neuf, commencer par là, et accepter que ce soit définitif :
+`terraform apply -target=module.firebase_project` dans `envs/prod-identities`, puis `envs/prod`, puis `envs/prod-identities`
+en entier.
 
 ```bash
 # 1. Bucket d'état : versioning, et expiration des plans (7 jours) et des anciennes versions (30 jours)

@@ -155,11 +155,12 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
 - **Le site** est un module `firebase-site`, dans `infra/envs/prod`. L'identité d'`apply` reçoit `firebasehosting.admin`, celle de
   `plan` `firebasehosting.viewer`. Celle de déploiement reçoit aussi `firebasehosting.admin`, son seul rôle sur tout le projet :
   il permet également de supprimer le site. **Un rôle limité à la publication n'est pas possible** : Google n'accepte pas de
-  rôle sur mesure pour Hosting, et n'en propose pas de plus étroit. Accepté : elle peut déjà remplacer tout le contenu du
-  site, et le front se republie en quelques minutes.
-- Les droits des deux comptes créés par Firebase sont relevés après l'ajout, puis réduits dans `prod-identities`.
-- **Fait le 25/12/2026** : Firebase est ajouté. Il a créé un compte de service à lui, un site par défaut au nom du projet, qu'on
-  n'utilise pas, et activé d'autres API Firebase.
+  rôle sur mesure pour Hosting, et n'en propose pas de plus étroit. **Le nom d'un site supprimé est perdu pour
+  toujours**, pour nous comme pour les autres : il faudrait une autre adresse, et la redéclarer chez Google. Accepté : cette
+  identité n'agit que depuis `main`, dans un workflow lancé à la main.
+- **Fait le 25/12/2026** : Firebase est ajouté. Il a créé un site par défaut au nom du projet, qu'on n'utilise pas, activé d'autres
+  API Firebase, et créé deux comptes de service. L'un est géré par Google. **L'autre, `firebase-adminsdk`, peut prendre l'identité
+  de tout compte de service du projet** (`serviceAccountTokenCreator`) : on ne s'en sert pas, ses droits sont à retirer (T007).
 - Le nom du site est unique au monde, et fixe l'adresse de retour déclarée chez Google. `pick-a-book` était libre le
   25/12/2026 ; il n'est réservé qu'à la création du site.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur

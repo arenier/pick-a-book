@@ -9,7 +9,7 @@ resource "google_firebase_hosting_site" "this" {
   site_id = var.site_id
 
   lifecycle {
-    # A deleted site gives its name back to anyone, and with it the address of the app.
+    # The name of a deleted site can never be used again, by anyone: the address of the app would be lost.
     prevent_destroy = true
   }
 }

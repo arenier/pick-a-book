@@ -81,17 +81,15 @@ module "secret_manager" {
   # exception (issue #12, decisions comment, point 4). DATABASE_URL is the pooled connection
   # the API uses; DATABASE_URL_DIRECT the unpooled one pg_dump needs (issue #22).
   # All the others stay empty, filled out-of-band with `gcloud secrets versions add`.
-  secret_values = local.secret_values
-
-  depends_on = [module.project]
-}
-
-locals {
   secret_values = {
     DATABASE_URL        = module.neon.database_url
     DATABASE_URL_DIRECT = module.neon.direct_database_url
   }
 
+  depends_on = [module.project]
+}
+
+locals {
   # What signing in with Google takes (ADR 0017). The allowed accounts are e-mail addresses, personal data:
   # a secret rather than a variable of this public repository.
   sign_in_secret_ids = ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "ALLOWED_ACCOUNTS"]

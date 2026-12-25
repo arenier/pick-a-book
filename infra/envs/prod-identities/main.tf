@@ -3,7 +3,8 @@
 # rewrite its own rights.
 #
 # The names below are those envs/prod gives its resources: this root cannot read them, and is applied
-# after envs/prod has created them.
+# after envs/prod has created them. Firebase alone goes the other way, envs/prod needs it for its site:
+# the order for a new project is in infra/README.md.
 
 locals {
   runtime_accounts = ["pick-a-book-api", "pick-a-book-db-backup"]
@@ -21,8 +22,8 @@ locals {
     # Publishes images and the front. No access to the state.
     deploy = {
       github_environment = "prod-deploy"
-      # Wider than publishing: it can also delete a site. Firebase Hosting takes no custom role and no
-      # grant on one site, and this is the only predefined role that publishes.
+      # Wider than publishing: it can also delete the site, whose name is then lost for good. Firebase
+      # Hosting takes no custom role, and this is the narrowest predefined one that publishes.
       project_roles = {
         hosting = { role = "roles/firebasehosting.admin" }
       }

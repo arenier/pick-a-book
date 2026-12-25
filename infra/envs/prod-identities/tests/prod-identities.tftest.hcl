@@ -114,11 +114,11 @@ run "the_ci_manages_the_site_but_never_firebase_itself" {
   }
 }
 
-run "the_apis_firebase_needs_are_enabled_first" {
+run "the_apis_firebase_needs_are_enabled" {
   command = plan
 
   assert {
-    condition     = length(setsubtract(["firebase.googleapis.com", "firebasehosting.googleapis.com"], local.apis)) == 0
+    condition     = length(setsubtract(["firebase.googleapis.com", "firebasehosting.googleapis.com"], module.apis.enabled_apis)) == 0
     error_message = "Firebase cannot be added, nor a site created, through an API that is off"
   }
 }

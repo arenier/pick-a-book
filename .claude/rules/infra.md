@@ -57,7 +57,8 @@ Why: [ADR 0015](../../docs/adr/0015-deploiement-par-la-ci-wif-et-apply-approuve.
 [note 0005](../../docs/decisions/0005-deploiement-en-deux-lancements.md) for the two runs that leave
 time to read the plan. The workflow is `.github/workflows/deploy.yml`.
 
-- **The CI's own identities live in `infra/envs/prod-identities`, applied by hand only.** Never move
+- **The CI's own identities live in `infra/envs/prod-identities`, applied by hand only**, with the addition of
+  Firebase to the project, which cannot be undone. Never move
   them to `envs/prod`, nor grant the CI that state's prefix: it could rewrite its own rights. A new
   resource type or runtime account in `envs/prod` needs its role there first.
 - **The logs and summaries are public**: print addresses and actions of a plan, never its text.

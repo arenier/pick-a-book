@@ -395,13 +395,13 @@ run "the_sign_in_secrets_stay_out_of_the_api_while_they_are_empty" {
   command = plan
 
   assert {
-    condition     = length(setintersection(keys(module.cloud_run_api.secret_env), local.sign_in_secret_ids)) == 0
+    condition     = length(setintersection(values(module.cloud_run_api.secret_env), local.sign_in_secret_ids)) == 0
     error_message = "Cloud Run refuses a revision that references a secret with no version, and these are created empty: the change that brings sign-in to the API attaches them, once they are filled (specs/005-authentication)"
   }
 
   assert {
-    condition     = length(setintersection(keys(local.secret_values), local.sign_in_secret_ids)) == 0
-    error_message = "The client secret and the allowed accounts, personal data, must never transit the Terraform state: their values are added out-of-band"
+    condition     = toset(module.secret_manager.filled_secret_ids) == toset(["DATABASE_URL", "DATABASE_URL_DIRECT"])
+    error_message = "Terraform fills the two database URLs and nothing else: a value it fills sits in clear in the state, where neither a client secret nor an allowed account, personal data, may be"
   }
 }
 
