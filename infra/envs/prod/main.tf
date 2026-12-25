@@ -95,22 +95,23 @@ locals {
   sign_in_secret_ids = ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "ALLOWED_ACCOUNTS"]
 
   # The pooled DATABASE_URL, the provider keys and what sign-in needs — never DATABASE_URL_DIRECT, the
-  # backup job's. The API may read the sign-in secrets before it references them: Cloud Run checks that
-  # right when a revision names a secret, and Terraform would create both at once.
+  # backup job's.
   api_secret_ids = concat(
     ["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"],
     local.sign_in_secret_ids,
   )
 
-  # Cloud Run refuses a revision that references a secret with no version, and GOOGLE_BOOKS_API_KEY
-  # is created empty: the API, which does without it (specs/004-bibliographic-enrichment, FR-016),
-  # only gets it once told that it has a value.
+  # Cloud Run refuses a revision that references a secret with no version, and they are created empty.
+  # The API does without GOOGLE_BOOKS_API_KEY (specs/004-bibliographic-enrichment, FR-016), and only
+  # gets it once told that it has a value. It cannot do without what sign-in takes: those must be
+  # filled before the apply that first names them (infra/README.md, « Connexion Google »).
   api_secret_env = merge(
     {
       DATABASE_URL       = "DATABASE_URL"
       GEMINI_API_KEY     = "GEMINI_API_KEY"
       OPENROUTER_API_KEY = "OPENROUTER_API_KEY"
     },
+    { for id in local.sign_in_secret_ids : id => id },
     var.google_books_key_has_value ? { GOOGLE_BOOKS_API_KEY = "GOOGLE_BOOKS_API_KEY" } : {},
   )
 
@@ -122,15 +123,15 @@ locals {
     photos_read  = { bucket = module.bucket_shelf_photos.bucket_name, role = "roles/storage.objectViewer" }
   }
 
-  # The API's plain (non-secret) boot contract — apps/api/src/config/environment.ts. OWNER_ID
-  # is left to its default until there are user accounts. WEB_ORIGIN is the front's origin
-  # only (scheme + host): CORS compares it byte for byte with the browser's Origin header,
-  # which never carries the bucket path of public_base_url. GOOGLE_CLOUD_PROJECT lets a log
-  # line name its trace by the resource Cloud Logging links on (issue #45).
+  # The API's plain (non-secret) boot contract — apps/api/src/config/environment.ts. OWNER_ID is left to
+  # its default: the content is not tied to the account that signs in (ADR 0017). WEB_ORIGIN is the
+  # address of the application (ADR 0016): where Google brings the browser back, and what the API
+  # compares with the browser's Origin header, byte for byte. GOOGLE_CLOUD_PROJECT lets a log line name
+  # its trace by the resource Cloud Logging links on (issue #45).
   api_env = {
     NODE_ENV             = "production"
     BUCKET_NAME          = module.bucket_shelf_photos.bucket_name
-    WEB_ORIGIN           = regex("^https://[^/]+", module.static_site.public_base_url)
+    WEB_ORIGIN           = module.firebase_site.origin
     GOOGLE_CLOUD_PROJECT = var.project_id
     # Not secrets: the caps on analyses and on uploads a day (specs/002-upload-history, FR-015 and
     # FR-017), as strings like every Cloud Run variable.
@@ -142,6 +143,8 @@ locals {
     # The catalogue the books are reconciled against (ADR 0014): in production, the API refuses to
     # start with any other. The BnF's SRU API takes no key: nothing to keep in Secret Manager.
     BIBLIOGRAPHIC_CATALOG_PROVIDER = "bnf"
+    # Who says which account signs in (ADR 0017): in production, the API refuses to start with any other.
+    SIGN_IN_PROVIDER = "google"
   }
 }
 

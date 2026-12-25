@@ -1,5 +1,13 @@
 import type { TestingModuleBuilder } from '@nestjs/testing';
 import {
+  InMemorySessionRepository,
+  InMemorySignInAttemptRepository,
+} from '@pick-a-book/access-application/testing';
+import {
+  SESSION_REPOSITORY_PORT,
+  SIGN_IN_ATTEMPT_REPOSITORY_PORT,
+} from '@pick-a-book/access-domain';
+import {
   InMemoryBookReconciliationRepository,
   InMemoryFullRecordRepository,
 } from '@pick-a-book/bibliography-application/testing';
@@ -13,8 +21,8 @@ import { DATABASE_POOL } from '../../database/database.module';
 import { anInMemoryPhotoStorage } from '../../recognition/testing/in-memory-photo-storage';
 
 /**
- * The pool, the archive, the reconciliations and the full records of `AppModule` replaced by doubles: neither
- * Postgres nor the bucket is touched, and the migrations never run.
+ * The pool, the archive and every repository of `AppModule` replaced by doubles: neither Postgres nor
+ * the bucket is touched, and the migrations never run.
  */
 export function withoutInfrastructure(builder: TestingModuleBuilder): TestingModuleBuilder {
   return builder
@@ -32,5 +40,9 @@ export function withoutInfrastructure(builder: TestingModuleBuilder): TestingMod
     .overrideProvider(BOOK_RECONCILIATION_REPOSITORY_PORT)
     .useValue(new InMemoryBookReconciliationRepository())
     .overrideProvider(FULL_RECORD_REPOSITORY_PORT)
-    .useValue(new InMemoryFullRecordRepository());
+    .useValue(new InMemoryFullRecordRepository())
+    .overrideProvider(SESSION_REPOSITORY_PORT)
+    .useValue(new InMemorySessionRepository())
+    .overrideProvider(SIGN_IN_ATTEMPT_REPOSITORY_PORT)
+    .useValue(new InMemorySignInAttemptRepository());
 }

@@ -33,6 +33,11 @@ services:
       BUCKET_EMULATOR_HOST: http://bucket:4443
       OWNER_ID: ${OWNER_ID:-default}
       WEB_ORIGIN: http://localhost:4200
+      # The stub signs everybody in as dev@example.test, with no account at Google's.
+      SIGN_IN_PROVIDER: ${SIGN_IN_PROVIDER:-stub}
+      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+      ALLOWED_ACCOUNTS: ${ALLOWED_ACCOUNTS:-}
     ports:
       - '3000:3000'
     depends_on:

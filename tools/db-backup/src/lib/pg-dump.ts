@@ -15,6 +15,13 @@ export class DumpFailed extends Error {
 }
 
 /**
+ * The tables whose rows stay out, named as `libs/access/infrastructure` names them: a restored
+ * session would open again a device closed since, and nobody would see it. Everybody signs in again
+ * after a restore (specs/005-authentication/research.md §4).
+ */
+const TABLES_WITHOUT_ROWS = ['public.access_sessions', 'public.access_sign_in_attempts'] as const;
+
+/**
  * `pg_dump --format=custom`: compressed, and restorable table by table with pg_restore.
  * pg_dump must be of the server's major version or newer — the image pins both (ADR 0006).
  *
@@ -26,6 +33,7 @@ export async function dumpDatabase(databaseUrl: string, file: string): Promise<v
     await runTool('pg_dump', [
       '--format=custom',
       '--no-password',
+      ...TABLES_WITHOUT_ROWS.map((table) => `--exclude-table-data=${table}`),
       `--file=${file}`,
       `--dbname=${databaseUrl}`,
     ]);

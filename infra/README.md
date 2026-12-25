@@ -259,6 +259,48 @@ terraform -chdir=infra/envs/prod output -raw site_origin   # l'adresse à ouvrir
 L'ancienne adresse, un bucket public (`module.static_site`), ne garde qu'une page qui mène à la nouvelle. Le workflow
 l'écrit ; `deploy:web` n'y touche pas.
 
+## Connexion Google
+
+L'API ne connaît que les comptes de la liste, et parle à Google sous l'identité d'un **client** créé à la main
+([ADR 0017](../docs/adr/0017-connexion-google-et-session-par-cookie.md)). **À faire avant le premier déploiement qui en a
+besoin** : Cloud Run refuse une révision qui cite un secret sans valeur.
+
+1. Dans la console Google Cloud du projet, « Google Auth Platform », renseigner l'application (nom, adresse de contact),
+   audience **« Externe »**, puis la passer **« En production »**. En « Test », c'est Google qui refuserait les autres comptes,
+   avec son propre écran.
+2. Y créer un client de type « Application Web », avec une seule adresse de redirection :
+   `<site_origin>/api/sign-in/callback`, où `site_origin` est la sortie Terraform du même nom. Aucune origine JavaScript. Si la
+   console demande un domaine autorisé, c'est celui de `site_origin`.
+3. Donner leur valeur aux trois secrets. `read -rs` ne l'affiche pas et ne la laisse pas dans l'historique du terminal :
+
+   ```bash
+   for SECRET in GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET ALLOWED_ACCOUNTS; do
+     printf '%s : ' "$SECRET" && read -rs VALUE && echo &&
+       printf %s "$VALUE" | gcloud secrets versions add "$SECRET" --project=pick-a-book-505922 --data-file=-
+     unset VALUE
+   done
+   ```
+
+   `ALLOWED_ACCOUNTS` : les adresses, séparées par des virgules, **écrites comme Google les connaît** (les points d'une adresse
+   Gmail comptent ici). Gmail ou Google Workspace seulement.
+
+### Ajouter ou retirer un compte
+
+Ajouter une version de `ALLOWED_ACCOUNTS` avec la liste **entière**, puis relancer un déploiement
+(`gh workflow run deploy.yml`) : la liste est lue quand une instance démarre, et la nouvelle révision la lit tout de suite.
+
+**Une liste refusée coupe toute l'application.** Le déploiement échoue, et l'ancienne révision tombe à son tour dès qu'elle se
+réveille, car elle lit la même valeur. Corriger aussitôt : ajouter une version juste, puis relancer. Le message de démarrage
+donne le rang de l'adresse qui ne va pas, sans la recopier ; elles se séparent par des **virgules**.
+
+Un compte retiré perd l'accès dès que la nouvelle révision sert. **Avant de le remettre un jour, déconnecter tous les
+appareils** : l'un d'eux, resté éteint pendant le retrait, garde une session qui rouvrirait. Tant que l'écran « Accès » n'existe
+pas (spec 005, troisième PR), le faire depuis la console du navigateur, sur l'application, avec un appareil reconnu :
+
+```js
+await fetch('/api/sessions', { method: 'DELETE' }); // 204
+```
+
 ## Déploiement de l'API — Cloud Build
 
 `yarn deploy:api` construit l'image `apps/api` **côté serveur avec Cloud Build** (pas de démon
@@ -398,6 +440,14 @@ psql postgresql://pick_a_book:pick_a_book@localhost:5433/restore_check \
 En cas de sinistre réel, même commande vers une base Neon **vide** : une branche Neon neuve, ou un
 nouveau projet recréé par `terraform apply`, puis `DATABASE_URL` mis à jour. La table des migrations
 Drizzle fait partie du dump : au démarrage, l'API trouve le schéma à jour et ne rejoue rien.
+
+**Après une restauration, tout le monde se reconnecte.** La sauvegarde garde les tables des sessions, mais pas leurs lignes :
+elles rouvriraient des appareils déconnectés depuis. Une restauration faite **chez Neon** (branche, retour dans le temps) les
+ramène, elle. Les vider avant d'y brancher l'API :
+
+```sql
+TRUNCATE access_sessions, access_sign_in_attempts;
+```
 
 L'aller-retour dump → restauration est couvert par les specs de `tools/db-backup`. **La procédure
 ci-dessus doit quand même avoir été jouée une fois sur un vrai snapshot de prod** (critère

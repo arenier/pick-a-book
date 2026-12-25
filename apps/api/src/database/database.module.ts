@@ -29,6 +29,10 @@ const CONTEXT_MIGRATIONS: readonly MigrationSource[] = [
     migrationsFolder: join(MIGRATIONS_ROOT, 'bibliography'),
     migrationsTable: '__drizzle_migrations_bibliography',
   },
+  {
+    migrationsFolder: join(MIGRATIONS_ROOT, 'access'),
+    migrationsTable: '__drizzle_migrations_access',
+  },
 ];
 
 interface ClosablePool {

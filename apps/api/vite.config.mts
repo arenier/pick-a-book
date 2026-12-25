@@ -14,6 +14,7 @@ function copyMigrations(): Plugin {
   const sources = {
     recognition: '../../libs/recognition/infrastructure/src/lib/persistence/drizzle/migrations',
     bibliography: '../../libs/bibliography/infrastructure/src/lib/drizzle/migrations',
+    access: '../../libs/access/infrastructure/src/lib/drizzle/migrations',
   };
 
   return {

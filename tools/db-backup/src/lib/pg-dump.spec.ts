@@ -66,6 +66,31 @@ describe('dumpDatabase, a reachable database', () => {
   });
 });
 
+// A restored session would open again a device closed since (specs/005-authentication/research.md
+// §4): the tables come back, and everybody signs in again.
+describe('dumpDatabase, the sessions', () => {
+  const { aFile } = aWorkDir();
+
+  it.each(['access_sessions', 'access_sign_in_attempts'])(
+    'leaves the rows of %s out, and keeps the table',
+    async (table) => {
+      const [source, target] = await Promise.all([aFreshDatabase(), aFreshDatabase()]);
+      const file = aFile();
+      try {
+        await seedBooks(source.url);
+        await psql(source.url, `CREATE TABLE ${table} AS SELECT 'a-fingerprint' AS id_hash`);
+        await dumpDatabase(source.url, file);
+        await restoreDump(file, target.url);
+
+        await expect(psql(target.url, `SELECT count(*) FROM ${table}`)).resolves.toBe('0');
+        await expect(psql(target.url, 'SELECT count(*) FROM books')).resolves.toBe('2');
+      } finally {
+        await Promise.all([source.drop(), target.drop()]);
+      }
+    },
+  );
+});
+
 describe('dumpDatabase, an unreachable database', () => {
   const { aFile } = aWorkDir();
 

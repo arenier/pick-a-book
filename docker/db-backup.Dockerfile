@@ -18,6 +18,9 @@ RUN npm install -g @yarnpkg/cli-dist@4.18.0
 COPY package.json yarn.lock .yarnrc.yml ./
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
+COPY libs/access/domain/package.json libs/access/domain/
+COPY libs/access/application/package.json libs/access/application/
+COPY libs/access/infrastructure/package.json libs/access/infrastructure/
 COPY libs/bibliography/domain/package.json libs/bibliography/domain/
 COPY libs/bibliography/application/package.json libs/bibliography/application/
 COPY libs/bibliography/infrastructure/package.json libs/bibliography/infrastructure/
