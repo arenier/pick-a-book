@@ -50,6 +50,16 @@ describe('GET /api/sign-in/callback, an allowed account', () => {
     expect(session.status).toBe(204);
   });
 
+  it('hands the whole return over to the provider, as it came', async () => {
+    doubles.provider.willAnswer(theReader);
+    const { cookie, state } = await aBrowserThatLeft();
+    const query = `state=${state}&code=4%2F0A&scope=openid?email`;
+
+    await send('GET', `/sign-in/callback?${query}`, { cookie, origin: null });
+
+    expect(doubles.provider.returns.at(-1)?.query).toBe(query);
+  });
+
   // « Retour », then « Recharger »: the device is recognised by then.
   it('takes a recognised device in without a word, and leaves its session alone', async () => {
     const cookie = await doubles.aSignedInDevice();

@@ -269,7 +269,8 @@ besoin** : Cloud Run refuse une révision qui cite un secret sans valeur.
    audience **« Externe »**, puis la passer **« En production »**. En « Test », c'est Google qui refuserait les autres comptes,
    avec son propre écran.
 2. Y créer un client de type « Application Web », avec une seule adresse de redirection :
-   `<site_origin>/api/sign-in/callback`, où `site_origin` est la sortie Terraform du même nom. Aucune origine JavaScript.
+   `<site_origin>/api/sign-in/callback`, où `site_origin` est la sortie Terraform du même nom. Aucune origine JavaScript. Si la
+   console demande un domaine autorisé, c'est celui de `site_origin`.
 3. Donner leur valeur aux trois secrets. `read -rs` ne l'affiche pas et ne la laisse pas dans l'historique du terminal :
 
    ```bash
@@ -285,14 +286,20 @@ besoin** : Cloud Run refuse une révision qui cite un secret sans valeur.
 
 ### Ajouter ou retirer un compte
 
-La liste est lue au démarrage. Ajouter une version de `ALLOWED_ACCOUNTS` avec la liste **entière**, puis relancer un
-déploiement (`gh workflow run deploy.yml`) : sa révision la lit.
+Ajouter une version de `ALLOWED_ACCOUNTS` avec la liste **entière**, puis relancer un déploiement
+(`gh workflow run deploy.yml`) : la liste est lue quand une instance démarre, et la nouvelle révision la lit tout de suite.
 
-Un compte retiré perd l'accès dès que cette révision sert. **Avant de le remettre un jour, déconnecter tous les appareils** (écran « Accès ») : un
-appareil resté éteint pendant le retrait garde une session, qui rouvrirait.
+**Une liste refusée coupe toute l'application.** Le déploiement échoue, et l'ancienne révision tombe à son tour dès qu'elle se
+réveille, car elle lit la même valeur. Corriger aussitôt : ajouter une version juste, puis relancer. Le message de démarrage
+donne le rang de l'adresse qui ne va pas, sans la recopier ; elles se séparent par des **virgules**.
 
-Une valeur refusée empêche l'API de démarrer, et l'ancienne révision continue de servir. Le message dit laquelle des adresses
-ne va pas par son rang, sans la recopier.
+Un compte retiré perd l'accès dès que la nouvelle révision sert. **Avant de le remettre un jour, déconnecter tous les
+appareils** : l'un d'eux, resté éteint pendant le retrait, garde une session qui rouvrirait. Tant que l'écran « Accès » n'existe
+pas (spec 005, troisième PR), le faire depuis la console du navigateur, sur l'application, avec un appareil reconnu :
+
+```js
+await fetch('/api/sessions', { method: 'DELETE' }); // 204
+```
 
 ## Déploiement de l'API — Cloud Build
 

@@ -46,8 +46,8 @@ export interface Environment {
    */
   readonly bucketEmulatorHost: string | undefined;
   /**
-   * Owner segment of every bucket key (`{ownerId}/shelf_photo/{id}`). A fixed value until
-   * there are user accounts — changing where it comes from will not move a single object.
+   * Owner segment of every bucket key (`{ownerId}/shelf_photo/{id}`). A fixed value: the content is
+   * not tied to the account that signs in (ADR 0017).
    */
   readonly ownerId: OwnerId;
   /**

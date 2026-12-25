@@ -12,14 +12,11 @@ import {
   SignInAttempt,
 } from '@pick-a-book/access-domain';
 import { ok, type Result, unwrap } from '@pick-a-book/shared-result';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { anOpenIdServer } from '../testing/an-openid-server.js';
 import { aFingerprint, aSecret } from '../testing/values.js';
-import {
-  EXCHANGE_TIMEOUT_SECONDS,
-  GoogleIdentityProviderAdapter,
-} from './google-identity-provider.adapter.js';
+import { GoogleIdentityProviderAdapter } from './google-identity-provider.adapter.js';
 
 const client = {
   clientId: 'pick-a-book-client',
@@ -246,8 +243,18 @@ describe('GoogleIdentityProviderAdapter, a Google that is silent', () => {
     );
   });
 
-  it('waits ten seconds unless it is told otherwise', () => {
-    expect(EXCHANGE_TIMEOUT_SECONDS).toBe(10);
+  // Read where the platform is told: waiting for it would take as long.
+  it('waits ten seconds unless it is told otherwise', async () => {
+    const deadline = vi.spyOn(AbortSignal, 'timeout');
+    google.willHangUp();
+
+    await new GoogleIdentityProviderAdapter(client, {
+      endpoints: google.endpoints,
+      fetch: google.fetch,
+    }).identify(aReturn, attempt);
+
+    expect(deadline).toHaveBeenCalledWith(10_000);
+    deadline.mockRestore();
   });
 });
 

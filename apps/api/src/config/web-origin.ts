@@ -24,6 +24,11 @@ export function readWebOrigin(
     );
   }
 
+  // ADR 0017: the cookie of a session is `Secure`, and is not on an address in http.
+  if (nodeEnv === 'production' && webOrigin.startsWith('http://')) {
+    problems.push(`WEB_ORIGIN must be an https:// origin in production — it is "${webOrigin}"`);
+  }
+
   return webOrigin;
 }
 

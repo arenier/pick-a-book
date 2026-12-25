@@ -30,6 +30,13 @@ describe('loadEnvironment, WEB_ORIGIN in production', () => {
     expect(() => load({ WEB_ORIGIN: undefined })).toThrow(/WEB_ORIGIN is required/u);
   });
 
+  // ADR 0017: the cookie of a session is `Secure`, which an address in http would have it lose.
+  it('refuses an address in http, where a session would travel in clear', () => {
+    expect(() => load({ WEB_ORIGIN: 'http://front.run.app' })).toThrow(
+      /WEB_ORIGIN must be an https:\/\/ origin in production/u,
+    );
+  });
+
   it('accepts WEB_ORIGIN in production when it is set', () => {
     expect(load().webOrigin).toBe('https://front.run.app');
   });

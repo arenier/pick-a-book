@@ -13,11 +13,15 @@ import * as openid from 'openid-client';
 import { z } from 'zod';
 
 /** How long an exchange with Google may take (specs/005-authentication/research.md §2). */
-export const EXCHANGE_TIMEOUT_SECONDS = 10;
+const EXCHANGE_TIMEOUT_SECONDS = 10;
 
 /**
  * Where Google says it is (https://accounts.google.com/.well-known/openid-configuration), written
  * down rather than asked for: an instance that wakes up would pay for the question at each sign-in.
+ *
+ * It also says there that it names itself in its returns (RFC 9207). Not repeated here, so a return
+ * without its name is accepted, and one with another's refused: that control tells several providers
+ * apart, and there is one.
  */
 const GOOGLE = {
   issuer: 'https://accounts.google.com',

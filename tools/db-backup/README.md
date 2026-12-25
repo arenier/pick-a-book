@@ -7,7 +7,8 @@ hebdomadaire de Postgres vers le bucket de sauvegardes. Il tourne en Cloud Run J
 ## Ce que fait une exécution
 
 1. `pg_dump --format=custom` de `DATABASE_URL`, la connexion **directe** : `pg_dump` ne passe pas
-   par PgBouncer en mode transaction.
+   par PgBouncer en mode transaction. Les tables des sessions y sont **sans leurs lignes** : restaurées, elles rouvriraient
+   des appareils déconnectés depuis (spec 005).
 2. **Preuve** du fichier : `pg_restore --list` doit le lire, et il doit contenir les données d'au
    moins une table. Un fichier vide, ou le dump d'une base vide, fait échouer l'exécution.
 3. Envoi dans `BACKUP_BUCKET` sous `postgres/AAAAMMJJTHHMMSSZ.dump`, **sans jamais écraser** un

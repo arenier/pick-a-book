@@ -19,7 +19,8 @@ export class SignOutUseCase {
 
   async execute(command: SignOutCommand): Promise<void> {
     if (command.from === 'every-device') {
-      // The sign-ins under way first: none is left to open a session behind the ones deleted next.
+      // The sign-ins under way too: one left would open a session a moment later. The one whose return
+      // the provider is checking right now escapes (specs/005-authentication/research.md §4).
       await this.attempts.deleteAll();
       await this.sessions.deleteAll();
       return;

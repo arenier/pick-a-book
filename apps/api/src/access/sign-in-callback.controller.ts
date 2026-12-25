@@ -90,7 +90,8 @@ export class SignInCallbackController {
   }
 }
 
-function queryOf(request: IncomingMessage): string {
-  const [, query = ''] = (request.url ?? '').split('?', 2);
-  return query;
+/** All that follows the first « ? »: a value of the query may hold another. */
+function queryOf({ url = '' }: IncomingMessage): string {
+  const mark = url.indexOf('?');
+  return mark === -1 ? '' : url.slice(mark + 1);
 }

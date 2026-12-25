@@ -59,6 +59,9 @@ montre le refus.
 - La connexion en cours est consommée par un `DELETE … RETURNING`, **avant** l'appel à Google : un retour rejoué ne trouve
   rien. Il cherche l'identifiant **et** le `state` ensemble : le retour d'un autre onglet, ou d'une page étrangère, ne détruit
   pas la connexion en cours. Aucun appel réseau dans une transaction.
+- « Déconnecter tous les appareils » efface aussi les connexions en cours. **Une seule échappe** : celle dont Google vérifie le
+  retour à cet instant, déjà consommée, pendant dix secondes au plus. Accepté : il faut un compte autorisé, qui pourrait se
+  reconnecter juste après.
 - Les lignes expirées des deux tables sont effacées à chaque début de connexion. Pas de tâche planifiée.
 
 **La sauvegarde exclut ces deux tables** (`pg_dump --exclude-table-data`) : restaurer une vieille sauvegarde rouvrirait
@@ -174,7 +177,9 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
   25/12/2026 ; il n'est réservé qu'à la création du site.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur
   ne démarre pas. La liste des comptes autorisés est un secret elle aussi, jamais une variable Terraform.
-- Changer la liste demande une nouvelle révision du service : la configuration est lue au démarrage. Une valeur refusée au
+- La liste est lue au démarrage de **chaque instance**, pas de chaque révision : une nouvelle valeur prend effet au prochain
+  réveil, ou tout de suite avec une nouvelle révision. **Une valeur refusée coupe donc toute l'application**, l'ancienne
+  révision comprise, dès qu'elle se réveille. Le mode d'emploi le dit. Une valeur refusée au
   démarrage n'est **jamais recopiée** dans le message d'erreur, contrairement à `OWNER_ID` : ce serait une adresse dans les
   journaux (FR-012).
 
