@@ -16,7 +16,7 @@ installé :
 mise install            # une fois, puis à chaque montée de version
 yarn install
 cp .env.example .env    # les variables requises sont commentées dans le fichier
-yarn api                # http://localhost:3000/health
+yarn api                # http://localhost:3000/api/health
 yarn web                # http://localhost:4200
 ```
 

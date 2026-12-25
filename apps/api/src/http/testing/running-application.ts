@@ -54,9 +54,12 @@ export function aRunningApplication() {
     await app.close();
   });
 
-  /** A request as seen from `source`, the way Cloud Run says it: the client is the last entry. */
+  /**
+   * A request as seen from `source`, the way Cloud Run says it: the client is the last entry.
+   * `path` is said below `/api`.
+   */
   const from = async (source: string, path: string, method = 'GET') =>
-    fetch(`${baseUrl}${path}`, { method, headers: { 'x-forwarded-for': source } });
+    fetch(`${baseUrl}/api${path}`, { method, headers: { 'x-forwarded-for': source } });
 
   return { from };
 }

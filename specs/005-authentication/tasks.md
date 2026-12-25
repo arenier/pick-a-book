@@ -76,12 +76,12 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 ### API
 
-- [ ] T008 Préfixe `/api` dans `API/http/http-boundary.ts` (+ spec), santé comprise. Suivent dans la même tâche : les helpers de
+- [X] T008 Préfixe `/api` dans `API/http/http-boundary.ts` (+ spec), santé comprise. Suivent dans la même tâche : les helpers de
       `API/{http,recognition,orchestration}/testing/` et leurs specs HTTP, `API/main.ts`, la santé de `docker-compose.yml`
-- [ ] T009 `Cache-Control: private, no-store` posé **avant le routage** dans `API/http/http-boundary.ts` (+ spec). **Rouge** : une
+- [X] T009 `Cache-Control: private, no-store` posé **avant le routage** dans `API/http/http-boundary.ts` (+ spec). **Rouge** : une
       réponse 200, un 404 de route inconnue, un 429 et un 500 le portent. Retirer le `@Header('Cache-Control', 'no-store')` de
       `API/orchestration/shelf-photo-book.controller.ts`, devenu inutile, et ajuster `shelf-photo-book.complement.http.spec.ts`
-- [ ] T010 Remplacer `API/http/immutable-private-cache.interceptor.ts` par `revalidated-image.interceptor.ts` : `private, no-cache`,
+- [X] T010 Remplacer `API/http/immutable-private-cache.interceptor.ts` par `revalidated-image.interceptor.ts` : `private, no-cache`,
       `ETag` tiré de l'identifiant et de la sorte d'image. **Rouge**, dans `API/recognition/shelf-photos.cache.http.spec.ts` :
       200 avec l'`ETag` ; `If-None-Match` égal → 304 **sans lecture du bucket** ; égal mais affaibli (`W/`) → 304 ; autre
       image → 200 ; 404 et 502 sans `ETag`

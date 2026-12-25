@@ -77,7 +77,8 @@ export function aRunningApi(
     await app.close();
   });
 
-  const url = (path: string) => `${baseUrl}${path}`;
+  /** A route, said below `/api`. */
+  const url = (path: string) => `${baseUrl}/api${path}`;
 
   return {
     url,
@@ -88,9 +89,10 @@ export function aRunningApi(
       if (thumbnail !== undefined) {
         form.append('thumbnail', thumbnail, 'thumbnail.jpg');
       }
-      return fetch(`${baseUrl}/shelf-photos`, { method: 'POST', body: form });
+      return fetch(url('/shelf-photos'), { method: 'POST', body: form });
     },
-    get: async (path: string) => fetch(url(path)),
+    get: async (path: string, headers: Record<string, string> = {}) =>
+      fetch(url(path), { headers }),
     /** Loses the photo, the way a bucket can: the scan stays, its object is gone. */
     losePhotos: () => {
       fixture.objects.clear();

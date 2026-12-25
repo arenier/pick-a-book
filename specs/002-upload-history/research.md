@@ -164,7 +164,9 @@ générique de « tout fichier du bucket, quel que soit son auteur » (commentai
 **Décision** : `GET /shelf-photos/{id}/photo` et `GET /shelf-photos/{id}/thumbnail` renvoient les
 octets lus dans le bucket, avec le bon `Content-Type` et
 `Cache-Control: private, max-age=31536000, immutable`. Une photo ne change jamais sous un id
-donné : le navigateur ne la redemande pas. Une vignette absente répond 404, et le front affiche
+donné : le navigateur ne la redemande pas. **Remplacé par la
+[spec 005](../005-authentication/research.md) (§ 7)** : `private, no-cache` et un `ETag`, pour qu'un appareil déconnecté ne
+réaffiche plus une photo. Une vignette absente répond 404, et le front affiche
 l'indicateur neutre (FR-008). Le bucket reste privé.
 
 **Raison** : la limite de requêtes (§9) s'applique naturellement. Le bucket de photos n'est jamais
@@ -177,8 +179,8 @@ rendu lisible publiquement. L'émulateur local marche sans configuration spécia
 - *Bucket de photos public.* Contraire à FR-012, qui assume un risque borné, pas un bucket listable.
 
 **Limite connue** : le port de stockage rend la photo entière en mémoire (`ShelfPhoto`, jusqu'à
-20 Mo) plutôt qu'en flux. C'est acceptable au volume visé et avec l'en-tête `immutable`, puisque
-chaque photo n'est lue qu'une fois par appareil. Passer au flux imposerait un type Node dans un port
+20 Mo) plutôt qu'en flux. C'est acceptable au volume visé et puisque chaque photo n'est
+lue qu'une fois par appareil : ensuite, l'API répond 304. Passer au flux imposerait un type Node dans un port
 du domaine. À revoir si la mémoire de l'instance (512 Mo) devient un souci.
 
 ## 8. Relance d'analyse, concurrence et plafond quotidien

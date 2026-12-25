@@ -38,13 +38,13 @@ function idOf(body: unknown): string {
 
 /**
  * Calls the API, each time from a source of its own: the limit by source is not what these specs
- * are about.
+ * are about. `path` is said below `/api`.
  */
 function aCaller(baseUrl: () => string) {
   let sourceCount = 0;
   return async (path: string, method: 'GET' | 'POST', body?: FormData) => {
     sourceCount += 1;
-    return fetch(`${baseUrl()}${path}`, {
+    return fetch(`${baseUrl()}/api${path}`, {
       method,
       headers: { 'x-forwarded-for': `203.0.113.${sourceCount}` },
       ...(body === undefined ? {} : { body }),

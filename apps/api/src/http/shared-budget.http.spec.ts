@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { repeat } from './testing/repeat';
 import { aRunningApplication } from './testing/running-application';
 
 const anUnknownScan = '1f9c2e3a-4b5d-4e6f-8a7b-9c0d1e2f3a4b';
@@ -13,11 +14,7 @@ const { from } = aRunningApplication();
 describe('rate limiting, one budget per source and tier', () => {
   it('shares the write budget between two write routes', async () => {
     const source = '10.1.0.1';
-    await Promise.all(
-      Array.from({ length: 10 }, async () =>
-        from(source, `/shelf-photos/${anUnknownScan}/scan`, 'POST'),
-      ),
-    );
+    await repeat(10, async () => from(source, `/shelf-photos/${anUnknownScan}/scan`, 'POST'));
 
     const other = await from(source, '/shelf-photos', 'POST');
 
@@ -26,7 +23,7 @@ describe('rate limiting, one budget per source and tier', () => {
 
   it('shares the read budget between two read routes', async () => {
     const source = '10.1.0.2';
-    await Promise.all(Array.from({ length: 300 }, async () => from(source, '/probe')));
+    await repeat(300, async () => from(source, '/probe'));
 
     const other = await from(source, `/shelf-photos/${anUnknownScan}/thumbnail`);
 

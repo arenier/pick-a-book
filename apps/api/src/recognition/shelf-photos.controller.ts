@@ -28,7 +28,7 @@ import {
 import { ShelfPhotoStorageFailed } from '@pick-a-book/recognition-infrastructure';
 import type { Result } from '@pick-a-book/shared-result';
 
-import { ImmutablePrivateCacheInterceptor } from '../http/immutable-private-cache.interceptor';
+import { RevalidatedImageInterceptor } from '../http/revalidated-image.interceptor';
 import { toHttpException, type RecognitionError } from './recognition-http-error';
 
 /**
@@ -126,14 +126,14 @@ export class ShelfPhotosController {
 
   /** The thumbnail of a scan, straight from the bucket (contracts §4). */
   @Get(':id/thumbnail')
-  @UseInterceptors(ImmutablePrivateCacheInterceptor)
+  @UseInterceptors(RevalidatedImageInterceptor)
   async thumbnail(@Param('id') id: string): Promise<StreamableFile> {
     return this.sendImage(id, 'thumbnail');
   }
 
   /** The photo as it was sent, straight from the bucket (contracts §3). */
   @Get(':id/photo')
-  @UseInterceptors(ImmutablePrivateCacheInterceptor)
+  @UseInterceptors(RevalidatedImageInterceptor)
   async photo(@Param('id') id: string): Promise<StreamableFile> {
     return this.sendImage(id, 'photo');
   }

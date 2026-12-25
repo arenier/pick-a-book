@@ -159,7 +159,7 @@ yarn typecheck                     # nx run-many -t typecheck
 yarn nx translations web           # i18next-cli status + lint : traduction absente, texte en dur
 yarn format                        # oxfmt          (yarn format:check pour vérifier sans écrire)
 
-yarn api                           # démarre l'API   (http://localhost:3000/health)
+yarn api                           # démarre l'API   (http://localhost:3000/api/health)
 yarn web                           # démarre le front (http://localhost:4200)
 yarn bench                         # départage les adapters VLM (appels live, hors CI) — voir tools/bench/README.md
 yarn db:generate                   # génère les migrations Drizzle des deux contextes (recognition, bibliography) depuis leur schéma

@@ -89,7 +89,9 @@ GET /shelf-photos?limit=20&cursor=<opaque>
 ## 3. `GET /shelf-photos/{id}/photo` : la photo d'origine
 
 - 200 : les octets de la photo, avec pour `Content-Type` son type conservé (`image/jpeg`,
-  `image/png`, `image/webp`, `image/heic`) et `Cache-Control: private, max-age=31536000, immutable`.
+  `image/png`, `image/webp`, `image/heic`), `Cache-Control: private, no-cache` et un `ETag`.
+- 304, sans relire le bucket, quand `If-None-Match` correspond : le navigateur garde l'image, mais redemande avant de la
+  réafficher ([spec 005](../../005-authentication/research.md), § 7).
 - 404 si l'envoi n'existe pas.
 - 502 si la photo est introuvable ou illisible dans le bucket alors que l'envoi existe
   (`ShelfPhotoStorageFailed`). Pour le `<img>`, c'est un échec de chargement comme un autre : même
@@ -107,7 +109,7 @@ Les livres détectés restent affichés dans tous les cas.
 ## 4. `GET /shelf-photos/{id}/thumbnail` : la vignette
 
 - 200 : les octets de la vignette (`image/jpeg`, `image/png` ou `image/webp`), avec le même
-  `Cache-Control` que la photo.
+  `Cache-Control` et le même 304 que la photo.
 - 404 si l'envoi n'existe pas **ou** n'a pas de vignette. Le front ne la demande que si
   `hasThumbnail` vaut `true`, et un 404 donne quand même l'indicateur neutre.
 
