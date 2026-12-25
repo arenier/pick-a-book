@@ -179,7 +179,7 @@ rendu lisible publiquement. L'émulateur local marche sans configuration spécia
 - *Bucket de photos public.* Contraire à FR-012, qui assume un risque borné, pas un bucket listable.
 
 **Limite connue** : le port de stockage rend la photo entière en mémoire (`ShelfPhoto`, jusqu'à
-20 Mo) plutôt qu'en flux. C'est acceptable au volume visé et puisque chaque photo n'est
+20 Mo) plutôt qu'en flux. C'est acceptable au volume visé, puisque chaque photo n'est
 lue qu'une fois par appareil : ensuite, l'API répond 304. Passer au flux imposerait un type Node dans un port
 du domaine. À revoir si la mémoire de l'instance (512 Mo) devient un souci.
 

@@ -24,7 +24,7 @@ function aServer(answer: () => Promise<Response>) {
     return answer();
   };
 
-  return { urls, options: { baseUrl: 'http://api.test', fetch: fetchDouble } };
+  return { urls, options: { fetch: fetchDouble } };
 }
 
 describe('listShelfScans, what it asks', () => {
@@ -33,7 +33,7 @@ describe('listShelfScans, what it asks', () => {
 
     await listShelfScans({}, server.options);
 
-    expect(server.urls).toStrictEqual(['http://api.test/shelf-photos?limit=20']);
+    expect(server.urls).toStrictEqual(['/api/shelf-photos?limit=20']);
   });
 
   it('hands back the cursor it was given, as it is', async () => {
@@ -41,9 +41,7 @@ describe('listShelfScans, what it asks', () => {
 
     await listShelfScans({ cursor: 'MjAyNi0wOS0yNnxhYmM' }, server.options);
 
-    expect(server.urls).toStrictEqual([
-      'http://api.test/shelf-photos?limit=20&cursor=MjAyNi0wOS0yNnxhYmM',
-    ]);
+    expect(server.urls).toStrictEqual(['/api/shelf-photos?limit=20&cursor=MjAyNi0wOS0yNnxhYmM']);
   });
 });
 
@@ -121,14 +119,10 @@ describe('listShelfScans, when it fails', () => {
 
 describe('thumbnailUrl', () => {
   it('points at the thumbnail of an upload', () => {
-    expect(thumbnailUrl(anId, { baseUrl: 'http://api.test' })).toBe(
-      `http://api.test/shelf-photos/${anId}/thumbnail`,
-    );
+    expect(thumbnailUrl(anId)).toBe(`/api/shelf-photos/${anId}/thumbnail`);
   });
 
   it('encodes the id, which comes from outside', () => {
-    expect(thumbnailUrl('a/b?c', { baseUrl: 'http://api.test' })).toBe(
-      'http://api.test/shelf-photos/a%2Fb%3Fc/thumbnail',
-    );
+    expect(thumbnailUrl('a/b?c')).toBe('/api/shelf-photos/a%2Fb%3Fc/thumbnail');
   });
 });

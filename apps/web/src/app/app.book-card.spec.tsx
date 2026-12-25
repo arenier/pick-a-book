@@ -45,7 +45,7 @@ const ANSWERS: Record<string, unknown> = {
 
 function stubApi() {
   vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
-    const request = `${init?.method ?? 'GET'} ${new URL(url).pathname}`;
+    const request = `${init?.method ?? 'GET'} ${url.replace(/^\/api/u, '')}`;
     if (request === 'POST /shelf-photos') {
       return Response.json({ id: anId }, { status: 201 });
     }

@@ -88,13 +88,13 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 ### Front
 
-- [ ] T011 [P] Relayer `/api` vers `API_PROXY_TARGET` (défaut `http://localhost:3000`) dans `apps/web/vite.config.mts`, en `server` et
+- [X] T011 [P] Relayer `/api` vers `API_PROXY_TARGET` (défaut `http://localhost:3000`) dans `apps/web/vite.config.mts`, en `server` et
       en `preview`, spec d'abord dans `WEB/dev-proxy.spec.ts`. Suivent : `docker-compose.yml` (`http://api:3000`) et
       `.config/wt.toml` (`wt web` vise le port de `wt api`)
 - [ ] T012 Chemin relatif `/api` dans les trois slices : `WEB/features/photo-upload/api/scan-shelf-photo.ts`,
       `WEB/features/upload-history/api/http.ts` et `WEB/features/reconciliation/api/http.ts` (+ specs). Retirer
       `VITE_API_BASE_URL` de `WEB/vite-env.d.ts`, `package.json` et `.github/workflows/deploy.yml`
-- [ ] T013 [P] `WEB/app/public-address.ts` (+ spec) et son appel dans `WEB/main.tsx` : ouverte sur `*.firebaseapp.com`, la page mène
+- [X] T013 [P] `WEB/app/public-address.ts` (+ spec) et son appel dans `WEB/main.tsx` : ouverte sur `*.firebaseapp.com`, la page mène
       à la même adresse sur `web.app`, chemin, requête et fragment compris ; ailleurs, rien
 
 ### Publication

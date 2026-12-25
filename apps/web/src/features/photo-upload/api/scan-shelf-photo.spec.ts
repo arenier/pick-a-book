@@ -34,7 +34,6 @@ function fieldOf(init: RequestInit | undefined, name: string) {
 }
 
 const options = (fetchDouble: typeof fetch) => ({
-  baseUrl: 'http://api.test',
   fetch: fetchDouble,
 });
 
@@ -48,8 +47,8 @@ describe('submitShelfPhoto', () => {
     await submitShelfPhoto(aPhoto(), options(server.fetch));
 
     expect(server.calls.map((call) => [call.init?.method, call.url])).toStrictEqual([
-      ['POST', 'http://api.test/shelf-photos'],
-      ['POST', `http://api.test/shelf-photos/${anId}/scan`],
+      ['POST', '/api/shelf-photos'],
+      ['POST', `/api/shelf-photos/${anId}/scan`],
     ]);
   });
 

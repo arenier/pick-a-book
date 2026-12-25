@@ -24,7 +24,7 @@ const storingThen = (scan: () => Response) => {
 };
 
 const submit = async (fetchDouble: typeof fetch) =>
-  submitShelfPhoto(aPhoto(), { baseUrl: 'http://api.test', fetch: fetchDouble });
+  submitShelfPhoto(aPhoto(), { fetch: fetchDouble });
 
 describe('submitShelfPhoto, on a 429 of the upload', () => {
   it('reads DAILY_UPLOAD_QUOTA_EXCEEDED as the daily cap on uploads', async () => {

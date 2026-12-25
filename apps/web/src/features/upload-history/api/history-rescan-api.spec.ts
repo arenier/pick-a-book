@@ -15,7 +15,7 @@ function aServer(answer: () => Promise<Response>) {
     return answer();
   };
 
-  return { calls, options: { baseUrl: 'http://api.test', fetch: fetchDouble } };
+  return { calls, options: { fetch: fetchDouble } };
 }
 
 describe('rescanShelfScan, running the analysis again', () => {
@@ -24,9 +24,7 @@ describe('rescanShelfScan, running the analysis again', () => {
 
     await rescanShelfScan('a/b', server.options);
 
-    expect(server.calls).toStrictEqual([
-      { url: 'http://api.test/shelf-photos/a%2Fb/scan', method: 'POST' },
-    ]);
+    expect(server.calls).toStrictEqual([{ url: '/api/shelf-photos/a%2Fb/scan', method: 'POST' }]);
   });
 
   it('answers the books it found, the author left out when unknown', async () => {

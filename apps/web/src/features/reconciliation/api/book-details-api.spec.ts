@@ -7,17 +7,17 @@ const anId = '1f9c2e3a-4b5d-4e6f-8a7b-9c0d1e2f3a4b';
 
 /** What `readBookDetails` answers to `response`. */
 const answerTo = async (response: Response) =>
-  readBookDetails(anId, 2, { baseUrl: 'http://api.test', fetch: async () => response });
+  readBookDetails(anId, 2, { fetch: async () => response });
 
 describe('readBookDetails', () => {
   it('asks the details of one book of the scan, and waits ten seconds at most', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => Response.json(FULL_DETAILS));
     const timeout = vi.fn<(ms: number) => AbortSignal>(() => new AbortController().signal);
 
-    const answer = await readBookDetails(anId, 2, { baseUrl: 'http://api.test', fetch, timeout });
+    const answer = await readBookDetails(anId, 2, { fetch, timeout });
 
     expect(fetch.mock.calls.map(([url, init]) => [url, init?.method])).toStrictEqual([
-      [`http://api.test/shelf-photos/${anId}/books/2/details`, 'GET'],
+      [`/api/shelf-photos/${anId}/books/2/details`, 'GET'],
     ]);
     expect(timeout.mock.calls).toStrictEqual([[10_000]]);
     expect(answer).toStrictEqual({ status: 'answered', details: FULL_DETAILS });

@@ -106,7 +106,7 @@ describe('App, the detail of an upload', () => {
       expect(screen.getByText('Cet envoi est introuvable.')).toBeDefined();
     });
     expect(fetchDouble).toHaveBeenCalledOnce();
-    expect(fetchDouble.mock.calls[0]?.[0]).toMatch(new RegExp(`/shelf-photos/${anId}$`, 'u'));
+    expect(fetchDouble.mock.calls[0]?.[0]).toBe(`/api/shelf-photos/${anId}`);
   });
 
   it('keeps the link of the shell to a new photo', async () => {

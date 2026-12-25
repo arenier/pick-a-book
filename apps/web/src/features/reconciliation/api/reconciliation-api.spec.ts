@@ -32,7 +32,7 @@ const AMBIGUOUS = {
 /** A server that answers `response` to any request, and records what it was asked. */
 function aServer(response: () => Promise<Response>) {
   const fetch = vi.fn<typeof globalThis.fetch>(response);
-  const options = { baseUrl: 'http://api.test', fetch };
+  const options = { fetch };
   return { fetch, options };
 }
 
@@ -47,7 +47,7 @@ describe('reconcileBooks', () => {
     await reconcileBooks(anId, server.options);
 
     expect(requestsOf(server.fetch)).toStrictEqual([
-      [`http://api.test/shelf-photos/${anId}/reconciliation`, 'POST'],
+      [`/api/shelf-photos/${anId}/reconciliation`, 'POST'],
     ]);
   });
 
@@ -87,7 +87,7 @@ describe('readReconciliation', () => {
     const answer = await readReconciliation(anId, server.options);
 
     expect(requestsOf(server.fetch)).toStrictEqual([
-      [`http://api.test/shelf-photos/${anId}/reconciliation`, 'GET'],
+      [`/api/shelf-photos/${anId}/reconciliation`, 'GET'],
     ]);
     expect(answer).toStrictEqual({ status: 'answered', books: [pending] });
   });
@@ -133,7 +133,6 @@ describe('the reconciliation API, facing a server that never answers', () => {
 
     await expect(
       call(anId, {
-        baseUrl: 'http://api.test',
         fetch: silent,
         timeout: () => AbortSignal.timeout(1),
       }),
@@ -154,7 +153,6 @@ describe('the reconciliation API, facing a server that never answers', () => {
 
     await expect(
       reconcileBooks(anId, {
-        baseUrl: 'http://api.test',
         fetch: stalled,
         timeout: () => AbortSignal.timeout(1),
       }),

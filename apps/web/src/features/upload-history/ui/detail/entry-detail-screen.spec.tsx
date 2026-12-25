@@ -82,7 +82,7 @@ describe('EntryDetailScreen, a completed analysis', () => {
     render(<EntryDetailScreen id={anId} load={server.load} />);
 
     await screen.findByRole('list');
-    expect(photo().getAttribute('src')).toMatch(new RegExp(`/shelf-photos/${anId}/photo$`, 'u'));
+    expect(photo().getAttribute('src')).toBe(`/api/shelf-photos/${anId}/photo`);
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toStrictEqual([
       'La Peste — Albert Camus',
       'Les Choses',

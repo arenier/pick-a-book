@@ -70,9 +70,7 @@ describe('HistoryEntryCard, the thumbnail', () => {
     render(<HistoryEntryCard entry={anEntry(books(2))} />);
 
     expect(thumbnail().getAttribute('loading')).toBe('lazy');
-    expect(thumbnail().getAttribute('src')).toMatch(
-      new RegExp(`/shelf-photos/${anId}/thumbnail$`, 'u'),
-    );
+    expect(thumbnail().getAttribute('src')).toBe(`/api/shelf-photos/${anId}/thumbnail`);
   });
 
   // FR-008: a photo sent without a thumbnail is never asked for one.

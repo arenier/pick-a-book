@@ -2,7 +2,7 @@ import { isRecord, isWireSummary, toHistoryEntry, type WireSummary } from '../mo
 import { isWireDetail, toEntryDetail } from '../model/entry-detail';
 import { isWireBook, toDetectedBook, type WireBook } from '../model/detected-book';
 import type { DetailAnswer, PageAnswer, RescanAnswer, RescanFailure } from '../model/history-state';
-import { ask, baseUrlOf, codeOf, failureOf, type Answer, type ApiOptions } from './http';
+import { API_ROOT, ask, codeOf, failureOf, type Answer, type ApiOptions } from './http';
 
 /** How many uploads a page asks for; the API caps it at 50 (contracts §1). */
 const PAGE_SIZE = 20;
@@ -108,17 +108,17 @@ function isWireBooks(body: unknown): body is { readonly books: readonly WireBook
 }
 
 /** Where the photo of an upload is, to be loaded in an `<img>` like its thumbnail (contracts §3). */
-export function photoUrl(id: string, options: ApiOptions = {}): string {
-  return `${baseUrlOf(options)}/shelf-photos/${encodeURIComponent(id)}/photo`;
+export function photoUrl(id: string): string {
+  return `${API_ROOT}/shelf-photos/${encodeURIComponent(id)}/photo`;
 }
 
 /**
  * Where the thumbnail of an upload is. A URL, not a request: the browser loads it in an `<img>`,
- * which needs no CORS and caches it for good (contracts §4). The id comes from outside, so it is
+ * keeps it, and asks again before it shows it (contracts §4). The id comes from outside, so it is
  * encoded.
  */
-export function thumbnailUrl(id: string, options: ApiOptions = {}): string {
-  return `${baseUrlOf(options)}/shelf-photos/${encodeURIComponent(id)}/thumbnail`;
+export function thumbnailUrl(id: string): string {
+  return `${API_ROOT}/shelf-photos/${encodeURIComponent(id)}/thumbnail`;
 }
 
 interface WirePage {

@@ -1,17 +1,13 @@
 import { isRecord } from '../model/history-entry';
 import type { HistoryFailure } from '../model/history-state';
 
-/**
- * Origin of the API. Inlined by Vite at build time: the frontend is served as static files from a
- * bucket (ADR 0004), with no server left to proxy anything at runtime.
- */
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
+/** Where the API answers: at the address of the page, which relays it (ADR 0016). */
+export const API_ROOT = '/api';
 
 /** How long a read is waited for: a cold start of the API and a slow network, with room to spare. */
 const READ_TIMEOUT_MS = 30_000;
 
 export interface ApiOptions {
-  readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
   /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
   readonly timeout?: (ms: number) => AbortSignal;
@@ -21,8 +17,6 @@ export interface ApiOptions {
 export type Answer =
   | { readonly reached: false; readonly cause: 'cut' | 'timeout' }
   | { readonly reached: true; readonly status: number; readonly body: unknown };
-
-export const baseUrlOf = (options: ApiOptions): string => options.baseUrl ?? API_BASE_URL;
 
 /**
  * `fetch` rejects only when nothing came back — a cut connection, a server out of reach, or one
@@ -39,7 +33,7 @@ export async function ask(
   const signal = options.timeout?.(timeoutMs) ?? AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
-    response = await send(`${baseUrlOf(options)}${path}`, { ...init, signal });
+    response = await send(`${API_ROOT}${path}`, { ...init, signal });
   } catch {
     return { reached: false, cause: signal.aborted ? 'timeout' : 'cut' };
   }

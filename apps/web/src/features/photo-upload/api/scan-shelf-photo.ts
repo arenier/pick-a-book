@@ -3,11 +3,8 @@ import { makeThumbnail as makeBrowserThumbnail } from '../model/make-thumbnail';
 import type { UploadFailure } from '../model/upload-failure';
 import type { UploadState } from '../model/upload-state';
 
-/**
- * Origin of the API. Inlined by Vite at build time: the frontend is served as static files
- * from a bucket (ADR 0004), with no server left to proxy anything at runtime.
- */
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
+/** Where the API answers: at the address of the page, which relays it (ADR 0016). */
+const API_ROOT = '/api';
 
 /**
  * How long the upload is waited for: 20 MB, the heaviest photo accepted, at about 1 Mbit/s. A photo
@@ -22,7 +19,6 @@ const STORE_TIMEOUT_MS = 180_000;
 const SCAN_TIMEOUT_MS = 120_000;
 
 export interface SubmitOptions {
-  readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
   /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
   readonly timeout?: (ms: number) => AbortSignal;
@@ -46,7 +42,6 @@ export async function submitShelfPhoto(
   photo: File,
   options: SubmitOptions = {},
 ): Promise<UploadState> {
-  const baseUrl = options.baseUrl ?? API_BASE_URL;
   const send = options.fetch ?? fetch;
 
   const form = new FormData();
@@ -60,7 +55,7 @@ export async function submitShelfPhoto(
 
   const stored = await ask(
     send,
-    `${baseUrl}/shelf-photos`,
+    `${API_ROOT}/shelf-photos`,
     { method: 'POST', body: form },
     timeoutOf(options, STORE_TIMEOUT_MS),
   );
@@ -77,17 +72,13 @@ export async function submitShelfPhoto(
     return failure('unexpected');
   }
 
-  return scanStoredPhoto(stored.body.id, baseUrl, options);
+  return scanStoredPhoto(stored.body.id, options);
 }
 
 /** The second request: reads the photo kept under `id`. */
-async function scanStoredPhoto(
-  id: string,
-  baseUrl: string,
-  options: SubmitOptions,
-): Promise<UploadState> {
+async function scanStoredPhoto(id: string, options: SubmitOptions): Promise<UploadState> {
   const send = options.fetch ?? fetch;
-  const scanUrl = `${baseUrl}/shelf-photos/${encodeURIComponent(id)}/scan`;
+  const scanUrl = `${API_ROOT}/shelf-photos/${encodeURIComponent(id)}/scan`;
   const scanned = await ask(send, scanUrl, { method: 'POST' }, timeoutOf(options, SCAN_TIMEOUT_MS));
   if (!scanned.reached) {
     return failure(scanned.cause === 'timeout' ? 'overdue' : 'offline');

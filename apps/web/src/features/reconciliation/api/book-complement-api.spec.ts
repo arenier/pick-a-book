@@ -12,7 +12,7 @@ const COMPLEMENT = {
 
 /** What `readBookComplement` answers to `response`. */
 const answerTo = async (response: Response) =>
-  readBookComplement(anId, 1, { baseUrl: 'http://api.test', fetch: async () => response });
+  readBookComplement(anId, 1, { fetch: async () => response });
 
 describe('readBookComplement', () => {
   it('asks the complement of one book, and waits eight seconds at most', async () => {
@@ -20,13 +20,12 @@ describe('readBookComplement', () => {
     const timeout = vi.fn<(ms: number) => AbortSignal>(() => new AbortController().signal);
 
     const complement = await readBookComplement(anId, 1, {
-      baseUrl: 'http://api.test',
       fetch,
       timeout,
     });
 
     expect(fetch.mock.calls.map(([url, init]) => [url, init?.method])).toStrictEqual([
-      [`http://api.test/shelf-photos/${anId}/books/1/complement`, 'GET'],
+      [`/api/shelf-photos/${anId}/books/1/complement`, 'GET'],
     ]);
     expect(timeout.mock.calls).toStrictEqual([[8000]]);
     expect(complement).toStrictEqual(COMPLEMENT);

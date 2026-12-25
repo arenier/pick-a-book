@@ -28,7 +28,7 @@ function aServer(answer: () => Promise<Response>) {
     return answer();
   };
 
-  return { urls, options: { baseUrl: 'http://api.test', fetch: fetchDouble } };
+  return { urls, options: { fetch: fetchDouble } };
 }
 
 describe('getShelfScan, what it asks', () => {
@@ -37,7 +37,7 @@ describe('getShelfScan, what it asks', () => {
 
     await getShelfScan('a/b', server.options);
 
-    expect(server.urls).toStrictEqual(['http://api.test/shelf-photos/a%2Fb']);
+    expect(server.urls).toStrictEqual(['/api/shelf-photos/a%2Fb']);
   });
 });
 
@@ -146,11 +146,7 @@ describe('getShelfScan, when the body is not the contract', () => {
 
 describe('photoUrl', () => {
   it('points at the photo of an upload, the id encoded', () => {
-    expect(photoUrl(anId, { baseUrl: 'http://api.test' })).toBe(
-      `http://api.test/shelf-photos/${anId}/photo`,
-    );
-    expect(photoUrl('a/b', { baseUrl: 'http://api.test' })).toBe(
-      'http://api.test/shelf-photos/a%2Fb/photo',
-    );
+    expect(photoUrl(anId)).toBe(`/api/shelf-photos/${anId}/photo`);
+    expect(photoUrl('a/b')).toBe('/api/shelf-photos/a%2Fb/photo');
   });
 });
