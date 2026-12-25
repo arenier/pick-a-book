@@ -1,9 +1,9 @@
 # Backup job image (ADR 0006, issue #22): tools/db-backup, run weekly as a Cloud Run Job.
 # Build context is the repository root: `docker build -f docker/db-backup.Dockerfile .`
 #
-# Two pins meet here, both maintained by hand:
-# - Node 26.15.1, exactly as mise.toml (CI's "toolchain pins agree" step compares them);
-# - Postgres 18.6, exactly as docker-compose.yml, the CI service and `pg_version` in
+# Two pins meet here, both moved by Renovate:
+# - Node, exactly as mise.toml (CI's "toolchain pins agree" step compares them);
+# - Postgres, exactly as docker-compose.yml, the CI service and `pg_version` in
 #   infra/modules/neon — pg_dump must be of the server's major or newer.
 
 FROM node:26.15.1-bookworm-slim AS node

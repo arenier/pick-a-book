@@ -1,6 +1,7 @@
 ---
 paths:
   - "mise.toml"
+  - ".github/renovate.json5"
   - "package.json"
   - ".yarnrc.yml"
   - "nx.json"
@@ -35,6 +36,26 @@ Two traps:
 - **Node 26 no longer ships Corepack.** The `packageManager` field is not enough: `mise.toml`
   declares Yarn by its npm package (`"npm:@yarnpkg/cli-dist"`), and the Docker images install it
   explicitly (`npm i -g @yarnpkg/cli-dist@<version>`).
+
+## Updates: Renovate
+
+[`.github/renovate.json5`](../../.github/renovate.json5) proposes, **never merges**: a PR is reviewed,
+its CI green, then merged by hand.
+
+- **On the first of the month**: one grouped PR for everything that is not a major (npm, toolchain,
+  actions, images, Terraform providers), and one that refreshes `yarn.lock` for the transitive
+  dependencies. A release is at least seven days old before it is proposed.
+- **A security fix on a direct dependency** comes at once, in a PR of its own. On a transitive one, it
+  waits for the monthly refresh of `yarn.lock`, or for a refresh done by hand.
+- **A major waits for a tick** in the "Dependency Dashboard" issue. So does checkov, whose releases do
+  not all publish the binary mise installs: check the release assets first.
+- **Never proposed**: Nx (`nx`, `@nx/*`), moved as a whole by `yarn nx migrate`; Yarn outside 4.x; a
+  major of Node or Postgres.
+- **A new pin must be seen by Renovate.** One that no built-in manager reads gets a `customManagers`
+  entry, in the change that adds it. Do not repeat a version in a comment or a README: nothing
+  updates it there.
+- A PR that moves only some of the copies of a pin is stopped by "toolchain pins agree" or
+  "Postgres pins agree": tick its rebase box once the late image is out.
 
 ## Build and test: Vite and Vitest everywhere
 

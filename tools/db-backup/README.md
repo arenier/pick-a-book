@@ -60,5 +60,5 @@ Postgres et l'émulateur de bucket de docker-compose. Deux conséquences :
 ## Image
 
 [`docker/db-backup.Dockerfile`](../../docker/db-backup.Dockerfile) part de l'image officielle
-`postgres:18.6-bookworm`, qui fournit `pg_dump` exactement à la version épinglée, et y copie Node.
+`postgres`, qui fournit `pg_dump` exactement à la version épinglée, et y copie Node.
 `yarn deploy:db-backup` la construit avec Cloud Build et fait pointer le job dessus.
