@@ -1,6 +1,6 @@
 # ADR 0019 — Demander à la BnF les livres importés, par leur seul ISBN
 
-Statut : accepté · Date : 2026-12-25 · Issue : #NNN · Complète l'ADR
+Statut : accepté · Date : 2026-12-25 · PR : [#130](https://github.com/arenier/pick-a-book/pull/130) · Complète l'ADR
 [0014](0014-referentiel-bibliographique-bnf.md) (référentiel) · Liée à l'ADR [0010](0010-decoupage-bounded-contexts.md)
 (contexte `curation`)
 
