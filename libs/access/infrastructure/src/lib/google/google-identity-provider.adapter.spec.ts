@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { inspect } from 'node:util';
 
 import {
   AccountEmail,
@@ -252,25 +253,28 @@ describe('GoogleIdentityProviderAdapter, a Google that is silent', () => {
 
 describe('GoogleIdentityProviderAdapter, what its failures say', () => {
   const { google, adapter } = anAdapter();
+  const exchanged = /the-code|the-client-secret|an-access-token|une@gmail/u;
+
+  /** All that a log could print of a failure. */
+  const saidBy = (result: Result<Identification, IdentificationFailure>) => {
+    const failure = failureOf(result);
+    expect(failure).toBeInstanceOf(Error);
+    return inspect(failure, { depth: 10, showHidden: true });
+  };
 
   // specs/005-authentication, FR-010 and FR-012: a failure ends in a log.
-  it.each([
-    ['a proof refused', () => google.willProve(claims({ aud: 'another-client' }))],
-    [
-      'an answer that quotes the exchange',
-      () =>
-        google.willAnswer(
-          400,
-          JSON.stringify({ error: 'the-code', error_description: 'the-client-secret' }),
-        ),
-    ],
-  ])('never quote the exchange after %s', async (_case, prepare) => {
-    prepare();
+  it('never quote the proof they refuse', async () => {
+    google.willProve(claims({ aud: 'another-client' }));
 
-    const failure = failureOf(await adapter.identify(aReturn, attempt));
+    expect(saidBy(await adapter.identify(aReturn, attempt))).not.toMatch(exchanged);
+  });
 
-    const said = JSON.stringify(failure, ['message', 'cause', 'reason', 'stack']);
-    expect(said).toMatch(/"message":.*"stack":/u);
-    expect(said).not.toMatch(/the-code|the-client-secret|an-access-token|une@gmail/u);
+  it('never quote an answer that repeats the exchange', async () => {
+    google.willAnswer(
+      400,
+      JSON.stringify({ error: 'the-code', error_description: 'the-client-secret' }),
+    );
+
+    expect(saidBy(await adapter.identify(aReturn, attempt))).not.toMatch(exchanged);
   });
 });

@@ -30,7 +30,7 @@ export function deviceIn(header: string | undefined): HeldByDevice | undefined {
     .map((pair) => pair.trim())
     .filter((pair) => pair.startsWith(`${NAME}=`))
     .map((pair) => pair.slice(NAME.length + 1));
-  const [value] = values;
+  const value = values.at(0);
   if (value === undefined || values.length > 1) {
     return undefined;
   }

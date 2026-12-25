@@ -79,9 +79,9 @@ describe('POST /api/sign-in', () => {
 
     expect(response.status).toBe(200);
     expect(cookieOf(response)).toMatch(/^__session=p\.[\w-]{43}$/u);
-    const [attempt] = doubles.attempts.attempts.values();
+    const states = [...doubles.attempts.attempts.values()].map(({ state }) => state.value);
     await expect(response.json()).resolves.toStrictEqual({
-      authorizationUrl: `https://provider.example/sign-in?state=${attempt?.state.value}`,
+      authorizationUrl: `https://provider.example/sign-in?state=${states.join()}`,
     });
     expect(addressesKept()).toStrictEqual(['#/historique']);
   });
