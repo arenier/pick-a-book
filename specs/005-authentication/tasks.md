@@ -44,18 +44,16 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 ## Phase 1: Setup — Firebase et ses droits (PR 1)
 
-- [ ] T001 Relever, en lecture seule, ce qu'héberge le projet Google (services, tâches, buckets), et le faire confirmer par
+- [X] T001 Relever, en lecture seule, ce qu'héberge le projet Google (services, tâches, buckets), et le faire confirmer par
       l'auteur. S'il ne sert que pick-a-book, corriger le commentaire de `infra/modules/project/main.tf`, le message de son
       `tests/project.tftest.hcl` et la description de `project_roles` dans `infra/modules/ci-identity/variables.tf`. Sinon,
       **s'arrêter** : la décision de l'ADR 0016 est à revoir avec l'auteur
-- [ ] T002 Dans `infra/envs/prod-identities/` (`main.tf`, `versions.tf`, `providers.tf`, `.terraform.lock.hcl`), assertions
+- [X] T002 Dans `infra/envs/prod-identities/` (`main.tf`, `versions.tf`, `providers.tf`, `.terraform.lock.hcl`), assertions
       d'abord dans `tests/prod-identities.tftest.hcl` : provider `google-beta` avec `user_project_override` ; API
-      `firebase.googleapis.com` et `firebasehosting.googleapis.com` activées ; `google_firebase_project`, protégé par
+      `firebase.googleapis.com` et `firebasehosting.googleapis.com` activées ; module `infra/modules/firebase-project/`, protégé par
       `prevent_destroy`, avec un commentaire disant qu'il est définitif
-- [ ] T003 Même racine, assertions d'abord : rôle sur mesure limité à la publication pour l'identité `deploy`,
-      `roles/firebasehosting.admin` pour `apply`, `roles/firebasehosting.viewer` pour `plan`. Établir les permissions du rôle
-      sur mesure dans la documentation de Google, et vérifier si `plan` a besoin de `serviceusage.services.use` pour
-      `user_project_override`
+- [X] T003 Même racine, assertions d'abord : `roles/firebasehosting.admin` pour `apply` et `deploy`, `roles/firebasehosting.viewer`
+      pour `plan`, et aucun droit sur Firebase lui-même pour la CI (research § 12)
 - [ ] T004 **Auteur** : relire le plan de `prod-identities`, puis l'appliquer. **L'ajout de Firebase est définitif.** Vérifier
       aussitôt que le nom `pick-a-book` est libre (`sites.create` avec `validateOnly`, qui ne crée rien) ; s'il est pris, en
       choisir un autre avant T005
@@ -63,7 +61,7 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
       l'en-tête), `tests/firebase-site.tftest.hcl` d'abord : `google_firebase_hosting_site`, `prevent_destroy`, adresse en
       sortie
 - [ ] T006 Dans `infra/envs/prod/` (assertions d'abord dans `tests/prod.tftest.hcl`) : le module de T005, son nom dans
-      `prod.auto.tfvars` ; les secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` et `ALLOWED_ACCOUNTS`, **créés vides** et
+      `prod.auto.tfvars` ; vérifier si l'identité `plan` a besoin de `serviceusage.services.use` pour lire le site ; les secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` et `ALLOWED_ACCOUNTS`, **créés vides** et
       lisibles par le compte de l'API, mais pas encore attachés. `WEB_ORIGIN` ne bouge pas (research § 13)
 - [ ] T007 Relever les droits des deux comptes de service créés par Firebase, puis les réduire dans
       `infra/envs/prod-identities/main.tf` ; noter dans `infra/README.md` ce qui a été gardé et pourquoi. **Auteur** pour

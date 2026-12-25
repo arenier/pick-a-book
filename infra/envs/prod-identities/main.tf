@@ -8,16 +8,29 @@
 locals {
   runtime_accounts = ["pick-a-book-api", "pick-a-book-db-backup"]
 
+  # The first three are what the exchange of a GitHub token for a Google one goes through.
+  apis = [
+    "iam.googleapis.com",
+    "iamcredentials.googleapis.com",
+    "sts.googleapis.com",
+    "firebase.googleapis.com",
+    "firebasehosting.googleapis.com",
+  ]
+
   identities = {
-    # Publishes images and the front. No access to the state, no project-wide role.
+    # Publishes images and the front. No access to the state.
     deploy = {
       github_environment = "prod-deploy"
-      project_roles      = {}
-      read_secrets       = []
-      act_as             = local.runtime_accounts
-      deploy_services    = ["pick-a-book-api"]
-      deploy_jobs        = ["pick-a-book-db-backup"]
-      push_repositories  = ["pick-a-book"]
+      # Wider than publishing: it can also delete a site. Firebase Hosting takes no custom role and no
+      # grant on one site, and this is the only predefined role that publishes.
+      project_roles = {
+        hosting = { role = "roles/firebasehosting.admin" }
+      }
+      read_secrets      = []
+      act_as            = local.runtime_accounts
+      deploy_services   = ["pick-a-book-api"]
+      deploy_jobs       = ["pick-a-book-db-backup"]
+      push_repositories = ["pick-a-book"]
       bucket_grants = {
         web        = { bucket = "${var.project_id}-web", role = "roles/storage.objectUser", prefixes = [] }
         web_bucket = { bucket = "${var.project_id}-web", role = "roles/storage.legacyBucketReader", prefixes = [] }
@@ -37,6 +50,7 @@ locals {
         buckets    = { role = "roles/storage.bucketViewer" }
         scheduler  = { role = "roles/cloudscheduler.viewer" }
         monitoring = { role = "roles/monitoring.viewer" }
+        hosting    = { role = "roles/firebasehosting.viewer" }
         policies   = { role = "roles/iam.securityReviewer" }
       }
       read_secrets      = ["DATABASE_URL", "DATABASE_URL_DIRECT"]
@@ -65,6 +79,7 @@ locals {
         buckets    = { role = "roles/storage.admin", only_buckets_named = "${var.project_id}-" }
         scheduler  = { role = "roles/cloudscheduler.admin" }
         monitoring = { role = "roles/monitoring.editor" }
+        hosting    = { role = "roles/firebasehosting.admin" }
       }
       read_secrets      = []
       act_as            = local.runtime_accounts
@@ -79,12 +94,21 @@ locals {
   }
 }
 
-# What the exchange of a GitHub token for a Google one goes through.
 module "apis" {
   source = "../../modules/project"
 
   project_id = var.project_id
-  apis       = ["iam.googleapis.com", "iamcredentials.googleapis.com", "sts.googleapis.com"]
+  apis       = local.apis
+}
+
+# Here rather than in envs/prod, although no identity depends on it: it cannot be undone, and takes rights
+# over the whole project that the CI must not hold.
+module "firebase_project" {
+  source = "../../modules/firebase-project"
+
+  project_id = var.project_id
+
+  depends_on = [module.apis]
 }
 
 module "github_oidc" {

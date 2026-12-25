@@ -149,11 +149,14 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
 
 ## 12. Terraform et Firebase
 
+- Relevé du 25/12/2026 : le projet Google n'héberge que pick-a-book, comme le dit l'ADR 0016.
 - **Ajouter Firebase au projet** est définitif et demande des droits larges : `google_firebase_project` va dans
   `infra/envs/prod-identities`, appliqué à la main. La CI n'a pas ces droits.
 - **Le site** est un module `firebase-site`, dans `infra/envs/prod`. L'identité d'`apply` reçoit `firebasehosting.admin`, celle de
-  `plan` `firebasehosting.viewer`. Celle de déploiement n'a aujourd'hui aucun rôle sur tout le projet : elle reçoit un **rôle
-  sur mesure** limité à la publication, dont la liste exacte des permissions est à établir à la PR 1.
+  `plan` `firebasehosting.viewer`. Celle de déploiement reçoit aussi `firebasehosting.admin`, son seul rôle sur tout le projet :
+  il permet également de supprimer le site. **Un rôle limité à la publication n'est pas possible** : Google n'accepte pas de
+  rôle sur mesure pour Hosting, et n'en propose pas de plus étroit. Accepté : elle peut déjà remplacer tout le contenu du
+  site, et le front se republie en quelques minutes.
 - Les droits des deux comptes créés par Firebase sont relevés après l'ajout, puis réduits dans `prod-identities`.
 - Le nom du site est unique au monde. **À vérifier en tout premier**, il fixe l'adresse de retour déclarée chez Google.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur
