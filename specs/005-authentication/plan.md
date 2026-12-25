@@ -103,7 +103,7 @@ apps/api/src/
 ├── config/, logging/           # variables, SENSITIVE_KEYS (PR 2)
 └── recognition/                # ETag des images (PR 1)
 apps/web/
-├── vite.config.mts             # relais de /api, liens depuis la racine (PR 1)
+├── vite.config.mts             # relais de /api (PR 1)
 └── src/
     ├── app/                    # renvoi depuis firebaseapp.com (PR 1) ; état d'accès, 401, route #/acces (PR 3)
     └── features/
