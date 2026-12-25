@@ -6,12 +6,12 @@ propres outils et sa propre CI (job `terraform` dans `.github/workflows/ci.yml`)
 
 ## Prérequis
 
-| Outil | Version | Installation |
-|---|---|---|
-| [Terraform](https://developer.hashicorp.com/terraform/install) | **1.15.9** | `mise install`, à la racine du dépôt |
-| [tflint](https://github.com/terraform-linters/tflint) | **0.64.0** | idem |
-| [checkov](https://www.checkov.io/) | **3.3.20** | idem |
-| [gcloud CLI](https://cloud.google.com/sdk/docs/install) | — | authentification |
+| Outil | Installation |
+|---|---|
+| [Terraform](https://developer.hashicorp.com/terraform/install) | `mise install`, à la racine du dépôt |
+| [tflint](https://github.com/terraform-linters/tflint) | idem |
+| [checkov](https://www.checkov.io/) | idem |
+| [gcloud CLI](https://cloud.google.com/sdk/docs/install) | à part ; sert à l'authentification |
 
 Les trois sont épinglés dans le [`mise.toml`](../mise.toml) de la racine, avec Node et Yarn
 ([ADR 0001](../docs/adr/0001-stack-et-monorepo-nx.md), amendement du 2026-09-28), et la CI les
@@ -379,7 +379,7 @@ gcloud run jobs execute pick-a-book-db-backup --region=europe-west1 --wait \
 On ne restaure **jamais directement sur la base de prod** : d'abord dans une base vide, qu'on
 vérifie, puis on bascule `DATABASE_URL` si c'est un vrai sinistre. `--no-owner --no-privileges` :
 les rôles de Neon ne sont pas ceux de la base cible. Il faut `pg_restore` 18 ou plus (`brew install
-libpq`, ou l'image `postgres:18.6`).
+libpq`, ou l'image `postgres:18`).
 
 ```bash
 BUCKET=$(terraform -chdir=infra/envs/prod output -raw backups_bucket_name)
