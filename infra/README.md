@@ -399,6 +399,14 @@ En cas de sinistre réel, même commande vers une base Neon **vide** : une branc
 nouveau projet recréé par `terraform apply`, puis `DATABASE_URL` mis à jour. La table des migrations
 Drizzle fait partie du dump : au démarrage, l'API trouve le schéma à jour et ne rejoue rien.
 
+**Après une restauration, tout le monde se reconnecte.** La sauvegarde garde les tables des sessions, mais pas leurs lignes :
+elles rouvriraient des appareils déconnectés depuis. Une restauration faite **chez Neon** (branche, retour dans le temps) les
+ramène, elle. Les vider avant d'y brancher l'API :
+
+```sql
+TRUNCATE access_sessions, access_sign_in_attempts;
+```
+
 L'aller-retour dump → restauration est couvert par les specs de `tools/db-backup`. **La procédure
 ci-dessus doit quand même avoir été jouée une fois sur un vrai snapshot de prod** (critère
 d'acceptation de #22) : c'est ce qui prouve qu'elle fonctionne contre Neon.
