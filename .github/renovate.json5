@@ -24,6 +24,12 @@
 
   packageRules: [
     {
+      description: 'Refreshing the Terraform locks takes the latest provider whatever its age, and a provider runs with the rights of prod: the monthly group already moves them, once seven days old',
+      matchManagers: ['terraform'],
+      matchUpdateTypes: ['lockFileMaintenance'],
+      enabled: false,
+    },
+    {
       description: 'One pull request a month for everything that is not a major',
       matchUpdateTypes: ['minor', 'patch', 'pin', 'digest', 'pinDigest'],
       groupName: 'non-major dependencies',
@@ -81,6 +87,16 @@
         'docker run [^\\n]*(?<depName>fsouza/fake-gcs-server):(?<currentValue>[\\d.]+)',
       ],
       datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
+      description: 'The impeccable plugin, whose session hook reads this same ref',
+      managerFilePatterns: ['/^\\.claude/settings\\.json$/'],
+      matchStrings: [
+        '"repo": "(?<depName>pbakaus/impeccable)", "ref": "skill-v(?<currentValue>[\\d.]+)"',
+      ],
+      datasourceTemplate: 'github-tags',
+      extractVersionTemplate: '^skill-v(?<version>.+)$',
     },
   ],
 }

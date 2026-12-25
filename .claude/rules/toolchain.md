@@ -45,7 +45,8 @@ its CI green, then merged by hand.
 - **On the first of the month**: one grouped PR for everything that is not a major (npm, toolchain,
   actions, images, Terraform providers), and one that refreshes `yarn.lock` for the transitive
   dependencies. A release is at least seven days old before it is proposed.
-- **A security fix** comes at once, in a PR of its own.
+- **A security fix on a direct dependency** comes at once, in a PR of its own. On a transitive one, it
+  waits for the monthly refresh of `yarn.lock`, or for a refresh done by hand.
 - **A major waits for a tick** in the "Dependency Dashboard" issue. So does checkov, whose releases do
   not all publish the binary mise installs: check the release assets first.
 - **Never proposed**: Nx (`nx`, `@nx/*`), moved as a whole by `yarn nx migrate`; Yarn outside 4.x; a
