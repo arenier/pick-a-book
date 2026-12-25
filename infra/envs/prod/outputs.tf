@@ -8,6 +8,11 @@ output "web_url" {
   value       = module.static_site.public_base_url
 }
 
+output "site_origin" {
+  description = "Origin of the Firebase Hosting site that serves the front and relays the API (ADR 0016)."
+  value       = module.firebase_site.origin
+}
+
 output "web_bucket_name" {
   description = "Static-site bucket the built front is uploaded to (`gcloud storage rsync ./dist gs://<name>`)."
   value       = module.static_site.bucket_name

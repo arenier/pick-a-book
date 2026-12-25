@@ -7,6 +7,7 @@
 # no credentials and no cost.
 
 mock_provider "google" {}
+mock_provider "google-beta" {}
 mock_provider "neon" {}
 
 variables {
@@ -14,6 +15,7 @@ variables {
   region      = "europe-west1"
   neon_org_id = "org-test-32376830"
   alert_email = "someone@example.com"
+  web_site_id = "pick-a-book-trial"
 }
 
 run "backups_bucket_is_named_after_the_project" {
@@ -29,8 +31,8 @@ run "secret_manager_creates_exactly_the_secrets_the_services_consume" {
   command = plan
 
   assert {
-    condition     = toset(module.secret_manager.secret_ids) == toset(["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"])
-    error_message = "Cross-module contract: cloud_run_api references DATABASE_URL, the VLM keys and the Google Books key, the backup job DATABASE_URL_DIRECT — secret_manager must create exactly those. A secret renamed or dropped on one side only fails at deploy time, not at plan time"
+    condition     = toset(module.secret_manager.secret_ids) == toset(["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY", "GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "ALLOWED_ACCOUNTS"])
+    error_message = "Cross-module contract: cloud_run_api references DATABASE_URL, the VLM keys, the Google Books key and what sign-in needs, the backup job DATABASE_URL_DIRECT — secret_manager must create exactly those. A secret renamed or dropped on one side only fails at deploy time, not at plan time"
   }
 }
 
@@ -39,8 +41,8 @@ run "each_identity_reads_only_the_database_url_it_uses" {
 
   # The API goes through the pooler; only the backup job may hold the direct connection.
   assert {
-    condition     = toset(local.api_secret_ids) == toset(["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"])
-    error_message = "The API must read the pooled DATABASE_URL and the provider keys only — never DATABASE_URL_DIRECT"
+    condition     = toset(local.api_secret_ids) == toset(["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY", "GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "ALLOWED_ACCOUNTS"])
+    error_message = "The API must read the pooled DATABASE_URL, the provider keys and what sign-in needs only — never DATABASE_URL_DIRECT"
   }
 
   assert {
@@ -386,5 +388,28 @@ run "the_google_books_key_reaches_the_api_once_it_has_a_value" {
   assert {
     condition     = module.cloud_run_api.secret_env["GOOGLE_BOOKS_API_KEY"] == "GOOGLE_BOOKS_API_KEY"
     error_message = "With google_books_key_has_value, the API must read GOOGLE_BOOKS_API_KEY from Secret Manager (specs/004-bibliographic-enrichment)"
+  }
+}
+
+run "the_sign_in_secrets_stay_out_of_the_api_while_they_are_empty" {
+  command = plan
+
+  assert {
+    condition     = length(setintersection(keys(module.cloud_run_api.secret_env), local.sign_in_secret_ids)) == 0
+    error_message = "Cloud Run refuses a revision that references a secret with no version, and these are created empty: the change that brings sign-in to the API attaches them, once they are filled (specs/005-authentication)"
+  }
+
+  assert {
+    condition     = length(setintersection(keys(local.secret_values), local.sign_in_secret_ids)) == 0
+    error_message = "The client secret and the allowed accounts, personal data, must never transit the Terraform state: their values are added out-of-band"
+  }
+}
+
+run "the_front_has_a_site_of_its_own_name" {
+  command = plan
+
+  assert {
+    condition     = output.site_origin == "https://pick-a-book-trial.web.app"
+    error_message = "site_origin must be the address of the Hosting site: the sign-in return address declared at Google is built on it (ADR 0016)"
   }
 }

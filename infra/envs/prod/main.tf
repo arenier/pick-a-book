@@ -71,25 +71,38 @@ module "secret_manager" {
 
   project_id = var.project_id
 
-  secret_ids = ["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"]
+  secret_ids = concat(
+    ["DATABASE_URL", "DATABASE_URL_DIRECT", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"],
+    local.sign_in_secret_ids,
+  )
 
   # The two database URLs are the secrets Terraform fills directly: Neon-managed resource
   # outputs, not hand-entered secrets, so letting them transit the state is the accepted
   # exception (issue #12, decisions comment, point 4). DATABASE_URL is the pooled connection
   # the API uses; DATABASE_URL_DIRECT the unpooled one pg_dump needs (issue #22).
-  # The provider keys (GEMINI_API_KEY, OPENROUTER_API_KEY, GOOGLE_BOOKS_API_KEY) stay empty, filled out-of-band with
-  # `gcloud secrets versions add`.
-  secret_values = {
-    DATABASE_URL        = module.neon.database_url
-    DATABASE_URL_DIRECT = module.neon.direct_database_url
-  }
+  # All the others stay empty, filled out-of-band with `gcloud secrets versions add`.
+  secret_values = local.secret_values
 
   depends_on = [module.project]
 }
 
 locals {
-  # The pooled DATABASE_URL and the provider keys — never DATABASE_URL_DIRECT, the backup job's.
-  api_secret_ids = ["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"]
+  secret_values = {
+    DATABASE_URL        = module.neon.database_url
+    DATABASE_URL_DIRECT = module.neon.direct_database_url
+  }
+
+  # What signing in with Google takes (ADR 0017). The allowed accounts are e-mail addresses, personal data:
+  # a secret rather than a variable of this public repository.
+  sign_in_secret_ids = ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "ALLOWED_ACCOUNTS"]
+
+  # The pooled DATABASE_URL, the provider keys and what sign-in needs — never DATABASE_URL_DIRECT, the
+  # backup job's. The API may read the sign-in secrets before it references them: Cloud Run checks that
+  # right when a revision names a secret, and Terraform would create both at once.
+  api_secret_ids = concat(
+    ["DATABASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_BOOKS_API_KEY"],
+    local.sign_in_secret_ids,
+  )
 
   # Cloud Run refuses a revision that references a secret with no version, and GOOGLE_BOOKS_API_KEY
   # is created empty: the API, which does without it (specs/004-bibliographic-enrichment, FR-016),
@@ -182,6 +195,17 @@ module "static_site" {
   project_id = var.project_id
   name       = "${var.project_id}-web"
   location   = var.region
+
+  depends_on = [module.project]
+}
+
+# The one address of the front and the API (ADR 0016). Firebase itself is added to the project by
+# envs/prod-identities, by hand.
+module "firebase_site" {
+  source = "../../modules/firebase-site"
+
+  project_id = var.project_id
+  site_id    = var.web_site_id
 
   depends_on = [module.project]
 }

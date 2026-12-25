@@ -16,6 +16,7 @@ rouge, puis le code minimal.
 | PR | Phases | Contenu |
 |---|---|---|
 | **1. La nouvelle adresse** | 1 à 3 | Hosting, préfixe `/api`, cache privé, publication, analyses longues |
+| ↳ d'abord, à part | 1 | Firebase, le site et les secrets : ce qui est déjà en place chez Google rejoint `main` sans attendre |
 | **2. La connexion côté API** | 4 à 6 | Contexte `access`, connexion (US1), déconnexion (US3) |
 | **3. Les écrans** | 7 et 8 | Connexion, attente, photo gardée (US1), écran « Accès » (US3) |
 | **4. La fermeture** | 9 | Tout refuser sans connexion (US2) |
@@ -57,11 +58,11 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 - [X] T004 **Auteur** : relire le plan de `prod-identities`, puis l'appliquer. **L'ajout de Firebase est définitif.** Vérifier
       aussitôt que le nom `pick-a-book` est libre (`sites.create` avec `validateOnly`, qui ne crée rien) ; s'il est pris, en
       choisir un autre avant T005
-- [ ] T005 [P] Module `infra/modules/firebase-site/` (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README` dans
+- [X] T005 [P] Module `infra/modules/firebase-site/` (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README` dans
       l'en-tête), `tests/firebase-site.tftest.hcl` d'abord : `google_firebase_hosting_site`, `prevent_destroy`, adresse en
       sortie
-- [ ] T006 Dans `infra/envs/prod/` (assertions d'abord dans `tests/prod.tftest.hcl`) : le module de T005, son nom dans
-      `prod.auto.tfvars` ; vérifier si l'identité `plan` a besoin de `serviceusage.services.use` pour lire le site ; les secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` et `ALLOWED_ACCOUNTS`, **créés vides** et
+- [X] T006 Dans `infra/envs/prod/` (assertions d'abord dans `tests/prod.tftest.hcl`) : le module de T005, son nom dans
+      `prod.auto.tfvars` ; les secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` et `ALLOWED_ACCOUNTS`, **créés vides** et
       lisibles par le compte de l'API, mais pas encore attachés. `WEB_ORIGIN` ne bouge pas (research § 13)
 - [ ] T007 Relever les droits des deux comptes de service créés par Firebase, puis les réduire dans
       `infra/envs/prod-identities/main.tf` ; noter dans `infra/README.md` ce qui a été gardé et pourquoi. **Auteur** pour
