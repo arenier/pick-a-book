@@ -36,8 +36,9 @@ redemande rien.
    qu'il avait demandée.
 3. **Given** un appareil reconnu, **When** il rouvre l'application, **Then** elle s'ouvre sans rien demander ni passer
    par Google.
-4. **Given** un appareil reconnu et une application en veille, **When** il la rouvre, **Then** la page dit qu'elle se
-   prépare ; elle ne montre pas l'écran de connexion en attendant de savoir.
+4. **Given** un appareil où il s'est déjà connecté et une application en veille, **When** il la rouvre, **Then** il peut
+   choisir sa photo aussitôt, pendant que l'accès se vérifie ; l'écran de connexion n'apparaît que si l'accès est
+   refusé.
 5. **Given** la page de Google, **When** il renonce, **Then** il revient à l'écran de connexion, sans message
    d'erreur.
 
@@ -130,6 +131,13 @@ reconnecter.
   l'application.
 - **FR-008**: Compte non autorisé, réseau absent, Google indisponible et panne DOIVENT avoir chacun leur message.
 - **FR-009**: Une photo choisie et pas encore envoyée DOIT survivre à la connexion quand l'accès expire.
+
+- **FR-021**: Tant que l'accès se vérifie, un appareil où quelqu'un s'est déjà connecté DOIT laisser choisir une photo, et
+  NE DOIT montrer aucun contenu. Se souvenir qu'on s'y est connecté n'est pas une preuve d'accès : cela ne choisit que
+  l'écran affiché en premier. Tout autre appareil montre une attente, puis l'écran de connexion.
+- **FR-022**: Une photo gardée le temps de se connecter reste sur l'appareil. Elle DOIT être oubliée une fois envoyée,
+  remplacée ou abandonnée, et à la déconnexion. Passé une heure, elle NE DOIT PLUS être proposée ; elle est effacée à
+  l'ouverture suivante de l'application.
 
 **Protéger l'accès**
 
