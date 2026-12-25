@@ -4,7 +4,7 @@
 # This is not the production image. In production, `apps/web` is a set of static files
 # served from the bucket (ADR 0004), not a container.
 
-FROM node:26.5.1-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 WORKDIR /app
 
 RUN npm install -g @yarnpkg/cli-dist@4.18.0

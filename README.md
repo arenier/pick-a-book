@@ -8,7 +8,7 @@ Usage personnel, 20–200 photos par mois. Open source, hébergement simple et p
 
 ## Démarrer
 
-Toute la chaîne d'outils (Node **26.5.1**, Yarn **4.18.0**, Terraform, tflint, checkov) est
+Toute la chaîne d'outils (Node **26.15.1**, Yarn **4.18.0**, Terraform, tflint, checkov) est
 épinglée dans [`mise.toml`](mise.toml), que la CI lit aussi. Avec [mise](https://mise.jdx.dev)
 installé :
 

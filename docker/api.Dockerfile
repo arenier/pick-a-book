@@ -1,14 +1,11 @@
 # API image. This is the deployment unit (ADR 0004): reproducible locally, portable to any
 # container host. Build context is the repository root: `docker build -f docker/api.Dockerfile .`
 #
-# ADR 0001: Node is pinned here to 26.5.1, exactly as in mise.toml. There is no mise inside the
+# ADR 0001: Node is pinned here to 26.15.1, exactly as in mise.toml. There is no mise inside the
 # container, so both pins are kept in sync by hand — CI's "toolchain pins agree" step fails the
 # day they diverge.
-#
-# Node 26 reminder: *Current* line, not LTS yet (expected around October 2026). To be
-# reconfirmed before the first deployment.
 
-FROM node:26.5.1-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 WORKDIR /app
 
 # Yarn 4.18.0: `yarn` on npm is Yarn Classic, the modern line is @yarnpkg/cli-dist.
@@ -49,7 +46,7 @@ RUN yarn nx build api
 RUN yarn workspaces focus @pick-a-book/api --production \
     && rm -rf node_modules/@pick-a-book
 
-FROM node:26.5.1-bookworm-slim AS runtime
+FROM node:26.15.1-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
