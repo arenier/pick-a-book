@@ -159,7 +159,7 @@ yarn typecheck                     # nx run-many -t typecheck
 yarn nx translations web           # i18next-cli status + lint : traduction absente, texte en dur
 yarn format                        # oxfmt          (yarn format:check pour vérifier sans écrire)
 
-yarn api                           # démarre l'API   (http://localhost:3000/health)
+yarn api                           # démarre l'API   (http://localhost:3000/api/health)
 yarn web                           # démarre le front (http://localhost:4200)
 yarn bench                         # départage les adapters VLM (appels live, hors CI) — voir tools/bench/README.md
 yarn db:generate                   # génère les migrations Drizzle des deux contextes (recognition, bibliography) depuis leur schéma
@@ -199,7 +199,8 @@ c'est `useLogger` qui le route vers pino. `domain` et `application` ne connaisse
 `console.error` de `ScanStoredShelfPhotoUseCase` reste hors pino, faute d'un port de journalisation.
 
 La **frontière HTTP** de l'API (`apps/api/src/http/`) est durcie une fois pour toutes les routes :
-CORS depuis `WEB_ORIGIN` (requise en production) et un **filtre d'exception global** qui uniformise
+préfixe `/api`, `Cache-Control: private, no-store` sur toute réponse (les images : `private, no-cache` et un
+`ETag`), CORS depuis `WEB_ORIGIN` (requise en production) et un **filtre d'exception global** qui uniformise
 le corps des erreurs (`statusCode`, `message`, `timestamp`, `path`), respecte le statut des
 `HttpException` et répond un `500` générique — sans stack — à tout le reste, journalisé en
 `severity: ERROR`. Il ne traduit aucune erreur de domaine : c'est le rôle de chaque contexte
@@ -208,6 +209,9 @@ le corps des erreurs (`statusCode`, `message`, `timestamp`, `path`), respecte le
 La **CI** (`.github/workflows/ci.yml`) tourne sur chaque PR et push `main`, et vérifie les mêmes
 cibles que `yarn check` sur les seuls projets touchés — détail dans
 [`toolchain.md`](.claude/rules/toolchain.md).
+
+**Une seule adresse** pour le front et l'API : le front appelle `/api` en chemin relatif, relayé par Firebase
+Hosting en production, par Vite en développement (`API_PROXY_TARGET`, `http://localhost:3000` par défaut).
 
 Le **déploiement** (`.github/workflows/deploy.yml`) se lance à la main depuis `main` :
 `gh workflow run deploy.yml`. Il s'arrête si Terraform a des changements, et se relance avec le nom du
@@ -218,7 +222,7 @@ plan relu — mode d'emploi, retour arrière et mise en service dans
 
 ```
 apps/api/                        # NestJS : composition root, orchestration inter-contextes
-apps/web/                        # React : feature-slice ; le shell (`src/app/`) route par fragment d'URL (`#/historique`), faute de réécriture d'URL sur le bucket statique
+apps/web/                        # React : feature-slice ; le shell (`src/app/`) route par fragment d'URL (`#/historique`)
 libs/recognition/domain/         # entités, value objects, ports — zéro dépendance technique
 libs/recognition/application/    # use cases, parlent aux ports
 libs/recognition/infrastructure/ # adapters (Gemini, Qwen, stub) derrière ShelfScannerPort
@@ -232,6 +236,7 @@ libs/shared/i18n/                # façade i18next du front (useMessages, create
 libs/shared/ui/                  # design system du front : composants shadcn/ui, Tailwind, tokens — seule autorisée à importer Radix
 tools/bench/                     # départage manuel des adapters VLM sur photos réelles (#10) — hors CI
 tools/db-backup/                 # pg_dump hebdomadaire vers le bucket (Cloud Run Job, #22) — voir son README
+tools/site-publisher/            # publie le front sur Firebase Hosting (ADR 0016) — voir son README
 docker/                          # Dockerfile des apps et du job de sauvegarde — contexte de build : la racine
 docs/adr/                        # décisions d'architecture : le pourquoi
 docs/decisions/                  # notes de décision de niveau inférieur (pas des ADR)

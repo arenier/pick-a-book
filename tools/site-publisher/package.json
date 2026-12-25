@@ -1,0 +1,15 @@
+{
+  "name": "@pick-a-book/site-publisher",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main.js",
+  "nx": {
+    "name": "site-publisher",
+    "tags": [
+      "type:app",
+      "context:none",
+      "scope:web"
+    ]
+  }
+}

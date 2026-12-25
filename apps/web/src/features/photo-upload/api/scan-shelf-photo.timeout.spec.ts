@@ -47,7 +47,6 @@ function anImpatientClock() {
 
 const submitTo = async (server: typeof fetch, clock = anImpatientClock()) =>
   submitShelfPhoto(aPhoto(), {
-    baseUrl: 'http://api.test',
     fetch: server,
     timeout: clock.timeout,
   });

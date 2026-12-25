@@ -52,7 +52,7 @@ pas de couverture, `language` (étiquette de langue du volume) quand il ne la do
 Pas de complément : la notice BnF a déjà un résumé, aucune clé configurée, Google muet, en erreur ou à court de quota,
 ou aucun volume qui corresponde et porte un résumé. Le client ne distingue pas ces cas (FR-015).
 
-Les deux réponses portent `Cache-Control: no-store`.
+Les deux réponses portent `Cache-Control: private, no-store`, comme toute réponse de l'API (spec 005).
 
 ## Échecs communs
 

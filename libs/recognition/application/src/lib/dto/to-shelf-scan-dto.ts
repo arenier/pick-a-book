@@ -24,7 +24,7 @@ export function toSummaryDto(record: ShelfScanRecord): ShelfScanSummaryDto {
     : { ...base, outcome: record.status };
 }
 
-export function toDetailDto(record: ShelfScanRecord): ShelfScanDetailDto {
+export function toDetailDto(record: ShelfScanRecord, analysing: boolean): ShelfScanDetailDto {
   const base = {
     id: record.id.value,
     createdAt: record.createdAt.toISOString(),
@@ -36,6 +36,7 @@ export function toDetailDto(record: ShelfScanRecord): ShelfScanDetailDto {
         ...base,
         outcome: 'completed',
         books: record.detectedBooks.map((book) => toDetectedBookDto(book)),
+        analysing: false,
       }
-    : { ...base, outcome: record.status };
+    : { ...base, outcome: record.status, analysing };
 }

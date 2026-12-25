@@ -130,6 +130,11 @@ export interface ShelfScanRepositoryPort {
     id: ShelfScanId,
     policy: ScanAttemptPolicy,
   ): Promise<Result<ScanAttemptId, ScanAttemptRefusal>>;
+  /**
+   * Whether an analysis of the scan is open, for less than `lease` milliseconds: what `startAttempt`
+   * would refuse a second one for. Reads only.
+   */
+  hasRunningAttempt(id: ShelfScanId, lease: ScanAttemptPolicy['lease']): Promise<boolean>;
   markCompleted(
     id: ShelfScanId,
     attempt: ScanAttemptId,

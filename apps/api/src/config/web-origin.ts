@@ -5,9 +5,8 @@ const DEFAULT_WEB_ORIGIN = 'http://localhost:4200';
 
 /**
  * The origin CORS lets in: required in production, `yarn web` otherwise, so that the stack starts
- * with no configuration. In production there is no sensible default — the front is served from its
- * own origin (ADR 0004) — and a browser front without it is unusable. A wrong value is added to
- * `problems`.
+ * with no configuration. In production there is no sensible default: only the deployment knows where
+ * its front is. A wrong value is added to `problems`.
  */
 export function readWebOrigin(
   configured: string | undefined,

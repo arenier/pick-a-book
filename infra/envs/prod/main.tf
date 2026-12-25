@@ -180,13 +180,9 @@ module "cloud_run_api" {
   secret_env = local.api_secret_env
 }
 
-# apps/web. Served as a static site straight from a public GCS bucket, not a second Cloud Run
-# service (issue #12, static-site reconciliation): the built Vite bundle is world-readable
-# static files, so a container runtime buys nothing. Reached over Google's shared
-# https://storage.googleapis.com/<bucket>/ endpoint — free HTTPS, no CDN and no load balancer,
-# whose fixed monthly cost a custom domain would add for no benefit at this volume (ADR 0004).
-# No service account: a public object store has no runtime identity; the built bundle is
-# uploaded with the operator's own ADC, like the reference-photos bucket.
+# The former address of apps/web, over Google's shared https://storage.googleapis.com/<bucket>/
+# endpoint. The front is on `firebase_site` below (ADR 0016); what is left here is one page that leads
+# to it, for the bookmarks (specs/005-authentication, FR-017), written by the deployment.
 module "static_site" {
   source = "../../modules/static-site"
 

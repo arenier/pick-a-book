@@ -33,8 +33,8 @@ apps/web/src/
   is duplicated on purpose with a comment that says so — as the API contract is
   (`upload-history/model/history-entry.ts`): the web may not import the `scope:api` libs.
 - Inside a slice: `ui` → `model`, `api` → `model`; `model` imports neither `ui` nor `api`.
-- **The shell routes by hash fragment** (`#/historique`, `#/historique/<id>`), because the static
-  bucket has no URL rewriting. A route is declared in `app/routes.ts` and parsed by `parseRoute`.
+- **The shell routes by hash fragment** (`#/historique`, `#/historique/<id>`), because the
+  static host answers one page, at the root, with no URL rewriting. A route is declared in `app/routes.ts` and parsed by `parseRoute`.
   A slice, which may not import the shell, links with the hash of a route the shell declares
   (`href={`#/historique/${id}`}`): a new route is added to `routes.ts` first, with a spec of the
   shell that reaches it, and renaming one is a sweep over the slices

@@ -45,7 +45,6 @@ describe('submitShelfPhoto, with a thumbnail', () => {
     const thumbnail = aThumbnail();
 
     await submitShelfPhoto(aPhoto(), {
-      baseUrl: 'http://api.test',
       fetch: server.fetch,
       makeThumbnail: async () => thumbnail,
     });
@@ -62,7 +61,6 @@ describe('submitShelfPhoto, with a thumbnail', () => {
     const received: File[] = [];
 
     await submitShelfPhoto(photo, {
-      baseUrl: 'http://api.test',
       fetch: server.fetch,
       makeThumbnail: async (given) => {
         received.push(given);
@@ -79,7 +77,6 @@ describe('submitShelfPhoto, without a thumbnail', () => {
     const server = aServer();
 
     const state = await submitShelfPhoto(aPhoto(), {
-      baseUrl: 'http://api.test',
       fetch: server.fetch,
       makeThumbnail: noThumbnail,
     });

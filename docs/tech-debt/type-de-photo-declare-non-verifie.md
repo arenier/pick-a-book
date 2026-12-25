@@ -7,8 +7,8 @@ Ouverte par la revue CodeRabbit de la PR #91 (rules du back).
 `ShelfPhoto.of(bytes, mediaType)` et `ShelfPhotoThumbnail.of(bytes, mediaType)`
 (`libs/recognition/domain`) comparent le type **déclaré** par l'envoi à leur liste fermée, sans lire
 les octets. Un fichier quelconque étiqueté `image/jpeg` est donc accepté, stocké, puis resservi par
-`GET /shelf-photos/:id/photo` ou `/thumbnail` sous ce type, sans en-tête
-`X-Content-Type-Options: nosniff`.
+`GET /api/shelf-photos/:id/photo` ou `/thumbnail` sous ce type. L'en-tête `X-Content-Type-Options: nosniff`, posé sur toute
+réponse de l'API, empêche au moins le navigateur d'en deviner un autre.
 
 ## Pourquoi on a reporté
 
@@ -18,9 +18,8 @@ bucket. La faille relevée l'a été en relisant une rule, pas sur un incident.
 
 ## Ce qu'il faudrait faire
 
-- Vérifier la signature des octets (les premiers octets de JPEG, PNG, WebP, HEIC) dans les deux
-  value objects, à côté de leur liste fermée, avec un cas de spec par format.
-- Servir les images avec `X-Content-Type-Options: nosniff`, sur la frontière HTTP.
+Vérifier la signature des octets (les premiers octets de JPEG, PNG, WebP, HEIC) dans les deux
+value objects, à côté de leur liste fermée, avec un cas de spec par format.
 
 ## À reprendre quand
 

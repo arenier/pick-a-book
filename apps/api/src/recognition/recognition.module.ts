@@ -102,7 +102,7 @@ function providersOfUseCases(environment: Environment): Provider[] {
     {
       provide: GetShelfScanUseCase,
       useFactory: (repository: ShelfScanRepositoryPort) =>
-        new GetShelfScanUseCase(environment.ownerId, repository),
+        new GetShelfScanUseCase(environment.ownerId, repository, { lease: ATTEMPT_LEASE_MS }),
       inject: [SHELF_SCAN_REPOSITORY_PORT],
     },
     {

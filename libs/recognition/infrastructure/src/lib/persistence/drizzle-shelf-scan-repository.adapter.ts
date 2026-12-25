@@ -23,7 +23,7 @@ import { alias } from 'drizzle-orm/pg-core';
 import type { Pool } from 'pg';
 
 import { scanAttempts, shelfScans, uploads, type StoredDetectedBook } from './drizzle/schema.js';
-import { refusalOf } from './drizzle/start-attempt.js';
+import { hasRunningAttempt, refusalOf } from './drizzle/start-attempt.js';
 import { uploadsToday } from './drizzle/upload-quota.js';
 import {
   SHELF_PHOTO,
@@ -168,6 +168,10 @@ export class DrizzleShelfScanRepositoryAdapter implements ShelfScanRepositoryPor
 
       return ok(unwrap(ScanAttemptId.of(inserted.id)));
     });
+  }
+
+  async hasRunningAttempt(id: ShelfScanId, lease: number): Promise<boolean> {
+    return hasRunningAttempt(this.db, id, lease);
   }
 
   async markCompleted(

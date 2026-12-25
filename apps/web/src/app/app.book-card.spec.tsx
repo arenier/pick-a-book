@@ -31,6 +31,7 @@ const ANSWERS: Record<string, unknown> = {
     createdAt: '2026-09-27T14:03:12.481Z',
     outcome: 'completed',
     hasThumbnail: false,
+    analysing: false,
     books: [{ ...READ, confidence: 0.9 }],
   },
   [`GET /shelf-photos/${anId}/reconciliation`]: RECONCILED,
@@ -45,7 +46,7 @@ const ANSWERS: Record<string, unknown> = {
 
 function stubApi() {
   vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
-    const request = `${init?.method ?? 'GET'} ${new URL(url).pathname}`;
+    const request = `${init?.method ?? 'GET'} ${url.replace(/^\/api/u, '')}`;
     if (request === 'POST /shelf-photos') {
       return Response.json({ id: anId }, { status: 201 });
     }

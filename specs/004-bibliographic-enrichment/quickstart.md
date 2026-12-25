@@ -14,7 +14,7 @@ Catalogue `stub`. Analyser une photo, ouvrir un livre confirmé. Attendu :
 4. fermer rend la liste à sa place ; deux fiches peuvent rester ouvertes.
 
 ```bash
-curl -s localhost:3000/shelf-photos/$ID/books/0/details | jq
+curl -s localhost:3000/api/shelf-photos/$ID/books/0/details | jq
 ```
 
 ## 2. Notice allégée (FR-008)

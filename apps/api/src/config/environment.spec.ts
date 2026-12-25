@@ -103,7 +103,7 @@ describe('loadEnvironment, photo storage (specs/001-photo-upload)', () => {
   });
 });
 
-describe('loadEnvironment, CORS origin (ADR 0004: two origins)', () => {
+describe('loadEnvironment, CORS origin', () => {
   it('defaults WEB_ORIGIN to the port of `yarn web`', () => {
     expect(load().webOrigin).toBe('http://localhost:4200');
   });

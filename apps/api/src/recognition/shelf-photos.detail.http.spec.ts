@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { aJpeg, aRunningApi, idOf } from './testing/running-api';
+import { aSlowScanner } from './testing/slow-scanner';
 
 /**
  * The detail of an upload and its photo over real HTTP (specs/002-upload-history, US2,
@@ -45,17 +46,38 @@ describe('GET /shelf-photos/:id', () => {
   });
 });
 
+// specs/005-authentication, FR-018: how the front learns the end of an analysis whose answer was lost.
+describe('GET /shelf-photos/:id, while its analysis runs', () => {
+  const slow = aSlowScanner();
+  const { upload, scan, get } = aRunningApi(slow.scanner);
+  const detailOf = async (id: string): Promise<unknown> =>
+    (await get(`/shelf-photos/${id}`)).json();
+
+  it('says that it runs, then that it ended', async () => {
+    const id = idOf(await (await upload(aJpeg())).json());
+    await expect(detailOf(id)).resolves.toMatchObject({ outcome: 'pending', analysing: false });
+
+    const scanned = scan(id);
+    await slow.hasStarted;
+    await expect(detailOf(id)).resolves.toMatchObject({ outcome: 'pending', analysing: true });
+
+    slow.release();
+    await scanned;
+    await expect(detailOf(id)).resolves.toMatchObject({ outcome: 'completed', analysing: false });
+  });
+});
+
 describe('GET /shelf-photos/:id/photo', () => {
   const { upload, get, losePhotos } = aRunningApi();
 
-  it('answers 200 with the photo, in the type it was kept in, cached for good', async () => {
+  it('answers 200 with the photo, in the type it was kept in, to ask again before showing it', async () => {
     const id = idOf(await (await upload(aJpeg())).json());
 
     const response = await get(`/shelf-photos/${id}/photo`);
 
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('image/jpeg');
-    expect(response.headers.get('cache-control')).toBe('private, max-age=31536000, immutable');
+    expect(response.headers.get('cache-control')).toBe('private, no-cache');
     expect(new Uint8Array(await response.arrayBuffer())).toStrictEqual(
       new Uint8Array([0xff, 0xd8, 0xff, 0xe0]),
     );

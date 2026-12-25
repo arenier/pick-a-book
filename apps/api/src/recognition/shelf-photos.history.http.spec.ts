@@ -65,14 +65,14 @@ describe('GET /shelf-photos', () => {
 describe('GET /shelf-photos/:id/thumbnail', () => {
   const { upload, get } = aRunningApi();
 
-  it('answers 200 with the thumbnail, its media type, and a cache that never expires', async () => {
+  it('answers 200 with the thumbnail, its media type, and a cache that asks again', async () => {
     const id = idOf(await (await upload(aJpeg(), 'IMG_1.jpg', aThumbnail())).json());
 
     const response = await get(`/shelf-photos/${id}/thumbnail`);
 
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('image/jpeg');
-    expect(response.headers.get('cache-control')).toBe('private, max-age=31536000, immutable');
+    expect(response.headers.get('cache-control')).toBe('private, no-cache');
     expect(new Uint8Array(await response.arrayBuffer())).toStrictEqual(
       new Uint8Array([0xff, 0xd8, 0xff, 0xdb, 7]),
     );

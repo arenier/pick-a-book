@@ -22,7 +22,7 @@ transport, invisible dans `spec.md`.
 ## 1. `POST /shelf-photos` — envoyer la photo
 
 ```
-POST {VITE_API_BASE_URL}/shelf-photos
+POST /api/shelf-photos
 Content-Type: multipart/form-data
 
 photo: <fichier image>
@@ -83,7 +83,7 @@ a donc pas d'étape 2 à tenter.
 ## 2. `POST /shelf-photos/{id}/scan` — déclencher l'analyse
 
 ```
-POST {VITE_API_BASE_URL}/shelf-photos/{id}/scan
+POST /api/shelf-photos/{id}/scan
 ```
 
 Pas de corps : `{id}` (celui reçu à l'étape 1) suffit à retrouver la photo déjà stockée

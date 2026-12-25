@@ -2,7 +2,8 @@ import { isRecord, isWireSummary, toHistoryEntry, type WireSummary } from '../mo
 import { isWireDetail, toEntryDetail } from '../model/entry-detail';
 import { isWireBook, toDetectedBook, type WireBook } from '../model/detected-book';
 import type { DetailAnswer, PageAnswer, RescanAnswer, RescanFailure } from '../model/history-state';
-import { ask, baseUrlOf, codeOf, failureOf, type Answer, type ApiOptions } from './http';
+import { API_ROOT, ask, codeOf, failureOf, timeoutOf, type Answer, type ApiOptions } from './http';
+import { awaitLostRescan, isLost, pauseFor } from './lost-rescan';
 
 /** How many uploads a page asks for; the API caps it at 50 (contracts §1). */
 const PAGE_SIZE = 20;
@@ -13,6 +14,9 @@ const PAGE_SIZE = 20;
  * this one may not import. The analysis may still end on the server after that.
  */
 const RESCAN_TIMEOUT_MS = 120_000;
+
+/** How long one read of a lost analysis is waited for: a silent one must not use up the rest. */
+const LOST_READ_TIMEOUT_MS = 10_000;
 
 /**
  * One page of the history, newest first (`GET /shelf-photos`, specs/002-upload-history, contracts
@@ -64,12 +68,23 @@ export async function getShelfScan(id: string, options: ApiOptions = {}): Promis
  * sentence.
  */
 export async function rescanShelfScan(id: string, options: ApiOptions = {}): Promise<RescanAnswer> {
-  const answer = await ask(
-    options,
-    `/shelf-photos/${encodeURIComponent(id)}/scan`,
-    { method: 'POST' },
-    RESCAN_TIMEOUT_MS,
-  );
+  const path = `/shelf-photos/${encodeURIComponent(id)}`;
+  // One deadline for the analysis, however its end is learnt.
+  const deadline = timeoutOf(options, RESCAN_TIMEOUT_MS);
+  const answer = await ask(options, `${path}/scan`, { method: 'POST' }, deadline);
+  if (isLost(answer)) {
+    return awaitLostRescan(
+      async () =>
+        ask(
+          options,
+          path,
+          {},
+          AbortSignal.any([deadline, timeoutOf(options, LOST_READ_TIMEOUT_MS)]),
+        ),
+      deadline,
+      options.pause ?? pauseFor,
+    );
+  }
   if (answer.reached && answer.status === 200 && isWireBooks(answer.body)) {
     return { status: 'completed', books: answer.body.books.map((book) => toDetectedBook(book)) };
   }
@@ -108,17 +123,17 @@ function isWireBooks(body: unknown): body is { readonly books: readonly WireBook
 }
 
 /** Where the photo of an upload is, to be loaded in an `<img>` like its thumbnail (contracts §3). */
-export function photoUrl(id: string, options: ApiOptions = {}): string {
-  return `${baseUrlOf(options)}/shelf-photos/${encodeURIComponent(id)}/photo`;
+export function photoUrl(id: string): string {
+  return `${API_ROOT}/shelf-photos/${encodeURIComponent(id)}/photo`;
 }
 
 /**
  * Where the thumbnail of an upload is. A URL, not a request: the browser loads it in an `<img>`,
- * which needs no CORS and caches it for good (contracts §4). The id comes from outside, so it is
+ * keeps it, and asks again before it shows it (contracts §4). The id comes from outside, so it is
  * encoded.
  */
-export function thumbnailUrl(id: string, options: ApiOptions = {}): string {
-  return `${baseUrlOf(options)}/shelf-photos/${encodeURIComponent(id)}/thumbnail`;
+export function thumbnailUrl(id: string): string {
+  return `${API_ROOT}/shelf-photos/${encodeURIComponent(id)}/thumbnail`;
 }
 
 interface WirePage {

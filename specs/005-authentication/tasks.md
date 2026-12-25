@@ -76,48 +76,48 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 ### API
 
-- [ ] T008 Préfixe `/api` dans `API/http/http-boundary.ts` (+ spec), santé comprise. Suivent dans la même tâche : les helpers de
+- [X] T008 Préfixe `/api` dans `API/http/http-boundary.ts` (+ spec), santé comprise. Suivent dans la même tâche : les helpers de
       `API/{http,recognition,orchestration}/testing/` et leurs specs HTTP, `API/main.ts`, la santé de `docker-compose.yml`
-- [ ] T009 `Cache-Control: private, no-store` posé **avant le routage** dans `API/http/http-boundary.ts` (+ spec). **Rouge** : une
+- [X] T009 `Cache-Control: private, no-store` posé **avant le routage** dans `API/http/http-boundary.ts` (+ spec). **Rouge** : une
       réponse 200, un 404 de route inconnue, un 429 et un 500 le portent. Retirer le `@Header('Cache-Control', 'no-store')` de
       `API/orchestration/shelf-photo-book.controller.ts`, devenu inutile, et ajuster `shelf-photo-book.complement.http.spec.ts`
-- [ ] T010 Remplacer `API/http/immutable-private-cache.interceptor.ts` par `revalidated-image.interceptor.ts` : `private, no-cache`,
+- [X] T010 Remplacer `API/http/immutable-private-cache.interceptor.ts` par `revalidated-image.interceptor.ts` : `private, no-cache`,
       `ETag` tiré de l'identifiant et de la sorte d'image. **Rouge**, dans `API/recognition/shelf-photos.cache.http.spec.ts` :
       200 avec l'`ETag` ; `If-None-Match` égal → 304 **sans lecture du bucket** ; égal mais affaibli (`W/`) → 304 ; autre
       image → 200 ; 404 et 502 sans `ETag`
 
 ### Front
 
-- [ ] T011 [P] Relayer `/api` vers `API_PROXY_TARGET` (défaut `http://localhost:3000`) dans `apps/web/vite.config.mts`, en `server` et
+- [X] T011 [P] Relayer `/api` vers `API_PROXY_TARGET` (défaut `http://localhost:3000`) dans `apps/web/vite.config.mts`, en `server` et
       en `preview`, spec d'abord dans `WEB/dev-proxy.spec.ts`. Suivent : `docker-compose.yml` (`http://api:3000`) et
       `.config/wt.toml` (`wt web` vise le port de `wt api`)
-- [ ] T012 Chemin relatif `/api` dans les trois slices : `WEB/features/photo-upload/api/scan-shelf-photo.ts`,
+- [X] T012 Chemin relatif `/api` dans les trois slices : `WEB/features/photo-upload/api/scan-shelf-photo.ts`,
       `WEB/features/upload-history/api/http.ts` et `WEB/features/reconciliation/api/http.ts` (+ specs). Retirer
       `VITE_API_BASE_URL` de `WEB/vite-env.d.ts`, `package.json` et `.github/workflows/deploy.yml`
-- [ ] T013 [P] `WEB/app/public-address.ts` (+ spec) et son appel dans `WEB/main.tsx` : ouverte sur `*.firebaseapp.com`, la page mène
+- [X] T013 [P] `WEB/app/public-address.ts` (+ spec) et son appel dans `WEB/main.tsx` : ouverte sur `*.firebaseapp.com`, la page mène
       à la même adresse sur `web.app`, chemin, requête et fragment compris ; ailleurs, rien
 
 ### Publication
 
-- [ ] T014 Créer l'outil `tools/site-publisher/` sur le modèle de `tools/db-backup/` (`package.json` et ses trois tags,
+- [X] T014 Créer l'outil `tools/site-publisher/` sur le modèle de `tools/db-backup/` (`package.json` et ses trois tags,
       `tsconfig*.json`, `eslint.config.mjs`, `vitest.config.mts`, `README.md`) ; son manifeste dans les trois
       `docker/*.Dockerfile` ; `yarn nx sync`. **Aucune dépendance d'exécution** : `dist/` doit tourner seul
-- [ ] T015 `tools/site-publisher/src/lib/site-configuration.ts` (+ spec) : relais de `/api/**` vers le service Cloud Run ;
+- [X] T015 `tools/site-publisher/src/lib/site-configuration.ts` (+ spec) : relais de `/api/**` vers le service Cloud Run ;
       `/assets/**` en `public, max-age=31536000, immutable` ; la page en `no-cache` ; `frame-ancestors 'none'` et `nosniff`
       partout
-- [ ] T016 `tools/site-publisher/src/lib/publish-site.ts` (+ spec, contre un faux serveur HTTP local) : créer la version, déclarer
+- [X] T016 `tools/site-publisher/src/lib/publish-site.ts` (+ spec, contre un faux serveur HTTP local) : créer la version, déclarer
       les fichiers (SHA-256 du contenu compressé), envoyer **ceux que Google réclame**, finaliser, publier. **Rouge** : un
       fichier déjà connu n'est pas renvoyé ; un échec à une étape ne publie rien et nomme l'étape ; le jeton n'apparaît dans
       aucun message ; délai sur chaque requête
-- [ ] T017 [P] `tools/site-publisher/src/lib/moved-page.ts` (+ spec) : la page de l'ancien bucket. Elle mène à la nouvelle adresse
+- [X] T017 [P] `tools/site-publisher/src/lib/moved-page.ts` (+ spec) : la page de l'ancien bucket. Elle mène à la nouvelle adresse
       **en gardant le fragment** (un favori `#/historique/<id>` arrive au bon envoi), avec un lien visible sans JavaScript
-- [ ] T018 `tools/site-publisher/src/main.ts` : lit le site, le dossier et le jeton dans l'environnement, échoue avec la liste de ce
+- [X] T018 `tools/site-publisher/src/main.ts` : lit le site, le dossier et le jeton dans l'environnement, échoue avec la liste de ce
       qui manque
-- [ ] T019 `.github/workflows/deploy.yml` : l'outil construit dans le job `front`, **sans identité**, et transmis en artefact ; le job
+- [X] T019 `.github/workflows/deploy.yml` : l'outil construit dans le job `front`, **sans identité**, et transmis en artefact ; le job
       `web` publie sur Hosting, vérifie la page, ses fichiers et `/api/health` **par la nouvelle adresse**, puis remplace le
-      contenu de l'ancien bucket par la page de T017. Santé de l'API sous `/api`. L'étape `Resolve the commits` refuse un
+      contenu de l'ancien bucket par la page de T017. **Le site est préparé avant de remplacer l'API**, et mis en ligne après (research § 13). Santé de l'API sous `/api`. L'étape `Resolve the commits` refuse un
       commit sans `tools/site-publisher`, qui n'aurait pas `/api`. Adresse du déploiement GitHub à jour
-- [ ] T020 [P] Jumeaux : `infra/README.md` (mise en service, retour arrière, secours local), `package.json` (`deploy:web`),
+- [X] T020 [P] Jumeaux : `infra/README.md` (mise en service, retour arrière, secours local), `package.json` (`deploy:web`),
       `README.md`, `.env.example`, les paragraphes de `CLAUDE.md` sur l'hébergement du front, les commandes `curl` des
       `quickstart.md` des specs 001 à 004
 
@@ -127,20 +127,21 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 **But** : FR-018. Une réponse coupée à 60 secondes n'est pas annoncée comme une panne, et ne relance rien.
 
-- [ ] T021 `hasRunningAttempt(id, lease)` dans le port `libs/recognition/domain/src/lib/scan/shelf-scan-repository.port.ts`, son
+- [X] T021 `hasRunningAttempt(id, lease)` dans le port `libs/recognition/domain/src/lib/scan/shelf-scan-repository.port.ts`, son
       double `libs/recognition/application/src/testing/in-memory-shelf-scan-repository.ts` et l'adapter Drizzle, qui réutilise
       la requête de `start-attempt.ts`. **Rouge**, contre Postgres : analyse ouverte → vrai ; fermée → faux ; ouverte depuis
       plus que son bail (5 minutes) → faux
-- [ ] T022 `analysing` dans `GetShelfScanUseCase` et `ShelfScanDetailDto` (+ specs), le bail injecté par
-      `API/recognition/recognition.module.ts` ; demandé seulement si l'analyse n'a pas abouti. Contrat prouvé dans
+- [X] T022 `analysing` dans `GetShelfScanUseCase` et `ShelfScanDetailDto` (+ specs), le bail injecté par
+      `API/recognition/recognition.module.ts` ; demandé seulement si l'analyse n'a pas abouti, puis l'envoi est relu : elle a pu
+      finir entre les deux. Contrat prouvé dans
       `API/recognition/shelf-photos.detail.http.spec.ts` ; mettre à jour
       `specs/002-upload-history/contracts/shelf-photos-history-api.md`
-- [ ] T023 [P] Attente de l'envoi, dans `WEB/features/photo-upload/api/lost-scan.ts` (+ spec, attente injectée) et
+- [X] T023 [P] Attente de l'envoi, dans `WEB/features/photo-upload/api/lost-scan.ts` (+ spec, attente injectée) et
       `scan-shelf-photo.ts`. Une réponse est **perdue** si c'est un 5xx dont le corps n'a pas le `statusCode` de l'API. **Rouge** :
       502 et 504 de Hosting → lecture du détail toutes les 3 s ; `completed` → les livres ; `failed` sans `analysing` →
       `upstream` ; toujours en cours à 120 s du départ → `overdue` ; 502 de l'API → `upstream`, sans attente ; **jamais un
       second `POST`**
-- [ ] T024 [P] Même règle pour la relance, dans `WEB/features/upload-history/api/lost-rescan.ts` (+ spec), `history-api.ts` et le
+- [X] T024 [P] Même règle pour la relance, dans `WEB/features/upload-history/api/lost-rescan.ts` (+ spec), `history-api.ts` et le
       garde de `model/entry-detail.ts`. **Rouge** en plus : un envoi `failed` avec `analysing` n'est pas un échec. Une phrase
       dit pourquoi les deux slices ont chacune leur copie
 

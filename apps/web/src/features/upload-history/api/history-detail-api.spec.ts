@@ -16,8 +16,10 @@ const aDetail = {
     { title: 'Les Choses', confidence: 0.71 },
   ],
   hasThumbnail: true,
+  analysing: false,
 };
 
+const { analysing: _analysing, ...withoutAnalysing } = aDetail;
 const { books: _books, ...withoutBooks } = aDetail;
 
 function aServer(answer: () => Promise<Response>) {
@@ -28,7 +30,7 @@ function aServer(answer: () => Promise<Response>) {
     return answer();
   };
 
-  return { urls, options: { baseUrl: 'http://api.test', fetch: fetchDouble } };
+  return { urls, options: { fetch: fetchDouble } };
 }
 
 describe('getShelfScan, what it asks', () => {
@@ -37,7 +39,7 @@ describe('getShelfScan, what it asks', () => {
 
     await getShelfScan('a/b', server.options);
 
-    expect(server.urls).toStrictEqual(['http://api.test/shelf-photos/a%2Fb']);
+    expect(server.urls).toStrictEqual(['/api/shelf-photos/a%2Fb']);
   });
 });
 
@@ -77,7 +79,7 @@ describe('getShelfScan, what it finds', () => {
     ['pending', { kind: 'notStarted' }],
   ])('finds no books at all for an upload that is %s', async (outcome, expected) => {
     const server = aServer(async () =>
-      json(200, { id: anId, createdAt: aDetail.createdAt, outcome, hasThumbnail: false }),
+      json(200, { ...withoutBooks, outcome, hasThumbnail: false }),
     );
 
     const answer = await getShelfScan(anId, server.options);
@@ -123,6 +125,7 @@ describe('getShelfScan, when the body is not the contract', () => {
     ['a server error', json(500, {})],
     ['a body that is not JSON', new Response('<html>', { status: 200 })],
     ['a completed upload with no books', json(200, withoutBooks)],
+    ['an upload that does not say whether an analysis runs', json(200, withoutAnalysing)],
     ['a book with no title', json(200, { ...aDetail, books: [{ confidence: 0.5 }] })],
     [
       'a book with a confidence that is not a number',
@@ -146,11 +149,7 @@ describe('getShelfScan, when the body is not the contract', () => {
 
 describe('photoUrl', () => {
   it('points at the photo of an upload, the id encoded', () => {
-    expect(photoUrl(anId, { baseUrl: 'http://api.test' })).toBe(
-      `http://api.test/shelf-photos/${anId}/photo`,
-    );
-    expect(photoUrl('a/b', { baseUrl: 'http://api.test' })).toBe(
-      'http://api.test/shelf-photos/a%2Fb/photo',
-    );
+    expect(photoUrl(anId)).toBe(`/api/shelf-photos/${anId}/photo`);
+    expect(photoUrl('a/b')).toBe('/api/shelf-photos/a%2Fb/photo');
   });
 });

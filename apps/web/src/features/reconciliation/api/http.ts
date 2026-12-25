@@ -1,13 +1,9 @@
 import type { ReconciliationFailure } from '../model/reconciliation-failure';
 
-/**
- * Origin of the API. Inlined by Vite at build time: the frontend is served as static files from a
- * bucket (ADR 0004), with no server left to proxy anything at runtime.
- */
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
+/** Where the API answers: at the address of the page, which relays it (ADR 0016). */
+const API_ROOT = '/api';
 
 export interface ApiOptions {
-  readonly baseUrl?: string;
   readonly fetch?: typeof fetch;
   /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
   readonly timeout?: (ms: number) => AbortSignal;
@@ -32,7 +28,7 @@ export type Answer =
  */
 export async function ask(options: ApiOptions, request: ApiRequest): Promise<Answer> {
   const send = options.fetch ?? fetch;
-  const url = `${options.baseUrl ?? API_BASE_URL}${request.path}`;
+  const url = `${API_ROOT}${request.path}`;
   const signal = options.timeout?.(request.timeoutMs) ?? AbortSignal.timeout(request.timeoutMs);
   let response: Response;
   try {

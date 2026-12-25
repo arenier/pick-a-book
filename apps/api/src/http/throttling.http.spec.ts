@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { aRunningApplication } from './testing/running-application';
 import { errorBodyOf } from './testing/error-body';
+import { repeat } from './testing/repeat';
+import { aRunningApplication } from './testing/running-application';
 
 /**
  * Rate limiting by source (specs/002-upload-history, FR-014, research.md §9), against the real
@@ -16,13 +17,6 @@ const { from } = aRunningApplication();
 const scanFrom = async (source: string) =>
   from(source, `/shelf-photos/${anUnknownScan}/scan`, 'POST');
 
-/** Sends `count` requests one after the other and answers the last response. */
-async function repeat(count: number, send: () => Promise<Response>): Promise<Response> {
-  const responses = await Promise.all(Array.from({ length: count }, async () => send()));
-
-  return responses[count - 1] ?? send();
-}
-
 describe('rate limiting, writes', () => {
   it('lets 10 writes a minute through, and refuses the 11th with 429 TOO_MANY_REQUESTS', async () => {
     const source = '10.0.0.1';
@@ -36,6 +30,17 @@ describe('rate limiting, writes', () => {
       statusCode: 429,
       code: 'TOO_MANY_REQUESTS',
     });
+  });
+
+  // FR-016 of specs/005-authentication: the refusal is no more kept than the answer.
+  it('refuses with an answer that nobody may keep', async () => {
+    const source = '10.0.0.5';
+    await repeat(10, async () => scanFrom(source));
+
+    const refused = await scanFrom(source);
+
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get('cache-control')).toBe('private, no-store');
   });
 
   it('does not limit another source', async () => {

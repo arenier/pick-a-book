@@ -96,17 +96,11 @@ export class InMemoryShelfScanRepository implements ShelfScanRepositoryPort {
       return record;
     }
 
-    const now = this.now();
-    const inProgress = this.attempts.some(
-      (attempt) =>
-        attempt.scanId.equals(id) &&
-        attempt.finishedAt === undefined &&
-        now.getTime() - attempt.startedAt.getTime() < policy.lease,
-    );
-    if (inProgress) {
+    if (await this.hasRunningAttempt(id, policy.lease)) {
       return err(new ShelfScanInProgress(id));
     }
 
+    const now = this.now();
     const today = dayOf(now, policy.timeZone);
     const startedToday = this.attempts.filter(
       (attempt) =>
@@ -124,6 +118,17 @@ export class InMemoryShelfScanRepository implements ShelfScanRepositoryPort {
     ];
 
     return ok(attempt);
+  }
+
+  async hasRunningAttempt(id: ShelfScanId, lease: number): Promise<boolean> {
+    const now = this.now().getTime();
+
+    return this.attempts.some(
+      (attempt) =>
+        attempt.scanId.equals(id) &&
+        attempt.finishedAt === undefined &&
+        now - attempt.startedAt.getTime() < lease,
+    );
   }
 
   async markCompleted(

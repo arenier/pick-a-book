@@ -21,7 +21,7 @@ async function bootstrap() {
   );
   const logger = app.get(Logger);
   app.useLogger(logger);
-  // CORS and the global exception filter: what holds for every route.
+  // The prefix, the cache, CORS and the global exception filter: what holds for every route.
   applyHttpBoundary(app, environment);
   // SIGTERM (how Cloud Run stops an instance) runs the shutdown hooks: the Postgres pool is
   // released instead of dropped.
@@ -29,7 +29,7 @@ async function bootstrap() {
   await app.listen(environment.port, '0.0.0.0');
 
   logger.log(`API listening on http://localhost:${environment.port} (${environment.nodeEnv})`);
-  logger.log(`Health: http://localhost:${environment.port}/health`);
+  logger.log(`Health: http://localhost:${environment.port}/api/health`);
 }
 
 bootstrap().catch((error: unknown) => {

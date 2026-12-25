@@ -37,7 +37,7 @@ const answerOf = async (response: Response) => ({
   cache: response.headers.get('cache-control'),
   body: await response.text(),
 });
-const NOTHING = { status: 204, cache: 'no-store', body: '' };
+const NOTHING = { status: 204, cache: 'private, no-store', body: '' };
 
 describe('GET /shelf-photos/:id/books/:position/complement', () => {
   const complements = new ScriptedBookComplement(ok([VOLUME]));
@@ -47,7 +47,7 @@ describe('GET /shelf-photos/:id/books/:position/complement', () => {
     const response = await api.complement(await aReconciledUpload(api), 1);
 
     expect(response.status).toBe(200);
-    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
     await expect(response.json()).resolves.toStrictEqual({
       summary: SUMMARY,
       coverUrl: 'https://books.example/cover.jpg',

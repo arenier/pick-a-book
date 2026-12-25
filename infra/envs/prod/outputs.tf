@@ -4,7 +4,7 @@ output "api_url" {
 }
 
 output "web_url" {
-  description = "Public HTTPS URL of the front — Google's shared storage.googleapis.com endpoint for the static-site bucket, no custom domain or CDN."
+  description = "Former address of the front, over Google's shared storage.googleapis.com endpoint. It holds a page that leads to site_origin (ADR 0016)."
   value       = module.static_site.public_base_url
 }
 
@@ -14,7 +14,7 @@ output "site_origin" {
 }
 
 output "web_bucket_name" {
-  description = "Static-site bucket the built front is uploaded to (`gcloud storage rsync ./dist gs://<name>`)."
+  description = "Bucket of the former address, where the deployment writes that page."
   value       = module.static_site.bucket_name
 }
 

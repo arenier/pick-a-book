@@ -4340,6 +4340,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@pick-a-book/site-publisher@workspace:tools/site-publisher":
+  version: 0.0.0-use.local
+  resolution: "@pick-a-book/site-publisher@workspace:tools/site-publisher"
+  languageName: unknown
+  linkType: soft
+
 "@pick-a-book/source@workspace:.":
   version: 0.0.0-use.local
   resolution: "@pick-a-book/source@workspace:."

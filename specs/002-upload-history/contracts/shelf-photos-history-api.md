@@ -3,7 +3,7 @@
 Ce contrat complète celui de la spec 001
 ([`specs/001-photo-upload/contracts/scan-api.md`](../../001-photo-upload/contracts/scan-api.md)),
 qui reste valable sauf pour les amendements de la section 5. Tous les chemins sont relatifs à
-`{VITE_API_BASE_URL}`. Les formes de réponse sont les DTO de [`data-model.md`](../data-model.md).
+`/api`, à l'adresse de l'application. Les formes de réponse sont les DTO de [`data-model.md`](../data-model.md).
 `apps/web` les recopie localement, sans les importer (research.md §11).
 
 Aucune réponse de ce contrat ne porte le nom de fichier d'origine, la clé du bucket ni l'identifiant
@@ -17,7 +17,7 @@ le statut ne suffit pas à choisir le message affiché (research.md §10). Le fr
 
 | Statut | `code` | Où | Sens pour le front |
 |---|---|---|---|
-| 429 | `TOO_MANY_REQUESTS` | toutes les routes sauf `/health` | Trop de requêtes depuis cette source : réessayer dans une minute (FR-014). En-tête `Retry-After` en secondes. |
+| 429 | `TOO_MANY_REQUESTS` | toutes les routes sauf `/api/health` | Trop de requêtes depuis cette source : réessayer dans une minute (FR-014). En-tête `Retry-After` en secondes. |
 | 429 | `DAILY_UPLOAD_QUOTA_EXCEEDED` | `POST /shelf-photos` | Plafond d'envois du jour atteint : la photo n'est pas conservée, réessayer demain (FR-017). |
 | 429 | `DAILY_SCAN_QUOTA_EXCEEDED` | `POST …/scan` | Plafond du jour atteint : la photo est conservée, relancer demain (FR-015). |
 | 409 | `SCAN_ALREADY_COMPLETED` | `POST …/scan` | Déjà analysé avec succès, pas de relance (FR-011). |
@@ -78,18 +78,24 @@ GET /shelf-photos?limit=20&cursor=<opaque>
     { "author": "Albert Camus", "title": "La Peste", "confidence": 0.92 },
     { "title": "Les Choses", "confidence": 0.71 }
   ],
-  "hasThumbnail": true
+  "hasThumbnail": true,
+  "analysing": false
 }
 ```
 
 - `books` est présent si et seulement si `outcome === "completed"` (éventuellement vide). Les livres
   sont dans l'ordre où l'analyse les a rendus (FR-007). `confidence` est transmis mais pas affiché.
+- `analysing` ([spec 005](../../005-authentication/spec.md), FR-018) : une analyse de cet envoi est ouverte depuis moins de
+  5 minutes, la durée de son bail. `outcome` parle alors de la précédente, ou vaut `pending`. Toujours `false` avec
+  `completed`.
 - 404 si l'envoi n'existe pas.
 
 ## 3. `GET /shelf-photos/{id}/photo` : la photo d'origine
 
 - 200 : les octets de la photo, avec pour `Content-Type` son type conservé (`image/jpeg`,
-  `image/png`, `image/webp`, `image/heic`) et `Cache-Control: private, max-age=31536000, immutable`.
+  `image/png`, `image/webp`, `image/heic`), `Cache-Control: private, no-cache` et un `ETag`.
+- 304, sans relire le bucket, quand `If-None-Match` correspond : le navigateur garde l'image, mais redemande avant de la
+  réafficher ([spec 005](../../005-authentication/research.md), § 7).
 - 404 si l'envoi n'existe pas.
 - 502 si la photo est introuvable ou illisible dans le bucket alors que l'envoi existe
   (`ShelfPhotoStorageFailed`). Pour le `<img>`, c'est un échec de chargement comme un autre : même
@@ -107,7 +113,7 @@ Les livres détectés restent affichés dans tous les cas.
 ## 4. `GET /shelf-photos/{id}/thumbnail` : la vignette
 
 - 200 : les octets de la vignette (`image/jpeg`, `image/png` ou `image/webp`), avec le même
-  `Cache-Control` que la photo.
+  `Cache-Control` et le même 304 que la photo.
 - 404 si l'envoi n'existe pas **ou** n'a pas de vignette. Le front ne la demande que si
   `hasThumbnail` vaut `true`, et un 404 donne quand même l'indicateur neutre.
 

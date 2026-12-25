@@ -2,7 +2,6 @@ import {
   BadRequestException,
   Controller,
   Get,
-  Header,
   HttpStatus,
   Logger,
   Param,
@@ -54,7 +53,6 @@ export class ShelfPhotoBookController {
   }
 
   @Get(':id/books/:position/complement')
-  @Header('Cache-Control', 'no-store')
   async complement(
     @Param('id') id: string,
     @Param('position') position: string,

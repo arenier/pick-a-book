@@ -45,8 +45,8 @@ panne.
    **Attendu** : la première page (20 entrées) s'affiche en moins de 2 s, et ses vignettes pèsent
    moins de 5 Mo au total. Faire défiler charge les pages suivantes jusqu'à la toute première
    photo. Aucune entrée n'est en double, aucune ne manque.
-3. `curl 'http://localhost:3000/shelf-photos?limit=51'` → **400**.
-   `curl 'http://localhost:3000/shelf-photos?cursor=abc'` → **400**.
+3. `curl 'http://localhost:3000/api/shelf-photos?limit=51'` → **400**.
+   `curl 'http://localhost:3000/api/shelf-photos?cursor=abc'` → **400**.
 
 ## Scénario 3 : détail et retour (US2)
 
@@ -59,7 +59,7 @@ panne.
    **Attendu** : un message « envoi introuvable » avec un retour à l'historique.
 4. Confirmer qu'aucune réponse ne divulgue le nom de fichier d'origine (FR-009) :
    ```bash
-   curl -s http://localhost:3000/shelf-photos | grep -c original   # 0
+   curl -s http://localhost:3000/api/shelf-photos | grep -c original   # 0
    ```
 
 ## Scénario 4 : échec, puis relance (US3)
@@ -74,9 +74,9 @@ panne.
    L'entrée de l'historique indique « N livres détectés ».
 3. Rouvrir le détail.
    **Attendu** : le bouton de relance n'est plus proposé (US3, scénario 4).
-4. `curl -X POST http://localhost:3000/shelf-photos/{id}/scan` → **409**
+4. `curl -X POST http://localhost:3000/api/shelf-photos/{id}/scan` → **409**
    `"code":"SCAN_ALREADY_COMPLETED"`.
-5. Analyse jamais lancée : `curl -F photo=@photo.jpg http://localhost:3000/shelf-photos`, sans
+5. Analyse jamais lancée : `curl -F photo=@photo.jpg http://localhost:3000/api/shelf-photos`, sans
    appeler `/scan`.
    **Attendu** : l'entrée indique « analyse non lancée », et la relance est proposée et aboutit.
 
@@ -110,19 +110,19 @@ panne.
      and created_at >= date_trunc('day', now() at time zone 'Europe/Paris') at time zone 'Europe/Paris';"
    ```
    **Attendu** : 2, et deux objets seulement dans le bucket pour le jour.
-3. `curl -F photo=@photo.jpg http://localhost:3000/shelf-photos` → **429**
+3. `curl -F photo=@photo.jpg http://localhost:3000/api/shelf-photos` → **429**
    `"code":"DAILY_UPLOAD_QUOTA_EXCEEDED"`. Une relance d'un envoi déjà conservé n'est pas touchée.
 
 ## Scénario 6 : limite de requêtes (FR-014)
 
 ```bash
 for i in $(seq 1 12); do
-  curl -s -o /dev/null -w '%{http_code}\n' -X POST http://localhost:3000/shelf-photos/00000000-0000-4000-8000-000000000000/scan
+  curl -s -o /dev/null -w '%{http_code}\n' -X POST http://localhost:3000/api/shelf-photos/00000000-0000-4000-8000-000000000000/scan
 done
 ```
 
 **Attendu** : 404 pour les 10 premières, puis **429** avec `"code":"TOO_MANY_REQUESTS"` et un
-en-tête `Retry-After`. `curl http://localhost:3000/health` répond toujours 200.
+en-tête `Retry-After`. `curl http://localhost:3000/api/health` répond toujours 200.
 
 ## Scénario 7 : photo non affichable (FR-008)
 

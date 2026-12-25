@@ -34,7 +34,7 @@ describe('App', () => {
 });
 
 // specs/002-upload-history, FR-001: the history is reached from the upload screen, by a link
-// whose target is a fragment — the only addressing a static bucket allows.
+// whose target is a fragment: the static host answers one page alone, at the root.
 describe('App, navigation', () => {
   afterEach(() => {
     window.location.hash = '';

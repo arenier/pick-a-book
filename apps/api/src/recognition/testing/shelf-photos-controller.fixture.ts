@@ -47,7 +47,7 @@ export function aShelfPhotosController(
 ) {
   const memory = anInMemoryPhotoStorage();
   const repository = new InMemoryShelfScanRepository();
-  const storage = overrides.storage ?? memory;
+  const { storage = memory, policy = defaultPolicy } = overrides;
   const scanner = overrides.scanner ?? new StubShelfScannerAdapter();
   const owner = unwrap(OwnerId.of('default'));
   const storeShelfPhoto = new StoreShelfPhotoUseCase(
@@ -61,12 +61,12 @@ export function aShelfPhotosController(
     storage,
     repository,
     scanner,
-    overrides.policy ?? defaultPolicy,
+    policy,
   );
 
   const listShelfScans = new ListShelfScansUseCase(owner, repository);
   const getShelfPhotoImage = new GetShelfPhotoImageUseCase(owner, storage, repository);
-  const getShelfScan = new GetShelfScanUseCase(owner, repository);
+  const getShelfScan = new GetShelfScanUseCase(owner, repository, policy);
 
   return {
     controller: new ShelfPhotosController(

@@ -116,7 +116,7 @@ run "the_front_is_a_public_bucket_distinct_from_the_private_backups_bucket" {
 
   assert {
     condition     = output.web_url == "https://storage.googleapis.com/pick-a-book-test-web/index.html"
-    error_message = "web_url must be the storage.googleapis.com HTTPS endpoint for the front bucket — the static-site decision serves the front there, with no CDN or load balancer"
+    error_message = "web_url must be the storage.googleapis.com HTTPS endpoint of the bucket: the old bookmarks of the app point there (ADR 0016)"
   }
 }
 

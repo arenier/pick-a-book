@@ -139,7 +139,7 @@ relire** avec les règles de marque avant la PR 3.
 
 **Décision** : un petit outil du dépôt, `tools/site-publisher`, qui appelle l'API REST de Hosting : créer une version avec
 sa configuration, déclarer les fichiers, envoyer ceux qui manquent, finaliser, publier. L'essai a suivi ce chemin, sans
-fichiers.
+fichiers. L'outil travaille en deux temps, préparer puis mettre en ligne (§ 13).
 
 **Raison** : `firebase-tools` fait la même chose avec un très grand arbre de dépendances, lancé avec l'identité de
 production. Terraform décrit le site mais ne sait pas envoyer de fichiers.
@@ -174,8 +174,14 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
 - **`WEB_ORIGIN` ne change qu'avec la PR 2.** Le changer dès la PR 1 couperait l'ancien front au moment de l'`apply`, bien avant
   que le nouveau existe. Le nouveau front partage l'adresse de l'API et se passe de CORS : il n'en a pas besoin. Le CORS est
   retiré avec la PR 2.
-- L'ancien front casse quand l'API passe sous `/api`, jusqu'à la publication qui suit. Si celle-ci échoue, on relance le
-  déploiement.
+- L'ancien front casse quand l'API passe sous `/api`, jusqu'à la publication qui suit. Le déploiement **prépare donc le site
+  avant de toucher à l'API** : un refus de Hosting (droits, relais, fichiers) arrête tout avant elle. Il ne reste après elle que
+  la mise en ligne, qu'on relance si elle échoue.
+- **Au premier déploiement seulement**, si la mise en ligne échoue durablement : renvoyer le trafic vers la révision précédente
+  de l'API rétablit l'application à l'ancienne adresse, dont le front n'est remplacé qu'en tout dernier.
+- **À vérifier au premier déploiement** : l'identité de la CI a `run.developer` sur le seul service de l'API. Firebase demande
+  `run.viewer` pour relayer vers Cloud Run, sans dire si le droit sur le service suffit. Sinon, l'ajouter dans
+  `infra/envs/prod-identities`.
 - **Après la PR 4, revenir à une version antérieure rouvrirait l'application à tous**, par `run.app` aussi. `deploy.yml` refuse
   donc tout commit qui ne contient pas la garde. Le retour par le trafic Cloud Run échappe à ce contrôle : `infra/README.md`
   l'interdit vers une révision d'avant la fermeture.

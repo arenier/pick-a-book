@@ -22,6 +22,8 @@ export interface WireDetail {
   readonly outcome: WireSummary['outcome'];
   readonly books?: readonly unknown[];
   readonly hasThumbnail: boolean;
+  /** An analysis is running: `outcome` is that of the one before, or `pending`. */
+  readonly analysing: boolean;
 }
 
 /**
@@ -34,7 +36,8 @@ export function isWireDetail(value: unknown): value is WireDetail {
     typeof value['id'] !== 'string' ||
     !isDateText(value['createdAt']) ||
     !isOutcome(value['outcome']) ||
-    typeof value['hasThumbnail'] !== 'boolean'
+    typeof value['hasThumbnail'] !== 'boolean' ||
+    typeof value['analysing'] !== 'boolean'
   ) {
     return false;
   }

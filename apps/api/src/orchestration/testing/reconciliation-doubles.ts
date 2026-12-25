@@ -30,6 +30,7 @@ export function aScan(
     outcome,
     ...(books === undefined ? {} : { books }),
     hasThumbnail: false,
+    analysing: false,
   };
 }
 

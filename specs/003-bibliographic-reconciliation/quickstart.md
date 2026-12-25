@@ -39,11 +39,11 @@ Dans l'écran : choisir une photo quelconque, l'analyser. Attendu :
 En HTTP, avec l'`id` rendu par `POST /shelf-photos` :
 
 ```bash
-ID=$(curl -s -F photo=@some-photo.jpg localhost:3000/shelf-photos | jq -r .id)
-curl -s -X POST localhost:3000/shelf-photos/$ID/scan > /dev/null
-curl -s localhost:3000/shelf-photos/$ID/reconciliation | jq '.books[] | {position, status}'          # pending
-curl -s -X POST localhost:3000/shelf-photos/$ID/reconciliation | jq '.books[] | {position, status}'
-curl -s localhost:3000/shelf-photos/$ID/reconciliation | jq '.books[] | {position, status}'          # même état
+ID=$(curl -s -F photo=@some-photo.jpg localhost:3000/api/shelf-photos | jq -r .id)
+curl -s -X POST localhost:3000/api/shelf-photos/$ID/scan > /dev/null
+curl -s localhost:3000/api/shelf-photos/$ID/reconciliation | jq '.books[] | {position, status}'          # pending
+curl -s -X POST localhost:3000/api/shelf-photos/$ID/reconciliation | jq '.books[] | {position, status}'
+curl -s localhost:3000/api/shelf-photos/$ID/reconciliation | jq '.books[] | {position, status}'          # même état
 ```
 
 Rejouer le `POST` rend exactement le même état, sans nouvelle tentative en base (FR-014).
@@ -57,10 +57,10 @@ analyse, depuis le **détail de l'envoi** dans l'historique, choisir « aucun ne
 « valider » : le livre passe **inconnu du catalogue**.
 
 ```bash
-BOOK=$(curl -s localhost:3000/shelf-photos/$ID/reconciliation | jq -c '.books[] | select(.status == "ambiguous")')
+BOOK=$(curl -s localhost:3000/api/shelf-photos/$ID/reconciliation | jq -c '.books[] | select(.status == "ambiguous")')
 POS=$(jq '.position' <<< "$BOOK")
 RECORD=$(jq -r '.candidates[0].recordId' <<< "$BOOK")
-curl -s -X POST localhost:3000/shelf-photos/$ID/books/$POS/decision \
+curl -s -X POST localhost:3000/api/shelf-photos/$ID/books/$POS/decision \
   -H 'content-type: application/json' -d "{\"choice\":\"candidate\",\"recordId\":\"$RECORD\"}" | jq
 # → status "confirmed", confirmedBy "user". Rejouer la même requête : 409 BOOK_NOT_AMBIGUOUS.
 ```

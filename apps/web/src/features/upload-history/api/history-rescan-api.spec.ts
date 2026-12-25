@@ -15,7 +15,7 @@ function aServer(answer: () => Promise<Response>) {
     return answer();
   };
 
-  return { calls, options: { baseUrl: 'http://api.test', fetch: fetchDouble } };
+  return { calls, options: { fetch: fetchDouble } };
 }
 
 describe('rescanShelfScan, running the analysis again', () => {
@@ -24,9 +24,7 @@ describe('rescanShelfScan, running the analysis again', () => {
 
     await rescanShelfScan('a/b', server.options);
 
-    expect(server.calls).toStrictEqual([
-      { url: 'http://api.test/shelf-photos/a%2Fb/scan', method: 'POST' },
-    ]);
+    expect(server.calls).toStrictEqual([{ url: '/api/shelf-photos/a%2Fb/scan', method: 'POST' }]);
   });
 
   it('answers the books it found, the author left out when unknown', async () => {
@@ -67,7 +65,7 @@ describe('rescanShelfScan, when the analysis does not happen', () => {
     ['an analysis already running', json(409, { code: 'SCAN_IN_PROGRESS' }), 'inProgress'],
     ['a 429 without a code', json(429, { statusCode: 429 }), 'unexpected'],
     ['a 409 with a code it does not know', json(409, { code: 'SOMETHING_NEW' }), 'unexpected'],
-    ['a server error', json(500, {}), 'unexpected'],
+    ['a server error', json(500, { statusCode: 500 }), 'unexpected'],
     ['a 404', json(404, {}), 'unexpected'],
     ['a body that is not the books', json(200, { books: [{ title: 1 }] }), 'unexpected'],
     ['a body that is not JSON', new Response('<html>', { status: 200 }), 'unexpected'],

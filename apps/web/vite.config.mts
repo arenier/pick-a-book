@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 
+import { apiProxy } from './src/dev-proxy';
+
 // Dev/preview port, overridable per worktree via WEB_PORT (worktrunk); defaults to 4200.
 // A missing or non-numeric value falls back to 4200 (the API instead fails fast on a bad
 // PORT — see apps/api/src/config/environment.ts).
@@ -12,12 +14,11 @@ const webPort = Number.isInteger(parsedWebPort) && parsedWebPort > 0 ? parsedWeb
 export default defineConfig({
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/apps/web',
-  // Relative links: the page is served from a folder of a shared host
-  // (storage.googleapis.com/<bucket>/), where `/assets/…` names another bucket.
-  base: './',
   server: {
     port: webPort,
     host: 'localhost',
+    // `vite preview` inherits it.
+    proxy: apiProxy(process.env),
   },
   preview: {
     port: webPort,

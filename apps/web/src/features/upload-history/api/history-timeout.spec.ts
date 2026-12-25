@@ -33,7 +33,6 @@ function anImpatientClock() {
 }
 
 const from = (server: typeof fetch, clock = anImpatientClock()) => ({
-  baseUrl: 'http://api.test',
   fetch: server,
   timeout: clock.timeout,
 });
