@@ -285,6 +285,30 @@ service payant, et l'API refuse de démarrer sans la clé du scanner choisi.
 Elle ne vérifie que sa présence : après le déploiement, analyser une vraie photo prouve que la clé est
 valide.
 
+### Créer ou remplacer la clé Gemini
+
+**La clé se crée dans le projet de l'application, `pick-a-book-505922`**, où Terraform active l'API Gemini. Une clé
+créée dans un autre projet, comme ceux qu'AI Studio ouvre de lui-même (`gen-lang-client-…`), cesse de marcher le jour où
+ce projet est supprimé, sans que rien ici ne le signale : les envois passent encore, mais chaque analyse finit en `502`
+et l'API écrit « API key not valid » dans ses logs.
+
+**Une clé valide ne suffit pas : il faut aussi des crédits.** Gemini se paie d'avance, et les crédits appartiennent au
+compte de facturation du projet, « Pick a Book », pas au projet ni à la clé. À zéro, chaque analyse finit aussi en `502`,
+avec « Gemini answered 402 » dans les logs. Ils s'achètent dans la page de facturation d'AI Studio et expirent au bout
+d'un an.
+
+1. Dans AI Studio, importer le projet `pick-a-book-505922`, puis y créer la clé.
+2. Lui donner sa valeur, lue au clavier pour ne pas la laisser dans l'historique du shell :
+
+   ```bash
+   read -rs GEMINI_KEY && printf %s "$GEMINI_KEY" |
+     gcloud secrets versions add GEMINI_API_KEY --project pick-a-book-505922 --data-file=- ; unset GEMINI_KEY
+   ```
+
+3. Relancer le déploiement (`gh workflow run deploy.yml`) : une instance ne lit la clé qu'à son démarrage, et celle qui
+   tourne garde l'ancienne.
+4. Analyser une photo. Ensuite seulement, désactiver l'ancienne version du secret et supprimer l'ancienne clé.
+
 ### Activer Google Books (facultatif)
 
 Sans clé, l'API n'appelle jamais Google Books et les fiches viennent de la BnF seule (spec 004). Cloud Run
