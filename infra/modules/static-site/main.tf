@@ -1,15 +1,14 @@
-# Public static-site bucket for apps/web — the built Vite bundle is uploaded here and served
-# directly by GCS. This is the exact opposite access policy from the `bucket` module (which is
+# Public static-site bucket. It served apps/web until ADR 0016; it now holds one page, which leads
+# to the new address of the app. This is the exact opposite access policy from the `bucket` module (which is
 # strictly private): a static site has to be world-readable, so the two never share a module.
 #
 # Deliberately no CDN and no HTTP(S) load balancer (issue #12, static-site reconciliation): the
-# front is reached over Google's shared https://storage.googleapis.com/<bucket>/ endpoint, which
+# site is reached over Google's shared https://storage.googleapis.com/<bucket>/ endpoint, which
 # gives free HTTPS with no fixed monthly cost — the load balancer a custom domain or Cloud CDN
 # would require carries an hourly charge even at zero traffic, incompatible with "budget quasi
 # nul" (ADR 0004). Accepted trade-off: a long default URL, no edge cache, and no server-side
 # 404 -> index.html rewrite over that endpoint (the website{} block below only applies to the
-# HTTP website endpoint), so apps/web owns SPA routing (hash routing, or an entry that is always
-# index.html).
+# HTTP website endpoint).
 
 resource "google_storage_bucket" "this" {
   # checkov:skip=CKV_GCP_114: Public access prevention is intentionally NOT enforced — this is a

@@ -185,14 +185,18 @@ et Terraform refuse celui dont l'état a changé depuis : relancer alors l'étap
 
 - **API, job et front** : redéployer un commit plus ancien de `main`, dont l'image existe déjà.
   L'infrastructure, elle, reste celle de `main`. Si Terraform a des changements, le nom du plan porte
-  ce commit : le second lancement le déploie bien. Un commit antérieur à ce workflow est refusé, son
-  front serait une page blanche : revenir alors par le trafic.
+  ce commit : le second lancement le déploie bien. **Un commit d'avant l'adresse unique (ADR 0016) est refusé** : son
+  API ne répond pas sous `/api`, que l'adresse de l'application relaie seul. Renvoyer le trafic vers une révision
+  aussi ancienne couperait l'application de la même façon.
 
   ```bash
   gh workflow run deploy.yml -f sha=<commit>
   ```
 
-Aucun des deux ne défait une migration de la base : voir « Restaurer ».
+- **Front seul** : dans la console Firebase, « Hosting », l'historique des versions permet de republier la
+  précédente.
+
+Aucun ne défait une migration de la base : voir « Restaurer ».
 
 ### Quand le plan détruit ou remplace une ressource
 
@@ -236,32 +240,25 @@ gh secret set NEON_API_KEY --env prod-apply
 gh secret set ALERT_EMAIL --env prod-plan
 ```
 
-## Front `apps/web` — bucket statique public
+## Front `apps/web` — Firebase Hosting
 
-`module.static_site` (sorties `web_bucket_name`, `web_url`) sert le front comme un site statique
-depuis un **bucket GCS public**, pas un second service Cloud Run. Le bundle Vite construit est du
-fichier statique lisible par tous : un runtime de conteneur n'apporterait rien.
+`module.firebase_site` (sortie `site_origin`) est l'adresse de l'application : elle sert le front et relaie `/api/**` au service
+Cloud Run ([ADR 0016](../docs/adr/0016-front-et-api-a-la-meme-adresse.md)). HTTPS et CDN compris, sans coût fixe. Terraform ne
+décrit que le site. Ses fichiers, son relais et ses en-têtes forment une **version**, que publie
+[`tools/site-publisher`](../tools/site-publisher/README.md), d'un bloc : une publication qui échoue laisse la précédente en
+ligne.
 
-Le front est joignable sur l'endpoint partagé de Google
-`https://storage.googleapis.com/<bucket>/index.html` — **HTTPS gratuit, sans coût fixe**. Pas de
-CDN ni de load balancer : un domaine custom ou Cloud CDN imposerait un load balancer HTTP(S)
-facturé à l'heure même à trafic nul, incompatible avec « budget quasi nul » (ADR 0004). Compromis
-assumés : URL longue, pas de cache edge, et **pas de réécriture 404 → index.html côté serveur** sur
-cet endpoint (le bloc `website{}` ne vaut que pour l'endpoint website HTTP) — `apps/web` porte donc
-son routing SPA (hash routing, ou une entrée toujours `index.html`). Le passage à un domaine custom
-plus tard est un incrément localisé à ce module.
-
-Déploiement du front (hors Terraform, comme l'image de l'API) : construire le bundle puis le
-synchroniser dans le bucket avec les ADC de l'opérateur, sans service account dédié.
+En secours, depuis un poste, avec les droits de l'opérateur :
 
 ```bash
-yarn deploy:web                                        # nx build web, puis envoi vers le bucket
-terraform -chdir=infra/envs/prod output -raw web_url   # URL publique à ouvrir
+yarn deploy:web                                            # construit le front et le publie
+terraform -chdir=infra/envs/prod output -raw site_origin   # l'adresse à ouvrir
 ```
 
-`deploy:web` publie comme la CI : les fichiers à nom haché d'abord, sans supprimer les anciens, puis la page,
-en `no-cache`. Il lit le nom du bucket depuis `terraform output` — rien de codé en dur, portable à l'env
-d'un tiers.
+**L'API d'abord** (`yarn deploy:api`) : le front ne doit jamais précéder l'API pour laquelle il est écrit.
+
+L'ancienne adresse, un bucket public (`module.static_site`), ne garde qu'une page qui mène à la nouvelle. Le workflow
+l'écrit ; `deploy:web` n'y touche pas.
 
 ## Déploiement de l'API — Cloud Build
 

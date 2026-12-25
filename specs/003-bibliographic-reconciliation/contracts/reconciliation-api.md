@@ -13,7 +13,7 @@ l'historique.
 ## 1. `POST /shelf-photos/{id}/reconciliation` — réconcilier, ou relancer
 
 ```
-POST {VITE_API_BASE_URL}/shelf-photos/{id}/reconciliation
+POST /api/shelf-photos/{id}/reconciliation
 ```
 
 Pas de corps. Réconcilie les livres de l'analyse qui n'ont pas encore de statut définitif — tous au
@@ -92,7 +92,7 @@ ceux dont le §2 vient de lui rendre le statut, qu'ils gardent, et propose la re
 ## 2. `GET /shelf-photos/{id}/reconciliation` — lire l'état conservé
 
 ```
-GET {VITE_API_BASE_URL}/shelf-photos/{id}/reconciliation
+GET /api/shelf-photos/{id}/reconciliation
 ```
 
 Rend l'état conservé, au format du §1, **sans jamais interroger le catalogue** (SC-005). Appelé par
@@ -106,7 +106,7 @@ le détail d'un envoi à son ouverture (FR-024).
 ## 3. `POST /shelf-photos/{id}/books/{position}/decision` — lever une ambiguïté
 
 ```
-POST {VITE_API_BASE_URL}/shelf-photos/{id}/books/{position}/decision
+POST /api/shelf-photos/{id}/books/{position}/decision
 Content-Type: application/json
 
 { "choice": "candidate", "recordId": "ark:/12148/cb00000000x" }

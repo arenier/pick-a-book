@@ -16,7 +16,7 @@ apparaître le sous-dossier correspondant dans le bucket émulé.
 ## Lancer les deux services
 
 ```bash
-yarn api     # http://localhost:3000 (POST /shelf-photos, POST /shelf-photos/:id/scan, GET /health)
+yarn api     # http://localhost:3000 (POST /api/shelf-photos, POST /api/shelf-photos/:id/scan, GET /api/health)
 yarn web     # http://localhost:4200
 ```
 
@@ -51,9 +51,9 @@ research.md §9.)
    ```
 6. **Rejeu manuel des deux étapes (optionnel, pour voir la séparation)** :
    ```bash
-   curl -F "photo=@photo.jpg" http://localhost:3000/shelf-photos
+   curl -F "photo=@photo.jpg" http://localhost:3000/api/shelf-photos
    # {"id":"<uuid>"} — la ligne est déjà en base à ce stade, status pending
-   curl -X POST http://localhost:3000/shelf-photos/<uuid>/scan
+   curl -X POST http://localhost:3000/api/shelf-photos/<uuid>/scan
    # {"books":[...]} — un second appel sur le même <uuid> renvoie 409
    ```
 

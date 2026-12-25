@@ -42,6 +42,10 @@ env:
   # The names envs/prod gives its resources, and envs/prod-identities its accounts.
   API_SERVICE: pick-a-book-api
   BACKUP_JOB: pick-a-book-db-backup
+  # The address of the app (ADR 0016): `web_site_id` in infra/envs/prod/prod.auto.tfvars.
+  HOSTING_SITE: pick-a-book
+  SITE_ORIGIN: https://pick-a-book.web.app
+  # The address it had before, where a page leads to the new one.
   WEB_BUCKET: ${{ vars.GCP_PROJECT_ID }}-web
   IMAGES: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/pick-a-book
 
@@ -105,6 +109,11 @@ jobs:
           status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$sha" --jq .status)
           if [ "$status" != identical ] && [ "$status" != behind ]; then
             echo "::error::$sha never reached main (compared to main: $status)"
+            exit 1
+          fi
+          # Older commits serve the API outside /api, which the address of the app does not relay.
+          if ! gh api "repos/$GITHUB_REPOSITORY/contents/tools/site-publisher/package.json?ref=$sha" --silent; then
+            echo "::error::$sha is older than the address of the app (ADR 0016): it cannot be deployed any more"
             exit 1
           fi
 
@@ -332,28 +341,36 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      - name: Build
-        env:
-          VITE_API_BASE_URL: ${{ env.API_URL }}
-        run: yarn nx build web
+      - name: Build the front and the tool that publishes it
+        run: yarn nx run-many -t build -p web site-publisher
 
-      # The bucket is a folder of a shared host: a link from the root names another bucket, and the
-      # page stays blank. Commits older than this workflow build such a page: refused before the
-      # release, they leave production as it is.
-      - name: The page looks for its files next to itself
+      - name: Write the page left at the old address
         run: |
           set -euo pipefail
-          links=$(grep -oE '(src|href)="[^"]+"' apps/web/dist/index.html)
-          if grep -vE '="\./' <<<"$links"; then
-            echo "::error::these links of the page do not start with ./"
-            exit 1
-          fi
+          mkdir moved
+          node tools/site-publisher/dist/print-moved-page.js "$SITE_ORIGIN" > moved/index.html
 
-      # Public by nature, unlike a plan: the bucket serves these files to anyone.
+      # Public by nature, unlike a plan: the site serves these files to anyone.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: front
           path: apps/web/dist
+          if-no-files-found: error
+          retention-days: 5
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: moved
+          path: moved
+          if-no-files-found: error
+          retention-days: 5
+
+      # Built here, where there is no identity, and run by the job that has one: no package is
+      # installed there.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publisher
+          path: tools/site-publisher/dist
           if-no-files-found: error
           retention-days: 5
 
@@ -396,7 +413,7 @@ jobs:
       - name: The API answers
         run: |
           set -euo pipefail
-          curl --silent --show-error --fail --retry 5 --retry-all-errors --max-time 60 "$API_URL/health"
+          curl --silent --show-error --fail --retry 5 --retry-all-errors --max-time 60 "$API_URL/api/health"
 
       - name: Point the backup job at its image
         run: |
@@ -417,42 +434,89 @@ jobs:
       name: prod-deploy
       deployment: false
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      # The pinned Node alone: this job installs no package.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: front
-          path: front
+          ref: ${{ needs.freeze.outputs.sha }}
+          sparse-checkout: mise.toml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.9.15 # as in ci.yml
+          install_args: node
+
+      # One folder per artifact: front/, moved/, publisher/.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
 
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
           service_account: pick-a-book-ci-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
 
-      # First, and without deleting the old ones: their names carry a hash of their content, and a
-      # tab opened before the deployment still asks for those it knows.
-      - name: Upload the hashed assets
+      # Online as a whole or not at all: a failure leaves the previous version.
+      - name: Publish the site
+        env:
+          SITE_FOLDER: front
         run: |
           set -euo pipefail
-          gcloud storage rsync --recursive front/assets "gs://$WEB_BUCKET/assets" --cache-control="public, max-age=31536000, immutable"
+          GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)
+          export GOOGLE_ACCESS_TOKEN
+          node publisher/main.js
 
-      # Then the page that names them. Without no-cache, Google serves the previous one for an hour.
-      - name: Upload the page, and remove what is no longer published
+      # A release takes a few seconds to reach every edge.
+      - name: The address serves the page just published
         run: |
           set -euo pipefail
-          gcloud storage rsync --recursive front "gs://$WEB_BUCKET" --exclude='^assets/.*' --delete-unmatched-destination-objects --cache-control="no-cache"
+          for attempt in 1 2 3 4 5 6; do
+            curl --silent --show-error --fail --retry 3 --output served.html "$SITE_ORIGIN/"
+            if cmp --silent served.html front/index.html; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$SITE_ORIGIN still serves another page after $attempt tries"
+          exit 1
 
       # A page whose scripts answer 404 is blank, and still answers 200 itself.
-      - name: The page and everything it loads answer
+      - name: Everything the page loads answers
         run: |
           set -euo pipefail
-          site="https://storage.googleapis.com/$WEB_BUCKET"
-          # Read from the bucket: over HTTP, Google may still serve a copy it cached earlier.
-          gcloud storage cat "gs://$WEB_BUCKET/index.html" > stored.html
-          cmp stored.html front/index.html || { echo "::error::the page in the bucket is not the one just published"; exit 1; }
-          files=$(grep -oE '(src|href)="[^"]+"' stored.html | sed -E 's/^[a-z]+="\.\/(.*)"$/\1/')
-          for file in index.html $files; do
-            curl --silent --show-error --fail --retry 3 --output /dev/null "$site/$file"
+          files=$(grep -oE '(src|href)="/[^"]+"' front/index.html | sed -E 's/^[a-z]+="(.*)"$/\1/')
+          for file in $files; do
+            curl --silent --show-error --fail --retry 3 --output /dev/null "$SITE_ORIGIN$file"
           done
-          echo "🚀 Front live: $site/index.html" >> "$GITHUB_STEP_SUMMARY"
+
+      # Google does not document what a path that matches several rules gets: read, not assumed.
+      - name: The page and its files carry their headers
+        run: |
+          set -euo pipefail
+          script=$(grep -oE '/assets/[^"]+\.js' front/index.html | head -n 1)
+          curl --silent --show-error --fail --retry 3 --head "$SITE_ORIGIN/" > page.txt
+          curl --silent --show-error --fail --retry 3 --head "$SITE_ORIGIN$script" > script.txt
+          fail=0
+          expect() { grep -qi "^$2" "$1" || { echo "::error::$1 lacks the header: $2"; fail=1; }; }
+          for answer in page.txt script.txt; do
+            expect "$answer" "content-security-policy: frame-ancestors 'none'"
+            expect "$answer" 'x-content-type-options: nosniff'
+          done
+          expect page.txt 'cache-control: no-cache'
+          expect script.txt 'cache-control: public, max-age=31536000, immutable'
+          exit "$fail"
+
+      - name: The address relays the API
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --retry 5 --retry-all-errors --max-time 60 "$SITE_ORIGIN/api/health" | jq --exit-status '.status == "ok"'
+
+      # Last: the old front stays until the new address is proven. Its files go with it.
+      - name: Leave at the old address a page that leads to the new one
+        run: |
+          set -euo pipefail
+          gcloud storage rsync --recursive moved "gs://$WEB_BUCKET" --delete-unmatched-destination-objects --cache-control="no-cache"
+          gcloud storage cat "gs://$WEB_BUCKET/index.html" | cmp - moved/index.html
+          echo "🚀 Front live: $SITE_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
 
   # Through the API rather than the `environment:` key, whose deployment carries the head of main at
   # the time of the run, not the commit that was deployed.
@@ -477,7 +541,7 @@ jobs:
             | gh api "repos/$GITHUB_REPOSITORY/deployments" --input - --jq .id)
           state=success
           [ "$WEB_RESULT" = success ] || state=failure
-          jq -n --arg state "$state" --arg site "https://storage.googleapis.com/$WEB_BUCKET/index.html" \
+          jq -n --arg state "$state" --arg site "$SITE_ORIGIN" \
             --arg log "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             '{state: $state, environment_url: $site, log_url: $log}' \
             | gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --input - --silent

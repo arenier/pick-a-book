@@ -3,7 +3,7 @@
 Ce contrat complète celui de la spec 001
 ([`specs/001-photo-upload/contracts/scan-api.md`](../../001-photo-upload/contracts/scan-api.md)),
 qui reste valable sauf pour les amendements de la section 5. Tous les chemins sont relatifs à
-`{VITE_API_BASE_URL}`. Les formes de réponse sont les DTO de [`data-model.md`](../data-model.md).
+`/api`, à l'adresse de l'application. Les formes de réponse sont les DTO de [`data-model.md`](../data-model.md).
 `apps/web` les recopie localement, sans les importer (research.md §11).
 
 Aucune réponse de ce contrat ne porte le nom de fichier d'origine, la clé du bucket ni l'identifiant
@@ -17,7 +17,7 @@ le statut ne suffit pas à choisir le message affiché (research.md §10). Le fr
 
 | Statut | `code` | Où | Sens pour le front |
 |---|---|---|---|
-| 429 | `TOO_MANY_REQUESTS` | toutes les routes sauf `/health` | Trop de requêtes depuis cette source : réessayer dans une minute (FR-014). En-tête `Retry-After` en secondes. |
+| 429 | `TOO_MANY_REQUESTS` | toutes les routes sauf `/api/health` | Trop de requêtes depuis cette source : réessayer dans une minute (FR-014). En-tête `Retry-After` en secondes. |
 | 429 | `DAILY_UPLOAD_QUOTA_EXCEEDED` | `POST /shelf-photos` | Plafond d'envois du jour atteint : la photo n'est pas conservée, réessayer demain (FR-017). |
 | 429 | `DAILY_SCAN_QUOTA_EXCEEDED` | `POST …/scan` | Plafond du jour atteint : la photo est conservée, relancer demain (FR-015). |
 | 409 | `SCAN_ALREADY_COMPLETED` | `POST …/scan` | Déjà analysé avec succès, pas de relance (FR-011). |

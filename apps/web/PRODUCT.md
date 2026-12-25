@@ -92,8 +92,8 @@ l'utilisateur (ADR 0010).
 - interface en français (source) et en anglais, selon la langue du navigateur ; l'API ne renvoie
   jamais de texte destiné à l'utilisateur (ADR 0011) ;
 - un seul compte, identifié par un identifiant technique fixe, sans authentification (parking) ;
-- front servi en statique depuis un bucket, routé par fragment d'URL ; rien n'est chargé depuis un
-  CDN, polices comprises ;
+- front servi en statique par Firebase Hosting, à la même adresse que l'API, routé par fragment d'URL ; rien
+  n'est chargé depuis un autre site, polices comprises ;
 - **la source se cite** : partout où s'affiche une forme de référence ou un candidat tiré du
   catalogue, l'écran nomme le catalogue général de la BnF (Licence Ouverte, spec 003, FR-023) ;
 - **le score de réconciliation ne s'affiche pas**, ni les données gardées pour analyser les erreurs ;

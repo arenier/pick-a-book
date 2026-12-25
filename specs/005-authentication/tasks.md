@@ -91,7 +91,7 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 - [X] T011 [P] Relayer `/api` vers `API_PROXY_TARGET` (défaut `http://localhost:3000`) dans `apps/web/vite.config.mts`, en `server` et
       en `preview`, spec d'abord dans `WEB/dev-proxy.spec.ts`. Suivent : `docker-compose.yml` (`http://api:3000`) et
       `.config/wt.toml` (`wt web` vise le port de `wt api`)
-- [ ] T012 Chemin relatif `/api` dans les trois slices : `WEB/features/photo-upload/api/scan-shelf-photo.ts`,
+- [X] T012 Chemin relatif `/api` dans les trois slices : `WEB/features/photo-upload/api/scan-shelf-photo.ts`,
       `WEB/features/upload-history/api/http.ts` et `WEB/features/reconciliation/api/http.ts` (+ specs). Retirer
       `VITE_API_BASE_URL` de `WEB/vite-env.d.ts`, `package.json` et `.github/workflows/deploy.yml`
 - [X] T013 [P] `WEB/app/public-address.ts` (+ spec) et son appel dans `WEB/main.tsx` : ouverte sur `*.firebaseapp.com`, la page mène
@@ -113,11 +113,11 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
       **en gardant le fragment** (un favori `#/historique/<id>` arrive au bon envoi), avec un lien visible sans JavaScript
 - [X] T018 `tools/site-publisher/src/main.ts` : lit le site, le dossier et le jeton dans l'environnement, échoue avec la liste de ce
       qui manque
-- [ ] T019 `.github/workflows/deploy.yml` : l'outil construit dans le job `front`, **sans identité**, et transmis en artefact ; le job
+- [X] T019 `.github/workflows/deploy.yml` : l'outil construit dans le job `front`, **sans identité**, et transmis en artefact ; le job
       `web` publie sur Hosting, vérifie la page, ses fichiers et `/api/health` **par la nouvelle adresse**, puis remplace le
       contenu de l'ancien bucket par la page de T017. Santé de l'API sous `/api`. L'étape `Resolve the commits` refuse un
       commit sans `tools/site-publisher`, qui n'aurait pas `/api`. Adresse du déploiement GitHub à jour
-- [ ] T020 [P] Jumeaux : `infra/README.md` (mise en service, retour arrière, secours local), `package.json` (`deploy:web`),
+- [X] T020 [P] Jumeaux : `infra/README.md` (mise en service, retour arrière, secours local), `package.json` (`deploy:web`),
       `README.md`, `.env.example`, les paragraphes de `CLAUDE.md` sur l'hébergement du front, les commandes `curl` des
       `quickstart.md` des specs 001 à 004
 
