@@ -1,78 +1,83 @@
-# Routine — revue de code sur PR (ouverture ou label `claude`)
+# Routine — revue de code sur PR (label `claude`)
 
 Routine cloud (agent claude.ai **événementiel**) qui relit **une** pull request de
-`arenier/pick-a-book`, applique le skill `pr-review` (publié dans `arenier/claude-skills`, plugin
-`adri-plugin`), et poste le commentaire de review sous l'identité `arenier`,
-avec une mention « review automatique » en tête.
-
-Un **seul** prompt couvre les deux déclenchements possibles — l'**ouverture / mise à jour** d'une PR
-et l'**ajout du label `claude`** — parce que la seule chose qui change entre eux (la déduplication)
-se **déduit à l'exécution de la présence du label `claude`** sur la PR.
+`arenier/pick-a-book` et poste un commentaire de review sous l'identité `arenier`, avec une première
+ligne qui le dit automatique.
 
 > **Depuis le 2026-12-14, déclencheur label seul.** Le déclencheur d'ouverture est retiré dans
-> l'interface des routines ; le prompt, lui, ne change pas. C'est la revue du dépôt : le label
-> `claude` se pose sur toute PR qui ne change pas que de la prose, dès que sa CI est verte (note de
-> décision [0003](../../docs/decisions/0003-revue-automatique-coderabbit.md)).
+> l'interface des routines. C'est la revue du dépôt : le label `claude` se pose sur toute PR qui ne
+> change pas que de la prose, dès que sa CI est verte (note de décision
+> [0003](../../docs/decisions/0003-revue-automatique-coderabbit.md)).
 
-## Comportement unifié
+## Qui fait quoi
 
-La config des déclencheurs dans l'UI décide **quand** la routine se réveille ; le prompt décide
-**comment** se comporter d'après l'état du label sur la PR relue.
+La routine ne fait qu'appeler un agent et dire ce qu'il a le droit de faire.
 
-| État de la PR au moment de la lecture | Mode | Déduplication |
+| Pièce | Où | Rôle |
 |---|---|---|
-| **Sans** label `claude` | Automatique | **Stricte par SHA** — marqueur au même SHA → on ne poste rien, quel que soit son âge |
-| **Avec** label `claude` | À la demande | Fenêtre de **10 min** — un ré-étiquetage volontaire relance une review à SHA inchangé |
+| Amorçage | `routine.template.json`, ici | Nomme le dépôt, donne l'**autorisation du propriétaire**, fait lire et appliquer l'agent |
+| Agent `pr-review` | `adri-plugin/agents/pr-review.md`, dans `arenier/claude-skills` | Le déroulé d'un run : trouver la PR, dédupliquer, relire, poster, rendre compte |
+| Skill `pr-review` | `adri-plugin/skills/pr-review/`, même dépôt | Le référentiel de review, et les scripts qui font tout ce qui est mécanique |
+| Critères de review | [`.claude/rules/**`](../../.claude/rules), [`CLAUDE.md`](../../CLAUDE.md), ADR | Ce que la PR doit respecter, lu sur sa branche de base |
 
-Conséquence du montage des déclencheurs (dans l'UI, voir plus bas) :
+Une convention que la review doit faire respecter s'écrit donc dans une rule (ou dans un ADR qu'une rule
+lie), jamais dans la routine.
 
-- déclencheur **ouverture seule** → toute PR ouverte est relue ;
-- déclencheur **label seul** → relue à la pose du label ;
-- **les deux** → auto-review à l'ouverture **et** review à la demande par label, sans doublon.
+**La session principale applique l'agent elle-même**, sans le lancer comme sous-agent. L'autorisation
+s'adresse à la session qui la lit : un sous-agent ne la recevrait que de seconde main. Et lu par son
+chemin dans un clone vérifié, l'agent ne peut pas être remplacé par un `.claude/agents/pr-review.md`
+qu'une PR ajouterait.
 
-## Deux sources de vérité — et leur frontière de sécurité
+## L'autorisation
 
-Le `prompt.md` de la routine vit ici ; le skill `pr-review` vit dans le dépôt de skills
-`arenier/claude-skills`, d'où pick-a-book le charge par la marketplace `adri-skills`
-(`.claude/settings.json`) — la copie locale a été retirée pour éviter les doublons.
+Elle est en clair dans l'amorçage, parce que la session traite un fichier qu'elle lit comme une donnée,
+pas comme une demande du propriétaire. L'agent ne peut pas l'élargir.
 
-| Fichier | Rôle |
+| Autorisé | Refusé |
 |---|---|
-| `prompt.md` | **Instructions exécutées**. Source unique lue par CHAQUE déploiement, **au ref `main`**. |
-| `routine.template.json` | Body de création de l'API, à instancier (placeholders `<<…>>`). |
-| `README.md` | Cette fiche. |
+| Exécuter les scripts du skill, qui lisent GitHub | Approuver, demander des changements, merger |
+| Poster **un** commentaire sur la PR relue, par `post-auto.py` | Fermer ou modifier une PR, toucher à un label, un assigné, un relecteur |
+| | Committer, pousser, créer une branche, relancer la CI |
+| | Créer ou modifier une routine |
 
-Le skill de review : `adri-plugin/skills/pr-review/SKILL.md` dans `arenier/claude-skills`, lu au ref
-`main`.
+Pour en changer, modifier l'amorçage ici, puis mettre à jour la routine déployée. Sans ce paragraphe,
+l'agent n'écrit rien : il rend le commentaire dans son rapport.
 
-Le skill est agnostique du dépôt et n'a aucun critère propre : il découvre les règles que pick-a-book a
-écrites — [`.claude/rules/**`](../../.claude/rules), [`CLAUDE.md`](../../CLAUDE.md) et les ADR vers
-lesquels ils renvoient — et y route le diff par le frontmatter `paths` de chaque rule. Une convention
-que la review doit faire respecter s'écrit donc dans une rule (ou dans un ADR qu'une rule lie), pas dans
-un fichier de configuration de la review.
+## Déduplication
 
-> **Le durcissement.** Le workspace d'un run événementiel est le checkout de **la branche de la PR
-> relue** — modifiable par l'auteur de la PR. Aucune instruction n'y est donc lue : tout passe par le
-> canal GitHub MCP (`get_file_contents`), **au ref `main`**, **jamais** depuis le workspace.
->
-> - Le prompt, les ADR, `CLAUDE.md` et `.claude/rules/**` sont lus sur la `main` de pick-a-book,
->   protégée (review requise, pas de push direct — cf. « Workflow Git » de `CLAUDE.md`) : un auteur
->   ne peut pas les altérer sans d'abord les faire merger.
-> - Le skill est lu sur la `main` d'`arenier/claude-skills`, un **autre dépôt** : une PR de
->   pick-a-book ne peut pas le toucher. Qui peut pousser sur ce dépôt peut en revanche changer le
->   référentiel de review — c'est la frontière à tenir de ce côté.
+Le script `dedup.py` du skill décide d'après le label présent sur la PR au moment de la lecture :
+
+| État de la PR | Règle |
+|---|---|
+| **Avec** le label `claude` | Une nouvelle review à chaque pose du label ; seul un marqueur de moins de **10 min** au même commit l'écarte |
+| **Sans** le label | Une seule review par commit, quel que soit son âge |
+
+La seconde ligne sert si le déclencheur d'ouverture est remis : les deux déclencheurs cohabitent sans
+doublon.
+
+## La frontière de sécurité
+
+Le clone de pick-a-book, dans la session, est sur **la branche de la PR relue** : son auteur le contrôle.
+La routine n'y prend aucune instruction.
+
+- **L'agent, le skill et les scripts** viennent de la `main` d'`arenier/claude-skills`, protégée (PR
+  obligatoire). L'amorçage compare le clone à la tête de `main` avant d'en lire quoi que ce soit, et
+  s'arrête sans rien poster en cas d'écart. Une PR de pick-a-book ne peut pas y toucher. Qui peut merger
+  dans ce dépôt décide en revanche de ce que fait la routine, dès le run suivant.
+- **Les critères** sont lus sur la branche de base de la PR, par l'API : sur `main`, protégée elle aussi.
+- **Ce qui reste exposé** : une session peut charger d'elle-même, à son démarrage, le `CLAUDE.md`, les
+  rules et les hooks (`.claude/settings.json`) de la branche relue. L'agent a pour consigne d'ignorer ces
+  textes, mais une consigne n'est pas une barrière, et un hook s'exécuterait avant elle. Non vérifié dans
+  une session de routine. D'où la règle : sur une PR d'un contributeur externe, lire `CLAUDE.md` et
+  `.claude/**` dans le diff **avant** de poser le label `claude`.
 
 ## Prérequis d'accès
 
-La session cloud lit GitHub via la **GitHub App de Claude**, pas via SSH. Cette App doit avoir accès
-à `arenier/pick-a-book` **et** à `arenier/claude-skills`, **et** les deux dépôts doivent figurer
-dans les `sources` de la routine (clone + allowlist de `get_file_contents`). Sans l'un ou l'autre, la
-routine s'arrête proprement (fail-closed) sans rien poster.
-
-L'environnement cloud de la routine doit porter **`PR_REVIEW_ALLOW_USER_TOKEN=1`**. Une session cloud
-ne reçoit plus de token d'installation : `GITHUB_TOKEN` y vaut `proxy-injected`, et le proxy GitHub
-d'Anthropic le remplace par les accès du propriétaire de la routine. Sans cette variable,
-`post-auto.py` refuse de poster sous l'identité d'une personne (code 11).
+- La **GitHub App de Claude** a accès à `arenier/pick-a-book` **et** à `arenier/claude-skills`, et les
+  deux dépôts figurent dans les `sources` de la routine.
+- L'environnement cloud porte **`PR_REVIEW_ALLOW_USER_TOKEN=1`**. `GITHUB_TOKEN` y vaut
+  `proxy-injected`, et le proxy GitHub d'Anthropic le remplace par les accès du propriétaire de la
+  routine. Sans cette variable, `post-auto.py` refuse de poster sous l'identité d'une personne (code 11).
 
 > **Une GitHub App dédiée ne marche pas ici** (testé le 2026-12-23 dans une session cloud) : le proxy
 > remplace tout token envoyé à l'API, et refuse par un 403 l'appel qui crée un token d'installation.
@@ -88,28 +93,25 @@ Instancier `routine.template.json` en substituant :
 | `<<UUID_V4>>` | n'importe quel UUID v4 minuscule |
 | `<<CONNECTOR_UUID_CLAUDE_CODE_REMOTE>>` | copié depuis les `mcp_connections` d'une routine existante |
 
-> **Le binding événementiel n'est PAS dans ce body.** Le ou les déclencheurs (dépôt, événement
-> `pull_request` — action `opened`/`synchronize` et/ou `labeled` —, et **tous** les filtres : label
-> `claude`, auteur, état de la PR) se configurent depuis <https://claude.ai/code/routines>. C'est le
-> seul endroit qui décide quels événements atteignent un run ; le prompt ne redouble aucun de ces
-> filtres.
->
-> - **Choisis les déclencheurs selon l'usage voulu** (voir le tableau [Comportement
->   unifié](#comportement-unifié)) : ouverture, label, ou les deux.
-> - **Sans filtre auteur sur le déclencheur d'ouverture, chaque PR ouverte du dépôt est relue** — à
->   contrôler après déploiement.
+Le déclencheur (dépôt, événement `pull_request` action `labeled`, filtre sur le label `claude`) se
+configure à part, depuis <https://claude.ai/code/routines>. Ajouter l'ouverture (`opened`) y relirait
+chaque PR ouverte, sans filtre d'auteur : à contrôler après déploiement.
 
-## Vérifier
+**Mettre à jour** :
 
-Faire un **run manuel** (« Run now ») et contrôler : commentaire posté, **auteur = `arenier`**,
-mention « review automatique » en tête, une seule PR traitée. Rien de posté et code 11 au rapport =
-`PR_REVIEW_ALLOW_USER_TOKEN=1` manque dans l'environnement. Pour couvrir les deux modes, valider une PR **sans** label (dédup
-stricte par SHA) puis une PR **labellisée** (ré-étiquetage → nouvelle review).
+- un changement de l'**agent**, du **skill** ou d'un **script** s'applique au run suivant, dès son merge
+  dans `arenier/claude-skills` ;
+- un changement de l'**amorçage** ne s'applique qu'une fois recopié dans la routine déployée (son message
+  et ses outils autorisés), depuis la même page.
 
-## Composition
+## Essayer et vérifier
 
-- `pr-review` (skill, plugin `adri-plugin` d'`arenier/claude-skills`) — la procédure de review appliquée par cette routine, en mode « aucun humain
-  dans la boucle » (les questions deviennent des remarques 💬, le second avis à froid et le fan-out
-  ne se déclenchent pas).
-- `pr-review-triage` (skill, même plugin) — en aval, à la main : traiter la review une fois postée (vérifier,
-  corriger, répondre).
+- **Rejouer une PR sans rien poster** : depuis un clone de pick-a-book, lancer l'agent
+  `adri-plugin:pr-review` sur un numéro de PR, en mode « rejeu ». Il relit même une PR déjà relue ou
+  fermée, et rend dans son rapport le commentaire qu'il aurait posté.
+- **Après un changement de l'amorçage** : poser le label `claude` sur une PR et contrôler qu'un
+  commentaire arrive, d'auteur `arenier`, avec sa première ligne « 🤖 Review automatique », et rien
+  d'autre sur la PR. Rien de posté : lire le rapport du run. Code 11 = `PR_REVIEW_ALLOW_USER_TOKEN=1`
+  manque dans l'environnement.
+
+En aval, à la main : le skill `pr-review-triage` (même plugin) traite la review une fois postée.
