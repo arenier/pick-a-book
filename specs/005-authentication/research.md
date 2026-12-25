@@ -26,8 +26,15 @@ avoir changé de main. L'adresse doit donc finir par `@gmail.com`, ou le jeton p
 **Écarté** : Passport et Auth.js apportent leur propre session ; `google-auth-library` laisse `state`, `nonce` et PKCE à notre
 charge.
 
+**La signature du jeton n'est pas vérifiée**, ce qu'OpenID Connect permet ici (Core, 3.1.3.7) : le jeton vient de Google
+lui-même, en TLS, jamais par le navigateur. La vérifier coûterait un échange de plus à chaque connexion.
+
 **Tests** : un faux serveur OpenID local, en vrai HTTP, qui signe ses jetons. Un test par contrôle : mauvais `nonce`, mauvais
 destinataire, jeton expiré, adresse non vérifiée, réponse lente.
+
+**Le code de Google passe par les journaux de Cloud Run**, qui gardent l'adresse entière de chaque requête (relevé le
+25/12/2026) ; les nôtres n'en gardent que le chemin. Accepté : ce code ne sert qu'une fois, dans les minutes qui suivent, et
+seulement avec le secret du client et le vérificateur PKCE. La session, elle, ne passe jamais par une adresse (FR-010).
 
 **Statut de l'application chez Google** : « En production », pas « Test ». En test, c'est Google qui refuse les autres comptes,
 avec son propre écran, et le scénario 3 de US2 ne serait plus le nôtre. La page de Google réserve l'avertissement
@@ -60,7 +67,7 @@ Neon ne passe pas par là : le mode d'emploi dit de vider les sessions.
 
 ## 5. Le cookie
 
-`__session`, `HttpOnly`, `SameSite=Lax`, `Path=/`, 180 jours. `Secure` dès que `WEB_ORIGIN` est en `https` ; pas en développement,
+`__session`, `HttpOnly`, `SameSite=Lax`, `Path=/`, 180 jours (dix minutes pour une connexion en cours). `Secure` dès que `WEB_ORIGIN` est en `https` ; pas en développement,
 où tous les navigateurs ne l'acceptent pas sur `http://localhost`. Sa valeur commence par `s.` (session) ou `p.` (connexion en
 cours) : une seule table est lue.
 

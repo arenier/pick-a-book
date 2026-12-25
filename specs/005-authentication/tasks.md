@@ -159,32 +159,32 @@ lignes « PR 1 » de quickstart § 4.
 
 **But** : les règles et les tables. Aucune route.
 
-- [ ] T026 Créer `libs/access/{domain,application,infrastructure}` sur le modèle de `libs/bibliography` (manifestes avec les tags
+- [X] T026 Créer `libs/access/{domain,application,infrastructure}` sur le modèle de `libs/bibliography` (manifestes avec les tags
       `context:access`, `README.md`, configs) ; la règle de frontière dans `eslint.config.mjs` ; les manifestes dans les trois
       `docker/*.Dockerfile` ; `yarn nx sync` ; `.claude/rules/module-boundaries.md`. Voir `yarn lint` refuser un import de
       `access` depuis `libs/recognition/domain`
-- [ ] T027 [P] `DOM/account-email.ts` et `DOM/allowed-accounts.ts` (+ specs) : « non vide, une seule arobase, 254 caractères au
+- [X] T027 [P] `DOM/account-email.ts` et `DOM/allowed-accounts.ts` (+ specs) : « non vide, une seule arobase, 254 caractères au
       plus », espaces retirés, minuscules ; liste « jamais vide ». **L'erreur ne contient jamais l'adresse**
-- [ ] T028 [P] `DOM/return-address.ts` (+ spec) : « commence par `#/`, 200 caractères au plus, sinon `#/` ». **Rouge** :
+- [X] T028 [P] `DOM/return-address.ts` (+ spec) : « commence par `#/`, 200 caractères au plus, sinon `#/` ». **Rouge** :
       `//ailleurs.example`, `https://…`, `#//ailleurs`, un retour à la ligne, une valeur absente
-- [ ] T029 [P] `DOM/session.ts` (+ spec) : « expirée après 180 jours sans usage ; à renouveler après 24 heures », bornes exactes
+- [X] T029 [P] `DOM/session.ts` (+ spec) : « expirée après 180 jours sans usage ; à renouveler après 24 heures », bornes exactes
       comprises, l'heure reçue en argument
-- [ ] T030 [P] `DOM/sign-in-attempt.ts` (+ spec) : « expirée après 10 minutes »
-- [ ] T031 Ports et erreurs de data-model.md dans `DOM/` (+ `ports.spec.ts`, `errors.spec.ts`) : `SessionRepositoryPort`,
+- [X] T030 [P] `DOM/sign-in-attempt.ts` (+ spec) : « expirée après 10 minutes »
+- [X] T031 Ports et erreurs de data-model.md dans `DOM/` (+ `ports.spec.ts`, `errors.spec.ts`) : `SessionRepositoryPort`,
       `SignInAttemptRepositoryPort`, `IdentityProviderPort`, `SecretsPort` ; `DeviceNotRecognised`, `SignInExpired`,
       `AccountNotAllowed`, `IdentityProviderUnavailable`, `IdentityNotProven`. Doubles en mémoire dans `APP/testing/`, avec la
       même atomicité
-- [ ] T032 [P] `INF/node-secrets.adapter.ts` (+ spec) : 32 octets au hasard en base64url ; SHA-256 ; empreinte du compte par HMAC,
+- [X] T032 [P] `INF/node-secrets.adapter.ts` (+ spec) : 32 octets au hasard en base64url ; SHA-256 ; empreinte du compte par HMAC,
       l'identifiant de session pour clé. **Rouge** : le même compte sous deux sessions donne deux empreintes
-- [ ] T033 Tables `access_sessions` et `access_sign_in_attempts` de data-model.md dans `INF/drizzle/schema.ts`, `drizzle.config.ts`,
+- [X] T033 Tables `access_sessions` et `access_sign_in_attempts` de data-model.md dans `INF/drizzle/schema.ts`, `drizzle.config.ts`,
       `yarn db:generate` étendu, migration générée, journal `__drizzle_migrations_access` ; `API/database/database.module.ts`
       (+ spec) et la copie des migrations dans `apps/api/vite.config.mts`
-- [ ] T034 `INF/drizzle-session-repository.adapter.ts` (+ spec contre Postgres). **Rouge** : `touch` sur une session supprimée ne la
+- [X] T034 `INF/drizzle-session-repository.adapter.ts` (+ spec contre Postgres). **Rouge** : `touch` sur une session supprimée ne la
       recrée pas ; `deleteAll` ; `deleteExpired` ; aucune colonne ne contient l'identifiant ni l'adresse
-- [ ] T035 `INF/drizzle-sign-in-attempt-repository.adapter.ts` (+ spec contre Postgres) : `consume(id, state)` en un seul
+- [X] T035 `INF/drizzle-sign-in-attempt-repository.adapter.ts` (+ spec contre Postgres) : `consume(id, state)` en un seul
       `DELETE … RETURNING`. **Rouge** : deux retours simultanés → un seul gagne ; `state` d'une autre connexion → rien n'est
       supprimé
-- [ ] T036 [P] Exclure les données des deux tables de la sauvegarde dans `tools/db-backup/src/lib/pg-dump.ts` (+ spec, vrai
+- [X] T036 [P] Exclure les données des deux tables de la sauvegarde dans `tools/db-backup/src/lib/pg-dump.ts` (+ spec, vrai
       `pg_dump`) : les tables sont dans l'archive, vides. `infra/README.md`, « Restaurer » : tout le monde se reconnecte, et
       vider les sessions après une restauration faite chez Neon
 
@@ -199,42 +199,42 @@ lignes « PR 1 » de quickstart § 4.
 **Independent Test** : avec la connexion factice, `POST /api/sign-in`, suivre l'adresse rendue avec le cookie, puis
 `GET /api/session` → 204.
 
-- [ ] T037 [P] [US1] `APP/lib/recognise-device.use-case.ts` (+ spec). **Rouge** : session valide ; à renouveler ou non ; inconnue ou
+- [X] T037 [P] [US1] `APP/lib/recognise-device.use-case.ts` (+ spec). **Rouge** : session valide ; à renouveler ou non ; inconnue ou
       expirée → `DeviceNotRecognised` ; compte retiré de la liste → `DeviceNotRecognised` **et session supprimée**, donc
       toujours fermée si le compte revient
-- [ ] T038 [P] [US1] `APP/lib/start-sign-in.use-case.ts` (+ spec) : garde la connexion en cours, rend l'adresse de Google, efface les
+- [X] T038 [P] [US1] `APP/lib/start-sign-in.use-case.ts` (+ spec) : garde la connexion en cours, rend l'adresse de Google, efface les
       lignes expirées des deux tables
-- [ ] T039 [US1] `APP/lib/complete-sign-in.use-case.ts` (+ spec). **Rouge** : compte autorisé → nouvelle session, nouvel
+- [X] T039 [US1] `APP/lib/complete-sign-in.use-case.ts` (+ spec). **Rouge** : compte autorisé → nouvelle session, nouvel
       identifiant ; connexion consommée **avant** l'appel à Google ; renoncement → aucune session, aucune erreur ; un
       `Err` par échec de data-model.md, chacun avec l'adresse de retour quand elle est connue ; aucun ne porte le compte refusé
-- [ ] T040 [US1] Ajouter `openid-client` v6 à `libs/access/infrastructure/package.json`, à une version exacte, et écrire
+- [X] T040 [US1] Ajouter `openid-client` v6 à `libs/access/infrastructure/package.json`, à une version exacte, et écrire
       `INF/google/google-identity-provider.adapter.ts` (+ spec, contre un faux serveur OpenID local qui signe ses jetons).
       **Rouge**, un test par contrôle : portée `openid email`, `prompt=select_account`, PKCE ; mauvais `nonce`, mauvais
       destinataire, mauvais émetteur, jeton expiré → `IdentityNotProven` ; `email_verified` faux, ou ni `@gmail.com` ni `hd` →
       compte refusé ; réponse au-delà de **10 s**, 5xx → `IdentityProviderUnavailable` ; ni code, ni jeton, ni secret dans un
       message
-- [ ] T041 [P] [US1] `INF/stub/stub-identity-provider.adapter.ts` (+ spec) : renvoie aussitôt vers le retour de connexion, avec
+- [X] T041 [P] [US1] `INF/stub/stub-identity-provider.adapter.ts` (+ spec) : renvoie aussitôt vers le retour de connexion, avec
       `dev@example.test`
-- [ ] T042 [US1] `API/config/sign-in.ts` (+ spec) et `environment.ts` : `SIGN_IN_PROVIDER` (`google` ou `stub`, `stub` refusé en
+- [X] T042 [US1] `API/config/sign-in.ts` (+ spec) et `environment.ts` : `SIGN_IN_PROVIDER` (`google` ou `stub`, `stub` refusé en
       production), `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `ALLOWED_ACCOUNTS` (séparés par des virgules).
       **Rouge** : production sans l'un d'eux → refus de démarrer ; une adresse invalide **n'est pas recopiée** dans le
       message. Suivent `.env.example`, `docker-compose.yml`, `SENSITIVE_KEYS` de `API/logging/redact-sensitive.ts` (+ spec), et
       `WEB_ORIGIN` dans l'alias `wt api` de `.config/wt.toml`
-- [ ] T043 [US1] `API/access/session-cookie.ts` (+ spec) : lire, poser, effacer `__session` : `HttpOnly`, `SameSite=Lax`, `Path=/`,
+- [X] T043 [US1] `API/access/session-cookie.ts` (+ spec) : lire, poser, effacer `__session` : `HttpOnly`, `SameSite=Lax`, `Path=/`,
       180 jours, `Secure` si `WEB_ORIGIN` est en `https` ; valeur `s.…` ou `p.…`. **Rouge** : cookie absent, doublé, mal formé ou
       trop long → rien, **sans lecture en base**
-- [ ] T044 [US1] Gardes `recognise-device.guard.ts`, `origin.guard.ts`, `signed-in.guard.ts` et le décorateur
+- [X] T044 [US1] Gardes `recognise-device.guard.ts`, `origin.guard.ts`, `signed-in.guard.ts` et le décorateur
       `open-route.decorator.ts`, qui exige une raison, dans `API/access/` (+ specs) ; déclarées ensemble dans
       `API/access/access.module.ts`, posées pour l'instant **sur les seules routes d'accès**. **Rouge** : `Origin` absent ou
       autre sur ce qui modifie → 403 `WRONG_ORIGIN` ; renouvellement une fois par jour au plus
-- [ ] T045 [US1] `API/access/access.controller.ts` : `GET /api/session` et `POST /api/sign-in`, dans
+- [X] T045 [US1] `API/access/access.controller.ts` : `GET /api/session` et `POST /api/sign-in`, dans
       `API/access/access.http.spec.ts`. **Rouge**, une spec par ligne du contrat : 204, 401 `SIGN_IN_REQUIRED`, 200 et son
       cookie, 409 `ALREADY_SIGNED_IN` sans toucher à la session, `returnTo` étranger → `#/`
-- [ ] T046 [US1] `GET /api/sign-in/callback` et son filtre `API/access/sign-in-callback.filter.ts`, dans
+- [X] T046 [US1] `GET /api/sign-in/callback` et son filtre `API/access/sign-in-callback.filter.ts`, dans
       `API/access/sign-in-callback.http.spec.ts`. **Rouge**, une spec par ligne du tableau du contrat, 429 et 500 compris :
       **toujours 303**, vers `WEB_ORIGIN` seulement, avec le bon sort du cookie ; retour rejoué ; deux onglets ; rien du retour
       dans les logs capturés
-- [ ] T047 [US1] Dans `infra/envs/prod/main.tf`, assertions d'abord : `SIGN_IN_PROVIDER=google`, les trois secrets attachés à l'API,
+- [X] T047 [US1] Dans `infra/envs/prod/main.tf`, assertions d'abord : `SIGN_IN_PROVIDER=google`, les trois secrets attachés à l'API,
       `WEB_ORIGIN` sur la nouvelle adresse. Retirer le CORS de `API/http/http-boundary.ts` (+ spec). Réécrire les paragraphes
       de `CLAUDE.md` et `infra/README.md` qui en parlent, et y écrire : créer le client Google, remplir les secrets, ajouter ou
       retirer un compte (**tout déconnecter avant d'en remettre un**)
@@ -247,8 +247,8 @@ lignes « PR 1 » de quickstart § 4.
 
 **Independent Test** : deux cookies reconnus ; `DELETE /api/sessions` avec l'un ; `GET /api/session` → 401 pour les deux.
 
-- [ ] T048 [P] [US3] `APP/lib/sign-out.use-case.ts` (+ spec) : cette session, ou toutes, connexions en cours comprises
-- [ ] T049 [US3] `DELETE /api/session` et `DELETE /api/sessions` dans `API/access/access.controller.ts`, prouvés dans
+- [X] T048 [P] [US3] `APP/lib/sign-out.use-case.ts` (+ spec) : cette session, ou toutes, connexions en cours comprises
+- [X] T049 [US3] `DELETE /api/session` et `DELETE /api/sessions` dans `API/access/access.controller.ts`, prouvés dans
       `API/access/sign-out.http.spec.ts`. **Rouge** : 204 et cookie effacé ; appareil déjà oublié → 204 pour la première, **401
       pour la seconde, et aucune session supprimée** ; `Origin` étranger → 403, rien de supprimé
 
