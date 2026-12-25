@@ -297,7 +297,9 @@ compte de facturation du projet, « Pick a Book », pas au projet ni à la clé.
 avec « Gemini answered 402 » dans les logs. Ils s'achètent dans la page de facturation d'AI Studio et expirent au bout
 d'un an.
 
-1. Dans AI Studio, importer le projet `pick-a-book-505922`, puis y créer la clé.
+1. Dans AI Studio, importer le projet `pick-a-book-505922`, puis y créer la clé. La limiter à l'API Gemini
+   (« Generative Language API » dans la console Google Cloud, « Identifiants ») : sans cela, elle ouvrirait aussi les
+   autres API du projet qui acceptent une clé.
 2. Lui donner sa valeur, lue au clavier pour ne pas la laisser dans l'historique du shell :
 
    ```bash
