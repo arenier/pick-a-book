@@ -33,6 +33,7 @@ COPY libs/shared/i18n/package.json libs/shared/i18n/
 COPY libs/shared/ui/package.json libs/shared/ui/
 COPY tools/bench/package.json tools/bench/
 COPY tools/db-backup/package.json tools/db-backup/
+COPY tools/site-publisher/package.json tools/site-publisher/
 RUN yarn install --immutable
 
 COPY . .

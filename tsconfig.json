@@ -47,6 +47,9 @@
     },
     {
       "path": "./libs/bibliography/domain"
+    },
+    {
+      "path": "./tools/site-publisher"
     }
   ],
   "compilerOptions": {}

@@ -99,19 +99,19 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 
 ### Publication
 
-- [ ] T014 Créer l'outil `tools/site-publisher/` sur le modèle de `tools/db-backup/` (`package.json` et ses trois tags,
+- [X] T014 Créer l'outil `tools/site-publisher/` sur le modèle de `tools/db-backup/` (`package.json` et ses trois tags,
       `tsconfig*.json`, `eslint.config.mjs`, `vitest.config.mts`, `README.md`) ; son manifeste dans les trois
       `docker/*.Dockerfile` ; `yarn nx sync`. **Aucune dépendance d'exécution** : `dist/` doit tourner seul
-- [ ] T015 `tools/site-publisher/src/lib/site-configuration.ts` (+ spec) : relais de `/api/**` vers le service Cloud Run ;
+- [X] T015 `tools/site-publisher/src/lib/site-configuration.ts` (+ spec) : relais de `/api/**` vers le service Cloud Run ;
       `/assets/**` en `public, max-age=31536000, immutable` ; la page en `no-cache` ; `frame-ancestors 'none'` et `nosniff`
       partout
-- [ ] T016 `tools/site-publisher/src/lib/publish-site.ts` (+ spec, contre un faux serveur HTTP local) : créer la version, déclarer
+- [X] T016 `tools/site-publisher/src/lib/publish-site.ts` (+ spec, contre un faux serveur HTTP local) : créer la version, déclarer
       les fichiers (SHA-256 du contenu compressé), envoyer **ceux que Google réclame**, finaliser, publier. **Rouge** : un
       fichier déjà connu n'est pas renvoyé ; un échec à une étape ne publie rien et nomme l'étape ; le jeton n'apparaît dans
       aucun message ; délai sur chaque requête
-- [ ] T017 [P] `tools/site-publisher/src/lib/moved-page.ts` (+ spec) : la page de l'ancien bucket. Elle mène à la nouvelle adresse
+- [X] T017 [P] `tools/site-publisher/src/lib/moved-page.ts` (+ spec) : la page de l'ancien bucket. Elle mène à la nouvelle adresse
       **en gardant le fragment** (un favori `#/historique/<id>` arrive au bon envoi), avec un lien visible sans JavaScript
-- [ ] T018 `tools/site-publisher/src/main.ts` : lit le site, le dossier et le jeton dans l'environnement, échoue avec la liste de ce
+- [X] T018 `tools/site-publisher/src/main.ts` : lit le site, le dossier et le jeton dans l'environnement, échoue avec la liste de ce
       qui manque
 - [ ] T019 `.github/workflows/deploy.yml` : l'outil construit dans le job `front`, **sans identité**, et transmis en artefact ; le job
       `web` publie sur Hosting, vérifie la page, ses fichiers et `/api/health` **par la nouvelle adresse**, puis remplace le
