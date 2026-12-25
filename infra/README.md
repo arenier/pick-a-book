@@ -259,6 +259,41 @@ terraform -chdir=infra/envs/prod output -raw site_origin   # l'adresse à ouvrir
 L'ancienne adresse, un bucket public (`module.static_site`), ne garde qu'une page qui mène à la nouvelle. Le workflow
 l'écrit ; `deploy:web` n'y touche pas.
 
+## Connexion Google
+
+L'API ne connaît que les comptes de la liste, et parle à Google sous l'identité d'un **client** créé à la main
+([ADR 0017](../docs/adr/0017-connexion-google-et-session-par-cookie.md)). **À faire avant le premier déploiement qui en a
+besoin** : Cloud Run refuse une révision qui cite un secret sans valeur.
+
+1. Dans la console Google Cloud du projet, « Google Auth Platform », renseigner l'application (nom, adresse de contact),
+   audience **« Externe »**, puis la passer **« En production »**. En « Test », c'est Google qui refuserait les autres comptes,
+   avec son propre écran.
+2. Y créer un client de type « Application Web », avec une seule adresse de redirection :
+   `<site_origin>/api/sign-in/callback`, où `site_origin` est la sortie Terraform du même nom. Aucune origine JavaScript.
+3. Donner leur valeur aux trois secrets. `read -rs` ne l'affiche pas et ne la laisse pas dans l'historique du terminal :
+
+   ```bash
+   for SECRET in GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET ALLOWED_ACCOUNTS; do
+     printf '%s : ' "$SECRET" && read -rs VALUE && echo &&
+       printf %s "$VALUE" | gcloud secrets versions add "$SECRET" --project=pick-a-book-505922 --data-file=-
+     unset VALUE
+   done
+   ```
+
+   `ALLOWED_ACCOUNTS` : les adresses, séparées par des virgules, **écrites comme Google les connaît** (les points d'une adresse
+   Gmail comptent ici). Gmail ou Google Workspace seulement.
+
+### Ajouter ou retirer un compte
+
+La liste est lue au démarrage. Ajouter une version de `ALLOWED_ACCOUNTS` avec la liste **entière**, puis relancer un
+déploiement (`gh workflow run deploy.yml`) : sa révision la lit.
+
+Un compte retiré perd l'accès dès que cette révision sert. **Avant de le remettre un jour, déconnecter tous les appareils** (écran « Accès ») : un
+appareil resté éteint pendant le retrait garde une session, qui rouvrirait.
+
+Une valeur refusée empêche l'API de démarrer, et l'ancienne révision continue de servir. Le message dit laquelle des adresses
+ne va pas par son rang, sans la recopier.
+
 ## Déploiement de l'API — Cloud Build
 
 `yarn deploy:api` construit l'image `apps/api` **côté serveur avec Cloud Build** (pas de démon

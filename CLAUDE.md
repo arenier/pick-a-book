@@ -18,12 +18,11 @@ Cette liste est l'index des ADR en vigueur : chaque ADR y ajoute sa ligne dans l
   [0003](docs/adr/0003-orchestration-sans-event-bus.md)
 - **Hébergement** Cloud Run + bucket (sauf le front : 0016) · [0004](docs/adr/0004-hebergement-cloud-run.md)
 - **Front et API à la même adresse** — **Firebase Hosting** sert le front et relaie `/api/**` à Cloud Run ; réponse
-  coupée à 60 s, un seul cookie relayé (`__session`), `Cache-Control` privé sur toute réponse de l'API (à construire,
-  spec 005) ·
+  coupée à 60 s, un seul cookie relayé (`__session`), `Cache-Control` privé sur toute réponse de l'API ·
   [0016](docs/adr/0016-front-et-api-a-la-meme-adresse.md)
 - **Authentification** — connexion **Google** une fois par appareil, comptes autorisés en configuration, puis session
-  de l'API gardée en base (empreinte seule) et cookie `HttpOnly` ; toute route fermée par défaut (à construire,
-  spec 005) · [0017](docs/adr/0017-connexion-google-et-session-par-cookie.md)
+  de l'API gardée en base (empreinte seule) et cookie `HttpOnly` ; toute route fermée par défaut (fermeture du
+  contenu à construire, spec 005) · [0017](docs/adr/0017-connexion-google-et-session-par-cookie.md)
 - **Reconnaissance** par VLM seul pour le MVP, derrière `ShelfScannerPort`. Le filet
   anti-hallucination est la réconciliation en aval, pas l'OCR ·
   [0005](docs/adr/0005-reconnaissance-livres-photo-etagere.md)
@@ -162,7 +161,7 @@ yarn format                        # oxfmt          (yarn format:check pour vér
 yarn api                           # démarre l'API   (http://localhost:3000/api/health)
 yarn web                           # démarre le front (http://localhost:4200)
 yarn bench                         # départage les adapters VLM (appels live, hors CI) — voir tools/bench/README.md
-yarn db:generate                   # génère les migrations Drizzle des deux contextes (recognition, bibliography) depuis leur schéma
+yarn db:generate                   # génère les migrations Drizzle des trois contextes (recognition, bibliography, access) depuis leur schéma
 docker compose up --build          # API + front + Postgres + émulateur de bucket
 
 yarn nx run-many -t lint -p api    # cibler un projet
@@ -176,7 +175,7 @@ démarrage avec la liste de ce qui manque — c'est voulu, ne pas la contourner.
 du Postgres et de l'émulateur de bucket de la stack (`docker compose up db bucket`) : l'API applique
 les migrations au démarrage, et les specs des adapters de `recognition-infrastructure` et de
 `tools/db-backup` tournent contre ces deux mêmes services (la CI les démarre aussi) ; celles de
-`bibliography-infrastructure` et de `shared-sql-migrations` n'ont besoin que du Postgres. Celles de
+`bibliography-infrastructure`, d'`access-infrastructure` et de `shared-sql-migrations` n'ont besoin que du Postgres. Celles de
 `tools/db-backup` appellent aussi `pg_dump`, `pg_restore` et `psql` du `PATH`, en **version 18 ou
 plus** (la majeure de la prod) : sans eux, `yarn check` échoue sur ce projet.
 
@@ -191,8 +190,8 @@ instance). Les deux plafonds du jour se posent aussi dans `infra/envs/prod` (`da
 Les **logs** de l'API sont structurés (`apps/api/src/logging/`, **pino** via `nestjs-pino`) : une ligne
 JSON par log, avec `severity` et `message` que Cloud Logging lit, la trace de `X-Cloud-Trace-Context`
 sous `logging.googleapis.com/trace`, et une ligne par requête (méthode, chemin, statut, durée — jamais
-ni en-têtes, ni query string, ni corps). Les clés de provider, `authorization`, `cookie` et les octets
-d'image sont **retirés** à toute profondeur, par un parcours récursif (`redactSensitive`) — pas par
+ni en-têtes, ni query string, ni corps). Les clés de provider, `authorization`, `cookie`, la session, les comptes
+autorisés et les octets d'image sont **retirés** à toute profondeur, par un parcours récursif (`redactSensitive`) — pas par
 le `redact` de pino, qui énumère un chemin par profondeur et s'arrête toujours quelque part. `NODE_ENV=development` passe par `pino-pretty`
 (en `devDependencies`, absent de l'image). Dans `apps/api`, logger avec le `Logger` de Nest, jamais `console.*` :
 c'est `useLogger` qui le route vers pino. `domain` et `application` ne connaissent aucun logger ; le
@@ -200,11 +199,18 @@ c'est `useLogger` qui le route vers pino. `domain` et `application` ne connaisse
 
 La **frontière HTTP** de l'API (`apps/api/src/http/`) est durcie une fois pour toutes les routes :
 préfixe `/api`, `Cache-Control: private, no-store` sur toute réponse (les images : `private, no-cache` et un
-`ETag`), CORS depuis `WEB_ORIGIN` (requise en production) et un **filtre d'exception global** qui uniformise
+`ETag`), aucun CORS (le front est à la même adresse) et un **filtre d'exception global** qui uniformise
 le corps des erreurs (`statusCode`, `message`, `timestamp`, `path`), respecte le statut des
 `HttpException` et répond un `500` générique — sans stack — à tout le reste, journalisé en
 `severity: ERROR`. Il ne traduit aucune erreur de domaine : c'est le rôle de chaque contexte
 ([error-policy](.claude/rules/backend/error-policy.md)).
+
+La **connexion** (`apps/api/src/access/`, spec 005) passe par Google (`SIGN_IN_PROVIDER=google`, le client et
+`ALLOWED_ACCOUNTS` requis en production) ou, en développement, par une connexion factice qui entre sous
+`dev@example.test`. L'appareil est ensuite reconnu par le cookie `__session`. `WEB_ORIGIN` est l'adresse de
+l'application : Google y ramène le navigateur, et une requête qui connecte ou déconnecte doit en venir.
+**Le contenu reste ouvert tant que les gardes ne sont posées que sur les routes d'accès** (spec 005, phase 9). Créer
+le client, remplir les secrets, ajouter ou retirer un compte : [`infra/README.md`](infra/README.md#connexion-google).
 
 La **CI** (`.github/workflows/ci.yml`) tourne sur chaque PR et push `main`, et vérifie les mêmes
 cibles que `yarn check` sur les seuls projets touchés — détail dans
@@ -229,6 +235,9 @@ libs/recognition/infrastructure/ # adapters (Gemini, Qwen, stub) derrière Shelf
 libs/bibliography/domain/        # appariement, verdict, regroupement par œuvre, ports du catalogue — zéro dépendance technique
 libs/bibliography/application/   # cascade de requêtes et use cases de la réconciliation
 libs/bibliography/infrastructure/ # adapters du catalogue (BnF SRU, stub, offline) et dépôt Drizzle des réconciliations
+libs/access/domain/              # comptes autorisés, connexion en cours, session, ports — ne connaît ni livre, ni photo
+libs/access/application/         # reconnaître un appareil, commencer et terminer une connexion, déconnecter
+libs/access/infrastructure/      # Google (OpenID Connect), connexion factice, empreintes, dépôts Drizzle des sessions
 libs/shared/result/              # contenu partagé, une lib par sujet nommé
 libs/shared/sql-migrations/      # applique les migrations d'un contexte sous un verrou consultatif — sans connaître aucune table
 libs/shared/text-match/          # normalisation + comparaison floue de chaînes (bench, réconciliation)
@@ -248,7 +257,7 @@ infra/                           # infrastructure GCP en Terraform — voir infr
 specs/                           # une spec par feature, gardée durablement (Spec Kit)
 ```
 
-`recognition` et `bibliography` sont fondés en code ; `curation` arrive avec sa première
+`recognition`, `bibliography` et `access` sont fondés en code ; `curation` arrive avec sa première
 implémentation. Les contextes se croisent uniquement dans l'orchestrateur d'`apps/api`
 (`src/orchestration/`), via des DTO de frontière. Les règles de dépendance, appliquées par les
 tags Nx et `@nx/enforce-module-boundaries`, sont dans [`module-boundaries.md`](.claude/rules/module-boundaries.md).
