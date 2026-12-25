@@ -158,7 +158,10 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
   rôle sur mesure pour Hosting, et n'en propose pas de plus étroit. Accepté : elle peut déjà remplacer tout le contenu du
   site, et le front se republie en quelques minutes.
 - Les droits des deux comptes créés par Firebase sont relevés après l'ajout, puis réduits dans `prod-identities`.
-- Le nom du site est unique au monde. **À vérifier en tout premier**, il fixe l'adresse de retour déclarée chez Google.
+- **Fait le 25/12/2026** : Firebase est ajouté. Il a créé un compte de service à lui, un site par défaut au nom du projet, qu'on
+  n'utilise pas, et activé d'autres API Firebase.
+- Le nom du site est unique au monde, et fixe l'adresse de retour déclarée chez Google. `pick-a-book` était libre le
+  25/12/2026 ; il n'est réservé qu'à la création du site.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur
   ne démarre pas. La liste des comptes autorisés est un secret elle aussi, jamais une variable Terraform.
 - Changer la liste demande une nouvelle révision du service : la configuration est lue au démarrage. Une valeur refusée au

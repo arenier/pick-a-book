@@ -54,7 +54,7 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
       `prevent_destroy`, avec un commentaire disant qu'il est définitif
 - [X] T003 Même racine, assertions d'abord : `roles/firebasehosting.admin` pour `apply` et `deploy`, `roles/firebasehosting.viewer`
       pour `plan`, et aucun droit sur Firebase lui-même pour la CI (research § 12)
-- [ ] T004 **Auteur** : relire le plan de `prod-identities`, puis l'appliquer. **L'ajout de Firebase est définitif.** Vérifier
+- [X] T004 **Auteur** : relire le plan de `prod-identities`, puis l'appliquer. **L'ajout de Firebase est définitif.** Vérifier
       aussitôt que le nom `pick-a-book` est libre (`sites.create` avec `validateOnly`, qui ne crée rien) ; s'il est pris, en
       choisir un autre avant T005
 - [ ] T005 [P] Module `infra/modules/firebase-site/` (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README` dans
