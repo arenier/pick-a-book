@@ -148,7 +148,7 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 **Checkpoint, PR 1** : `yarn check`, `infra-checker` et `docs-index-auditor` verts ; relecture à froid ; déploiement, puis les
 lignes « PR 1 » de quickstart § 4.
 
-- [ ] T025 Une fois la PR 1 déployée : vérifier que Hosting relaie `Origin`, sans code de plus. Le CORS est encore là :
+- [X] T025 Une fois la PR 1 déployée : vérifier que Hosting relaie `Origin`, sans code de plus. Le CORS est encore là :
       une requête à travers `web.app` avec l'ancienne origine reçoit `Access-Control-Allow-Origin` **si et seulement si**
       l'en-tête est passé. Vérifier aussi le 304 d'une image. Noter les deux résultats dans
       `specs/005-authentication/research.md` ; si `Origin` ne passe pas, réviser le contrat avant T044

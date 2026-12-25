@@ -66,7 +66,8 @@ cours) : une seule table est lue.
 
 `SameSite=Lax` laisse passer le retour de Google, qui est une navigation. Il n'empêche pas une page étrangère de **faire
 poser** un cookie : elle pourrait lancer une connexion et remplacer la session en place. **Les requêtes qui modifient exigent
-donc un en-tête `Origin` égal à `WEB_ORIGIN`.** **À vérifier** : que Hosting relaie bien cet en-tête, dès la PR 1.
+donc un en-tête `Origin` égal à `WEB_ORIGIN`.** Hosting relaie bien cet en-tête : vérifié en production le 25/12/2026, à
+travers `web.app`, en `GET`, `POST`, `PATCH` et `DELETE`. L'API n'y nomme l'ancienne origine que si la requête la porte.
 
 ## 6. Quatre gardes, dans cet ordre
 
@@ -97,7 +98,8 @@ pour couvrir aussi les 404.
 Ce changement part **avec la nouvelle adresse** (PR 1). Les images déjà gardées un an le sont sous l'adresse `run.app`, que
 le nouveau front ne demande plus.
 
-**À vérifier dès la PR 1** : que Hosting relaie `If-None-Match` et laisse passer le 304.
+Hosting relaie `If-None-Match` et laisse passer le 304 : vérifié en production le 25/12/2026, à travers `web.app`. La photo
+fait 86 Ko à la première vue, 0 octet à la suivante.
 
 Une page quittée puis retrouvée par « retour » peut revenir telle quelle, sans aucune requête. Le shell revérifie l'accès
 quand la page est restaurée ainsi (`pageshow`, `persisted`).
@@ -179,9 +181,9 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
   la mise en ligne, qu'on relance si elle échoue.
 - **Au premier déploiement seulement**, si la mise en ligne échoue durablement : renvoyer le trafic vers la révision précédente
   de l'API rétablit l'application à l'ancienne adresse, dont le front n'est remplacé qu'en tout dernier.
-- **À vérifier au premier déploiement** : l'identité de la CI a `run.developer` sur le seul service de l'API. Firebase demande
-  `run.viewer` pour relayer vers Cloud Run, sans dire si le droit sur le service suffit. Sinon, l'ajouter dans
-  `infra/envs/prod-identities`.
+- **Premier déploiement, le 25/12/2026** : passé du premier coup. L'ancienne adresse a été coupée environ une minute. L'identité
+  de la CI n'a aucun rôle Cloud Run au niveau du projet : `run.developer` sur le service de l'API suffit pour relayer vers lui,
+  inutile d'ajouter `run.viewer`.
 - **Après la PR 4, revenir à une version antérieure rouvrirait l'application à tous**, par `run.app` aussi. `deploy.yml` refuse
   donc tout commit qui ne contient pas la garde. Le retour par le trafic Cloud Run échappe à ce contrôle : `infra/README.md`
   l'interdit vers une révision d'avant la fermeture.
