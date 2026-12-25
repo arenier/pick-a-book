@@ -64,7 +64,7 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
 - [X] T006 Dans `infra/envs/prod/` (assertions d'abord dans `tests/prod.tftest.hcl`) : le module de T005, son nom dans
       `prod.auto.tfvars` ; les secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` et `ALLOWED_ACCOUNTS`, **créés vides** et
       lisibles par le compte de l'API, mais pas encore attachés. `WEB_ORIGIN` ne bouge pas (research § 13)
-- [ ] T007 **Sans attendre la suite** : retirer du compte `firebase-adminsdk` ses deux rôles sur le projet, dont
+- [X] T007 **Sans attendre la suite** : retirer du compte `firebase-adminsdk` ses deux rôles sur le projet, dont
       `serviceAccountTokenCreator`, par `google_project_iam_member_remove` dans `infra/envs/prod-identities/main.tf`, assertions
       d'abord. Laisser l'autre compte, géré par Google. L'écrire dans `infra/README.md`. **Auteur** pour l'application
 
