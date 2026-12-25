@@ -16,10 +16,15 @@ export function requestOf(host: ArgumentsHost): IncomingMessage {
 
 export function responseOf(host: ArgumentsHost): ServerResponse {
   const response: unknown = host.switchToHttp().getResponse();
-  if (!(response instanceof ServerResponse)) {
+  if (!isServerResponse(response)) {
     throw new TypeError('This route is not served over HTTP');
   }
   return response;
+}
+
+/** `instanceof` alone leaves the request of the response untyped. */
+function isServerResponse(value: unknown): value is ServerResponse {
+  return value instanceof ServerResponse;
 }
 
 /**

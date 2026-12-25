@@ -16,6 +16,11 @@ describe('deviceIn', () => {
       `a=1; __session=s.${secret}; b=2`,
       { kind: 'session', secret },
     ],
+    [
+      'a session beside a cookie whose name starts like it',
+      `__session2=x; __session=s.${secret}`,
+      { kind: 'session', secret },
+    ],
   ])('reads %s', (_case, header, device) => {
     expect(deviceIn(header)).toStrictEqual(device);
   });

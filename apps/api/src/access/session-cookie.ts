@@ -35,10 +35,11 @@ export function deviceIn(header: string | undefined): HeldByDevice | undefined {
     return undefined;
   }
 
-  const { kind, secret } = VALUE.exec(value)?.groups ?? {};
-  return kind === undefined || secret === undefined
+  const parts = VALUE.exec(value)?.groups;
+  const secret = parts?.['secret'];
+  return secret === undefined
     ? undefined
-    : { kind: kind === PREFIXES.session ? 'session' : 'sign-in', secret };
+    : { kind: parts?.['kind'] === PREFIXES.session ? 'session' : 'sign-in', secret };
 }
 
 /**
