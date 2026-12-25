@@ -160,7 +160,7 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
   identité n'agit que depuis `main`, dans un workflow lancé à la main.
 - **Fait le 25/12/2026** : Firebase est ajouté. Il a créé un site par défaut au nom du projet, qu'on n'utilise pas, activé d'autres
   API Firebase, et créé deux comptes de service. L'un est géré par Google. **L'autre, `firebase-adminsdk`, peut prendre l'identité
-  de tout compte de service du projet** (`serviceAccountTokenCreator`) : on ne s'en sert pas, ses droits sont à retirer (T007).
+  de tout compte de service du projet** (`serviceAccountTokenCreator`) : on ne s'en sert pas, ses deux rôles lui ont été retirés le même jour (T007).
 - Le nom du site est unique au monde, et fixe l'adresse de retour déclarée chez Google. `pick-a-book` était libre le
   25/12/2026 ; il n'est réservé qu'à la création du site.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur

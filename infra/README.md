@@ -145,6 +145,11 @@ Tous les autres restent vides, posés hors-bande avec `gcloud secrets versions a
 adresse à l'application. Le site ne sert encore rien : la publication arrive avec la suite de la
 [spec 005](../specs/005-authentication/tasks.md).
 
+En s'ajoutant, Firebase crée deux comptes de service. `gcp-sa-firebase`, géré par Google, garde son rôle.
+`firebase-adminsdk` recevait le droit d'agir au nom de tout compte de service du projet : `envs/prod-identities` lui retire ses
+deux rôles, car l'application ne se sert pas du SDK d'administration de Firebase. Pour s'en servir un jour, commencer par
+revenir sur ce retrait dans `modules/firebase-project`.
+
 Seule une config racine (`infra/envs/*/main.tf`) câble les modules entre eux — un module ne
 dépend jamais directement d'un autre.
 
