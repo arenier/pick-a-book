@@ -30,7 +30,7 @@ variable "github_environment" {
 }
 
 variable "project_roles" {
-  description = "Project-wide roles, keyed by a static name. The project is shared with other services: prefer a grant on one resource whenever the role allows it. `only_buckets_named` keeps a storage role to the buckets whose name starts with it."
+  description = "Project-wide roles, keyed by a static name. Prefer a grant on one resource whenever the role allows it. `only_buckets_named` keeps a storage role to the buckets whose name starts with it."
   type = map(object({
     role               = string
     only_buckets_named = optional(string)

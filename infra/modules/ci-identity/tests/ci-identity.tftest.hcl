@@ -67,7 +67,7 @@ run "keeps_project_wide_storage_to_the_buckets_of_one_prefix" {
 
   assert {
     condition     = google_project_iam_member.role["storage"].condition[0].expression == "!resource.type.startsWith(\"storage.googleapis.com/\") || resource.name.startsWith(\"projects/_/buckets/pick-a-book-test-\")"
-    error_message = "The project is shared, and the state bucket lives in it: storage.admin without this condition reaches both. Every storage type is covered, managed folders included: through one of them, an identity could grant itself the objects of any bucket"
+    error_message = "The state bucket lives in the project: storage.admin without this condition reaches it. Every storage type is covered, managed folders included: through one of them, an identity could grant itself the objects of any bucket"
   }
 }
 

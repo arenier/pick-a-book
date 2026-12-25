@@ -1,5 +1,6 @@
 # What only the assembly can get wrong: which identity holds what (ADR 0015).
 mock_provider "google" {}
+mock_provider "google-beta" {}
 
 variables {
   project_id           = "pick-a-book-test"
@@ -26,8 +27,8 @@ run "the_deployment_never_reads_the_state" {
   }
 
   assert {
-    condition     = local.identities.deploy.project_roles == {} && local.identities.deploy.read_secrets == []
-    error_message = "The deployment holds no project-wide role (the project is shared) and reads no secret"
+    condition     = [for grant in values(local.identities.deploy.project_roles) : grant.role] == ["roles/firebasehosting.admin"] && local.identities.deploy.read_secrets == []
+    error_message = "Publishing on Firebase Hosting is the one project-wide role the deployment holds, for want of a narrower one, and it reads no secret"
   }
 }
 
@@ -89,5 +90,44 @@ run "no_identity_reaches_the_state_of_the_identities" {
       ]
     ]))
     error_message = "A grant on the state bucket without a prefix is a grant on every state it holds"
+  }
+}
+
+run "the_ci_manages_the_site_but_never_firebase_itself" {
+  command = plan
+
+  assert {
+    condition = (
+      contains([for grant in values(local.identities.apply.project_roles) : grant.role], "roles/firebasehosting.admin") &&
+      contains([for grant in values(local.identities.plan.project_roles) : grant.role], "roles/firebasehosting.viewer")
+    )
+    error_message = "envs/prod declares the Hosting site (ADR 0016): without these roles, the CI can neither plan nor apply it"
+  }
+
+  assert {
+    condition = alltrue(flatten([
+      for identity in values(local.identities) : [
+        for grant in values(identity.project_roles) : !startswith(grant.role, "roles/firebase.")
+      ]
+    ]))
+    error_message = "Adding Firebase to a project cannot be undone: it is done here, by hand, and no identity of the CI may touch it"
+  }
+}
+
+run "the_apis_firebase_needs_are_enabled" {
+  command = plan
+
+  assert {
+    condition     = length(setsubtract(["firebase.googleapis.com", "firebasehosting.googleapis.com"], module.apis.enabled_apis)) == 0
+    error_message = "Firebase cannot be added, nor a site created, through an API that is off"
+  }
+}
+
+run "firebase_is_added_to_the_project_of_the_app" {
+  command = plan
+
+  assert {
+    condition     = module.firebase_project.project_id == var.project_id
+    error_message = "Firebase stays in a project for good: it must be the app's own"
   }
 }

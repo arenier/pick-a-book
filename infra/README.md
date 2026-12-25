@@ -53,6 +53,13 @@ API Keys) :
 export NEON_API_KEY=…
 ```
 
+Le provider `google-beta`, qui crée le site Firebase, refuse un compte personnel qui ne dit pas à quel projet compter ses
+requêtes. Depuis un poste, avant un `plan` ou un `apply` d'`envs/prod` (la CI n'en a pas besoin) :
+
+```bash
+export USER_PROJECT_OVERRIDE=true GOOGLE_BILLING_PROJECT=pick-a-book-505922
+```
+
 ## Le state
 
 Le bucket `pick-a-book-tfstate` (backend `gcs`, préfixe `prod`) a été créé **à la main, hors
@@ -71,7 +78,7 @@ terraform plan
 Pas de `-var-file` : les variables non secrètes vivent dans `prod.auto.tfvars`, que Terraform
 charge **automatiquement** (tout fichier `*.auto.tfvars` ou `terraform.tfvars`). Lancer `plan`/`apply`
 sans ce fichier chargé ferait retomber Terraform sur des **prompts interactifs** pour `project_id`,
-`region` et `neon_org_id` — le nom `*.auto.tfvars` supprime ce piège. Le secret, lui, ne passe pas
+`region`, `neon_org_id` et `web_site_id` — le nom `*.auto.tfvars` supprime ce piège. Le secret, lui, ne passe pas
 par là : `NEON_API_KEY` est lu dans l'environnement par le provider `neon` (voir *Authentification*),
 donc il **faut** l'avoir exporté, sans quoi `plan`/`apply` échoue sur `authorization key must be
 provided` — tous les providers se chargent, même pour un `apply` qui ne toucherait que du GCP.
@@ -91,7 +98,7 @@ qui touche directement la prod. Toujours relire un `plan` avant d'`apply`er :
 terraform apply
 ```
 
-`prod.auto.tfvars` est commité (non secret : `project_id`, `region`, `neon_org_id`).
+`prod.auto.tfvars` est commité (non secret : `project_id`, `region`, `neon_org_id`, `web_site_id`).
 
 ## Vérifications
 
@@ -119,10 +126,10 @@ module sans test passerait inaperçu. Elle compte les blocs `run`, pas les fichi
 infra/modules/           un module par ressource : project, bucket, static-site,
                           secret-manager, service-account, artifact-registry,
                           cloud-run-service, cloud-run-job, job-freshness-alert, neon,
-                          github-oidc, ci-identity
+                          github-oidc, ci-identity, firebase-project, firebase-site
 infra/modules/*/tests/   *.tftest.hcl — mock_provider, hermétique
 infra/envs/prod/         seul environnement à ce jour ; assemble les modules
-infra/envs/prod-identities/  les identités de la CI, appliquées à la main seulement
+infra/envs/prod-identities/  les identités de la CI et l'ajout de Firebase, appliqués à la main seulement
 infra/envs/*/tests/      *.tftest.hcl — tests de câblage entre modules
 ```
 
@@ -131,8 +138,12 @@ d'`europe-west1` — Neon tourne sur des régions AWS/Azure, pas GCP) et expose 
 sortie. `envs/prod` la câble directement dans `secret_manager` via `secret_values` : c'est la seule
 exception au principe « secrets créés vides » (issue #12, décisions, point 4) — `DATABASE_URL` est
 une sortie de ressource gérée, pas une valeur saisie à la main, et peut donc transiter par le state.
-`GEMINI_API_KEY`, `OPENROUTER_API_KEY` et `GOOGLE_BOOKS_API_KEY` restent vides, posés hors-bande avec
-`gcloud secrets versions add`.
+Tous les autres restent vides, posés hors-bande avec `gcloud secrets versions add`.
+
+**Firebase** (ADR [0016](../docs/adr/0016-front-et-api-a-la-meme-adresse.md)) est partagé entre les deux racines :
+`envs/prod-identities` l'ajoute au projet, à la main, parce que **c'est définitif** ; `envs/prod` crée le site, qui donne son
+adresse à l'application. Le site ne sert encore rien : la publication arrive avec la suite de la
+[spec 005](../specs/005-authentication/tasks.md).
 
 Seule une config racine (`infra/envs/*/main.tf`) câble les modules entre eux — un module ne
 dépend jamais directement d'un autre.
@@ -189,7 +200,10 @@ faire : modifier ou supprimer un compte de service, faire tourner un service sou
 
 Les identités de la CI vivent dans une racine à part, [`envs/prod-identities`](envs/prod-identities) :
 appliquée par la CI, elle lui permettrait de réécrire ses propres droits. **Elle s'applique toujours à la
-main**, après `envs/prod`, dont elle nomme les ressources.
+main**, après `envs/prod`, dont elle nomme les ressources. Une exception : elle ajoute aussi Firebase au projet, dont
+`envs/prod` a besoin pour créer le site. Sur un projet neuf, commencer par là, et accepter que ce soit définitif :
+`terraform apply -target=module.firebase_project` dans `envs/prod-identities`, puis `envs/prod`, puis `envs/prod-identities`
+en entier.
 
 ```bash
 # 1. Bucket d'état : versioning, et expiration des plans (7 jours) et des anciennes versions (30 jours)

@@ -42,7 +42,7 @@ run "never_disables_apis_on_destroy" {
 
   assert {
     condition     = alltrue([for s in google_project_service.this : s.disable_on_destroy == false])
-    error_message = "The project pre-exists and is shared with other services (readeck, actual-server) — destroying this module must never disable their APIs"
+    error_message = "The project pre-exists and two roots activate APIs in it — destroying one must never disable an API the other needs"
   }
 }
 
@@ -51,7 +51,7 @@ run "never_disables_dependent_services" {
 
   assert {
     condition     = alltrue([for s in google_project_service.this : s.disable_dependent_services == false])
-    error_message = "Disabling dependent services could take down unrelated, already-running services in the shared project"
+    error_message = "Disabling dependent services could take down unrelated, already-running services of the project"
   }
 }
 

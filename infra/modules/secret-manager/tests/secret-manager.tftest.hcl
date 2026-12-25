@@ -46,6 +46,11 @@ run "secret_values_creates_a_version_only_for_the_given_keys" {
     condition     = contains(keys(google_secret_manager_secret_version.this), "DATABASE_URL")
     error_message = "The version created must be for DATABASE_URL, the key passed in secret_values"
   }
+
+  assert {
+    condition     = toset(output.filled_secret_ids) == toset(["DATABASE_URL"])
+    error_message = "filled_secret_ids is what lets a root config prove that no other secret reaches the state"
+  }
 }
 
 run "no_version_created_for_secrets_without_a_value" {

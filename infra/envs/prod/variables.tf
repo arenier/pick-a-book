@@ -51,3 +51,8 @@ variable "google_books_key_has_value" {
   type        = bool
   default     = false
 }
+
+variable "web_site_id" {
+  description = "Name of the Firebase Hosting site, hence the address of the app: https://<web_site_id>.web.app (ADR 0016). Unique across all of Firebase Hosting."
+  type        = string
+}
