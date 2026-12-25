@@ -24,14 +24,17 @@ export interface HostingAccess {
   readonly timeoutMs?: number;
 }
 
-export interface Publication {
+export interface PreparedVersion {
+  /** The name Google gives it: `sites/<site>/versions/<id>`. */
   readonly version: string;
   readonly files: number;
   /** How many of them Google did not have yet. */
   readonly sent: number;
 }
 
-/** A publication that stopped before the release: the site still serves its previous version. */
+const VERSION_NAME = /^sites\/(?<site>[a-z0-9-]+)\/versions\/[\w-]+$/u;
+
+/** A step that Google refused, or never answered. What is online has not changed. */
 export class PublicationFailed extends Error {
   constructor(step: string, reason: string) {
     super(`could not ${step}: ${reason}`);
@@ -40,13 +43,13 @@ export class PublicationFailed extends Error {
 }
 
 /**
- * Publishes a site as one version, through the REST API of Firebase Hosting
- * (https://firebase.google.com/docs/hosting/api-deploy). The version is made, told every file it
- * holds, sent those Google does not have, closed, then released: online at once, or not at all.
+ * Hands a site over as one version, through the REST API of Firebase Hosting
+ * (https://firebase.google.com/docs/hosting/api-deploy): the version is made, told every file it
+ * holds, sent those Google does not have, then closed. Nothing is online until `releaseVersion`.
  *
  * A version left unfinished by a failure is never served, and Google drops it after twelve hours.
  */
-export async function publishSite(site: Site, access: HostingAccess): Promise<Publication> {
+export async function prepareVersion(site: Site, access: HostingAccess): Promise<PreparedVersion> {
   const ask = requesterWith(access);
   const root = access.apiRoot ?? HOSTING_API;
   const packed = pack(site.files);
@@ -76,14 +79,22 @@ export async function publishSite(site: Site, access: HostingAccess): Promise<Pu
   await ask('finalize the version', 'PATCH', `${root}/${version}?update_mask=status`, {
     status: 'FINALIZED',
   });
-  await ask(
-    'release the version',
-    'POST',
-    `${root}/sites/${site.site}/releases?versionName=${encodeURIComponent(version)}`,
-    {},
-  );
 
   return { version, files: site.files.size, sent: required.length };
+}
+
+/** Puts a prepared version online, whole and at once. */
+export async function releaseVersion(version: string, access: HostingAccess): Promise<void> {
+  const site = VERSION_NAME.exec(version)?.groups?.['site'];
+  if (site === undefined) {
+    throw new TypeError(`${JSON.stringify(version)} names no version of a site`);
+  }
+  await requesterWith(access)(
+    'release the version',
+    'POST',
+    `${access.apiRoot ?? HOSTING_API}/sites/${site}/releases?versionName=${encodeURIComponent(version)}`,
+    {},
+  );
 }
 
 /** Google names a file by the hash of its compressed bytes, and takes those same bytes. */

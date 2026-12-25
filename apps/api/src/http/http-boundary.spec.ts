@@ -54,6 +54,18 @@ describe('applyHttpBoundary, prefix', () => {
   });
 });
 
+// A photo is served in the type its sender declared (docs/tech-debt): a browser that guessed another
+// could run what it holds.
+describe('applyHttpBoundary, types', () => {
+  const request = aHardenedApi();
+
+  it.each(['/api/ping', '/api/nowhere'])('has no browser guess the type of %s', async (path) => {
+    const response = await request({}, path);
+
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+  });
+});
+
 // specs/005-authentication, FR-016: an answer kept by the browser or by the shared address would
 // outlive the session that was allowed to read it.
 describe('applyHttpBoundary, cache', () => {
@@ -71,7 +83,7 @@ describe('applyHttpBoundary, cache', () => {
   });
 });
 
-// ADR 0004: the front is a second service, on its own origin. A browser asks first — the
+// A front served from another origin than the API, as the one of the old address still is. A browser asks first — the
 // preflight — and only sends the call if the answer names its origin.
 describe('applyHttpBoundary, CORS', () => {
   const request = aHardenedApi();

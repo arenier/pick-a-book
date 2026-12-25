@@ -32,7 +32,7 @@ La limite de requêtes compte la source par le **dernier** élément de `X-Forwa
 vue, qu'un client ne peut pas forger. La spec `throttling.http.spec.ts` le prouve contre Express
 seul, pas contre le front de Cloud Run.
 
-**À faire** : sur la révision déployée, envoyer 11 `POST /shelf-photos/{id}/scan` avec un
+**À faire** : sur la révision déployée, envoyer 11 `POST /api/shelf-photos/{id}/scan` à l'adresse `run.app`, avec un
 `X-Forwarded-For` différent à chaque requête ; la 11ᵉ doit répondre 429 — `trust proxy` compte la
 source réelle, pas celle qu'on écrit. Noter le résultat dans `specs/002-upload-history/research.md`
 §9.

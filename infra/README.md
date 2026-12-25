@@ -142,8 +142,7 @@ Tous les autres restent vides, posés hors-bande avec `gcloud secrets versions a
 
 **Firebase** (ADR [0016](../docs/adr/0016-front-et-api-a-la-meme-adresse.md)) est partagé entre les deux racines :
 `envs/prod-identities` l'ajoute au projet, à la main, parce que **c'est définitif** ; `envs/prod` crée le site, qui donne son
-adresse à l'application. Le site ne sert encore rien : la publication arrive avec la suite de la
-[spec 005](../specs/005-authentication/tasks.md).
+adresse à l'application. Le déploiement y publie le front ([plus bas](#front-appsweb--firebase-hosting)).
 
 En s'ajoutant, Firebase crée deux comptes de service. `gcp-sa-firebase`, géré par Google, garde son rôle.
 `firebase-adminsdk` recevait le droit d'agir au nom de tout compte de service du projet : `envs/prod-identities` lui retire ses
@@ -186,8 +185,8 @@ et Terraform refuse celui dont l'état a changé depuis : relancer alors l'étap
 - **API, job et front** : redéployer un commit plus ancien de `main`, dont l'image existe déjà.
   L'infrastructure, elle, reste celle de `main`. Si Terraform a des changements, le nom du plan porte
   ce commit : le second lancement le déploie bien. **Un commit d'avant l'adresse unique (ADR 0016) est refusé** : son
-  API ne répond pas sous `/api`, que l'adresse de l'application relaie seul. Renvoyer le trafic vers une révision
-  aussi ancienne couperait l'application de la même façon.
+  API ne répond pas sous `/api`, que l'adresse de l'application relaie seul. Pour la même raison, ne pas renvoyer le trafic
+  vers une révision aussi ancienne.
 
   ```bash
   gh workflow run deploy.yml -f sha=<commit>

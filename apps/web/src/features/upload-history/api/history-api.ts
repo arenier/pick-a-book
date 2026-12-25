@@ -15,6 +15,9 @@ const PAGE_SIZE = 20;
  */
 const RESCAN_TIMEOUT_MS = 120_000;
 
+/** How long one read of a lost analysis is waited for: a silent one must not use up the rest. */
+const LOST_READ_TIMEOUT_MS = 10_000;
+
 /**
  * One page of the history, newest first (`GET /shelf-photos`, specs/002-upload-history, contracts
  * §1). Resolves with the entries or the kind of failure — never rejects, and never a sentence: the
@@ -71,7 +74,13 @@ export async function rescanShelfScan(id: string, options: ApiOptions = {}): Pro
   const answer = await ask(options, `${path}/scan`, { method: 'POST' }, deadline);
   if (isLost(answer)) {
     return awaitLostRescan(
-      async () => ask(options, path, {}, deadline),
+      async () =>
+        ask(
+          options,
+          path,
+          {},
+          AbortSignal.any([deadline, timeoutOf(options, LOST_READ_TIMEOUT_MS)]),
+        ),
       deadline,
       options.pause ?? pauseFor,
     );

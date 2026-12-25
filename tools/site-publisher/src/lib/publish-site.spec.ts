@@ -6,7 +6,7 @@ import {
   type HostingServer,
   TOKEN,
 } from '../testing/a-hosting-server.js';
-import { type HostingAccess, publishSite } from './publish-site.js';
+import { type HostingAccess, prepareVersion, releaseVersion } from './publish-site.js';
 
 const configuration = { headers: [], rewrites: [] };
 const files = new Map([
@@ -25,13 +25,11 @@ function aHosting() {
   return async (script: HostingScript = {}, access: Partial<HostingAccess> = {}) => {
     const server = await aHostingServer(script);
     servers.push(server);
-    const publish = async () =>
-      publishSite(
-        { site: 'a-site', files, configuration },
-        { token: TOKEN, apiRoot: server.apiRoot, timeoutMs: 5000, ...access },
-      );
+    const hosting = { token: TOKEN, apiRoot: server.apiRoot, timeoutMs: 5000, ...access };
+    const prepare = async () => prepareVersion({ site: 'a-site', files, configuration }, hosting);
+    const publish = async () => releaseVersion((await prepare()).version, hosting);
 
-    return { server, publish };
+    return { server, prepare, publish, hosting };
   };
 }
 
@@ -43,13 +41,15 @@ const refusing = (request: RegExp, message = 'not allowed'): HostingScript => ({
   refuse: (received) => (request.test(received) ? { status: 403, message } : undefined),
 });
 
-describe('publishSite', () => {
+// The deployment prepares the site before it touches the API, and releases it after: whatever can
+// be refused is refused while production is whole.
+describe('prepareVersion', () => {
   const publishedOn = aHosting();
 
-  it('publishes every file, under its path, as one version', async () => {
-    const { server, publish } = await publishedOn();
+  it('hands every file over, under its path, and closes the version', async () => {
+    const { server, prepare } = await publishedOn();
 
-    await expect(publish()).resolves.toStrictEqual({
+    await expect(prepare()).resolves.toStrictEqual({
       version: 'sites/a-site/versions/v1',
       files: 2,
       sent: 2,
@@ -60,21 +60,52 @@ describe('publishSite', () => {
       '/assets/index-abc.js': 'the script',
     });
     expect(server.configuration).toStrictEqual({ config: configuration });
-    expect(server.released).toBe('sites/a-site/versions/v1');
+    expect(server.finalized).toBe(true);
+  });
+
+  it('puts nothing online', async () => {
+    const { server, prepare } = await publishedOn();
+
+    await prepare();
+
+    expect(server.released).toBeUndefined();
   });
 
   it('does not send again a file Google already has', async () => {
-    const { server, publish } = await publishedOn({ known: () => true });
+    const { server, prepare } = await publishedOn({ known: () => true });
 
-    await expect(publish()).resolves.toMatchObject({ files: 2, sent: 0 });
+    await expect(prepare()).resolves.toMatchObject({ files: 2, sent: 0 });
 
     expect(server.received.size).toBe(0);
-    expect(server.released).toBe('sites/a-site/versions/v1');
+    expect(server.finalized).toBe(true);
   });
 });
 
+describe('releaseVersion', () => {
+  const publishedOn = aHosting();
+
+  it('puts the prepared version online', async () => {
+    const { server, publish } = await publishedOn();
+
+    await publish();
+
+    expect(server.released).toBe('sites/a-site/versions/v1');
+  });
+
+  // It comes from the output of another job.
+  it.each(['', 'v1', 'sites/a-site/versions/', 'sites/a/versions/v1?x=y'])(
+    'refuses %j, which names no version',
+    async (version) => {
+      const { server, hosting } = await publishedOn();
+
+      await expect(releaseVersion(version, hosting)).rejects.toThrow('names no version');
+      expect(server.requests).toStrictEqual([]);
+    },
+  );
+});
+
 // Google refuses the token of a person that names no project; the one of a service account has its own.
-describe('publishSite, the project it is counted against', () => {
+describe('a request, the project it is counted against', () => {
   const publishedOn = aHosting();
 
   it('is named on every request when there is one', async () => {
@@ -94,7 +125,7 @@ describe('publishSite, the project it is counted against', () => {
   });
 });
 
-describe('publishSite, failing', () => {
+describe('prepareVersion and releaseVersion, failing', () => {
   const publishedOn = aHosting();
 
   // The previous version stays online until a release: a failure before it changes nothing.
@@ -115,7 +146,7 @@ describe('publishSite, failing', () => {
   });
 });
 
-describe('publishSite, saying why', () => {
+describe('a failure, saying why', () => {
   const publishedOn = aHosting();
 
   it('never repeats the token, even when the answer does', async () => {

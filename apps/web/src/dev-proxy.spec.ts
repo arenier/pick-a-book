@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { apiProxy } from './dev-proxy';
 
@@ -7,10 +7,6 @@ import { apiProxy } from './dev-proxy';
  * the front asks the same relative path everywhere.
  */
 describe('apiProxy', () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
   it('relays /api to the API of the machine by default', () => {
     expect(apiProxy({})).toStrictEqual({ '/api/': { target: 'http://localhost:3000' } });
   });

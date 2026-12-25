@@ -4,17 +4,23 @@ Publie le front sur **Firebase Hosting** ([ADR 0016](../../docs/adr/0016-front-e
 [spec 005](../../specs/005-authentication/research.md) § 11). Le workflow de déploiement le lance ; l'exploitation est
 dans [`infra/README.md`](../../infra/README.md#front-appsweb--firebase-hosting).
 
-## Ce que fait une exécution
+## Deux temps
+
+`main.js prepare` remet le site à Google sans le mettre en ligne :
 
 1. Crée une version avec sa configuration : `/api/**` relayé vers Cloud Run, les en-têtes de cache et de sécurité.
 2. Déclare **tous** les fichiers du site, par leur empreinte.
-3. Envoie ceux que Google n'a pas encore.
-4. Ferme la version, puis la publie : elle est en ligne d'un bloc.
+3. Envoie ceux que Google n'a pas encore, puis ferme la version.
 
-Une étape qui échoue arrête tout et donne son nom. Rien n'est alors publié, et le site garde sa version précédente. Un
-dossier sans `index.html` est refusé : une version remplace le site entier.
+`main.js release <version>` met en ligne cette version, d'un bloc.
+
+**Le déploiement prépare avant de remplacer l'API, et publie après.** Une fois l'API remplacée, l'ancien front peut ne plus lui
+correspondre : tout ce que Hosting peut refuser doit l'être avant. Une étape qui échoue arrête tout et donne son nom, sans
+rien changer en ligne. Un dossier sans `index.html` est refusé : une version remplace le site entier.
 
 ## Configuration
+
+`release` ne lit que les deux dernières.
 
 | Variable | Rôle |
 |---|---|

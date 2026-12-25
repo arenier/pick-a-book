@@ -17,6 +17,9 @@ const STORE_TIMEOUT_MS = 180_000;
  */
 const SCAN_TIMEOUT_MS = 120_000;
 
+/** How long one read of a lost analysis is waited for: a silent one must not use up the rest. */
+const LOST_READ_TIMEOUT_MS = 10_000;
+
 export interface SubmitOptions {
   readonly fetch?: typeof fetch;
   /** Gives the signal that ends a wait of `ms`; injected by the specs, the browser's otherwise. */
@@ -84,7 +87,8 @@ async function scanStoredPhoto(id: string, options: SubmitOptions): Promise<Uplo
   }
   if (isLost(scanned)) {
     const end = await awaitLostScan(
-      async () => ask(send, url, {}, deadline),
+      async () =>
+        ask(send, url, {}, AbortSignal.any([deadline, timeoutOf(options, LOST_READ_TIMEOUT_MS)])),
       deadline,
       options.pause ?? pauseFor,
     );

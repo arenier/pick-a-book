@@ -115,7 +115,7 @@ US2 est livrée en dernier, bien que P1 : la fermer avant les écrans couperait 
       qui manque
 - [X] T019 `.github/workflows/deploy.yml` : l'outil construit dans le job `front`, **sans identité**, et transmis en artefact ; le job
       `web` publie sur Hosting, vérifie la page, ses fichiers et `/api/health` **par la nouvelle adresse**, puis remplace le
-      contenu de l'ancien bucket par la page de T017. Santé de l'API sous `/api`. L'étape `Resolve the commits` refuse un
+      contenu de l'ancien bucket par la page de T017. **Le site est préparé avant de remplacer l'API**, et mis en ligne après (research § 13). Santé de l'API sous `/api`. L'étape `Resolve the commits` refuse un
       commit sans `tools/site-publisher`, qui n'aurait pas `/api`. Adresse du déploiement GitHub à jour
 - [X] T020 [P] Jumeaux : `infra/README.md` (mise en service, retour arrière, secours local), `package.json` (`deploy:web`),
       `README.md`, `.env.example`, les paragraphes de `CLAUDE.md` sur l'hébergement du front, les commandes `curl` des

@@ -19,8 +19,8 @@ const PRIVATE_BY_DEFAULT = 'private, no-store';
  * controller (ADR 0003: the app assembles, it carries no rule).
  *
  * - the prefix every route is under;
- * - `Cache-Control`, private and never kept unless a route says better: written before the routing,
- *   so that a 404, a refusal or a failure carries it too;
+ * - `Cache-Control`, private and never kept unless a route says better, and `nosniff`: written before
+ *   the routing, so that a 404, a refusal or a failure carries them too;
  * - CORS — for a front served from another origin than the API. The shared address has no use for
  *   it, but the front of the old address still runs until the new one is published. The origin
  *   comes from the validated configuration, never from `process.env` read again;
@@ -38,6 +38,7 @@ export function applyHttpBoundary(
   app.setGlobalPrefix(API_PREFIX);
   app.use((_request: unknown, response: HeaderWritable, next: () => void) => {
     response.setHeader('Cache-Control', PRIVATE_BY_DEFAULT);
+    response.setHeader('X-Content-Type-Options', 'nosniff');
     next();
   });
   // Express tags every JSON answer by default: on an answer that nobody keeps, a tag is of no use.

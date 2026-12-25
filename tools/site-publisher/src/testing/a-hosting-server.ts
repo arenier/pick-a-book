@@ -59,6 +59,7 @@ export class HostingServer {
   released: string | undefined;
   /** The projects the requests were counted against, once each; `undefined` when none was named. */
   readonly quotaProjects = new Set<unknown>();
+  finalized = false;
   private listing: Record<string, string> = {};
   private readonly http: Server;
   private origin = '';
@@ -136,9 +137,12 @@ export class HostingServer {
       return this.receive(request.slice(request.lastIndexOf('/') + 1), body);
     }
     if (request === `PATCH /v1beta1/${VERSION}?update_mask=status`) {
-      return { name: VERSION, status: 'FINALIZED' };
+      return this.finalize();
     }
     if (request.startsWith('POST /v1beta1/sites/a-site/releases?versionName=')) {
+      if (!this.finalized) {
+        throw new TypeError('the version is not finalized');
+      }
       this.released = decodeURIComponent(request.slice(request.indexOf('=') + 1));
       return { name: 'sites/a-site/releases/r1' };
     }
@@ -154,6 +158,17 @@ export class HostingServer {
       ...(required.length === 0 ? {} : { uploadRequiredHashes: required }),
       uploadUrl: `${this.origin}/upload/${VERSION}/files`,
     };
+  }
+
+  private finalize(): object {
+    const missing = Object.values(this.listing).filter(
+      (hash) => this.script.known?.(hash) !== true && !this.received.has(hash),
+    );
+    if (missing.length > 0) {
+      throw new TypeError(`${missing.length} files were never sent`);
+    }
+    this.finalized = true;
+    return { name: VERSION, status: 'FINALIZED' };
   }
 
   private receive(hash: string, body: Buffer): object {

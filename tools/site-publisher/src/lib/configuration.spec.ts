@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { loadConfiguration } from './configuration.js';
+import { loadAccess, loadConfiguration } from './configuration.js';
 
 const complete = {
   HOSTING_SITE: 'a-site',
@@ -16,15 +16,14 @@ describe('loadConfiguration', () => {
       site: 'a-site',
       folder: 'front',
       api: { name: 'an-api', region: 'europe-west1' },
-      token: 'a-token',
-      quotaProject: undefined,
+      access: { token: 'a-token', quotaProject: undefined },
     });
   });
 
   it('reads the project a person publishes for, which the deployment has no need of', () => {
-    expect(loadConfiguration({ ...complete, GOOGLE_QUOTA_PROJECT: 'a-project' }).quotaProject).toBe(
-      'a-project',
-    );
+    expect(
+      loadAccess({ GOOGLE_ACCESS_TOKEN: 'a-token', GOOGLE_QUOTA_PROJECT: 'a-project' }),
+    ).toStrictEqual({ token: 'a-token', quotaProject: 'a-project' });
   });
 
   it('names everything that is missing, at once', () => {

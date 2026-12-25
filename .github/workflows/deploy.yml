@@ -376,7 +376,7 @@ jobs:
 
   # Goes ahead on an empty plan, or once the plan that was read is applied; never while one waits.
   release:
-    name: Release the API and the backup job
+    name: Prepare the site, release the API and the backup job
     needs: [freeze, plan, apply, image, front]
     if: >-
       !cancelled() &&
@@ -386,17 +386,49 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      contents: read
       id-token: write # Workload Identity Federation
     environment:
       name: prod-deploy
       deployment: false
+    outputs:
+      site_version: ${{ steps.site.outputs.version }}
     env:
       SHA: ${{ needs.freeze.outputs.sha }}
     steps:
+      # The pinned Node alone: this job installs no package.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.freeze.outputs.sha }}
+          sparse-checkout: mise.toml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.9.15 # as in ci.yml
+          install_args: node
+
+      # One folder per artifact: front/, moved/, publisher/.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
           service_account: pick-a-book-ci-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      # Before the API: once it is replaced, the front online no longer matches it. Whatever Hosting
+      # can refuse, the relay to Cloud Run or a file, is refused here, with production untouched.
+      - name: Prepare the site, without putting it online
+        id: site
+        env:
+          SITE_FOLDER: front
+        run: |
+          set -euo pipefail
+          GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)
+          export GOOGLE_ACCESS_TOKEN
+          version=$(node publisher/main.js prepare)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       # Fails when the new revision does not start; the previous one then keeps the traffic.
       - name: Deploy the API
@@ -429,6 +461,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      contents: read
       id-token: write # Workload Identity Federation
     environment:
       name: prod-deploy
@@ -456,22 +489,22 @@ jobs:
           service_account: pick-a-book-ci-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
 
       # Online as a whole or not at all: a failure leaves the previous version.
-      - name: Publish the site
+      - name: Put the prepared site online
         env:
-          SITE_FOLDER: front
+          SITE_VERSION: ${{ needs.release.outputs.site_version }}
         run: |
           set -euo pipefail
           GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)
           export GOOGLE_ACCESS_TOKEN
-          node publisher/main.js
+          node publisher/main.js release "$SITE_VERSION"
 
-      # A release takes a few seconds to reach every edge.
+      # A release takes a few seconds to reach every edge, which serves the previous page until then,
+      # or a 404 the first time.
       - name: The address serves the page just published
         run: |
           set -euo pipefail
-          for attempt in 1 2 3 4 5 6; do
-            curl --silent --show-error --fail --retry 3 --output served.html "$SITE_ORIGIN/"
-            if cmp --silent served.html front/index.html; then
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if curl --silent --show-error --fail --max-time 20 --output served.html "$SITE_ORIGIN/" && cmp --silent served.html front/index.html; then
               exit 0
             fi
             sleep 10
@@ -485,7 +518,7 @@ jobs:
           set -euo pipefail
           files=$(grep -oE '(src|href)="/[^"]+"' front/index.html | sed -E 's/^[a-z]+="(.*)"$/\1/')
           for file in $files; do
-            curl --silent --show-error --fail --retry 3 --output /dev/null "$SITE_ORIGIN$file"
+            curl --silent --show-error --fail --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 --output /dev/null "$SITE_ORIGIN$file"
           done
 
       # Google does not document what a path that matches several rules gets: read, not assumed.
@@ -493,8 +526,8 @@ jobs:
         run: |
           set -euo pipefail
           script=$(grep -oE '/assets/[^"]+\.js' front/index.html | head -n 1)
-          curl --silent --show-error --fail --retry 3 --head "$SITE_ORIGIN/" > page.txt
-          curl --silent --show-error --fail --retry 3 --head "$SITE_ORIGIN$script" > script.txt
+          curl --silent --show-error --fail --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 --head "$SITE_ORIGIN/" > page.txt
+          curl --silent --show-error --fail --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 --head "$SITE_ORIGIN$script" > script.txt
           fail=0
           expect() { grep -qi "^$2" "$1" || { echo "::error::$1 lacks the header: $2"; fail=1; }; }
           for answer in page.txt script.txt; do

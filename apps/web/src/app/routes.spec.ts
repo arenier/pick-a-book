@@ -4,7 +4,7 @@ import { hrefFor, parseRoute } from './routes';
 
 const anId = '1f9c2e3a-4b5d-4e6f-8a7b-9c0d1e2f3a4b';
 
-// The front is served from a static bucket, with no rewrite of URLs: the screen is read from the
+// The front is one static page, served with no rewrite of URLs: the screen is read from the
 // fragment, which the server never sees (specs/002-upload-history, research.md §2).
 describe('parseRoute', () => {
   it.each(['', '#', '#/'])('reads %p as the upload screen', (hash) => {

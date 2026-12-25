@@ -54,7 +54,7 @@ export interface Environment {
    */
   readonly dailyScanLimit: number;
   readonly dailyUploadLimit: number;
-  /** Origin of the frontend, the one CORS lets through (ADR 0004: two origins). */
+  /** Origin of the frontend, the one CORS lets through. */
   readonly webOrigin: string;
   /**
    * The GCP project the API runs in. Optional: it only lets a log line name its trace by the

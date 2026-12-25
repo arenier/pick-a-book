@@ -18,9 +18,9 @@ const load = (overrides: NodeJS.ProcessEnv = {}) =>
   loadEnvironment({ ...production, ...overrides });
 
 describe('loadEnvironment, WEB_ORIGIN in production', () => {
-  // In production the front is a second Cloud Run service on its own origin (ADR 0004): with
-  // no origin configured, every browser call would fail as an opaque CORS error, seen only
-  // after the deploy. The boot fails instead, naming the variable, like any other required one.
+  // Only the deployment knows where its front is: with no origin configured, a front served from
+  // another address than the API would fail as an opaque CORS error, seen only after the deploy. The
+  // boot fails instead, naming the variable, like any other required one.
   it('requires WEB_ORIGIN in production, naming it', () => {
     expect(() => load({ WEB_ORIGIN: undefined })).toThrow(InvalidEnvironment);
     expect(() => load({ WEB_ORIGIN: undefined })).toThrow(/WEB_ORIGIN is required/u);

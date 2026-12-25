@@ -29,6 +29,7 @@ async function submittedTo(
 ) {
   const requests: string[] = [];
   const pauses: number[] = [];
+  const waits: number[] = [];
   const deadline = new AbortController();
   let reads = 0;
 
@@ -45,7 +46,11 @@ async function submittedTo(
       reads += 1;
       return (details.at(reads - 1) ?? details.at(-1) ?? running)();
     },
-    timeout: () => deadline.signal,
+    // Only the wait for the analysis runs out; a read has its own.
+    timeout: (ms) => {
+      waits.push(ms);
+      return ms === 120_000 ? deadline.signal : new AbortController().signal;
+    },
     pause: async (ms) => {
       pauses.push(ms);
       if (pauses.length === patience) {
@@ -54,12 +59,12 @@ async function submittedTo(
     },
   });
 
-  return { state, pauses, requests };
+  return { state, pauses, requests, waits };
 }
 
 // specs/005-authentication, FR-018: the address cuts an answer at sixty seconds, the analysis goes on.
 describe('submitShelfPhoto, when the answer of the analysis is lost', () => {
-  it.each([502, 504])('waits for its end, and shows the books (%i)', async (status) => {
+  it.each([502, 503, 504])('waits for its end, and shows the books (%i)', async (status) => {
     const { state, pauses } = await submittedTo(cutAt(status), [running, running, completed]);
 
     expect(state).toStrictEqual({
@@ -82,6 +87,16 @@ describe('submitShelfPhoto, when the answer of the analysis is lost', () => {
     ]);
   });
 
+  // FR-004 of specs/001-photo-upload: two minutes in all, not two more once the answer is lost.
+  it('waits for the analysis two minutes in all, and for each read ten seconds', async () => {
+    const { waits } = await submittedTo(cutAt(504), [running, completed]);
+
+    expect(waits).toStrictEqual([180_000, 120_000, 10_000, 10_000]);
+  });
+});
+
+// Whatever the reads say, the wait has an exit (`loading-states.md`).
+describe('submitShelfPhoto, when the lost analysis does not end well', () => {
   it('blames the recognition service once the analysis has failed', async () => {
     const failed = detail({ outcome: 'failed', analysing: false });
 
