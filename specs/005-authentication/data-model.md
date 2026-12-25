@@ -16,8 +16,8 @@ Contexte `access`. Rien n'y connaît un livre, une photo ou le propriétaire du 
 
 | Port | Méthodes | Échec déclaré |
 |---|---|---|
-| `SessionRepositoryPort` | `find`, `save`, `touch`, `delete`, `deleteAll` | aucun : une base en panne rejette |
-| `SignInAttemptRepositoryPort` | `save`, `consume`, `deleteExpired` | aucun |
+| `SessionRepositoryPort` | `find`, `save`, `touch`, `delete`, `deleteAll`, `deleteExpired` | aucun : une base en panne rejette |
+| `SignInAttemptRepositoryPort` | `save`, `consume(id, state)`, `deleteExpired` | aucun |
 | `IdentityProviderPort` | `authorizationUrl(attempt)`, `identify(callback, attempt)` → adresse vérifiée | `IdentityProviderUnavailable`, `IdentityNotProven` |
 | `SecretsPort` | `generate()`, `fingerprint(secret)`, `accountFingerprint(secret, email)` | aucun |
 
@@ -25,7 +25,7 @@ Contexte `access`. Rien n'y connaît un livre, une photo ou le propriétaire du 
 
 | Use case | Rôle | Échecs |
 |---|---|---|
-| `RecogniseDevice` | Identifiant → session valide, à renouveler ou non | `DeviceNotRecognised` |
+| `RecogniseDevice` | Identifiant → session valide, à renouveler ou non ; supprime celle d'un compte retiré | `DeviceNotRecognised` |
 | `StartSignIn` | Crée la connexion en cours, rend l'adresse de Google | aucun |
 | `CompleteSignIn` | Consomme la connexion, identifie le compte, ouvre la session | `SignInExpired`, `AccountNotAllowed`, `IdentityProviderUnavailable`, `IdentityNotProven` |
 | `SignOut` | Ferme cette session, ou toutes | aucun |
@@ -60,7 +60,7 @@ Les données des deux tables sont exclues de la sauvegarde.
 | `checking { known: true }` | Le contenu demandé, l'envoi utilisable |
 | `checking { known: false }` | « Ouverture de l'application… » |
 | `open` | L'application |
-| `closed { notice? }` | La connexion ; `notice` : `refused`, `unavailable`, `expired`, `signedOut`, `signedOutEverywhere` |
+| `closed { notice? }` | La connexion ; `notice` : `refused`, `unavailable` (Google), `expired`, `offline`, `rateLimited`, `failed` (l'API), `signedOut`, `signedOutEverywhere` |
 | `unreachable { known }` | Appareil connu : l'envoi. Sinon : le message réseau et « Réessayer » |
 
 Dans le navigateur, jamais une preuve d'accès :

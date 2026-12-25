@@ -34,16 +34,19 @@ Elle dit si l'appareil est reconnu. 204 : il l'est. 401 `SIGN_IN_REQUIRED` : il 
 
 ## `GET /api/sign-in/callback` — ouverte
 
-L'adresse où Google ramène le navigateur. Elle répond **toujours 303** vers le front, jamais une page d'erreur.
+L'adresse où Google ramène le navigateur. Elle répond **toujours 303** vers le front, jamais une page d'erreur :
+un filtre propre à cette route traduit aussi la limite atteinte (429) et la panne (500), un test pour chacun.
 
 | Cas | Destination | Cookie |
 |---|---|---|
 | Compte autorisé | `/{returnTo}` | Nouvelle session |
 | Appareil déjà reconnu (page rechargée) | `/#/` | Inchangé |
 | L'utilisateur a renoncé | `/{returnTo}` | Effacé |
-| Compte non autorisé, ou adresse non vérifiée | `/?signin=refused{returnTo}` | Effacé |
+| Compte non autorisé, adresse non vérifiée, ou ni Gmail ni Workspace | `/?signin=refused{returnTo}` | Effacé |
 | Google muet ou en erreur | `/?signin=unavailable{returnTo}` | Effacé |
-| Connexion inconnue, périmée, déjà servie, ou preuve incohérente | `/?signin=expired#/` | Effacé |
+| Connexion inconnue, périmée ou déjà servie, ou `state` d'une autre | `/?signin=expired#/` | Inchangé |
+| Preuve incohérente (`nonce`, émetteur, destinataire, expiration) | `/?signin=expired#/` | Effacé |
+| Limite atteinte, base en panne | `/?signin=failed#/` | Inchangé |
 
 Le front lit `signin`, puis le retire de l'adresse. Toute autre valeur est ignorée.
 
@@ -61,5 +64,6 @@ Inchangée, hors son préfixe. Non comptée par la limite.
 
 ## Ajout à la spec 002 : `GET /api/shelf-photos/{id}`
 
-Un champ de plus, `analysing` (booléen) : une analyse de cet envoi est en cours, `outcome` ne parle alors que de la
+Un champ de plus, `analysing` (booléen) : une analyse de cet envoi est ouverte depuis moins de 5 minutes, la durée de son bail ;
+`outcome` ne parle alors que de la
 précédente. Le front s'en sert quand la réponse d'une analyse s'est perdue (research § 8).

@@ -18,8 +18,10 @@ changer de compte après un refus. Délai : 10 secondes par échange.
 **Raison** : `state`, `nonce`, PKCE, émetteur, destinataire et expiration sont autant de contrôles dont l'oubli ne se voit
 pas. Mieux vaut un code relu par d'autres. La seule liste à nous est celle des comptes, avec `email_verified` exigé.
 
-**À vérifier au premier test** : la configuration sans découverte et l'injection de `fetch`, que son README ne décrit pas. Si
-l'une manque, écrire l'échange à la main, contre les mêmes tests.
+Sa documentation décrit la configuration sans découverte, l'injection de `fetch` et le délai (30 secondes par défaut).
+
+**Comptes acceptés** : Gmail ou Google Workspace seulement. Pour une autre adresse, Google ne fait pas autorité : la boîte peut
+avoir changé de main. L'adresse doit donc finir par `@gmail.com`, ou le jeton porter `hd`.
 
 **Écarté** : Passport et Auth.js apportent leur propre session ; `google-auth-library` laisse `state`, `nonce` et PKCE à notre
 charge.
@@ -44,10 +46,13 @@ montre le refus.
   impossible à deviner.
 - L'adresse du compte se devine, elle : un SHA-256 seul permettrait de vérifier une hypothèse. **Son empreinte est un HMAC
   dont la clé est l'identifiant de session**, que la base n'a pas. À chaque requête, l'API la recalcule pour chaque compte
-  autorisé et compare : c'est ainsi qu'un compte retiré perd l'accès.
+  autorisé et compare : c'est ainsi qu'un compte retiré perd l'accès. **Sa session est alors supprimée**, pas seulement
+  refusée : sinon, remettre le compte rouvrirait un téléphone perdu. Un appareil resté muet pendant le retrait y échappe :
+  le mode d'emploi dit de tout déconnecter avant de remettre un compte.
 - La connexion en cours est consommée par un `DELETE … RETURNING`, **avant** l'appel à Google : un retour rejoué ne trouve
-  rien. Aucun appel réseau dans une transaction.
-- Les lignes expirées sont effacées à chaque début de connexion. Pas de tâche planifiée.
+  rien. Il cherche l'identifiant **et** le `state` ensemble : le retour d'un autre onglet, ou d'une page étrangère, ne détruit
+  pas la connexion en cours. Aucun appel réseau dans une transaction.
+- Les lignes expirées des deux tables sont effacées à chaque début de connexion. Pas de tâche planifiée.
 
 **La sauvegarde exclut ces deux tables** (`pg_dump --exclude-table-data`) : restaurer une vieille sauvegarde rouvrirait
 sinon des appareils déconnectés depuis. Après une restauration, tout le monde se reconnecte. Une restauration faite côté
@@ -63,12 +68,16 @@ cours) : une seule table est lue.
 poser** un cookie : elle pourrait lancer une connexion et remplacer la session en place. **Les requêtes qui modifient exigent
 donc un en-tête `Origin` égal à `WEB_ORIGIN`.** **À vérifier** : que Hosting relaie bien cet en-tête, dès la PR 1.
 
-## 6. Trois gardes, dans cet ordre
+## 6. Quatre gardes, dans cet ordre
 
-1. **Reconnaître** l'appareil : lit le cookie et la base, note le résultat, ne refuse rien.
+1. **Reconnaître** l'appareil : lit le cookie et la base, renouvelle au besoin, ne refuse rien.
 2. **Limiter** : par session si l'appareil est reconnu ; sinon dans un seau commun à tous les inconnus. Mêmes valeurs
    qu'aujourd'hui : 300 par minute, 10 pour ce qui modifie.
-3. **Refuser** : 401 `SIGN_IN_REQUIRED`, sauf route déclarée ouverte avec sa raison.
+3. **Contrôler `Origin`** pour ce qui modifie : 403 `WRONG_ORIGIN`.
+4. **Refuser** : 401 `SIGN_IN_REQUIRED`, sauf route déclarée ouverte avec sa raison.
+
+Elles sont déclarées dans un seul module, et un test HTTP prouve leur ordre. Les gardes 1, 3 et 4 existent dès la PR 2, sur
+les seules routes d'accès : `DELETE /api/sessions` ne doit jamais avoir été ouverte. La PR 4 les étend à tout.
 
 L'ordre compte : refuser avant de limiter laisserait les inconnus frapper sans être comptés. Limiter avant de reconnaître les
 mettrait dans le même seau que l'utilisateur. Contrepartie assumée : un faux cookie bien formé coûte une lecture en base.
@@ -85,15 +94,21 @@ attend donc la fin de la vérification avant d'envoyer, et la refait après un �
 passe, puis l'API répond 304 sans lire le bucket. Les autres réponses portent `private, no-store`, posé avant le routage
 pour couvrir aussi les 404.
 
-Les images déjà gardées un an par les navigateurs le sont sous l'adresse `run.app`, que le nouveau front ne demande plus.
+Ce changement part **avec la nouvelle adresse** (PR 1). Les images déjà gardées un an le sont sous l'adresse `run.app`, que
+le nouveau front ne demande plus.
+
+**À vérifier dès la PR 1** : que Hosting relaie `If-None-Match` et laisse passer le 304.
+
+Une page quittée puis retrouvée par « retour » peut revenir telle quelle, sans aucune requête. Le shell revérifie l'accès
+quand la page est restaurée ainsi (`pageshow`, `persisted`).
 
 ## 8. Une analyse de plus de 60 secondes (FR-018)
 
-Hosting répond alors 502 avec un corps à lui. L'API répond en JSON avec un `statusCode` : c'est ce qui les distingue. L'écran
-relit alors `GET /api/shelf-photos/{id}` toutes les 3 secondes, dans la limite des 2 minutes comptées depuis le début.
+L'essai a reçu un 502 de Hosting ; sa documentation annonce 504. **Tout 5xx dont le corps n'est pas le JSON de l'API** (avec
+son `statusCode`) est donc une réponse perdue, pas un échec. L'écran relit alors `GET /api/shelf-photos/{id}` toutes les 3 secondes, dans la limite des 2 minutes comptées depuis le début.
 
 **Il manque une information** : pendant une relance, l'envoi reste « en échec » jusqu'au résultat. Le détail gagne un champ
-`analysing` (une analyse est ouverte), sans quoi l'écran annoncerait un échec déjà ancien. Jamais de second `POST` : il
+`analysing` (une analyse est ouverte depuis moins que la durée de son bail, 5 minutes), sans quoi l'écran annoncerait un échec déjà ancien. Jamais de second `POST` : il
 lancerait une analyse payante. Le même traitement vaut pour l'envoi et pour la relance depuis l'historique.
 
 Aucune autre route n'approche 60 secondes : la réconciliation s'arrête à 18 secondes, une fiche à 5.
@@ -104,6 +119,8 @@ Aucune autre route n'approche 60 secondes : la réconciliation s'arrête à 18 s
 - Le shell passe aux slices leurs fonctions d'API déjà liées à un `fetch` qui signale les 401. Aucune slice ne connaît
   l'accès, et il n'y a pas d'état global.
 - Au premier 401, le shell démonte le contenu et montre la connexion.
+- Hosting répond aussi sur `firebaseapp.com`, où toute connexion échouerait au contrôle d'`Origin`. Au démarrage, le front y
+  renvoie vers `web.app`, fragment compris (PR 1).
 
 **Photo gardée** : en mémoire tant que la page vit ; écrite dans IndexedDB seulement au départ vers Google, en octets et non
 en `File`, dont la tenue dans Safari est moins sûre. Une marque dans `sessionStorage` dit qu'une photo était attendue, pour
@@ -135,9 +152,23 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
 - **Ajouter Firebase au projet** est définitif et demande des droits larges : `google_firebase_project` va dans
   `infra/envs/prod-identities`, appliqué à la main. La CI n'a pas ces droits.
 - **Le site** est un module `firebase-site`, dans `infra/envs/prod`. L'identité d'`apply` reçoit `firebasehosting.admin`, celle de
-  `plan` `firebasehosting.viewer`, celle de déploiement le droit de publier.
+  `plan` `firebasehosting.viewer`. Celle de déploiement n'a aujourd'hui aucun rôle sur tout le projet : elle reçoit un **rôle
+  sur mesure** limité à la publication, dont la liste exacte des permissions est à établir à la PR 1.
 - Les droits des deux comptes créés par Firebase sont relevés après l'ajout, puis réduits dans `prod-identities`.
 - Le nom du site est unique au monde. **À vérifier en tout premier**, il fixe l'adresse de retour déclarée chez Google.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur
   ne démarre pas. La liste des comptes autorisés est un secret elle aussi, jamais une variable Terraform.
-- Changer la liste demande une nouvelle révision du service : la configuration est lue au démarrage.
+- Changer la liste demande une nouvelle révision du service : la configuration est lue au démarrage. Une valeur refusée au
+  démarrage n'est **jamais recopiée** dans le message d'erreur, contrairement à `OWNER_ID` : ce serait une adresse dans les
+  journaux (FR-012).
+
+## 13. Passer à la nouvelle adresse, et revenir en arrière
+
+- **`WEB_ORIGIN` ne change qu'avec la PR 2.** Le changer dès la PR 1 couperait l'ancien front au moment de l'`apply`, bien avant
+  que le nouveau existe. Le nouveau front partage l'adresse de l'API et se passe de CORS : il n'en a pas besoin. Le CORS est
+  retiré avec la PR 2.
+- L'ancien front casse quand l'API passe sous `/api`, jusqu'à la publication qui suit. Si celle-ci échoue, on relance le
+  déploiement.
+- **Après la PR 4, revenir à une version antérieure rouvrirait l'application à tous**, par `run.app` aussi. `deploy.yml` refuse
+  donc tout commit qui ne contient pas la garde. Le retour par le trafic Cloud Run échappe à ce contrôle : `infra/README.md`
+  l'interdit vers une révision d'avant la fermeture.

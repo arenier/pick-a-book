@@ -17,18 +17,23 @@ et l'API passent d'abord à une adresse commune, sans quoi le cookie ne tient pa
 **Livraison en quatre PR**, chacune déployable seule :
 
 1. **La nouvelle adresse** : site Hosting, préfixe `/api`, relais en développement, publication du front, page de renvoi à
-   l'ancienne adresse, cache privé par défaut, analyses de plus de 60 secondes (FR-017, FR-018). Les secrets sont créés vides.
-2. **La connexion côté API** : contexte `access`, tables, Google et son double, routes de session. L'accès reste ouvert.
+   l'ancienne adresse, cache privé par défaut, **images revérifiées** (FR-016), analyses de plus de 60 secondes (FR-017,
+   FR-018). Les secrets sont créés vides.
+2. **La connexion côté API** : contexte `access`, tables, Google et son double, routes d'accès, avec dès maintenant la
+   reconnaissance de l'appareil et le refus **sur ces routes**. Le contenu reste ouvert.
 3. **Les écrans** : connexion, attente, accès, photo gardée. L'écran demande la connexion ; l'API répond encore à qui
    l'appelle directement.
-4. **La fermeture** : gardes globales, limite par session, images revérifiées (US2, FR-001 à FR-003, FR-016, FR-020). Petite
-   exprès : c'est elle qui protège, et elle se relit seule.
+4. **La fermeture** : le refus étendu à toutes les routes, la limite par session, et le refus de redéployer une version
+   d'avant (US2, FR-001 à FR-003, FR-020). Petite exprès : c'est elle qui protège, et elle se relit seule.
+
+Les images changent de règle de cache **en même temps que d'adresse** : sinon, celles vues entre la PR 1 et la PR 4 resteraient
+un an dans le navigateur, sans contrôle.
 
 L'application n'est protégée **qu'après la PR 4**. La spec 006 n'arrive pas avant.
 
 ## Technical Context
 
-**Language/Version**: TypeScript strict, Node.js 26.5.1 (`mise.toml`) ; React 19.
+**Language/Version**: TypeScript strict, Node.js (version de `mise.toml`) ; React 19.
 
 **Primary Dependencies**: une nouvelle, `openid-client` v6 (research § 2). Provider Terraform `google-beta`.
 
@@ -93,14 +98,14 @@ libs/access/                    # PR 2
 └── infrastructure/             # Drizzle et migration, Google, double, empreintes
 libs/recognition/               # `analysing` dans le détail d'un envoi (PR 1)
 apps/api/src/
-├── http/                       # préfixe, cache privé (PR 1) ; Origin (PR 2) ; gardes, limite (PR 4)
-├── access/                     # routes, cookie, câblage (PR 2)
+├── http/                       # préfixe, cache privé (PR 1) ; limite par session (PR 4)
+├── access/                     # routes, cookie, câblage, les quatre gardes et leur ordre (PR 2, étendues en PR 4)
 ├── config/, logging/           # variables, SENSITIVE_KEYS (PR 2)
-└── recognition/                # ETag des images (PR 4)
+└── recognition/                # ETag des images (PR 1)
 apps/web/
 ├── vite.config.mts             # relais de /api, liens depuis la racine (PR 1)
 └── src/
-    ├── app/                    # état d'accès, fetch qui signale les 401, route #/acces (PR 3)
+    ├── app/                    # renvoi depuis firebaseapp.com (PR 1) ; état d'accès, 401, route #/acces (PR 3)
     └── features/
         ├── access/             # connexion, accès, photo gardée (PR 3)
         └── photo-upload/, upload-history/   # attente après 60 s (PR 1), photo rendue (PR 3)
@@ -108,7 +113,7 @@ tools/site-publisher/           # publication sur Hosting (PR 1)
 tools/db-backup/                # tables exclues de la sauvegarde (PR 2)
 infra/modules/firebase-site/    # PR 1
 infra/envs/prod-identities/     # Firebase, droits de la CI (PR 1, à la main)
-.github/workflows/deploy.yml    # publication, contrôles par la nouvelle adresse (PR 1)
+.github/workflows/deploy.yml    # publication, contrôles par la nouvelle adresse (PR 1) ; refus d'une version ouverte (PR 4)
 ```
 
 **Structure Decision**: un contexte de plus (ADR 0018), un outil de plus (research § 11). `libs/shared` ne bouge pas.
@@ -132,8 +137,10 @@ bucket ») par `/speckit-constitution`.
 |---|---|---|
 | `pick-a-book.web.app` déjà pris | Choisir un autre nom ; rien d'autre ne change | Avant la PR 1 |
 | Hosting ne relaierait pas `Origin` | Exiger à la place un en-tête à nous sur les requêtes qui modifient | PR 1 |
-| `openid-client` sans configuration directe | Écrire l'échange à la main, mêmes tests | PR 2 |
+| Hosting ne relaierait pas `If-None-Match` ou le 304 | Les images sont relues à chaque affichage : plus lent, et plus de quota consommé ; l'accès reste protégé | PR 1 |
 | Le cookie dans Safari et Chrome, jamais essayé | Sans lui, la décision de l'ADR 0016 est à revoir | PR 2 déployée, avant d'écrire les écrans |
 | La photo gardée perdue par Safari | Le message prévu ; reprendre la photo | PR 3 |
-| Une minute de coupure au passage à la nouvelle adresse | Aucun : un seul utilisateur | PR 1 |
+| Coupure entre la publication de l'API et celle du front, une minute environ | Si le front ne se publie pas, l'ancien reste cassé jusqu'à une relance | PR 1 |
+| De la PR 1 à la PR 4, la limite par adresse voit tout le monde derrière Hosting | Un inconnu peut épuiser les 10 écritures par minute de l'utilisateur | Accepté : passager |
+| `infra/modules/project` dit le projet Google partagé avec d'autres services, l'ADR 0016 dit que non | Firebase s'ajouterait aussi pour eux | Relever les services avant l'ajout, corriger le commentaire (PR 1) |
 | Un inconnu sature le seau commun | Une nouvelle connexion attend ; les appareils reconnus, non | Accepté (ADR 0016) |

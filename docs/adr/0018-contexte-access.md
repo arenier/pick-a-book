@@ -33,7 +33,7 @@ propriétaire du contenu.
 ## Alternatives écartées
 
 - **Un module dans `apps/api`** : aucun projet de plus. Mais il y mettrait du SQL, des règles et un adapter, donc trois
-  exceptions à des rules que le lint vérifie.
+  exceptions à nos rules.
 - **Une lib `libs/shared/access`** : une seule lib. Mais `shared` est importable par tous, y compris par les contextes du
   livre, qui n'ont pas à savoir qui est connecté.
 - **Le mettre dans `curation`** : ce contexte porte les données personnelles de lecture. La connexion protège toute

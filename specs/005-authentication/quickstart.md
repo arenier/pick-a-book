@@ -33,6 +33,8 @@ demande, et ses vignettes ne s'affichent plus.
 | Quoi | Comment | Critère |
 |---|---|---|
 | Hosting relaie `Origin` | Une requête à travers `web.app` | PR 1 |
+| Une image déjà vue revient en 304 | Deux affichages, onglet réseau | PR 1 |
+| `firebaseapp.com` mène à `web.app`, page comprise | Ouvrir l'historique par cette adresse | PR 1 |
 | Le cookie tient après fermeture du navigateur | Safari et Chrome, connexion par l'adresse de retour | PR 2 |
 | L'ancienne adresse mène à la nouvelle | Ouvrir un favori de l'historique | FR-017 |
 | Un nouvel appareil entre en moins de 15 s | Chronomètre, sur le téléphone | SC-003 |
