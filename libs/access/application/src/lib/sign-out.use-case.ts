@@ -20,7 +20,7 @@ export class SignOutUseCase {
   async execute(command: SignOutCommand): Promise<void> {
     if (command.from === 'every-device') {
       // The sign-ins under way too: one left would open a session a moment later. The one whose return
-      // the provider is checking right now escapes (specs/005-authentication/research.md §4).
+      // the provider is checking right now escapes (docs/tech-debt/appareils-qui-echappent-a-un-retrait.md).
       await this.attempts.deleteAll();
       await this.sessions.deleteAll();
       return;

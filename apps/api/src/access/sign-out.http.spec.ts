@@ -81,4 +81,15 @@ describe('signing out from another site', () => {
     expect(response.headers.get('set-cookie')).toBeNull();
     await expect(statusOf(cookie)).resolves.toBe(204);
   });
+
+  // The origin is checked before the session: another site does not learn whether the device has one.
+  it('is refused for its origin first, on a device that is not recognised', async () => {
+    const response = await send('DELETE', '/sessions', {
+      cookie: forgottenDevice,
+      origin: 'https://ailleurs.example',
+    });
+
+    expect(response.status).toBe(403);
+    expect((await errorBodyOf(response)).code).toBe('WRONG_ORIGIN');
+  });
 });

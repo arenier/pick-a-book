@@ -35,6 +35,7 @@ destinataire, jeton expiré, adresse non vérifiée, réponse lente.
 **Le code de Google passe par les journaux de Cloud Run**, qui gardent l'adresse entière de chaque requête (relevé le
 25/12/2026) ; les nôtres n'en gardent que le chemin. Accepté : ce code ne sert qu'une fois, dans les minutes qui suivent, et
 seulement avec le secret du client et le vérificateur PKCE. La session, elle, ne passe jamais par une adresse (FR-010).
+[Fiche de dette](../../docs/tech-debt/code-de-google-dans-les-journaux.md).
 
 **Statut de l'application chez Google** : « En production », pas « Test ». En test, c'est Google qui refuse les autres comptes,
 avec son propre écran, et le scénario 3 de US2 ne serait plus le nôtre. La page de Google réserve l'avertissement
@@ -55,13 +56,14 @@ montre le refus.
   dont la clé est l'identifiant de session**, que la base n'a pas. À chaque requête, l'API la recalcule pour chaque compte
   autorisé et compare : c'est ainsi qu'un compte retiré perd l'accès. **Sa session est alors supprimée**, pas seulement
   refusée : sinon, remettre le compte rouvrirait un téléphone perdu. Un appareil resté muet pendant le retrait y échappe :
-  le mode d'emploi dit de tout déconnecter avant de remettre un compte.
+  le mode d'emploi dit de tout déconnecter avant de remettre un compte
+  ([fiche de dette](../../docs/tech-debt/appareils-qui-echappent-a-un-retrait.md)).
 - La connexion en cours est consommée par un `DELETE … RETURNING`, **avant** l'appel à Google : un retour rejoué ne trouve
   rien. Il cherche l'identifiant **et** le `state` ensemble : le retour d'un autre onglet, ou d'une page étrangère, ne détruit
   pas la connexion en cours. Aucun appel réseau dans une transaction.
 - « Déconnecter tous les appareils » efface aussi les connexions en cours. **Une seule échappe** : celle dont Google vérifie le
   retour à cet instant, déjà consommée, pendant dix secondes au plus. Accepté : il faut un compte autorisé, qui pourrait se
-  reconnecter juste après.
+  reconnecter juste après (même fiche).
 - Les lignes expirées des deux tables sont effacées à chaque début de connexion. Pas de tâche planifiée.
 
 **La sauvegarde exclut ces deux tables** (`pg_dump --exclude-table-data`) : restaurer une vieille sauvegarde rouvrirait
