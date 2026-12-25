@@ -103,7 +103,7 @@ rangées par portée : transverses à la racine de `.claude/rules/`, puis `share
 | [`dates.md`](.claude/rules/dates.md) | `apps/`, `libs/`, `tools/` | Un instant ou un jour de Paris, jamais confondus ; jour calculé en un seul endroit par couche ; **`domain`/`application` ne lisent jamais l'horloge** |
 | [`tech-debt.md`](.claude/rules/tech-debt.md) | tout le dépôt | Rembourser dans le changement si c'est dans le périmètre, sans ADR, sans attente extérieure et prouvable par un test ou un contrôle ; sinon consigner dans `docs/tech-debt/` dans le même changement ; une limite écrite ailleurs est une fiche |
 | [`language.md`](.claude/rules/language.md) | tout le dépôt | **Une langue par surface** : code et `.claude/**` en anglais ; doc, specs, corps de PR en français ; une citation française reste en français |
-| [`commits-and-pull-requests.md`](.claude/rules/commits-and-pull-requests.md) | tout le dépôt | Commits et **titre de PR en anglais**, corps de PR en français ; chaque case cochée nomme sa preuve, « non vérifié : X » écrit |
+| [`commits-and-pull-requests.md`](.claude/rules/commits-and-pull-requests.md) | tout le dépôt | Commits et **titre de PR en anglais**, corps de PR en français ; chaque case cochée nomme sa preuve, « non vérifié : X » écrit ; **revue demandée par le label `claude`** et traitée avant la fusion, sauf prose seule |
 | [`adr.md`](.claude/rules/adr.md) | `docs/adr/`, rules, specs, `CLAUDE.md` | ADR si transverse **et** coûteux à défaire ; 4 sections, débat et critères dans l'issue ; **accepté au merge**, jamais réécrit ; une décision par ADR ; ADR et rule dans la même PR ; index unique : « Décisions actées » |
 | [`delegation.md`](.claude/rules/delegation.md) | tout le dépôt | Recherche, vérifications, audits i18n, config, index de doc et infra **délégués aux sous-agents Haiku** (`.claude/agents/`) ; conception, code et décisions gardés par le modèle principal |
 | [`always-work-in-a-worktree.md`](.claude/rules/always-work-in-a-worktree.md) | tout le dépôt | Un worktree `wt` par tâche, jamais sur `main` |
@@ -296,11 +296,10 @@ gh pr merge --squash --delete-branch
 wt remove                            # nettoie le worktree ; supprime la branche si mergée
 ```
 
-**Revue** : CodeRabbit relit chaque PR non draft ([`.coderabbit.yaml`](.coderabbit.yaml)). Il lit
-d'office `CLAUDE.md` et `.claude/rules/**`, chaque rule selon son `paths` : un critère de revue
-s'écrit dans une rule, jamais dans sa config. Revue approfondie à la demande par le label `claude`
-([routine `pr-review`](routines/pr-review/README.md)) · [note
-0003](docs/decisions/0003-revue-automatique-coderabbit.md).
+**Revue** : aucune ne vient d'elle-même. Dès que la CI est verte, poser le label `claude` sur toute PR
+qui ne change pas que de la prose ; la [routine `pr-review`](routines/pr-review/README.md) la relit, et
+la fusion attend que la revue soit traitée. Un critère de revue s'écrit dans une rule. CodeRabbit ne
+relit plus ce dépôt automatiquement · [note 0003](docs/decisions/0003-revue-automatique-coderabbit.md).
 
 Une décision transverse **et** coûteuse à défaire passe par un ADR avant ou avec le code — seuil et
 procédure dans [`docs/adr/README.md`](docs/adr/README.md).

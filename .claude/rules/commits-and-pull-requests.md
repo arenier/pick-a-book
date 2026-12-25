@@ -14,6 +14,21 @@
 
 These rules hold even when the `create-pr` skill is not loaded.
 
+## A PR is reviewed before it is merged
+
+No review comes by itself: CodeRabbit skips this repository, and the `pr-review` routine starts on a
+label ([note 0003](../../docs/decisions/0003-revue-automatique-coderabbit.md)).
+
+- **Once the CI is green, ask for the review**: `gh pr edit <number> --add-label claude`. Whoever
+  opened the PR, a bot included.
+- **Exempt: a PR that changes only prose** (`docs/`, `specs/`, `CLAUDE.md`, `.claude/rules/`, the
+  `README.md` files), unless its author wants one.
+- **The merge is proposed once the review is dealt with**: each point checked against the code, then
+  fixed or answered in the PR. A missing review is not an approval.
+- **Nothing after 30 minutes**: the routine can fail silently. Remove the label and put it back, once.
+  Still nothing: run `/pr-review` locally, or say in the PR that nobody reviewed it.
+- **A push that changes the behaviour after the review** asks for another one, by the same gesture.
+
 ## A PR description proves what it claims
 
 - **A ticked box names what made it true**: the CI job, or the command run and its result
