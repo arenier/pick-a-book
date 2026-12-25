@@ -19,8 +19,6 @@ class PingController {
   }
 }
 
-const front = 'https://front.run.app';
-
 /** The API hardened as `main.ts` hardens it, on an ephemeral port. Called inside a `describe`. */
 function aHardenedApi() {
   let app: NestExpressApplication;
@@ -29,7 +27,7 @@ function aHardenedApi() {
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ controllers: [PingController] }).compile();
     app = moduleRef.createNestApplication<NestExpressApplication>({ logger: false });
-    applyHttpBoundary(app, { webOrigin: front });
+    applyHttpBoundary(app);
     await app.listen(0, '127.0.0.1');
     baseUrl = await app.getUrl();
   });
@@ -83,43 +81,22 @@ describe('applyHttpBoundary, cache', () => {
   });
 });
 
-// A front served from another origin than the API, as the one of the old address still is. A browser asks first — the
-// preflight — and only sends the call if the answer names its origin.
-describe('applyHttpBoundary, CORS', () => {
+// The front is at the same address (ADR 0016): a browser that finds no `Access-Control-Allow-Origin`
+// keeps the answer from the page of another site.
+describe('applyHttpBoundary, another site', () => {
   const request = aHardenedApi();
+  const origin = 'https://ailleurs.example';
 
-  const preflight = async (origin: string) =>
-    request({
-      method: 'OPTIONS',
-      headers: { origin, 'access-control-request-method': 'POST' },
-    });
-
-  it('lets the configured origin through its preflight', async () => {
-    const response = await preflight(front);
-
-    expect(response.status).toBe(204);
-    expect(response.headers.get('access-control-allow-origin')).toBe(front);
-  });
-
-  // `Retry-After` is not in the list a browser lets a cross-origin script read: the front, on
-  // another origin, only sees it if the API names it.
-  it('lets the front read Retry-After on a call it made', async () => {
-    const response = await request({ headers: { origin: front } });
-
-    expect(response.headers.get('access-control-expose-headers')).toBe('Retry-After');
-  });
-
-  it('answers the preflight of any other origin without naming it', async () => {
-    const response = await preflight('https://evil.example');
+  it.each([
+    { asked: 'a call', init: { headers: { origin } } },
+    {
+      asked: 'a preflight',
+      init: { method: 'OPTIONS', headers: { origin, 'access-control-request-method': 'POST' } },
+    },
+  ])('gives $asked nothing to read', async ({ init }) => {
+    const response = await request(init);
 
     expect(response.headers.get('access-control-allow-origin')).toBeNull();
-  });
-
-  it('names the configured origin on the call itself', async () => {
-    const response = await request({ headers: { origin: front } });
-
-    expect(response.status).toBe(200);
-    expect(response.headers.get('access-control-allow-origin')).toBe(front);
   });
 });
 

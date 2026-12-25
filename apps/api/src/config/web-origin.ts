@@ -4,9 +4,9 @@ import type { NodeEnvironment } from './environment';
 const DEFAULT_WEB_ORIGIN = 'http://localhost:4200';
 
 /**
- * The origin CORS lets in: required in production, `yarn web` otherwise, so that the stack starts
- * with no configuration. In production there is no sensible default: only the deployment knows where
- * its front is. A wrong value is added to `problems`.
+ * The address of the application: required in production, `yarn web` otherwise, so that the stack
+ * starts with no configuration. In production there is no sensible default: only the deployment knows
+ * it. A wrong value is added to `problems`.
  */
 export function readWebOrigin(
   configured: string | undefined,
@@ -19,18 +19,25 @@ export function readWebOrigin(
 
   const webOrigin = configured ?? DEFAULT_WEB_ORIGIN;
   if (!isHttpOrigin(webOrigin)) {
-    problems.push(`WEB_ORIGIN is "${webOrigin}" — expected an http:// or https:// origin`);
+    problems.push(
+      `WEB_ORIGIN is "${webOrigin}" — expected an http:// or https:// origin, in lower case, with no path`,
+    );
   }
 
   return webOrigin;
 }
 
 /**
- * CORS compares the `Origin` header byte for byte: `localhost:4200` without a scheme would
- * never match, and the frontend would get opaque CORS errors instead of a failed boot.
+ * The value is compared with the `Origin` a browser sends, byte for byte: with a slash at its end or
+ * a capital in its host, it would never match, and every request that changes something would be
+ * refused.
  */
 function isHttpOrigin(value: string): boolean {
   const parsed = URL.parse(value);
 
-  return parsed !== null && (parsed.protocol === 'http:' || parsed.protocol === 'https:');
+  return (
+    parsed !== null &&
+    (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+    parsed.origin === value
+  );
 }

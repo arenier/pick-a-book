@@ -5,7 +5,7 @@ import {
   StubShelfScannerAdapter,
 } from '@pick-a-book/recognition-infrastructure';
 
-import type { ShelfScannerConfiguration } from '../config/environment';
+import type { ShelfScannerConfiguration } from '../config/shelf-scanner';
 
 /**
  * Turns the validated configuration into the adapter that answers scans.

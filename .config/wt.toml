@@ -12,9 +12,10 @@ url = "http://localhost:{{ (branch ~ '-web') | hash_port }}"
 
 # Shared aliases, run via `wt <name>`. Ports derived from the branch name so several
 # worktrees can run in parallel without port collisions.
-#   wt api → NestJS API (reads PORT, see apps/api/src/config/environment.ts)
+#   wt api → NestJS API (reads PORT, see apps/api/src/config/environment.ts), told that the application
+#            is at the port of `wt web`: signing in checks it
 #   wt web → Vite front  (reads WEB_PORT, see apps/web/vite.config.mts), relaying /api to the port
 #            of `wt api` in the same worktree
 [aliases]
-api = "PORT={{ branch | hash_port }} yarn api"
+api = "PORT={{ branch | hash_port }} WEB_ORIGIN=http://localhost:{{ (branch ~ '-web') | hash_port }} yarn api"
 web = "WEB_PORT={{ (branch ~ '-web') | hash_port }} API_PROXY_TARGET=http://localhost:{{ branch | hash_port }} yarn web"
