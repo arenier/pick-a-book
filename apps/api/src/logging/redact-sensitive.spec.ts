@@ -30,6 +30,17 @@ describe('redactSensitive, at any depth', () => {
     'googleBooksApiKey',
     'authorization',
     'cookie',
+    'GOOGLE_OAUTH_CLIENT_ID',
+    'GOOGLE_OAUTH_CLIENT_SECRET',
+    'ALLOWED_ACCOUNTS',
+    'allowedAccounts',
+    'clientSecret',
+    'set-cookie',
+    'sessionId',
+    'attemptId',
+    'codeVerifier',
+    'nonce',
+    'authorizationUrl',
     'bytes',
     'buffer',
     'image',
@@ -38,7 +49,9 @@ describe('redactSensitive, at any depth', () => {
 
     expect(text).not.toContain('SECRET');
   });
+});
 
+describe('redactSensitive, what it leaves', () => {
   it('removes the key itself, leaving no mask behind', () => {
     expect(redactSensitive({ provider: { apiKey: 'SECRET', name: 'gemini' } })).toStrictEqual({
       provider: { name: 'gemini' },

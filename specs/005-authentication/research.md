@@ -26,8 +26,16 @@ avoir changé de main. L'adresse doit donc finir par `@gmail.com`, ou le jeton p
 **Écarté** : Passport et Auth.js apportent leur propre session ; `google-auth-library` laisse `state`, `nonce` et PKCE à notre
 charge.
 
+**La signature du jeton n'est pas vérifiée**, ce qu'OpenID Connect permet ici (Core, 3.1.3.7) : le jeton vient de Google
+lui-même, en TLS, jamais par le navigateur. La vérifier coûterait un échange de plus à chaque connexion.
+
 **Tests** : un faux serveur OpenID local, en vrai HTTP, qui signe ses jetons. Un test par contrôle : mauvais `nonce`, mauvais
 destinataire, jeton expiré, adresse non vérifiée, réponse lente.
+
+**Le code de Google passe par les journaux de Cloud Run**, qui gardent l'adresse entière de chaque requête (relevé le
+25/12/2026) ; les nôtres n'en gardent que le chemin. Accepté : ce code ne sert qu'une fois, dans les minutes qui suivent, et
+seulement avec le secret du client et le vérificateur PKCE. La session, elle, ne passe jamais par une adresse (FR-010).
+[Fiche de dette](../../docs/tech-debt/code-de-google-dans-les-journaux.md).
 
 **Statut de l'application chez Google** : « En production », pas « Test ». En test, c'est Google qui refuse les autres comptes,
 avec son propre écran, et le scénario 3 de US2 ne serait plus le nôtre. La page de Google réserve l'avertissement
@@ -48,10 +56,14 @@ montre le refus.
   dont la clé est l'identifiant de session**, que la base n'a pas. À chaque requête, l'API la recalcule pour chaque compte
   autorisé et compare : c'est ainsi qu'un compte retiré perd l'accès. **Sa session est alors supprimée**, pas seulement
   refusée : sinon, remettre le compte rouvrirait un téléphone perdu. Un appareil resté muet pendant le retrait y échappe :
-  le mode d'emploi dit de tout déconnecter avant de remettre un compte.
+  le mode d'emploi dit de tout déconnecter avant de remettre un compte
+  ([fiche de dette](../../docs/tech-debt/appareils-qui-echappent-a-un-retrait.md)).
 - La connexion en cours est consommée par un `DELETE … RETURNING`, **avant** l'appel à Google : un retour rejoué ne trouve
   rien. Il cherche l'identifiant **et** le `state` ensemble : le retour d'un autre onglet, ou d'une page étrangère, ne détruit
   pas la connexion en cours. Aucun appel réseau dans une transaction.
+- « Déconnecter tous les appareils » efface aussi les connexions en cours. **Une seule échappe** : celle dont Google vérifie le
+  retour à cet instant, déjà consommée, pendant dix secondes au plus. Accepté : il faut un compte autorisé, qui pourrait se
+  reconnecter juste après (même fiche).
 - Les lignes expirées des deux tables sont effacées à chaque début de connexion. Pas de tâche planifiée.
 
 **La sauvegarde exclut ces deux tables** (`pg_dump --exclude-table-data`) : restaurer une vieille sauvegarde rouvrirait
@@ -60,13 +72,14 @@ Neon ne passe pas par là : le mode d'emploi dit de vider les sessions.
 
 ## 5. Le cookie
 
-`__session`, `HttpOnly`, `SameSite=Lax`, `Path=/`, 180 jours. `Secure` dès que `WEB_ORIGIN` est en `https` ; pas en développement,
+`__session`, `HttpOnly`, `SameSite=Lax`, `Path=/`, 180 jours (dix minutes pour une connexion en cours). `Secure` dès que `WEB_ORIGIN` est en `https` ; pas en développement,
 où tous les navigateurs ne l'acceptent pas sur `http://localhost`. Sa valeur commence par `s.` (session) ou `p.` (connexion en
 cours) : une seule table est lue.
 
 `SameSite=Lax` laisse passer le retour de Google, qui est une navigation. Il n'empêche pas une page étrangère de **faire
 poser** un cookie : elle pourrait lancer une connexion et remplacer la session en place. **Les requêtes qui modifient exigent
-donc un en-tête `Origin` égal à `WEB_ORIGIN`.** **À vérifier** : que Hosting relaie bien cet en-tête, dès la PR 1.
+donc un en-tête `Origin` égal à `WEB_ORIGIN`.** Hosting relaie bien cet en-tête : vérifié en production le 25/12/2026, à
+travers `web.app`, en `GET`, `POST`, `PATCH` et `DELETE`. L'API n'y nomme l'ancienne origine que si la requête la porte.
 
 ## 6. Quatre gardes, dans cet ordre
 
@@ -97,7 +110,8 @@ pour couvrir aussi les 404.
 Ce changement part **avec la nouvelle adresse** (PR 1). Les images déjà gardées un an le sont sous l'adresse `run.app`, que
 le nouveau front ne demande plus.
 
-**À vérifier dès la PR 1** : que Hosting relaie `If-None-Match` et laisse passer le 304.
+Hosting relaie `If-None-Match` et laisse passer le 304 : vérifié en production le 25/12/2026, à travers `web.app`. La photo
+fait 86 Ko à la première vue, 0 octet à la suivante.
 
 Une page quittée puis retrouvée par « retour » peut revenir telle quelle, sans aucune requête. Le shell revérifie l'accès
 quand la page est restaurée ainsi (`pageshow`, `persisted`).
@@ -165,7 +179,9 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
   25/12/2026 ; il n'est réservé qu'à la création du site.
 - Les secrets sont créés vides par la PR 1 et remplis à la main avant la PR 2 : une révision qui cite un secret sans valeur
   ne démarre pas. La liste des comptes autorisés est un secret elle aussi, jamais une variable Terraform.
-- Changer la liste demande une nouvelle révision du service : la configuration est lue au démarrage. Une valeur refusée au
+- La liste est lue au démarrage de **chaque instance**, pas de chaque révision : une nouvelle valeur prend effet au prochain
+  réveil, ou tout de suite avec une nouvelle révision. **Une valeur refusée coupe donc toute l'application**, l'ancienne
+  révision comprise, dès qu'elle se réveille. Le mode d'emploi le dit. Une valeur refusée au
   démarrage n'est **jamais recopiée** dans le message d'erreur, contrairement à `OWNER_ID` : ce serait une adresse dans les
   journaux (FR-012).
 
@@ -179,9 +195,9 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
   la mise en ligne, qu'on relance si elle échoue.
 - **Au premier déploiement seulement**, si la mise en ligne échoue durablement : renvoyer le trafic vers la révision précédente
   de l'API rétablit l'application à l'ancienne adresse, dont le front n'est remplacé qu'en tout dernier.
-- **À vérifier au premier déploiement** : l'identité de la CI a `run.developer` sur le seul service de l'API. Firebase demande
-  `run.viewer` pour relayer vers Cloud Run, sans dire si le droit sur le service suffit. Sinon, l'ajouter dans
-  `infra/envs/prod-identities`.
+- **Premier déploiement, le 25/12/2026** : passé du premier coup. L'ancienne adresse a été coupée environ une minute. L'identité
+  de la CI n'a aucun rôle Cloud Run au niveau du projet : `run.developer` sur le service de l'API suffit pour relayer vers lui,
+  inutile d'ajouter `run.viewer`.
 - **Après la PR 4, revenir à une version antérieure rouvrirait l'application à tous**, par `run.app` aussi. `deploy.yml` refuse
   donc tout commit qui ne contient pas la garde. Le retour par le trafic Cloud Run échappe à ce contrôle : `infra/README.md`
   l'interdit vers une révision d'avant la fermeture.

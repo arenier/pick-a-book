@@ -103,19 +103,24 @@ describe('loadEnvironment, photo storage (specs/001-photo-upload)', () => {
   });
 });
 
-describe('loadEnvironment, CORS origin', () => {
-  it('defaults WEB_ORIGIN to the port of `yarn web`', () => {
+describe('loadEnvironment, WEB_ORIGIN', () => {
+  it('defaults to the port of `yarn web`', () => {
     expect(load().webOrigin).toBe('http://localhost:4200');
   });
 
-  it('carries a configured WEB_ORIGIN', () => {
-    expect(load({ WEB_ORIGIN: 'https://storage.googleapis.com' }).webOrigin).toBe(
-      'https://storage.googleapis.com',
-    );
+  it('carries a configured address', () => {
+    expect(load({ WEB_ORIGIN: 'https://front.example' }).webOrigin).toBe('https://front.example');
   });
 
-  it('rejects a WEB_ORIGIN that is not an http(s) origin', () => {
-    expect(() => load({ WEB_ORIGIN: 'localhost:4200' })).toThrow(/WEB_ORIGIN/u);
+  // It is compared with the `Origin` a browser sends, which is written one way only.
+  it.each([
+    'localhost:4200',
+    'ftp://front.example',
+    'https://front.example/',
+    'https://front.example/app',
+    'https://Front.example',
+  ])('rejects %s, which no browser would send', (origin) => {
+    expect(() => load({ WEB_ORIGIN: origin })).toThrow(/WEB_ORIGIN/u);
   });
 });
 

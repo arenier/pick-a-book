@@ -27,7 +27,7 @@ export interface StoredThumbnail {
 
 interface StoredShelfPhoto {
   readonly id: ShelfScanId;
-  /** Owner segment of the bucket key — a fixed value until there are user accounts. */
+  /** Owner segment of the bucket key — a fixed value, not tied to the account that signs in. */
   readonly ownerId: OwnerId;
   readonly photoBucketKey: string;
   readonly photoMediaType: ShelfPhotoMediaType;

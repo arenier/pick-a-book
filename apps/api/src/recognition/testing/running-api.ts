@@ -48,7 +48,7 @@ async function startApi(fixture: ReturnType<typeof aShelfPhotosController>) {
   const app = moduleRef.createNestApplication<NestExpressApplication>();
   // The API as it boots: the status codes below are the controller's work, their body the
   // global filter's.
-  applyHttpBoundary(app, { webOrigin: 'http://localhost:4200' });
+  applyHttpBoundary(app);
   await app.listen(0, '127.0.0.1');
 
   return { app, baseUrl: await app.getUrl() };

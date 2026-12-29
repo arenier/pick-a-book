@@ -50,6 +50,15 @@
     },
     {
       "path": "./tools/site-publisher"
+    },
+    {
+      "path": "./libs/access/infrastructure"
+    },
+    {
+      "path": "./libs/access/application"
+    },
+    {
+      "path": "./libs/access/domain"
     }
   ],
   "compilerOptions": {}

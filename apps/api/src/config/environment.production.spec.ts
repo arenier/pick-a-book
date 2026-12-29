@@ -11,6 +11,10 @@ const production = {
   SHELF_SCANNER_PROVIDER: 'gemini',
   GEMINI_API_KEY: 'gemini-key',
   BIBLIOGRAPHIC_CATALOG_PROVIDER: 'bnf',
+  SIGN_IN_PROVIDER: 'google',
+  GOOGLE_OAUTH_CLIENT_ID: 'a-client',
+  GOOGLE_OAUTH_CLIENT_SECRET: 'a-client-secret',
+  ALLOWED_ACCOUNTS: 'lectrice@example.test',
 } satisfies NodeJS.ProcessEnv;
 
 /** Loads the production environment, with `overrides` applied on top. */
@@ -18,12 +22,19 @@ const load = (overrides: NodeJS.ProcessEnv = {}) =>
   loadEnvironment({ ...production, ...overrides });
 
 describe('loadEnvironment, WEB_ORIGIN in production', () => {
-  // Only the deployment knows where its front is: with no origin configured, a front served from
-  // another address than the API would fail as an opaque CORS error, seen only after the deploy. The
-  // boot fails instead, naming the variable, like any other required one.
+  // Only the deployment knows the address of the application: with a wrong one, every request that
+  // changes something would be refused, and Google would bring the user back elsewhere. The boot
+  // fails instead, naming the variable, like any other required one.
   it('requires WEB_ORIGIN in production, naming it', () => {
     expect(() => load({ WEB_ORIGIN: undefined })).toThrow(InvalidEnvironment);
     expect(() => load({ WEB_ORIGIN: undefined })).toThrow(/WEB_ORIGIN is required/u);
+  });
+
+  // ADR 0017: the cookie of a session is `Secure`, which an address in http would have it lose.
+  it('refuses an address in http, where a session would travel in clear', () => {
+    expect(() => load({ WEB_ORIGIN: 'http://front.run.app' })).toThrow(
+      /WEB_ORIGIN must be an https:\/\/ origin in production/u,
+    );
   });
 
   it('accepts WEB_ORIGIN in production when it is set', () => {

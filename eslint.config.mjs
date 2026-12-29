@@ -105,6 +105,11 @@ export default [
               onlyDependOnLibsWithTags: ['context:bibliography', 'context:none'],
             },
             {
+              // Sign-in and sessions (ADR 0018): it knows no book, and no context of the books knows it.
+              sourceTag: 'context:access',
+              onlyDependOnLibsWithTags: ['context:access', 'context:none'],
+            },
+            {
               // context:none = libs/shared/*: importable by all, importing no context.
               sourceTag: 'context:none',
               onlyDependOnLibsWithTags: ['context:none'],

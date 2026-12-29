@@ -137,20 +137,20 @@ run "shelf_photos_have_their_own_private_bucket" {
   }
 }
 
-run "the_api_boots_with_the_photo_bucket_and_the_front_origin" {
+run "the_api_boots_with_the_photo_bucket_and_the_address_of_the_app" {
   command = plan
 
   # The API's boot contract (apps/api/src/config/environment.ts): BUCKET_NAME is required, and
-  # WEB_ORIGIN is the one origin CORS lets through. Without them the service fails at boot, or
-  # the front gets opaque CORS errors — both only visible after a deploy.
+  # WEB_ORIGIN is the address Google brings the browser back to, and the only one a request that
+  # changes something may come from. A wrong one fails every sign-in, and only after a deploy.
   assert {
     condition     = local.api_env.BUCKET_NAME == output.shelf_photos_bucket_name
     error_message = "The API must be pointed at the shelf-photos bucket through BUCKET_NAME — the variable is required at boot"
   }
 
   assert {
-    condition     = local.api_env.WEB_ORIGIN == "https://storage.googleapis.com"
-    error_message = "WEB_ORIGIN must be the front's origin — scheme and host only, no bucket path: CORS compares it byte for byte with the browser's Origin header"
+    condition     = local.api_env.WEB_ORIGIN == output.site_origin
+    error_message = "WEB_ORIGIN must be the address of the Hosting site: the API compares it byte for byte with the browser's Origin header (ADR 0016)"
   }
 }
 
@@ -187,6 +187,27 @@ run "the_api_reconciles_against_the_bnf_catalogue" {
   assert {
     condition     = local.api_env["BIBLIOGRAPHIC_CATALOG_PROVIDER"] == "bnf"
     error_message = "The API must be given BIBLIOGRAPHIC_CATALOG_PROVIDER = bnf — without it, the API refuses to start in production"
+  }
+}
+
+run "the_api_signs_devices_in_with_google" {
+  command = plan
+
+  # ADR 0017. The API refuses to start in production with the made-up sign-in, or none
+  # (apps/api/src/config/sign-in.ts).
+  assert {
+    condition     = lookup(local.api_env, "SIGN_IN_PROVIDER", "") == "google"
+    error_message = "The API must be given SIGN_IN_PROVIDER = google — without it, the API refuses to start in production"
+  }
+
+  # As secrets, never as plain variables: ALLOWED_ACCOUNTS holds addresses, and a plain variable shows in
+  # the console, in the state and in every plan.
+  assert {
+    condition = alltrue([
+      for name in ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "ALLOWED_ACCOUNTS"] :
+      lookup(module.cloud_run_api.secret_env, name, "") == name && !contains(keys(local.api_env), name)
+    ])
+    error_message = "The API must read the Google client and the allowed accounts from Secret Manager — without any of them, it refuses to start in production"
   }
 }
 
@@ -391,13 +412,8 @@ run "the_google_books_key_reaches_the_api_once_it_has_a_value" {
   }
 }
 
-run "the_sign_in_secrets_stay_out_of_the_api_while_they_are_empty" {
+run "terraform_never_holds_what_sign_in_takes" {
   command = plan
-
-  assert {
-    condition     = length(setintersection(values(module.cloud_run_api.secret_env), local.sign_in_secret_ids)) == 0
-    error_message = "Cloud Run refuses a revision that references a secret with no version, and these are created empty: the change that brings sign-in to the API attaches them, once they are filled (specs/005-authentication)"
-  }
 
   assert {
     condition     = toset(module.secret_manager.filled_secret_ids) == toset(["DATABASE_URL", "DATABASE_URL_DIRECT"])

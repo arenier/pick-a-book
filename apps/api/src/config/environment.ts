@@ -6,6 +6,8 @@ import {
   type BibliographicCatalogConfiguration,
 } from './bibliographic-catalog';
 import { readDailyLimits } from './daily-limits';
+import { readShelfScanner, type ShelfScannerConfiguration } from './shelf-scanner';
+import { readSignIn, type SignInConfiguration } from './sign-in';
 import { readWebOrigin } from './web-origin';
 
 /**
@@ -44,8 +46,8 @@ export interface Environment {
    */
   readonly bucketEmulatorHost: string | undefined;
   /**
-   * Owner segment of every bucket key (`{ownerId}/shelf_photo/{id}`). A fixed value until
-   * there are user accounts — changing where it comes from will not move a single object.
+   * Owner segment of every bucket key (`{ownerId}/shelf_photo/{id}`). A fixed value: the content is
+   * not tied to the account that signs in (ADR 0017).
    */
   readonly ownerId: OwnerId;
   /**
@@ -54,48 +56,19 @@ export interface Environment {
    */
   readonly dailyScanLimit: number;
   readonly dailyUploadLimit: number;
-  /** Origin of the frontend, the one CORS lets through. */
+  /**
+   * The address of the application, front and API alike (ADR 0016): the `Origin` of a request that
+   * changes something, and where a sign-in comes back.
+   */
   readonly webOrigin: string;
+  /** Who signs in, and how (ADR 0017). */
+  readonly signIn: SignInConfiguration;
   /**
    * The GCP project the API runs in. Optional: it only lets a log line name its trace by the
    * resource Cloud Logging links on (`projects/{project}/traces/{id}`).
    */
   readonly googleCloudProject: string | undefined;
 }
-
-/**
- * Provider selection (ADR 0005).
- *
- * The V1 builds two adapters and settles between them on real photos, so the provider is a
- * runtime choice rather than a hardcoded one. `stub` is the default outside production: it
- * calls nothing, and lets the API boot — and the frontend be worked on — without a key or a
- * bill. Production refuses it.
- *
- * Modelled as a discriminated union rather than a provider plus a bag of optional keys:
- * `stub` genuinely has no key, and the two real providers have exactly one each. A shape
- * that allows a provider without its key would push the check down to the adapter, which is
- * one request too late.
- */
-export type ShelfScannerProvider = 'gemini' | 'qwen' | 'stub';
-
-export type ShelfScannerConfiguration =
-  | { readonly provider: 'stub' }
-  | { readonly provider: 'gemini'; readonly apiKey: string }
-  | { readonly provider: 'qwen'; readonly apiKey: string };
-
-const SHELF_SCANNER_PROVIDERS: readonly ShelfScannerProvider[] = ['gemini', 'qwen', 'stub'];
-
-/**
- * The environment variable each provider reads its key from.
- *
- * Qwen goes through OpenRouter rather than DashScope: DashScope requires an Alibaba Cloud
- * account with identity verification even on its free tier, which is a lot of relationship
- * for a few cents a month (issue #10).
- */
-const PROVIDER_KEY_VARIABLES = {
-  gemini: 'GEMINI_API_KEY',
-  qwen: 'OPENROUTER_API_KEY',
-} as const;
 
 const NODE_ENVIRONMENTS: readonly NodeEnvironment[] = ['development', 'test', 'production'];
 
@@ -145,6 +118,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
   const photoStorage = readPhotoStorage(source, problems);
   const dailyLimits = readDailyLimits(readOptional, problems);
   const webOrigin = readWebOrigin(readOptional('WEB_ORIGIN'), nodeEnv, problems);
+  const signIn = readSignIn(readOptional, nodeEnv, problems);
 
   if (problems.length > 0) {
     throw new InvalidEnvironment(problems);
@@ -160,6 +134,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     ...photoStorage,
     ...dailyLimits,
     webOrigin,
+    signIn,
     googleCloudProject: readOptional('GOOGLE_CLOUD_PROJECT'),
   };
 }
@@ -207,55 +182,6 @@ function readOwnerId(source: NodeJS.ProcessEnv, problems: string[]): OwnerId {
   problems.push(`OWNER_ID is "${raw}" — ${ownerId.error.message}`);
   // The fallback never escapes: a non-empty `problems` throws before the caller returns.
   return unwrap(OwnerId.of(DEFAULT_OWNER_ID));
-}
-
-/**
- * The scanner to read the shelves with: required in production, `stub` when unset elsewhere. The
- * stub answers every photo with the same made-up books, which nothing on the screen tells from a
- * real reading: production refuses it rather than serving them.
- */
-function readShelfScanner(
-  read: (name: string) => string | undefined,
-  nodeEnv: NodeEnvironment,
-  problems: string[],
-): ShelfScannerConfiguration {
-  const configured = read('SHELF_SCANNER_PROVIDER');
-  if (configured === undefined && nodeEnv === 'production') {
-    problems.push('SHELF_SCANNER_PROVIDER is required in production and is not set');
-    // The fallback never escapes: a non-empty `problems` throws before the caller returns.
-    return { provider: 'stub' };
-  }
-
-  const raw = configured ?? 'stub';
-  if (!isShelfScannerProvider(raw)) {
-    problems.push(
-      `SHELF_SCANNER_PROVIDER is "${raw}" — expected one of ${SHELF_SCANNER_PROVIDERS.join(', ')}`,
-    );
-    // The fallback never escapes: a non-empty `problems` throws before the caller returns.
-    return { provider: 'stub' };
-  }
-
-  if (raw === 'stub') {
-    if (nodeEnv === 'production') {
-      problems.push(
-        'SHELF_SCANNER_PROVIDER must be "gemini" or "qwen" in production — it is "stub"',
-      );
-    }
-    return { provider: 'stub' };
-  }
-
-  const variable = PROVIDER_KEY_VARIABLES[raw];
-  const apiKey = read(variable);
-  if (apiKey === undefined) {
-    problems.push(`${variable} is required and is not set (SHELF_SCANNER_PROVIDER=${raw})`);
-    return { provider: 'stub' };
-  }
-
-  return { provider: raw, apiKey };
-}
-
-function isShelfScannerProvider(value: string): value is ShelfScannerProvider {
-  return SHELF_SCANNER_PROVIDERS.some((candidate) => candidate === value);
 }
 
 function required(source: NodeJS.ProcessEnv, name: string, problems: string[]): string {

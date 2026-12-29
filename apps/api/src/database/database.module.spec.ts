@@ -27,7 +27,7 @@ function aMigrationRecorder(failOn?: string) {
 describe('openDatabase', () => {
   // Each context migrates against its own journal, recognition first: it owns the tables that
   // were there before bibliography (specs/003-bibliographic-reconciliation/research.md §8).
-  it('migrates recognition, then bibliography, on the one pool it opens', async () => {
+  it('migrates recognition, bibliography, then access, on the one pool it opens', async () => {
     const pool = new FakePool();
     const recorder = aMigrationRecorder();
 
@@ -40,10 +40,11 @@ describe('openDatabase', () => {
     expect(recorder.runs.map((run) => run.migrationsTable)).toStrictEqual([
       '__drizzle_migrations',
       '__drizzle_migrations_bibliography',
+      '__drizzle_migrations_access',
     ]);
     expect(
       recorder.runs.map((run) => run.migrationsFolder.split(/[\\/]/u).slice(-2).join('/')),
-    ).toStrictEqual(['migrations/recognition', 'migrations/bibliography']);
+    ).toStrictEqual(['migrations/recognition', 'migrations/bibliography', 'migrations/access']);
   });
 
   // A boot that cannot migrate must not leave connections open behind its failure.

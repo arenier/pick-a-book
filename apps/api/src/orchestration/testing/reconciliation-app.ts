@@ -36,7 +36,7 @@ export async function startReconciliationApp(
   bindDoubles(builder, doubles);
   const moduleRef = await builder.compile();
   const app = moduleRef.createNestApplication<NestExpressApplication>();
-  applyHttpBoundary(app, environment);
+  applyHttpBoundary(app);
   await app.listen(0, '127.0.0.1');
   return app;
 }

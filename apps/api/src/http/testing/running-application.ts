@@ -45,7 +45,7 @@ export function aRunningApplication() {
         .useModule(LoggerModule.forRoot({ pinoHttp: { level: 'silent' } })),
     ).compile();
     app = moduleRef.createNestApplication<NestExpressApplication>();
-    applyHttpBoundary(app, environment);
+    applyHttpBoundary(app);
     await app.listen(0, '127.0.0.1');
     baseUrl = await app.getUrl();
   });
@@ -59,7 +59,11 @@ export function aRunningApplication() {
    * `path` is said below `/api`.
    */
   const from = async (source: string, path: string, method = 'GET') =>
-    fetch(`${baseUrl}/api${path}`, { method, headers: { 'x-forwarded-for': source } });
+    fetch(`${baseUrl}/api${path}`, {
+      method,
+      headers: { 'x-forwarded-for': source },
+      redirect: 'manual',
+    });
 
   return { from };
 }

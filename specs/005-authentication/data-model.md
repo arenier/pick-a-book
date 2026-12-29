@@ -12,13 +12,15 @@ Contexte `access`. Rien n'y connaît un livre, une photo ou le propriétaire du 
 | `Session` | Empreintes de l'identifiant et du compte, création, dernier usage | Expirée après 180 jours sans usage ; à renouveler après 24 heures |
 | `SignInAttempt` | Empreinte de l'identifiant, `state`, `nonce`, vérificateur PKCE, `ReturnAddress`, création | Expirée après 10 minutes, consommée une seule fois |
 
+Deux valeurs portent les secrets : `Secret` (32 octets au hasard, affiché `[secret]`) et `Fingerprint`, ce qu'on en garde.
+
 ### Ports
 
 | Port | Méthodes | Échec déclaré |
 |---|---|---|
 | `SessionRepositoryPort` | `find`, `save`, `touch`, `delete`, `deleteAll`, `deleteExpired` | aucun : une base en panne rejette |
-| `SignInAttemptRepositoryPort` | `save`, `consume(id, state)`, `deleteExpired` | aucun |
-| `IdentityProviderPort` | `authorizationUrl(attempt)`, `identify(callback, attempt)` → adresse vérifiée | `IdentityProviderUnavailable`, `IdentityNotProven` |
+| `SignInAttemptRepositoryPort` | `save`, `consume(id, state)`, `deleteAll`, `deleteExpired` | aucun |
+| `IdentityProviderPort` | `authorizationUrl(attempt)`, `identify(query, attempt)` → compte identifié, ou renoncement | `IdentityProviderUnavailable`, `IdentityNotProven`, et `AccountNotAllowed` pour une adresse dont Google ne répond pas |
 | `SecretsPort` | `generate()`, `fingerprint(secret)`, `accountFingerprint(secret, email)` | aucun |
 
 ## Application

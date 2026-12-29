@@ -19,7 +19,7 @@
     "api": "nx serve api",
     "web": "nx serve web",
     "bench": "nx build bench && node tools/bench/dist/main.js",
-    "db:generate": "drizzle-kit generate --config libs/recognition/infrastructure/drizzle.config.ts && drizzle-kit generate --config libs/bibliography/infrastructure/drizzle.config.ts",
+    "db:generate": "drizzle-kit generate --config libs/recognition/infrastructure/drizzle.config.ts && drizzle-kit generate --config libs/bibliography/infrastructure/drizzle.config.ts && drizzle-kit generate --config libs/access/infrastructure/drizzle.config.ts",
     "deploy:web": "bash tools/site-publisher/publish-from-a-workstation.sh",
     "deploy:api": "gcloud builds submit --config=cloudbuild.yaml . && gcloud run deploy pick-a-book-api --image=\"$(terraform -chdir=infra/envs/prod output -raw artifact_registry_url)/api:latest\" --region=\"$(terraform -chdir=infra/envs/prod output -raw region)\" && gcloud run services update-traffic pick-a-book-api --to-latest --region=\"$(terraform -chdir=infra/envs/prod output -raw region)\"",
     "deploy:db-backup": "gcloud builds submit --config=cloudbuild.db-backup.yaml . && gcloud run jobs update \"$(terraform -chdir=infra/envs/prod output -raw backup_job_name)\" --image=\"$(terraform -chdir=infra/envs/prod output -raw artifact_registry_url)/db-backup:latest\" --region=\"$(terraform -chdir=infra/envs/prod output -raw region)\"",
