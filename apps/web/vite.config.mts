@@ -41,6 +41,9 @@ export default defineConfig({
     name: 'web',
     watch: false,
     environment: 'jsdom',
+    // Node brings a `localStorage` of its own, which is undefined without a file to back it, and stands
+    // in front of the one of jsdom.
+    execArgv: ['--no-experimental-webstorage'],
     setupFiles: ['./src/test-setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     reporters: ['default'],
