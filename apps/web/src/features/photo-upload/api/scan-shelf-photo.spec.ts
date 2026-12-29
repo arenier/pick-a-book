@@ -169,7 +169,7 @@ describe('submitShelfPhoto, on failure', () => {
   });
 
   it('falls back to a generic failure for anything else', async () => {
-    await expect(failureOf(stored, failing(409))).resolves.toBe('unexpected');
+    await expect(failureOf(stored, failing(409))).resolves.toBe('analysisUnexpected');
     await expect(failureOf(failing(500))).resolves.toBe('unexpected');
   });
 });
@@ -181,6 +181,6 @@ describe('submitShelfPhoto, without a network', () => {
   });
 
   it('says the server could not be reached while scanning it', async () => {
-    await expect(failureOf(stored, offline)).resolves.toBe('offline');
+    await expect(failureOf(stored, offline)).resolves.toBe('cutOff');
   });
 });

@@ -87,7 +87,7 @@ async function scanStoredPhoto(id: string, options: SubmitOptions): Promise<Uplo
   const deadline = timeoutOf(options, SCAN_TIMEOUT_MS);
   const scanned = await ask(send, `${url}/scan`, { method: 'POST' }, deadline);
   if (!scanned.reached) {
-    return failure(scanned.cause === 'timeout' ? 'overdue' : 'offline');
+    return failure(scanned.cause === 'timeout' ? 'overdue' : 'cutOff');
   }
   if (isLost(scanned)) {
     const end = await awaitLostScan(
@@ -103,10 +103,10 @@ async function scanStoredPhoto(id: string, options: SubmitOptions): Promise<Uplo
     return failure('upstream');
   }
   if (scanned.status === 429) {
-    return failure(failureOfTooManyRequests(scanned.body));
+    return failure(scanFailureOfTooManyRequests(scanned.body));
   }
   if (scanned.status !== 200 || !isScanResult(scanned.body)) {
-    return failure('unexpected');
+    return failure('analysisUnexpected');
   }
 
   return succeeded(id, scanned.body.books);
@@ -123,14 +123,21 @@ const timeoutOf = (options: SubmitOptions, ms: number): AbortSignal =>
  */
 function failureOfTooManyRequests(body: unknown): UploadFailure {
   const code = codeOf(body);
-  if (code === 'DAILY_SCAN_QUOTA_EXCEEDED') {
-    return 'dailyQuota';
-  }
   if (code === 'DAILY_UPLOAD_QUOTA_EXCEEDED') {
     return 'dailyUploadQuota';
   }
 
   return code === 'TOO_MANY_REQUESTS' ? 'rateLimited' : 'unexpected';
+}
+
+/** The same for the analysis: by then the photo is kept. */
+function scanFailureOfTooManyRequests(body: unknown): UploadFailure {
+  const code = codeOf(body);
+  if (code === 'DAILY_SCAN_QUOTA_EXCEEDED') {
+    return 'dailyQuota';
+  }
+
+  return code === 'TOO_MANY_REQUESTS' ? 'analysisRateLimited' : 'analysisUnexpected';
 }
 
 function succeeded(scanId: string, books: readonly WireBook[]): UploadState {

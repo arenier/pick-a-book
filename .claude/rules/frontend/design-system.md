@@ -27,7 +27,8 @@ Why: [ADR 0012](../../../docs/adr/0012-design-system-de-l-interface.md),
 ## Style
 
 - **Tailwind classes on the theme tokens**: no CSS Module, no hard-coded colour, no arbitrary value
-  when a token exists. oxfmt sorts the classes (`sortTailwindcss`); an unsorted order fails
+  when a token exists. One exception, the Google button (`features/access/ui/google-button.tsx`):
+  its brand imposes its colours and its font (`specs/005-authentication/research.md` §10). oxfmt sorts the classes (`sortTailwindcss`); an unsorted order fails
   `yarn check`.
 - **Classes are joined with `cn()`** (`libs/shared/ui/src/lib/cn.ts`), which resolves conflicts.
 - **A box whose content can wrap or grow is sized with `min-h-*`**, never `h-*`: a fixed height

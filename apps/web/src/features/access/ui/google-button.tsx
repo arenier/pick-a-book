@@ -1,7 +1,7 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
+import { WideButton } from '@pick-a-book/shared-ui';
 
 import googleLogo from './google-g.png';
-import { WideButton } from './wide-button';
 
 export interface GoogleButtonProps {
   readonly disabled: boolean;

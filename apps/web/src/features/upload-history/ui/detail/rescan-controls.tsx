@@ -1,5 +1,5 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
-import { Alert, AlertDescription, Button, Spinner } from '@pick-a-book/shared-ui';
+import { FailureAlert, Button, Waiting } from '@pick-a-book/shared-ui';
 
 import type { RescanFailure, RescanState } from '../../model/history-state';
 
@@ -27,10 +27,7 @@ export function RescanControls({ state, onRescan }: RescanControlsProps) {
       {running && (
         // The VLM call takes around 30 s (docs/decisions/0001): saying so keeps a user from
         // reading the wait as a hang.
-        <output className="flex items-start gap-2">
-          <Spinner className="mt-1 shrink-0" />
-          {t('rescan.running')}
-        </output>
+        <Waiting>{t('rescan.running')}</Waiting>
       )}
     </div>
   );
@@ -50,9 +47,5 @@ function RescanFailureMessage({ failure }: { readonly failure: RescanFailure }) 
     unexpected: () => t('rescan.failure.unexpected'),
   };
 
-  return (
-    <Alert variant="destructive">
-      <AlertDescription>{wordings[failure]()}</AlertDescription>
-    </Alert>
-  );
+  return <FailureAlert>{wordings[failure]()}</FailureAlert>;
 }

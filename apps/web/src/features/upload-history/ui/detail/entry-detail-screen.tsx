@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
-import { Button, Spinner, buttonVariants, cn } from '@pick-a-book/shared-ui';
+import { Button, Waiting, buttonVariants, cn } from '@pick-a-book/shared-ui';
 
 import { getShelfScan, rescanShelfScan } from '../../api/history-api';
 import type { HistoryOutcome } from '../../model/history-entry';
@@ -50,12 +50,7 @@ export function EntryDetailScreen({
   return (
     <section className="flex min-w-0 flex-col gap-4">
       <BackToHistory />
-      {state.status === 'loading' && (
-        <output className="flex items-start gap-2">
-          <Spinner className="mt-1 shrink-0" />
-          {t('detail.loading')}
-        </output>
-      )}
+      {state.status === 'loading' && <Waiting>{t('detail.loading')}</Waiting>}
       {state.status === 'notFound' && <p>{t('detail.notFound')}</p>}
       {state.status === 'error' && (
         <>

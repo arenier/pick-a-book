@@ -1,12 +1,10 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
+import { ArrivingButton, FailureAlert, Waiting, WideButton } from '@pick-a-book/shared-ui';
 
 import type { AccessFailure } from '../model/access-state';
 import type { SignOutScope, SignOutState } from '../model/sign-out-state';
-import { FailureAlert } from './failure-alert';
 import type { SignOutControls } from './use-sign-out';
-import { Waiting } from './waiting';
-import { ArrivingButton, WideButton } from './wide-button';
 
 /** Signs this device out at once: signing in again takes two touches. */
 export function SignOutThisDevice({ state, onSignOut }: SignOutControls) {

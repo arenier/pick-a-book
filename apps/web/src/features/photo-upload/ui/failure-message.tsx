@@ -1,5 +1,5 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
-import { Alert, AlertDescription } from '@pick-a-book/shared-ui';
+import { FailureAlert } from '@pick-a-book/shared-ui';
 
 import type { UploadFailure } from '../model/upload-failure';
 
@@ -23,6 +23,9 @@ export function FailureMessage({ failure }: FailureMessageProps) {
     refused: () => t('failure.refused'),
     upstream: () => t('failure.upstream'),
     dailyQuota: () => t('failure.dailyQuota'),
+    cutOff: () => t('failure.cutOff'),
+    analysisRateLimited: () => t('failure.analysisRateLimited'),
+    analysisUnexpected: () => t('failure.analysisUnexpected'),
     dailyUploadQuota: () => t('failure.dailyUploadQuota'),
     rateLimited: () => t('failure.rateLimited'),
     overdue: () => t('failure.overdue'),
@@ -30,9 +33,5 @@ export function FailureMessage({ failure }: FailureMessageProps) {
     unexpected: () => t('failure.unexpected'),
   };
 
-  return (
-    <Alert variant="destructive">
-      <AlertDescription>{wordings[failure]()}</AlertDescription>
-    </Alert>
-  );
+  return <FailureAlert>{wordings[failure]()}</FailureAlert>;
 }

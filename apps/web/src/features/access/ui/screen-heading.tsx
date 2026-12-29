@@ -1,6 +1,5 @@
+import { useArrivalFocus } from '@pick-a-book/shared-ui';
 import type { ReactNode } from 'react';
-
-import { useArrivalFocus } from './use-arrival-focus';
 
 /** The heading of a screen that takes the place of another. */
 export function ScreenHeading({ children }: { readonly children: ReactNode }) {

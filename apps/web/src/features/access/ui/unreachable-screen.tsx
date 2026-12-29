@@ -1,8 +1,8 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
+import { ArrivingButton } from '@pick-a-book/shared-ui';
 
 import type { AccessFailure } from '../model/access-state';
 import { AccessNoticeMessage } from './access-notice-message';
-import { ArrivingButton } from './wide-button';
 
 export interface UnreachableScreenProps {
   readonly failure: AccessFailure;

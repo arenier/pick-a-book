@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 
 import { photoProblem } from '../model/photo-constraints';
-import type { UploadFailure } from '../model/upload-failure';
+import { STORED_PHOTO_FAILURES, type UploadFailure } from '../model/upload-failure';
 import type { UploadState } from '../model/upload-state';
 
 export type InitialPhoto = File | 'lost';
@@ -82,8 +82,7 @@ function pickedPhoto(file?: File): PickedPhoto {
     : { state: { status: 'error', failure: problem } };
 }
 
-/** The failures of an analysis whose photo the API kept. */
-const KEPT_BY_API: ReadonlySet<UploadFailure> = new Set(['overdue', 'upstream', 'dailyQuota']);
+const STORED: ReadonlySet<UploadFailure> = new Set(STORED_PHOTO_FAILURES);
 
 const stateOnOpening = (initialPhoto: InitialPhoto | undefined): UploadState =>
   initialPhoto === 'lost' ? { status: 'error', failure: 'notKept' } : { status: 'idle' };
@@ -93,4 +92,4 @@ const stateOnOpening = (initialPhoto: InitialPhoto | undefined): UploadState =>
  * Sending it again would store it twice and pay for a second VLM call.
  */
 const isSentForGood = (state: UploadState): boolean =>
-  state.status === 'success' || (state.status === 'error' && KEPT_BY_API.has(state.failure));
+  state.status === 'success' || (state.status === 'error' && STORED.has(state.failure));

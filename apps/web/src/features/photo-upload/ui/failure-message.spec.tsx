@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { UPLOAD_FAILURES } from '../model/upload-failure';
+import { STORED_PHOTO_FAILURES, UPLOAD_FAILURES } from '../model/upload-failure';
 import { FailureMessage } from './failure-message';
 
 function wordingOf(failure: (typeof UPLOAD_FAILURES)[number]) {
@@ -29,6 +29,14 @@ describe('FailureMessage', () => {
     const wordings = UPLOAD_FAILURES.map((failure) => wordingOf(failure));
 
     expect(wordings).not.toContain('Aucun livre détecté sur cette photo.');
+  });
+});
+
+describe('FailureMessage, on whether the photo is kept', () => {
+  // The photo cannot be sent again from here: each says where it is.
+  it.each(STORED_PHOTO_FAILURES)('sends the user to the history after « %s »', (failure) => {
+    expect(wordingOf(failure)).toContain('Votre photo est conservée');
+    expect(wordingOf(failure)).toContain('l’historique');
   });
 
   // specs/002-upload-history, FR-014 and FR-015: a refusal of the cap keeps the photo, and says

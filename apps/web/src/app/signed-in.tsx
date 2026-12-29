@@ -19,13 +19,14 @@ export function SignedIn({ access, photo, photoState }: SignedInProps) {
   const [api] = useState(() => apiBehind(access));
   const signOut = useSignOutOf(access, photo);
 
-  // A photo chosen then left for another screen is given up: the upload screen forgets it as well.
-  const isUploading = route.name === 'upload';
+  // A photo chosen then left for the history is given up: the upload screen forgets it as well. Not for
+  // the access screen, where the user may be brought back without having asked (`useSignOutOf`).
+  const isGivenUp = route.name === 'history' || route.name === 'entry';
   useEffect(() => {
-    if (!isUploading) {
+    if (isGivenUp) {
       photo.hold();
     }
-  }, [isUploading, photo]);
+  }, [isGivenUp, photo]);
 
   return (
     <Content

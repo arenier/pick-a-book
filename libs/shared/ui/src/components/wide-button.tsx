@@ -1,8 +1,8 @@
-import { Button, cn, type ButtonProps } from '@pick-a-book/shared-ui';
+import { useArrivalFocus } from '../lib/use-arrival-focus.js';
+import { cn } from '../lib/cn.js';
+import { Button, type ButtonProps } from './button.js';
 
-import { useArrivalFocus } from './use-arrival-focus';
-
-/** A button of these screens: full width, and taller when its words wrap in a large font. */
+/** A full-width button for words that may wrap: it grows with them, in a large font for one. */
 export function WideButton({ className, ...props }: ButtonProps) {
   return (
     <Button className={cn('h-auto min-h-11 w-full whitespace-normal', className)} {...props} />

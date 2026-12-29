@@ -1,7 +1,7 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
+import { FailureAlert } from '@pick-a-book/shared-ui';
 
 import type { AccessNotice } from '../model/access-state';
-import { FailureAlert } from './failure-alert';
 
 /** Signing out is what the user asked for: it is reported, not alerted. */
 const REPORTS: ReadonlySet<AccessNotice> = new Set(['signedOut', 'signedOutEverywhere']);

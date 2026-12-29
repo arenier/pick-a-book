@@ -1,13 +1,12 @@
 import { useCallback, useState } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
+import { Waiting, WideButton } from '@pick-a-book/shared-ui';
 
 import type { AccessNotice } from '../model/access-state';
 import type { SignInProvider } from '../model/sign-in-provider';
 import { AccessNoticeMessage } from './access-notice-message';
 import { GoogleButton } from './google-button';
 import { ScreenHeading } from './screen-heading';
-import { Waiting } from './waiting';
-import { WideButton } from './wide-button';
 
 export interface SignInScreenProps {
   readonly provider: SignInProvider;

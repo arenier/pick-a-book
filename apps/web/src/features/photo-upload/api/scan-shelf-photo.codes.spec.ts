@@ -60,7 +60,7 @@ describe('submitShelfPhoto, on a 429 of the scan', () => {
       storingThen(() => json(429, { statusCode: 429, code: 'TOO_MANY_REQUESTS' })),
     );
 
-    expect(state).toStrictEqual({ status: 'error', failure: 'rateLimited' });
+    expect(state).toStrictEqual({ status: 'error', failure: 'analysisRateLimited' });
   });
 
   it.each([
@@ -70,7 +70,7 @@ describe('submitShelfPhoto, on a 429 of the scan', () => {
   ])('reads %s as an unexpected failure', async (_label, body) => {
     const state = await submit(storingThen(() => json(429, body)));
 
-    expect(state).toStrictEqual({ status: 'error', failure: 'unexpected' });
+    expect(state).toStrictEqual({ status: 'error', failure: 'analysisUnexpected' });
   });
 
   it('does not read the message', async () => {
@@ -78,7 +78,7 @@ describe('submitShelfPhoto, on a 429 of the scan', () => {
       storingThen(() => json(429, { code: 'TOO_MANY_REQUESTS', message: 'Daily scan quota' })),
     );
 
-    expect(state).toStrictEqual({ status: 'error', failure: 'rateLimited' });
+    expect(state).toStrictEqual({ status: 'error', failure: 'analysisRateLimited' });
   });
 });
 

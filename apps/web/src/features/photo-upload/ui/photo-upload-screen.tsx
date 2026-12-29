@@ -1,6 +1,6 @@
 import { useCallback, type ReactNode } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
-import { Button, Spinner } from '@pick-a-book/shared-ui';
+import { Button, Waiting } from '@pick-a-book/shared-ui';
 
 import { submitShelfPhoto } from '../api/scan-shelf-photo';
 import type { SucceededScan } from '../model/upload-state';
@@ -60,11 +60,7 @@ export function PhotoUploadScreen({
       {uploading && (
         // The VLM call takes around 30 s (docs/decisions/0001): saying so up front is what keeps
         // a user from reading the wait as a hang.
-        // The spinner sits on the first line: the message wraps on a phone.
-        <output className="flex items-start gap-2">
-          <Spinner className="mt-1 shrink-0" />
-          {t('uploading')}
-        </output>
+        <Waiting>{t('uploading')}</Waiting>
       )}
       {state.status === 'success' &&
         (renderResult === undefined || state.books.length === 0 ? (

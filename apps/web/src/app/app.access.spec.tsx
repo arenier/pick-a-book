@@ -134,9 +134,38 @@ describe('App, when signing out does not go through', () => {
     );
     expect(screen.getByRole('heading', { name: 'Accès' })).toBeDefined();
   });
+});
+
+describe('App, when signing out fails after the user left the screen', () => {
+  afterEach(resetBrowser);
+
+  // `loading-states.md`: nothing the user did is lost to an error.
+  it('leaves them the photo they chose meanwhile', async () => {
+    const answer = anAnswerToCome<Response>();
+    stubApi({ 'DELETE /api/session': async () => answer.promise });
+    openPageAt('#/acces');
+    render(<App />);
+    await press('Se déconnecter de cet appareil');
+    navigateTo('#/');
+    fireEvent.change(screen.getByLabelText('Photo de l’étagère'), {
+      target: {
+        files: [new File([new Uint8Array([0xff])], 'etagere.jpg', { type: 'image/jpeg' })],
+      },
+    });
+    answer.arrive(Response.json({}, { status: 500 }));
+    await screen.findByRole('alert');
+
+    navigateTo('#/');
+
+    expect(screen.getByRole('img', { name: 'Aperçu de l’étagère choisie' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Analyser la photo' })).toHaveProperty(
+      'disabled',
+      false,
+    );
+  });
 
   // A lost phone is still in: that must be said, wherever the user went meanwhile.
-  it('brings the user back when it failed after they left the screen', async () => {
+  it('brings them back to it', async () => {
     const answer = anAnswerToCome<Response>();
     stubApi({ 'DELETE /api/sessions': async () => answer.promise });
     openPageAt('#/acces');
