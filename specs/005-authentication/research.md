@@ -154,6 +154,9 @@ non en `File`, dont la tenue dans Safari est moins sûre. Une marque dans `sessi
 pouvoir annoncer sa perte. Une photo est oubliée **dès qu'elle est enregistrée**, avant son analyse : renvoyée, elle serait payée
 deux fois.
 
+**Pendant qu'une photo part**, l'écran d'envoi reste monté, caché, quel que soit l'écran où va l'utilisateur : redessiné, il
+proposerait la même photo une seconde fois. Si l'envoi échoue entre-temps, la photo est toujours là au retour.
+
 **L'appareil photo reste ouvert pendant la vérification.** Si l'accès est refusé à ce moment-là, le champ a quitté la page quand la
 photo arrive, et React n'entend plus rien de lui. `PhotoPicker` écoute donc le champ lui-même. **Limite** : une page fermée n'efface rien. Passé une heure, la photo n'est plus proposée, et
 elle est effacée à l'ouverture suivante ; FR-022 le dit ainsi.

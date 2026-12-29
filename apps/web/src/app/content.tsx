@@ -11,13 +11,15 @@ import { UploadHistory } from '../features/upload-history/ui/upload-history';
 import type { BoundApi } from './bound-api';
 import { hrefFor, type Route } from './routes';
 import { useReconciledBooks } from './use-reconciled-books';
+import type { Sending } from './use-sending';
 
 export interface ContentProps extends Pick<
   PhotoUploadScreenProps,
   'initialPhoto' | 'onPhotoChange'
 > {
   readonly route: Route;
-  readonly api: BoundApi;
+  readonly api: Pick<BoundApi, 'history' | 'books'>;
+  readonly upload: Sending;
   readonly signOut: SignOutControls;
 }
 
@@ -25,19 +27,24 @@ export interface ContentProps extends Pick<
  * The application itself, for a device that may see it: the screen of the route, and the navigation
  * between them, since no slice imports another (ADR 0002).
  */
-export function Content({ route, api, initialPhoto, onPhotoChange, signOut }: ContentProps) {
+export function Content(props: ContentProps) {
+  const { route, api, upload, initialPhoto, onPhotoChange, signOut } = props;
   const reconciledBooks = useReconciledBooks(api.books);
 
   return (
     <>
       <Navigation route={route} />
-      {route.name === 'upload' && (
-        <PhotoUploadScreen
-          {...api.upload}
-          renderResult={reconciledBooks.afterScan}
-          initialPhoto={initialPhoto}
-          onPhotoChange={onPhotoChange}
-        />
+      {/* It stays, unseen, for as long as a photo is on its way: drawn afresh, it would offer that photo
+          again. */}
+      {(route.name === 'upload' || upload.isSending) && (
+        <div hidden={route.name !== 'upload'}>
+          <PhotoUploadScreen
+            submit={upload.submit}
+            renderResult={reconciledBooks.afterScan}
+            initialPhoto={initialPhoto}
+            onPhotoChange={onPhotoChange}
+          />
+        </div>
       )}
       {/* One element for both routes: the history must outlive a move from the list to an upload
           and back, which two elements at two places in the tree would not

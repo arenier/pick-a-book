@@ -1,4 +1,4 @@
-import type { DeviceMark } from '../../features/access/model/device-marks';
+import type { DeviceMark } from '../../features/access/api/device-marks';
 
 /** A mark of the device in memory, set or not. */
 export function aMark(initially: 'set' | 'absent'): DeviceMark {

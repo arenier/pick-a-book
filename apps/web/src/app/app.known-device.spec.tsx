@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { signedInHere } from '../features/access/model/device-marks';
+import { signedInHere } from '../features/access/api/device-marks';
 import App from './app';
 import { anAnswerToCome } from './testing/answer-to-come';
 import {

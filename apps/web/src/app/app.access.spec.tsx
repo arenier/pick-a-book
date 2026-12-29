@@ -73,6 +73,8 @@ describe('App, signing out', () => {
     await expect(screen.findByText('Cet appareil est déconnecté.')).resolves.toBeDefined();
     expect(screen.queryByRole('heading', { name: 'Accès' })).toBeNull();
     expect(window.localStorage).toHaveLength(0);
+    // Where signing in again leads: back to work, not to the screen that closes the access.
+    expect(window.location.hash).toBe('#/');
   });
 
   // FR-022: one may still be there, left by a sign-in that never ended.

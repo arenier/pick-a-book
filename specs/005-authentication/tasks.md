@@ -277,7 +277,7 @@ lignes « PR 1 » de quickstart § 4.
 - [X] T054 [P] [US1] `WEB/features/access/api/kept-photo.ts` (+ spec) : garder, reprendre, effacer dans IndexedDB, en octets avec type,
       nom et heure. **Rouge** : photo de plus d'une heure → absente, et effacée ; stockage refusé → un résultat, jamais une
       exception. `fake-indexeddb` en dépendance de développement
-- [X] T055 [P] [US1] `WEB/features/access/model/device-marks.ts` (+ spec) : « quelqu'un s'est connecté ici » (`localStorage`) et « une
+- [X] T055 [P] [US1] `WEB/features/access/api/device-marks.ts` (+ spec) : « quelqu'un s'est connecté ici » (`localStorage`) et « une
       photo est attendue » (`sessionStorage`). Stockage indisponible → comme un appareil neuf
 - [X] T056 [US1] Textes de la slice dans `WEB/features/access/i18n/{fr,en}.json`, reliés dans `WEB/i18n/resources.ts` ; passe
       `/impeccable clarify` sur chaque phrase du tableau des états du brief

@@ -1,5 +1,5 @@
 import { keptPhotoIn, type KeptPhoto } from '../features/access/api/kept-photo';
-import { photoAwaited, type DeviceMark } from '../features/access/model/device-marks';
+import { photoAwaited, type DeviceMark } from '../features/access/api/device-marks';
 
 export interface DeviceCopyOptions {
   readonly kept?: KeptPhoto;

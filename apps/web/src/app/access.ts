@@ -6,7 +6,7 @@ import {
   type AccessState,
   type SessionAnswer,
 } from '../features/access/model/access-state';
-import { signedInHere, type DeviceMark } from '../features/access/model/device-marks';
+import { signedInHere, type DeviceMark } from '../features/access/api/device-marks';
 import { createStore, type Store } from './store';
 
 export interface AccessOptions {

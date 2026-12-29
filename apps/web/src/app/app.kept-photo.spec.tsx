@@ -4,7 +4,7 @@ import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { keptPhotoIn } from '../features/access/api/kept-photo';
-import { signedInHere } from '../features/access/model/device-marks';
+import { signedInHere } from '../features/access/api/device-marks';
 import App from './app';
 import {
   cutConnection,

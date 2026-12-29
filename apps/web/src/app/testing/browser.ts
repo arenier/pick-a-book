@@ -1,7 +1,7 @@
 import { act } from '@testing-library/react';
 import { vi } from 'vitest';
 
-import { signedInHere } from '../../features/access/model/device-marks';
+import { signedInHere } from '../../features/access/api/device-marks';
 
 export type AnswerRequest = (url: string, init?: RequestInit) => Response | Promise<Response>;
 

@@ -60,6 +60,10 @@ export function useSignOutOf(access: Access, photo: PhotoInHand): SignOutControl
       } else {
         void photo.forget();
         access.close(noticeAfter(scope, answer.status));
+        if (answer.status === 'signedOut') {
+          // Signing in again leads back to work, not to the screen that closes the access.
+          window.location.hash = hrefFor({ name: 'upload' });
+        }
       }
 
       return answer.status === 'error' ? answer.failure : undefined;
