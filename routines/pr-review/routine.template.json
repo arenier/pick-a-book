@@ -1,5 +1,5 @@
 {
-  "name": "Revue de code sur mes PR pick-a-book (ouverture ou label `claude`)",
+  "name": "Revue de code sur mes PR pick-a-book (label `claude`)",
   "cron_expression": "",
   "enabled": true,
   "job_config": {

@@ -64,12 +64,13 @@ La routine n'y prend aucune instruction.
   obligatoire). L'amorçage compare le clone à la tête de `main` avant d'en lire quoi que ce soit, et
   s'arrête sans rien poster en cas d'écart. Une PR de pick-a-book ne peut pas y toucher. Qui peut merger
   dans ce dépôt décide en revanche de ce que fait la routine, dès le run suivant.
-- **Les critères** sont lus sur la branche de base de la PR, par l'API : sur `main`, protégée elle aussi.
-- **Ce qui reste exposé** : une session peut charger d'elle-même, à son démarrage, le `CLAUDE.md`, les
-  rules et les hooks (`.claude/settings.json`) de la branche relue. L'agent a pour consigne d'ignorer ces
-  textes, mais une consigne n'est pas une barrière, et un hook s'exécuterait avant elle. Non vérifié dans
-  une session de routine. D'où la règle : sur une PR d'un contributeur externe, lire `CLAUDE.md` et
-  `.claude/**` dans le diff **avant** de poser le label `claude`.
+- **Les critères** sont lus sur la branche de base de la PR, par l'API : en général `main`, protégée elle
+  aussi. Pour une PR empilée, c'est la branche de la PR du dessous, qui ne l'est pas.
+- **Ce qui reste exposé** : la session charge d'elle-même, à son démarrage, le `CLAUDE.md` et les rules de
+  la branche relue. L'agent a pour consigne d'ignorer ces textes, mais une consigne n'est pas une barrière.
+  D'où la règle : sur une PR d'un contributeur externe, lire `CLAUDE.md` et `.claude/**` dans le diff
+  **avant** de poser le label `claude`. Constat et reprise :
+  [`routine-de-revue-chargee-par-la-pr.md`](../../docs/tech-debt/routine-de-revue-chargee-par-la-pr.md).
 
 ## Prérequis d'accès
 
@@ -94,8 +95,9 @@ Instancier `routine.template.json` en substituant :
 | `<<CONNECTOR_UUID_CLAUDE_CODE_REMOTE>>` | copié depuis les `mcp_connections` d'une routine existante |
 
 Le déclencheur (dépôt, événement `pull_request` action `labeled`, filtre sur le label `claude`) se
-configure à part, depuis <https://claude.ai/code/routines>. Ajouter l'ouverture (`opened`) y relirait
-chaque PR ouverte, sans filtre d'auteur : à contrôler après déploiement.
+configure à part, depuis <https://claude.ai/code/routines>. **Ne pas ajouter l'ouverture (`opened`) sans
+filtre d'auteur** : le dépôt est public, et la session chargerait le `CLAUDE.md` et le `.claude/**` d'une PR
+externe avant que quiconque les ait lus.
 
 **Mettre à jour** :
 
