@@ -254,7 +254,7 @@ lignes « PR 1 » de quickstart § 4.
 
 **Checkpoint, PR 2** : `yarn check`, `infra-checker` et `config-sync-auditor` verts ; relecture à froid, sécurité d'abord.
 
-- [ ] T050 **Auteur**, avant de déployer la PR 2 : créer le client de connexion dans la console Google (statut « En production »,
+- [X] T050 **Auteur**, avant de déployer la PR 2 : créer le client de connexion dans la console Google (statut « En production »,
       adresse de retour `https://<site>/api/sign-in/callback`) et donner leur valeur aux trois secrets. Une révision qui cite un
       secret vide ne démarre pas
 - [ ] T051 **Auteur**, une fois la PR 2 déployée : se connecter depuis la console du navigateur, dans **Safari et Chrome sur Mac**,
