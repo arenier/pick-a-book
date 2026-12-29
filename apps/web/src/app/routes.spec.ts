@@ -19,6 +19,10 @@ describe('parseRoute', () => {
     expect(parseRoute(`#/historique/${anId}`)).toStrictEqual({ name: 'entry', id: anId });
   });
 
+  it('reads #/acces as the screen that closes the access', () => {
+    expect(parseRoute('#/acces')).toStrictEqual({ name: 'access' });
+  });
+
   it('reads a trailing slash like the route without it', () => {
     expect(parseRoute('#/historique/')).toStrictEqual({ name: 'history' });
   });
@@ -37,14 +41,17 @@ describe('hrefFor', () => {
     [{ name: 'upload' } as const, '#/'],
     [{ name: 'history' } as const, '#/historique'],
     [{ name: 'entry', id: anId } as const, `#/historique/${anId}`],
+    [{ name: 'access' } as const, '#/acces'],
   ])('writes the fragment of %j', (route, href) => {
     expect(hrefFor(route)).toBe(href);
   });
 
-  it.each([{ name: 'upload' }, { name: 'history' }, { name: 'entry', id: anId }] as const)(
-    'writes a fragment that parses back to %j',
-    (route) => {
-      expect(parseRoute(hrefFor(route))).toStrictEqual(route);
-    },
-  );
+  it.each([
+    { name: 'upload' },
+    { name: 'history' },
+    { name: 'entry', id: anId },
+    { name: 'access' },
+  ] as const)('writes a fragment that parses back to %j', (route) => {
+    expect(parseRoute(hrefFor(route))).toStrictEqual(route);
+  });
 });

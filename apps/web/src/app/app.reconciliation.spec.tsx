@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import App from './app';
+import { resetBrowser, signedInDevice } from './testing/browser';
 
 /**
  * The reconciliation through the shell (specs/003-bibliographic-reconciliation, US1): the books of
@@ -27,7 +28,7 @@ function stubApi(answer: Api) {
   const fetchDouble = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
     async (url, init) => answer(url, init),
   );
-  vi.stubGlobal('fetch', fetchDouble);
+  signedInDevice(fetchDouble);
 
   return fetchDouble;
 }
@@ -36,11 +37,6 @@ const reconciliationRequests = (fetchDouble: ReturnType<typeof stubApi>) =>
   fetchDouble.mock.calls
     .filter(([url]) => url.endsWith('/reconciliation'))
     .map(([, init]) => init?.method);
-
-function resetBrowser(): void {
-  window.location.hash = '';
-  vi.unstubAllGlobals();
-}
 
 /** A photo the API keeps, analyses into one book, and reconciles against the catalogue. */
 const analysedPhotoApi: Api = (url, init) => {

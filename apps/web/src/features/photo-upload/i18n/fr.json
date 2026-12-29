@@ -17,6 +17,7 @@
     "unsupportedType": "Ce fichier n’est pas une photo prise en charge : choisissez une image JPEG, PNG, WebP ou HEIC.",
     "empty": "Ce fichier est vide.",
     "tooLarge": "Cette photo dépasse 20 Mo : choisissez-en une plus légère.",
+    "notKept": "Votre photo n’a pas pu être gardée pendant la connexion. Reprenez-la ou choisissez-la de nouveau.",
     "refused": "La photo a été refusée : elle doit être une image JPEG, PNG, WebP ou HEIC de moins de 20 Mo.",
     "upstream": "Le service de reconnaissance ne répond pas pour le moment. Votre photo est conservée : relancez l’analyse depuis l’historique dans quelques instants.",
     "dailyQuota": "Limite d’analyses du jour atteinte. Votre photo est conservée : vous pourrez relancer l’analyse demain depuis l’historique.",

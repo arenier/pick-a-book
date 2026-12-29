@@ -12,6 +12,9 @@ export type PhotoProblem = (typeof PHOTO_PROBLEMS)[number];
  */
 export const UPLOAD_FAILURES = [
   ...PHOTO_PROBLEMS,
+  // The photo chosen before signing in is gone: it has to be chosen again
+  // (specs/005-authentication, FR-009).
+  'notKept',
   'refused',
   // The analysis failed: the photo is kept, to be run again from the history.
   'upstream',

@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import App from './app';
+import { resetBrowser, signedInDevice } from './testing/browser';
 
 /**
  * The card of a confirmed book through the shell (specs/004-bibliographic-enrichment, US1 and
@@ -45,7 +46,7 @@ const ANSWERS: Record<string, unknown> = {
 };
 
 function stubApi() {
-  vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+  signedInDevice((url, init) => {
     const request = `${init?.method ?? 'GET'} ${url.replace(/^\/api/u, '')}`;
     if (request === 'POST /shelf-photos') {
       return Response.json({ id: anId }, { status: 201 });
@@ -66,10 +67,7 @@ async function openedCard() {
 const CARD = /Confirmé.*Romans et fiction romanesque.*Édition de référence.*Gallimard.*Refermer$/u;
 
 describe('App, the card of a confirmed book', () => {
-  afterEach(() => {
-    window.location.hash = '';
-    vi.unstubAllGlobals();
-  });
+  afterEach(resetBrowser);
 
   it('opens from the result of an analysis', async () => {
     stubApi();

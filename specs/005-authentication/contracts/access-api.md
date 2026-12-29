@@ -56,7 +56,8 @@ Déconnecte cet appareil : 204, cookie effacé. Ouverte pour qu'un appareil déj
 
 ## `DELETE /api/sessions` — fermée
 
-Déconnecte tous les appareils, celui-ci compris : 204, cookie effacé.
+Déconnecte tous les appareils, celui-ci compris : 204, cookie effacé. **Un 401 ne vaut pas une déconnexion** : cet appareil avait
+déjà perdu son accès, rien n'a été fermé, et les autres sont peut-être encore connectés.
 
 ## `GET /api/health` — ouverte
 

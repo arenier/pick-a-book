@@ -14,6 +14,23 @@ afterEach(cleanup);
 // than that on a loaded machine, and a spec must not fail for it.
 configure({ asyncUtilTimeout: 4000 });
 
+// jsdom has no way to read the bytes of a file but its `FileReader`: every browser has this one.
+Blob.prototype.arrayBuffer = async function arrayBuffer(this: Blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener('load', () => {
+      if (typeof reader.result === 'object' && reader.result !== null) {
+        resolve(reader.result);
+      }
+    });
+    reader.addEventListener('error', () => {
+      reject(new Error('The file cannot be read'));
+    });
+    // oxlint-disable-next-line unicorn/prefer-blob-reading-methods -- this is the method it prefers
+    reader.readAsArrayBuffer(this);
+  });
+};
+
 // The specs read French, pinned here: jsdom announces `en-US`, which the interface would follow
 // (ADR 0011). A spec about English hands its own instance down through `I18nProvider`.
 //

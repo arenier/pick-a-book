@@ -3,6 +3,7 @@
   "tagline": "Prenez une étagère en photo pour voir les livres qu’elle contient.",
   "nav": {
     "history": "Historique",
-    "newPhoto": "Nouvelle photo"
+    "newPhoto": "Nouvelle photo",
+    "access": "Accès"
   }
 }

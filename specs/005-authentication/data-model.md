@@ -61,14 +61,15 @@ Les données des deux tables sont exclues de la sauvegarde.
 |---|---|
 | `checking { known: true }` | Le contenu demandé, l'envoi utilisable |
 | `checking { known: false }` | « Ouverture de l'application… » |
+| `confirming` | Page restaurée par « retour » : l'attente ; le contenu est là, caché |
 | `open` | L'application |
-| `closed { notice? }` | La connexion ; `notice` : `refused`, `unavailable` (Google), `expired`, `offline`, `rateLimited`, `failed` (l'API), `signedOut`, `signedOutEverywhere` |
-| `unreachable { known }` | Appareil connu : l'envoi. Sinon : le message réseau et « Réessayer » |
+| `closed { notice? }` | La connexion ; `notice` : `refused`, `unavailable` (Google), `expired`, `offline`, `rateLimited`, `failed` (l'API), `signedOut`, `signedOutEverywhere`, `othersStillSignedIn` |
+| `unreachable { known, failure }` | Appareil connu : l'application, chaque écran disant son échec. Sinon : la phrase de `failure` (`offline`, `rateLimited`, `failed`) et « Réessayer » |
 
 Dans le navigateur, jamais une preuve d'accès :
 
 | Où | Quoi | Effacé |
 |---|---|---|
 | `localStorage` | « Quelqu'un s'est connecté ici » | À la déconnexion et au premier refus |
-| `sessionStorage` | « Une photo est attendue au retour » | Au retour |
-| IndexedDB | La photo gardée : octets, type, nom, heure | Envoyée, remplacée, abandonnée, déconnexion, ou périmée à l'ouverture |
+| `sessionStorage` | « Une photo est attendue au retour » | Quand l'accès s'ouvre, à la déconnexion, ou si la photo est abandonnée |
+| IndexedDB | La photo gardée : octets, type, nom, heure | Quand l'accès s'ouvre, déconnexion, abandon, ou périmée à l'ouverture |

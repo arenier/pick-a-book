@@ -1,3 +1,6 @@
+/* The font of the Google button alone, which its brand imposes (specs/005-authentication/research.md
+   §10): a browser fetches it only when that button is on screen. */
+@import '@fontsource/google-sans/latin-500.css';
 /* The design system's stylesheet: Tailwind, the tokens of docs/decisions/0002, Literata
    (ADR 0012). Everything else is written as Tailwind classes, not as CSS Modules. */
 @import '@pick-a-book/shared-ui/styles.css';

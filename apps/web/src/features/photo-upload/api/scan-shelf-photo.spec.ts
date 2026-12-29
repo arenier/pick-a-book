@@ -37,6 +37,43 @@ const options = (fetchDouble: typeof fetch) => ({
   fetch: fetchDouble,
 });
 
+// specs/005-authentication, FR-022: from there on, sending the photo again would store it twice.
+describe('submitShelfPhoto, telling that the photo is stored', () => {
+  it('does so before the analysis, which may be refused', async () => {
+    const steps: string[] = [];
+    const server = aServer(
+      async () => json(201, { id: anId }),
+      async () => {
+        steps.push('scan');
+        return json(401, { statusCode: 401, code: 'SIGN_IN_REQUIRED' });
+      },
+    );
+
+    await submitShelfPhoto(aPhoto(), {
+      fetch: server.fetch,
+      onStored: () => {
+        steps.push('stored');
+      },
+    });
+
+    expect(steps).toStrictEqual(['stored', 'scan']);
+  });
+
+  it('does not when the photo was refused', async () => {
+    const steps: string[] = [];
+    const server = aServer(async () => json(401, { statusCode: 401 }));
+
+    await submitShelfPhoto(aPhoto(), {
+      fetch: server.fetch,
+      onStored: () => {
+        steps.push('stored');
+      },
+    });
+
+    expect(steps).toStrictEqual([]);
+  });
+});
+
 describe('submitShelfPhoto', () => {
   it('stores the photo, then scans it by the id it got back', async () => {
     const server = aServer(

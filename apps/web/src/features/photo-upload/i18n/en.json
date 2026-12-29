@@ -17,6 +17,7 @@
     "unsupportedType": "This file is not a supported photo: choose a JPEG, PNG, WebP or HEIC image.",
     "empty": "This file is empty.",
     "tooLarge": "This photo is over 20 MB: choose a lighter one.",
+    "notKept": "Your photo could not be kept while you signed in. Take it or choose it again.",
     "refused": "The photo was refused: it must be a JPEG, PNG, WebP or HEIC image under 20 MB.",
     "upstream": "The recognition service is not responding right now. Your photo is kept: run the analysis again from the history in a few moments.",
     "dailyQuota": "Daily analysis limit reached. Your photo is kept: you can run the analysis again tomorrow from the history.",

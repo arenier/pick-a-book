@@ -19,6 +19,7 @@ export function FailureMessage({ failure }: FailureMessageProps) {
     unsupportedType: () => t('failure.unsupportedType'),
     empty: () => t('failure.empty'),
     tooLarge: () => t('failure.tooLarge'),
+    notKept: () => t('failure.notKept'),
     refused: () => t('failure.refused'),
     upstream: () => t('failure.upstream'),
     dailyQuota: () => t('failure.dailyQuota'),

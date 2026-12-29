@@ -26,6 +26,8 @@ export interface SubmitOptions {
   readonly timeout?: (ms: number) => AbortSignal;
   /** Waits between two reads of an analysis whose answer was lost; injected by the specs. */
   readonly pause?: (ms: number) => Promise<void>;
+  /** Told once the photo is stored, before its analysis: sent again, it would be stored twice. */
+  readonly onStored?: () => void;
   /** Makes the smaller image sent along with the photo; the browser's, unless a spec hands one in. */
   readonly makeThumbnail?: (photo: File) => Promise<Blob | undefined>;
 }
@@ -71,6 +73,8 @@ export async function submitShelfPhoto(
   if (stored.status !== 201 || !isStoredPhoto(stored.body)) {
     return failure('unexpected');
   }
+
+  options.onStored?.();
 
   return scanStoredPhoto(stored.body.id, options);
 }
