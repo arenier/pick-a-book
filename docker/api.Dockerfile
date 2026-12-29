@@ -1,14 +1,14 @@
 # API image. This is the deployment unit (ADR 0004): reproducible locally, portable to any
 # container host. Build context is the repository root: `docker build -f docker/api.Dockerfile .`
 #
-# ADR 0001: Node is pinned here to 26.15.1, exactly as in mise.toml. There is no mise inside the
-# container, so both pins are kept in sync by hand — CI's "toolchain pins agree" step fails the
-# day they diverge.
+# ADR 0001: Node is pinned here exactly as in mise.toml. There is no mise inside the container:
+# Renovate moves both pins together, and CI's "toolchain pins agree" step fails the day they
+# diverge.
 
 FROM node:26.15.1-bookworm-slim AS build
 WORKDIR /app
 
-# Yarn 4.18.0: `yarn` on npm is Yarn Classic, the modern line is @yarnpkg/cli-dist.
+# Yarn 4: `yarn` on npm is Yarn Classic, the modern line is @yarnpkg/cli-dist.
 # Node 26 no longer ships Corepack, so the `packageManager` field is not enough here.
 RUN npm install -g @yarnpkg/cli-dist@4.18.0
 

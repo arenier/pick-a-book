@@ -4,7 +4,7 @@
 # the infra side.
 #
 # Why this is needed: the remote container ships Node 22 and Yarn Classic 1.22.22, while the
-# repo pins Node 26.15.1 and Yarn 4.18.0 in mise.toml (ADR 0001, CLAUDE.md). mise is not
+# repo pins Node 26 and Yarn 4 in mise.toml (ADR 0001, CLAUDE.md). mise is not
 # installed there, and Node 26 no longer ships Corepack — so `packageManager` alone does not
 # hand us the right Yarn. Nor is there any Terraform. This installs what CI installs from
 # mise.toml, at the same exact versions.

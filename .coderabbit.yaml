@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 #
-# Revue automatique des PR par CodeRabbit — pourquoi et comment : docs/decisions/0003-revue-automatique-coderabbit.md
+# Réglages de CodeRabbit, pour une revue lancée à la main : il ne relit plus ce dépôt d'office. La
+# revue des PR passe par le label `claude` — docs/decisions/0003-revue-automatique-coderabbit.md
 #
 # Les critères de revue ne s'écrivent PAS ici : CodeRabbit lit d'office CLAUDE.md et
 # .claude/rules/**/*.md, et applique chaque rule aux seuls fichiers de son frontmatter `paths`.

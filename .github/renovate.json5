@@ -1,0 +1,102 @@
+// Renovate: keeps every pinned version of the repository moving (.claude/rules/toolchain.md,
+// .claude/rules/github-actions.md). One grouped pull request a month, reviewed and merged by hand.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', ':semanticCommitTypeAll(build)'],
+  timezone: 'Europe/Paris',
+
+  // The whole first day of the month: a narrower window can be missed by the hosted app.
+  schedule: ['* * 1 * *'],
+  prHourlyLimit: 0,
+  automerge: false,
+
+  // A release is left to settle for a week before it is proposed: a hijacked one is usually found
+  // and pulled within days. Yarn applies the same age to the transitive dependencies.
+  minimumReleaseAge: '7 days',
+  minimumReleaseAgePackageManagerSync: true,
+
+  // Security fixes wait neither for the first of the month nor for the week above.
+  osvVulnerabilityAlerts: true,
+
+  // The direct dependencies alone would leave out what they pull in: multer, which receives the
+  // photos, comes from @nestjs/platform-express.
+  lockFileMaintenance: { enabled: true, schedule: ['* * 1 * *'] },
+
+  packageRules: [
+    {
+      description: 'Refreshing the Terraform locks takes the latest provider whatever its age, and a provider runs with the rights of prod: the monthly group already moves them, once seven days old',
+      matchManagers: ['terraform'],
+      matchUpdateTypes: ['lockFileMaintenance'],
+      enabled: false,
+    },
+    {
+      description: 'One pull request a month for everything that is not a major',
+      matchUpdateTypes: ['minor', 'patch', 'pin', 'digest', 'pinDigest'],
+      groupName: 'non-major dependencies',
+    },
+    {
+      description: 'A major waits for a tick in the Dependency Dashboard issue',
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Nx is moved as a whole by `yarn nx migrate`, which also runs its code migrations',
+      matchPackageNames: ['nx', '@nx/**', '@nrwl/**'],
+      enabled: false,
+    },
+    {
+      description: 'Yarn stays on the 4.x line (ADR 0001): `yarn` on npm is Yarn Classic',
+      matchPackageNames: ['yarn', '@yarnpkg/cli', '@yarnpkg/cli-dist'],
+      allowedVersions: '/^4\\./',
+    },
+    {
+      description: 'A Node major is a decision (ADR 0001), a Postgres one a migration of the Neon project',
+      matchPackageNames: ['node', 'postgres'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
+      description: 'checkov often publishes a version without the binary mise installs (mise.toml): on demand, once checked',
+      matchPackageNames: ['bridgecrewio/checkov'],
+      groupName: null,
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'mise numbers its versions by date: its "major" is only a new year',
+      matchPackageNames: ['jdx/mise'],
+      separateMajorMinor: false,
+      dependencyDashboardApproval: false,
+      groupName: 'non-major dependencies',
+    },
+  ],
+
+  // The pins no built-in manager reads.
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'Yarn installed in the Docker images',
+      managerFilePatterns: ['/^docker/.+\\.Dockerfile$/'],
+      matchStrings: ['npm install -g (?<depName>@yarnpkg/cli-dist)@(?<currentValue>[\\d.]+)'],
+      datasourceTemplate: 'npm',
+    },
+    {
+      customType: 'regex',
+      description: 'The bucket emulator started by a step of ci.yml',
+      managerFilePatterns: ['/^\\.github/workflows/.+\\.yml$/'],
+      matchStrings: [
+        'docker run [^\\n]*(?<depName>fsouza/fake-gcs-server):(?<currentValue>[\\d.]+)',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
+      description: 'The impeccable plugin, whose session hook reads this same ref',
+      managerFilePatterns: ['/^\\.claude/settings\\.json$/'],
+      matchStrings: [
+        '"repo": "(?<depName>pbakaus/impeccable)", "ref": "skill-v(?<currentValue>[\\d.]+)"',
+      ],
+      datasourceTemplate: 'github-tags',
+      extractVersionTemplate: '^skill-v(?<version>.+)$',
+    },
+  ],
+}

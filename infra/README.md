@@ -6,12 +6,12 @@ propres outils et sa propre CI (job `terraform` dans `.github/workflows/ci.yml`)
 
 ## Prérequis
 
-| Outil | Version | Installation |
-|---|---|---|
-| [Terraform](https://developer.hashicorp.com/terraform/install) | **1.15.9** | `mise install`, à la racine du dépôt |
-| [tflint](https://github.com/terraform-linters/tflint) | **0.64.0** | idem |
-| [checkov](https://www.checkov.io/) | **3.3.20** | idem |
-| [gcloud CLI](https://cloud.google.com/sdk/docs/install) | — | authentification |
+| Outil | Installation |
+|---|---|
+| [Terraform](https://developer.hashicorp.com/terraform/install) | `mise install`, à la racine du dépôt |
+| [tflint](https://github.com/terraform-linters/tflint) | idem |
+| [checkov](https://www.checkov.io/) | idem |
+| [gcloud CLI](https://cloud.google.com/sdk/docs/install) | à part ; sert à l'authentification |
 
 Les trois sont épinglés dans le [`mise.toml`](../mise.toml) de la racine, avec Node et Yarn
 ([ADR 0001](../docs/adr/0001-stack-et-monorepo-nx.md), amendement du 2026-09-28), et la CI les
@@ -327,6 +327,32 @@ service payant, et l'API refuse de démarrer sans la clé du scanner choisi.
 Elle ne vérifie que sa présence : après le déploiement, analyser une vraie photo prouve que la clé est
 valide.
 
+### Créer ou remplacer la clé Gemini
+
+**La clé se crée dans le projet de l'application, `pick-a-book-505922`**, où Terraform active l'API Gemini. Une clé
+créée dans un autre projet, comme ceux qu'AI Studio ouvre de lui-même (`gen-lang-client-…`), cesse de marcher le jour où
+ce projet est supprimé, sans que rien ici ne le signale : les envois passent encore, mais chaque analyse finit en `502`
+et l'API écrit « API key not valid » dans ses logs.
+
+**Une clé valide ne suffit pas : il faut aussi des crédits.** Gemini se paie d'avance, et les crédits appartiennent au
+compte de facturation du projet, « Pick a Book », pas au projet ni à la clé. À zéro, chaque analyse finit aussi en `502`,
+avec « Gemini answered 402 » dans les logs. Ils s'achètent dans la page de facturation d'AI Studio et expirent au bout
+d'un an.
+
+1. Dans AI Studio, importer le projet `pick-a-book-505922`, puis y créer la clé. La limiter à l'API Gemini
+   (« Generative Language API » dans la console Google Cloud, « Identifiants ») : sans cela, elle ouvrirait aussi les
+   autres API du projet qui acceptent une clé.
+2. Lui donner sa valeur, lue au clavier pour ne pas la laisser dans l'historique du shell :
+
+   ```bash
+   read -rs GEMINI_KEY && printf %s "$GEMINI_KEY" |
+     gcloud secrets versions add GEMINI_API_KEY --project pick-a-book-505922 --data-file=- ; unset GEMINI_KEY
+   ```
+
+3. Relancer le déploiement (`gh workflow run deploy.yml`) : une instance ne lit la clé qu'à son démarrage, et celle qui
+   tourne garde l'ancienne.
+4. Analyser une photo. Ensuite seulement, désactiver l'ancienne version du secret et supprimer l'ancienne clé.
+
 ### Activer Google Books (facultatif)
 
 Sans clé, l'API n'appelle jamais Google Books et les fiches viennent de la BnF seule (spec 004). Cloud Run
@@ -422,7 +448,7 @@ gcloud run jobs execute pick-a-book-db-backup --region=europe-west1 --wait \
 On ne restaure **jamais directement sur la base de prod** : d'abord dans une base vide, qu'on
 vérifie, puis on bascule `DATABASE_URL` si c'est un vrai sinistre. `--no-owner --no-privileges` :
 les rôles de Neon ne sont pas ceux de la base cible. Il faut `pg_restore` 18 ou plus (`brew install
-libpq`, ou l'image `postgres:18.6`).
+libpq`, ou l'image `postgres:18`).
 
 ```bash
 BUCKET=$(terraform -chdir=infra/envs/prod output -raw backups_bucket_name)
