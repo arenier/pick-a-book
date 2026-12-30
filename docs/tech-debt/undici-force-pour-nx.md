@@ -3,9 +3,9 @@
 ## Constat
 
 Nx 23.3.3 demande `undici` 7.29.0 à l'exact. Cette version a des failles connues, dont plusieurs
-élevées, toutes corrigées à partir de la 7.30.1. `package.json` la remplace donc par la 7.30.5, dans
-`resolutions`. Nx ne s'en sert que pour ses appels HTTP derrière un proxy : c'est un outil de
-développement, absent de l'image de l'API.
+élevées, et les dernières ne sont corrigées qu'en 7.30.4. `package.json` la remplace donc par la
+7.30.5, dans `resolutions`. Nx ne s'en sert que pour ses appels HTTP derrière un proxy : c'est un
+outil de développement, absent de l'image de l'API.
 
 L'entrée ne vise que `undici@npm:7.29.0`. Quand Nx demandera une autre version, elle ne s'appliquera
 plus, sans erreur ni avertissement : il restera une ligne morte dans `package.json`.
@@ -16,8 +16,11 @@ La correction appartient à Nx. Au 2026-12-30, la 23.3.3 est la version visée e
 
 ## Ce qu'il faudrait faire
 
-Retirer l'entrée `undici@npm:7.29.0` de `resolutions`, lancer `yarn install`, puis vérifier avec
-`yarn npm audit --all --recursive` qu'aucun avis ne porte sur l'`undici` de Nx.
+Retirer l'entrée `undici@npm:7.29.0` de `resolutions` et lancer `yarn install`, à condition que Nx
+demande au moins la 7.30.4. Entre la 7.30.1 et la 7.30.3, garder une entrée, sur la nouvelle version.
+
+`yarn npm audit` ne suffit pas pour en juger : au 2026-12-30, les avis corrigés par la 7.30.4 sont
+publiés par le dépôt d'`undici`, mais absents de la base d'avis de GitHub, qui dit la 7.30.1 saine.
 
 ## À quel signal la reprendre
 
