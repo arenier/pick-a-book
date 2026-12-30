@@ -19,8 +19,8 @@ claude.ai, checkout d'`arenier/claude-skills` vérifié identique à sa `main`, 
 main. Pour un projet tenu seul, ce coût d'entretien est trop élevé pour une revue qui doit passer sur
 **chaque** PR. La revue est donc passée à CodeRabbit le 2026-12-14.
 
-**Depuis la PR #100 (2026-12-20), CodeRabbit ne relit plus d'office** : il commente chaque PR pour dire
-que le dépôt n'a pas de revue automatique, faute de 10 étoiles. La routine ne partait plus que sur
+**À partir de la PR #100 (2026-12-20), CodeRabbit ne relisait plus d'office** : il commentait chaque PR pour
+dire que le dépôt n'a pas de revue automatique, faute de 10 étoiles. La routine ne partait plus que sur
 demande, et on ne demandait plus : de la PR #108 à la PR #133, aucune revue n'a été postée, code
 compris. Une seule portait le label, la #132, fusionnée quatre minutes après.
 
