@@ -107,6 +107,8 @@ Why, and the survey of the rules kept and dropped:
 
 - CI: oxlint and oxfmt on the whole repo, then `nx affected -t lint typecheck test build
   translations` (base computed by `nrwl/nx-set-shas`). `yarn check`: the same, in `run-many`.
+  `affected.legacy` in `nx.json` keeps every target of a touched project running: without it, Nx 24
+  selects single tasks.
 - The only assumed difference is the selection of projects. The guard "check and CI verify the
   same targets" fails if the list of Nx targets or one of the two Oxc steps diverges: adding a
   target means adding it on both sides.
