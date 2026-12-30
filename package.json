@@ -101,6 +101,6 @@
     "tailwind-merge": "^3.7.0"
   },
   "resolutions": {
-    "undici@npm:7.29.0": "7.30.5"
+    "undici@npm:7.29.0": "8.12.2"
   }
 }
