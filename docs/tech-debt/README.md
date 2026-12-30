@@ -34,3 +34,4 @@ dette, jamais avant.
 | [`photo-gardee-commune-aux-onglets.md`](photo-gardee-commune-aux-onglets.md) | Deux onglets qui gardent une photo pendant la connexion : la seconde écrase la première |
 | [`routine-de-revue-chargee-par-la-pr.md`](routine-de-revue-chargee-par-la-pr.md) | La routine de revue charge d'elle-même le `CLAUDE.md` et les rules de la PR qu'elle relit |
 | [`undici-force-pour-nx.md`](undici-force-pour-nx.md) | `undici` est forcé en 7.30.5 à la place de la version, vulnérable, que demande Nx |
+| [`image-de-l-api-jamais-demarree-en-ci.md`](image-de-l-api-jamais-demarree-en-ci.md) | Aucun job de la CI ne démarre l'image de l'API : une dépendance qui y manque passe inaperçue |
