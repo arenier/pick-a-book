@@ -45,6 +45,12 @@
       enabled: false,
     },
     {
+      description: 'The undici forced under Nx stays on the 7.x line Nx asks for: a security alert on another copy of undici would otherwise move it to the major that fixes that copy (docs/tech-debt/undici-force-pour-nx.md)',
+      matchPackageNames: ['undici'],
+      matchDepTypes: ['resolutions'],
+      allowedVersions: '/^7\\./',
+    },
+    {
       description: 'Yarn stays on the 4.x line (ADR 0001): `yarn` on npm is Yarn Classic',
       matchPackageNames: ['yarn', '@yarnpkg/cli', '@yarnpkg/cli-dist'],
       allowedVersions: '/^4\\./',

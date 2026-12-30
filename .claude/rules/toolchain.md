@@ -50,7 +50,8 @@ its CI green, then merged by hand.
 - **A major waits for a tick** in the "Dependency Dashboard" issue. So does checkov, whose releases do
   not all publish the binary mise installs: check the release assets first.
 - **Never proposed**: Nx (`nx`, `@nx/*`), moved as a whole by `yarn nx migrate`; Yarn outside 4.x; a
-  major of Node or Postgres.
+  major of Node or Postgres. A major of the `undici` forced under Nx is held back too, with limits: do
+  not merge one ([why](../../docs/tech-debt/undici-force-pour-nx.md)).
 - **A new pin must be seen by Renovate.** One that no built-in manager reads gets a `customManagers`
   entry, in the change that adds it. Do not repeat a version in a comment or a README: nothing
   updates it there.
