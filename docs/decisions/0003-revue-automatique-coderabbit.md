@@ -5,10 +5,10 @@
 
 ## Statut
 
-**Décidé le 2026-12-14, révisé le 2026-12-25.** La routine cloud
+**Décidé le 2026-12-14, révisé le 2026-12-25 et le 2026-12-30.** La routine cloud
 [`routines/pr-review`](../../routines/pr-review/README.md) relit les PR **à la demande**, par le label
 `claude`, et ce label se pose sur toute PR qui ne change pas que de la prose. La première version
-confiait la revue de chaque PR à CodeRabbit, qui ne la fait plus.
+confiait la revue de chaque PR à CodeRabbit ; la dernière révision le retire du dépôt.
 
 ## Constat
 
@@ -39,29 +39,15 @@ compris. Une seule portait le label, la #132, fusionnée quatre minutes après.
   personne le voie. Ici la fusion attend la revue : si elle manque, on s'en aperçoit. Elle passe aussi
   sur une PR prête, pas sur chaque push.
 - **Une seule source de critères** : une règle à faire respecter en revue s'écrit dans une rule.
-- **CodeRabbit reste installé, sans qu'on compte dessus.** Son commentaire offre une case « Trigger
-  review » pour lancer une revue à la main ; non vérifié : si elle est gratuite pour ce dépôt.
-
-## Réglages de CodeRabbit
-
-Ils ne servent que pour une revue lancée à la main.
-
-- `language: fr-FR` : la doc et les corps de PR sont en français.
-- `profile: chill` : moins de remarques de détail ; passer à `assertive` si la revue laisse filer
-  trop de choses.
-- Exclus de la revue : `yarn.lock`, les instantanés `meta/` des migrations Drizzle (générés), et
-  Spec Kit importé tel quel (`.specify/`, skills `speckit-*`).
-- **Biome désactivé** : formateur et linter concurrents d'oxfmt et d'oxlint
-  ([ADR 0008](../adr/0008-lint-et-format-oxlint-oxfmt.md)), ses avis contrediraient la CI.
+- **CodeRabbit est retiré.** Il ne relisait plus rien et commentait pourtant chaque PR pour le dire.
+  Un commentaire qui n'est pas une revue peut passer pour elle, alors que la fusion attend la revue.
 
 ## Limites
 
 - Rien dans la CI n'impose la revue : la règle tient par la discipline de qui fusionne.
 - La routine ne lance ni lint, ni test, ni build : elle lit le code, la CI fait le reste.
-- CodeRabbit ne suit pas les liens d'une rule vers son ADR : ce qui doit être vérifié en revue est
-  **énoncé dans la rule**.
 
 ## Quand revoir
 
 - Une PR de code est fusionnée sans revue malgré la règle : l'imposer alors par un contrôle de la CI.
-- La routine manque plusieurs PR de suite, ou CodeRabbit relit de nouveau le dépôt d'office.
+- La routine manque plusieurs PR de suite.
