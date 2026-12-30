@@ -35,3 +35,4 @@ dette, jamais avant.
 | [`routine-de-revue-chargee-par-la-pr.md`](routine-de-revue-chargee-par-la-pr.md) | La routine de revue charge d'elle-même le `CLAUDE.md` et les rules de la PR qu'elle relit |
 | [`undici-force-pour-nx.md`](undici-force-pour-nx.md) | `undici` est forcé en 7.30.5 à la place de la version, vulnérable, que demande Nx |
 | [`image-de-l-api-jamais-demarree-en-ci.md`](image-de-l-api-jamais-demarree-en-ci.md) | Aucun job de la CI ne démarre l'image de l'API : une dépendance qui y manque passe inaperçue |
+| [`minimatch-vulnerable-sous-nx.md`](minimatch-vulnerable-sous-nx.md) | Nx demande une version de `minimatch` qui a deux avis ouverts, sans effet sur nos propres motifs |
