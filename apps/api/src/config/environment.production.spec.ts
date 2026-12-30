@@ -92,3 +92,10 @@ describe('loadEnvironment, the bibliographic catalogue in production', () => {
     expect(load().bibliographicCatalog).toStrictEqual({ provider: 'bnf' });
   });
 });
+
+// `pino-pretty` is not in the image: any other default would stop production at boot.
+describe('loadEnvironment, the logs in production', () => {
+  it('writes JSON with nothing configured', () => {
+    expect(load().logFormat).toBe('json');
+  });
+});

@@ -39,7 +39,7 @@ export function aLoggedApi(googleCloudProject?: string) {
   let baseUrl = '';
 
   beforeAll(async () => {
-    const options = buildLoggerOptions({ nodeEnv: 'production', googleCloudProject });
+    const options = buildLoggerOptions({ logFormat: 'json', googleCloudProject });
     const moduleRef = await Test.createTestingModule({
       imports: [LoggerModule.forRoot({ pinoHttp: [options, log.stream] })],
       controllers: [PingController],

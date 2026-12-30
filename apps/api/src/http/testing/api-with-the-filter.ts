@@ -19,7 +19,7 @@ export function aRunningApiWithTheFilter(controller: Type) {
   let baseUrl = '';
 
   beforeAll(async () => {
-    const options = buildLoggerOptions({ nodeEnv: 'production', googleCloudProject: undefined });
+    const options = buildLoggerOptions({ logFormat: 'json', googleCloudProject: undefined });
     const moduleRef = await Test.createTestingModule({
       imports: [LoggerModule.forRoot({ pinoHttp: [options, log.stream] })],
       controllers: [controller],

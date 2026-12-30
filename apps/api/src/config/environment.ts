@@ -6,6 +6,7 @@ import {
   type BibliographicCatalogConfiguration,
 } from './bibliographic-catalog';
 import { readDailyLimits } from './daily-limits';
+import { readLogFormat, type LogFormat } from './log-format';
 import { readShelfScanner, type ShelfScannerConfiguration } from './shelf-scanner';
 import { readSignIn, type SignInConfiguration } from './sign-in';
 import { readWebOrigin } from './web-origin';
@@ -26,6 +27,7 @@ export type NodeEnvironment = 'development' | 'test' | 'production';
 
 export interface Environment {
   readonly nodeEnv: NodeEnvironment;
+  readonly logFormat: LogFormat;
   readonly port: number;
   /**
    * Postgres connection string, as Neon hands it out (ADR 0006).
@@ -102,14 +104,8 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     );
   }
 
-  let nodeEnv: NodeEnvironment = 'development';
-  const rawNodeEnv = source.NODE_ENV ?? 'development';
-  if (isNodeEnvironment(rawNodeEnv)) {
-    nodeEnv = rawNodeEnv;
-  } else {
-    problems.push(`NODE_ENV is "${rawNodeEnv}" — expected one of ${NODE_ENVIRONMENTS.join(', ')}`);
-  }
-
+  const nodeEnv = readNodeEnv(source, problems);
+  const logFormat = readLogFormat(readOptional('LOG_FORMAT'), nodeEnv, problems);
   const port = readPort(source, problems);
 
   const shelfScanner = readShelfScanner(readOptional, nodeEnv, problems);
@@ -126,6 +122,7 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
 
   return {
     nodeEnv,
+    logFormat,
     port,
     databaseUrl,
     shelfScanner,
@@ -137,6 +134,16 @@ export function loadEnvironment(source: NodeJS.ProcessEnv = process.env): Enviro
     signIn,
     googleCloudProject: readOptional('GOOGLE_CLOUD_PROJECT'),
   };
+}
+
+function readNodeEnv(source: NodeJS.ProcessEnv, problems: string[]): NodeEnvironment {
+  const rawNodeEnv = source.NODE_ENV ?? 'development';
+  if (isNodeEnvironment(rawNodeEnv)) {
+    return rawNodeEnv;
+  }
+
+  problems.push(`NODE_ENV is "${rawNodeEnv}" — expected one of ${NODE_ENVIRONMENTS.join(', ')}`);
+  return 'development';
 }
 
 function readPort(source: NodeJS.ProcessEnv, problems: string[]): number {

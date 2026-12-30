@@ -11,7 +11,7 @@ import { AccessModule } from '../access.module';
 import { AccessDoubles, accessEnvironment, front } from './access-doubles';
 
 async function startAccess(doubles: AccessDoubles, log: ReturnType<typeof aCapturedLog>) {
-  const options = buildLoggerOptions({ nodeEnv: 'production', googleCloudProject: undefined });
+  const options = buildLoggerOptions({ logFormat: 'json', googleCloudProject: undefined });
   const moduleRef = await doubles
     .bindIn(
       Test.createTestingModule({
