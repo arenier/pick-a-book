@@ -1,11 +1,17 @@
 import { createI18n, I18nProvider } from '@pick-a-book/shared-i18n';
 import { render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { resources } from '../i18n/resources';
 import App from './app';
+import { resetBrowser, signedInDevice } from './testing/browser';
 
 describe('App', () => {
+  beforeEach(() => {
+    signedInDevice();
+  });
+  afterEach(resetBrowser);
+
   it('renders without error', () => {
     const { baseElement } = render(<App />);
 
@@ -36,9 +42,10 @@ describe('App', () => {
 // specs/002-upload-history, FR-001: the history is reached from the upload screen, by a link
 // whose target is a fragment: the static host answers one page alone, at the root.
 describe('App, navigation', () => {
-  afterEach(() => {
-    window.location.hash = '';
+  beforeEach(() => {
+    signedInDevice();
   });
+  afterEach(resetBrowser);
 
   it('shows the upload screen on #/, with a link to the history', () => {
     window.location.hash = '#/';

@@ -53,8 +53,14 @@ explicite.
 | `refused` | Réponse 400 ou 413 de `POST /shelf-photos` | photo refusée par le serveur |
 | `upstream` | Réponse 502 de l'analyse | service de reconnaissance indisponible, photo conservée, à relancer depuis l'historique |
 | `overdue` | Aucune réponse à l'analyse en 2 minutes *(ajouté le 23/12/2026)* | analyse plus longue que prévu, photo conservée, à retrouver dans l'historique |
-| `offline` | Aucune réponse (réseau coupé, serveur injoignable, envoi sans réponse en 3 minutes) | connexion impossible |
-| `unexpected` | Tout autre statut, ou un corps hors contrat | erreur générique |
+| `cutOff` | Réseau coupé pendant l'analyse *(ajouté le 29/12/2026)* | connexion coupée, photo conservée, à retrouver dans l'historique |
+| `analysisRateLimited` | Réponse 429 `TOO_MANY_REQUESTS` de l'analyse *(ajouté le 29/12/2026)* | trop de demandes, photo conservée, à relancer depuis l'historique dans une minute |
+| `analysisUnexpected` | Tout autre statut de l'analyse, ou un corps hors contrat *(ajouté le 29/12/2026)* | l'analyse n'a pas abouti, photo conservée, à relancer depuis l'historique |
+| `offline` | Aucune réponse à l'envoi (réseau coupé, serveur injoignable, sans réponse en 3 minutes) | connexion impossible |
+| `unexpected` | Tout autre statut de l'envoi, ou un corps hors contrat | erreur générique |
+
+**Dès que la photo est enregistrée (201), elle ne se renvoie plus depuis cet écran**, quel que soit l'échec qui suit : ce serait un
+second envoi dans l'historique et une seconde analyse payée. D'où des échecs distincts selon que la photo est conservée ou non.
 
 Les quatre messages d'échec d'envoi restent distincts entre eux et de « aucun livre détecté »
 (FR-006).

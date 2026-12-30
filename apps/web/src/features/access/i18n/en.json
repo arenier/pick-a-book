@@ -1,0 +1,49 @@
+{
+  "opening": "Opening the app…",
+  "retry": "Try again",
+  "failure": {
+    "offline": "The app cannot be reached. Check your network, then try again.",
+    "rateLimited": "Too many requests in a short time. Wait a minute, then try again.",
+    "failed": "The app is not responding for now. Try again in a moment."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "intro": "This app is private: only an authorised account can open it.",
+    "photoKept": "Your photo is kept on this device. You will find it again once signed in.",
+    "embedded": "You are in the browser of another app, where Google may refuse to sign you in. Open this page in Safari or Chrome instead.",
+    "google": "Sign in with Google",
+    "development": "Sign in (fake account)",
+    "otherAccount": "Choose another account",
+    "leaving": {
+      "google": "Opening Google…",
+      "development": "Signing in…"
+    },
+    "notice": {
+      "refused": "This account does not have access to the app.",
+      "unavailable": "Google is not responding for now. Try again in a moment.",
+      "expired": "This sign-in is no longer valid. Start again.",
+      "signedOut": "This device is signed out.",
+      "signedOutEverywhere": "All devices are signed out.",
+      "othersStillSignedIn": "This device was already signed out. The others may still be signed in: sign in to sign them out."
+    }
+  },
+  "access": {
+    "title": "Access",
+    "signingOut": "Signing out…",
+    "thisDevice": {
+      "explanation": "You will have to sign in again to open the app on this device.",
+      "signOut": "Sign out of this device"
+    },
+    "everyDevice": {
+      "explanation": "Use it if a phone is lost or lent. This device will be signed out too.",
+      "signOut": "Sign out of all devices",
+      "confirm": "Sign out everywhere",
+      "cancel": "Cancel"
+    },
+    "failure": {
+      "offline": "The app cannot be reached: the sign-out is not confirmed. Check your network, then try again.",
+      "rateLimited": "Too many requests in a short time: nothing was signed out. Wait a minute, then try again.",
+      "failed": "The app is not responding for now: the sign-out is not confirmed. Try again in a moment."
+    }
+  }
+}

@@ -50,11 +50,14 @@ son parcours), et lie les composants d'ici à son catalogue par une prop.
 
 | Composant | Rôle |
 |---|---|
-| `PhotoPicker` | Choix d'une photo : appareil photo **ou** galerie sur un téléphone, faute d'attribut `capture` ; un sélecteur de fichier sur un ordinateur. Libellé et types acceptés en props. |
+| `PhotoPicker` | Choix d'une photo : appareil photo **ou** galerie sur un téléphone, faute d'attribut `capture` ; un sélecteur de fichier sur un ordinateur. Rend aussi une photo prise après que l'écran a quitté la page. Libellé et types acceptés en props. |
 | `PhotoPreview` | Aperçu d'une photo choisie, par une URL locale libérée dès que la photo change ; un texte de repli quand le navigateur ne sait pas l'afficher (HEIC hors Safari). Hauteur bornée à la moitié de l'écran. |
 | `BookTitle` | Le titre d'un livre en Literata 600, seule police serif du design system (note 0002). En ligne, pour s'insérer dans une phrase. |
 | `FallbackImage` | Une image qui peut ne pas se charger : une liste ordonnée de sources (la photo, puis sa vignette), chacune essayée quand la précédente échoue, puis un indicateur neutre. Liste vide : l'indicateur tout de suite, sans requête. Texte alternatif et nom de l'indicateur en props. |
 | `StatusLabel` | Un statut écrit en toutes lettres, après une icône que la slice fournit (emplacement `icon`), masquée aux technologies d'assistance. Sans couleur : `attention` le met en encre et en graisse 500, sinon gris de marge. Le mot vient du catalogue de la slice (spec 003, `design-brief.md` §3). |
+| `Waiting` | Une attente dite en une phrase, avec le `Spinner`, dans un `<output>` : annoncée sans interrompre. |
+| `FailureAlert` | Un échec dit en une phrase, dans une `Alert`. L'issue (« Réessayer », un lien) se place à côté. |
+| `WideButton`, `ArrivingButton` | Un bouton en pleine largeur qui s'allonge quand son texte passe sur deux lignes. Le second prend le focus en arrivant, à la place du bouton qu'on vient de toucher. |
 | `DescriptionList`, `DescriptionItem` | Des paires libellé et valeur (`<dl>`), valeurs alignées ; à 200 % de taille de texte, la valeur passe sous son libellé, sans point de rupture. Le libellé vient du catalogue de la slice (spec 004, `design-brief.md` §3). |
 
 ## Ajouter un composant

@@ -86,6 +86,9 @@ d'autre, et surtout pas au statut de réconciliation.
 - **Poids mesuré** : 21,9 ko de woff2 pour le jeu latin, accents français et « œ » compris. Le jeu
   latin étendu (18,3 ko) est déclaré avec son `unicode-range` : il ne se télécharge que si un
   titre contient, par exemple, un « ł » ou un « ș ».
+- **Une exception de marque : Google Sans 500**, dans le seul bouton « Se connecter avec Google », dont les règles l'imposent
+  ([spec 005](../../specs/005-authentication/research.md), § 10). Même licence et même provenance que Literata ; elle ne se
+  télécharge que si ce bouton est à l'écran.
 - **`font-display: swap`** (réglage par défaut de Fontsource) : le titre s'affiche d'abord dans la
   serif du système, puis Literata la remplace. Aucun texte n'est invisible pendant le chargement.
 - **Tailles** :

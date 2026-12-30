@@ -1,5 +1,5 @@
 import { useMessages } from '@pick-a-book/shared-i18n';
-import { Alert, AlertDescription } from '@pick-a-book/shared-ui';
+import { FailureAlert } from '@pick-a-book/shared-ui';
 
 import type { HistoryFailure } from '../model/history-state';
 
@@ -21,9 +21,5 @@ export function HistoryFailureMessage({ failure }: HistoryFailureMessageProps) {
     unexpected: () => t('failure.unexpected'),
   };
 
-  return (
-    <Alert variant="destructive">
-      <AlertDescription>{wordings[failure]()}</AlertDescription>
-    </Alert>
-  );
+  return <FailureAlert>{wordings[failure]()}</FailureAlert>;
 }

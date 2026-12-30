@@ -81,6 +81,10 @@ poser** un cookie : elle pourrait lancer une connexion et remplacer la session e
 donc un en-tête `Origin` égal à `WEB_ORIGIN`.** Hosting relaie bien cet en-tête : vérifié en production le 25/12/2026, à
 travers `web.app`, en `GET`, `POST`, `PATCH` et `DELETE`. L'API n'y nomme l'ancienne origine que si la requête la porte.
 
+**Le cookie tient** : vérifié en production par l'auteur le 29/12/2026 (T051), dans Safari et Chrome sur Mac. Après une vraie
+connexion Google, le navigateur quitté puis rouvert, `GET /api/session` répond 204 dans les deux. L'ADR 0016 est donc confirmé
+sur ce point. Reste non vérifié : la session tenue un mois (SC-002), et Safari sur iPhone.
+
 ## 6. Quatre gardes, dans cet ordre
 
 1. **Reconnaître** l'appareil : lit le cookie et la base, renouvelle au besoin, ne refuse rien.
@@ -136,18 +140,42 @@ Aucune autre route n'approche 60 secondes : la réconciliation s'arrête à 18 s
 - Hosting répond aussi sur `firebaseapp.com`, où toute connexion échouerait au contrôle d'`Origin`. Au démarrage, le front y
   renvoie vers `web.app`, fragment compris (PR 1).
 
-**Photo gardée** : en mémoire tant que la page vit ; écrite dans IndexedDB seulement au départ vers Google, en octets et non
-en `File`, dont la tenue dans Safari est moins sûre. Une marque dans `sessionStorage` dit qu'une photo était attendue, pour
-pouvoir annoncer sa perte. **Limite** : une page fermée n'efface rien. Passé une heure, la photo n'est plus proposée, et
+**Une page restaurée** n'affiche rien avant la réponse : son contenu reste monté, caché, et reparaît tel quel si l'accès est
+confirmé. Sans réseau, il est retiré : rien ne prouve que l'appareil n'a pas été déconnecté.
+
+**Un accès qui n'a pas pu être vérifié n'arrête aucune requête** : l'API est seule juge, et son échec a ses propres mots.
+
+**Les lectures partent avec la vérification**, et seule leur réponse attend : la page s'ouvre aussi vite qu'avant (SC-006). Ce
+qui modifie n'est envoyé qu'après. Le délai de chaque requête vaut aussi pour cette attente.
+
+**Photo gardée** : en mémoire tant que la page vit ; écrite aussi dans IndexedDB dès que l'accès est fermé, et effacée quand il
+s'ouvre. Entre les deux, l'utilisateur peut recharger la page, renoncer ou se tromper de compte sans la perdre. En octets et
+non en `File`, dont la tenue dans Safari est moins sûre. Une marque dans `sessionStorage` dit qu'une photo était attendue, pour
+pouvoir annoncer sa perte. Une photo est oubliée **dès qu'elle est enregistrée**, avant son analyse : renvoyée, elle serait payée
+deux fois.
+
+**Pendant qu'une photo part**, l'écran d'envoi reste monté, caché, quel que soit l'écran où va l'utilisateur : redessiné, il
+proposerait la même photo une seconde fois. Si l'envoi échoue entre-temps, la photo est toujours là au retour.
+
+**L'appareil photo reste ouvert pendant la vérification.** Si l'accès est refusé à ce moment-là, le champ a quitté la page quand la
+photo arrive, et React n'entend plus rien de lui. `PhotoPicker` écoute donc le champ lui-même. **Limite** : une page fermée n'efface rien. Passé une heure, la photo n'est plus proposée, et
 elle est effacée à l'ouverture suivante ; FR-022 le dit ainsi.
 
 ## 10. Le bouton de Google
 
-Google admet un bouton adapté au style de l'application, avec son logo en couleurs, inchangé, et un libellé traduit.
-**Décision** : ses deux versions, claire (fond blanc) et sombre (fond `#131314`), à la hauteur et à l'arrondi de nos boutons.
-C'est la seule couleur hors tokens, imposée par la marque, avec sa raison dans le code. Il tient la place de l'action
-primaire : l'écran n'en a pas d'autre. La police demandée est Google Sans ; on garde la nôtre, **écart à
-relire** avec les règles de marque avant la PR 3.
+Google admet un libellé traduit, dans ses deux versions, claire (fond blanc) et sombre (fond `#131314`), avec son logo en
+couleurs, inchangé. Règles relues le 29/12/2026, avant de coder l'écran. **Décision** : les suivre toutes, à la hauteur et à
+l'arrondi de nos boutons, dont elles ne disent rien.
+
+- **Couleurs** hors tokens, imposées par la marque, avec leur raison dans le code. Le bouton tient la place de l'action primaire :
+  l'écran n'en a pas d'autre.
+- **Police** : « The button font is Google Sans Medium », sans exception prévue. On prévoyait de garder la nôtre ; Google Sans
+  est désormais libre (OFL) et se sert depuis l'application (`@fontsource/google-sans`, une graisse, 23 Ko). Le navigateur ne la
+  charge que si le bouton est à l'écran.
+- **Logo** : la version en dégradé, seule admise. Le SVG officiel la dessine avec du HTML embarqué (`foreignObject`), que tous les
+  navigateurs n'affichent pas dans une image. `google-g.png` est ce SVG sans son bouton, rendu en 80 × 80 sur fond transparent, et
+  comparé aux PNG officiels, clair et sombre : seul l'anticrénelage des bords diffère.
+- **« Choisir un autre compte »** n'est pas un des libellés admis : ce bouton-là est le nôtre, sans logo.
 
 ## 11. Publier le front sur Hosting
 
@@ -201,3 +229,16 @@ et `nosniff` partout. Une version se publie d'un bloc, et revenir en arrière, c
 - **Après la PR 4, revenir à une version antérieure rouvrirait l'application à tous**, par `run.app` aussi. `deploy.yml` refuse
   donc tout commit qui ne contient pas la garde. Le retour par le trafic Cloud Run échappe à ce contrôle : `infra/README.md`
   l'interdit vers une révision d'avant la fermeture.
+
+## 14. Vitesse d'ouverture, avant la connexion (SC-006)
+
+Mesuré le 29/12/2026 sur la production (`46d3183`), application réveillée, avant les écrans de connexion : Chromium sans
+interface, 360 px, depuis le Mac de l'auteur.
+
+| Quoi | Mesures | Médiane | 90ᵉ centile |
+|---|---|---|---|
+| Ouvrir `#/historique`, jusqu'au premier envoi affiché | 20 | 239 ms | 382 ms |
+| Lire `GET /api/shelf-photos?limit=20` | 50 | 66 ms | 104 ms |
+
+C'est la référence de T076, à refaire de la même façon après la PR 4. Elle est prise avant la PR 3 et non avant la PR 4 : c'est la
+PR 3 qui ajoute la vérification à l'ouverture d'une page.

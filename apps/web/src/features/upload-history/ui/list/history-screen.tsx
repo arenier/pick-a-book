@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useMessages } from '@pick-a-book/shared-i18n';
-import { Button, Spinner, buttonVariants, cn } from '@pick-a-book/shared-ui';
+import { Button, Waiting, buttonVariants, cn } from '@pick-a-book/shared-ui';
 
 import { listShelfScans } from '../../api/history-api';
 import type { HistoryState } from '../../model/history-state';
@@ -62,12 +62,7 @@ export function HistoryScreen({
   useEffect(() => updates?.subscribe(updateOutcome), [updates, updateOutcome]);
 
   if (state.status === 'loading') {
-    return (
-      <output className="flex items-start gap-2">
-        <Spinner className="mt-1 shrink-0" />
-        {t('history.loading')}
-      </output>
-    );
+    return <Waiting>{t('history.loading')}</Waiting>;
   }
   if (state.status === 'error') {
     return (

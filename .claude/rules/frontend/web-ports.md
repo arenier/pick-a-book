@@ -10,14 +10,19 @@ component through a seam the specs can fill, and what comes back is proven befor
 
 ## The seam
 
-- **Only `api/` calls `fetch`**, and it takes it as an option (`{ fetch?, baseUrl?, timeout? }`,
+- **Only `api/` calls `fetch`** (the shell wraps it once, in `app/api-behind.ts`, and hands it down),
+  and it takes it as an option (`{ fetch?, baseUrl?, timeout? }`,
   default the global `fetch`, the configured base URL and `AbortSignal.timeout`): a spec replays
   without a network nor a wait.
 - **Every request has a deadline**, its body included, sized for that request. A spec checks the
   wait each one asks for.
 - **A screen receives the function it calls as a prop with the real one as default**
-  (`list = listFromApi`, `load`, `rescan`, `submit`): the shell renders the screen bare, a spec
-  passes a double. A component below the screen receives callbacks, never the API module.
+  (`list = listFromApi`, `load`, `rescan`, `submit`): a spec passes a double. A component below the
+  screen receives callbacks, never the API module.
+- **The shell passes the real one, bound to its own `fetch`** (`app/bound-api.ts`), which waits for
+  the access of the device to be settled and sees the refusals
+  (`specs/005-authentication/research.md` §9). A function of `api/` that asks for content is added
+  there in the same change: left on its default, it escapes the sign-in.
 - **The same for the browser**: what the browser provides and a spec cannot (an
   `IntersectionObserver`, `URL.createObjectURL`, a thumbnail maker) is a prop or a parameter with
   the browser's implementation as default (`observeEnd`).

@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import App from './app';
+import { navigateTo, resetBrowser, signedInDevice } from './testing/browser';
 
 /**
  * The history through the shell (specs/002-upload-history): the route of the address bar picks the
@@ -33,23 +34,9 @@ function stubApi(answer: (url: string, init?: RequestInit) => Response) {
   const fetchDouble = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
     async (url, init) => answer(url, init),
   );
-  vi.stubGlobal('fetch', fetchDouble);
+  signedInDevice(fetchDouble);
 
   return fetchDouble;
-}
-
-/** What the browser does when the user follows a link: the fragment changes, and says so. */
-function navigateTo(hash: string): void {
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
-}
-
-/** Leaves the address bar and `fetch` as they were, for the next test. */
-function resetBrowser(): void {
-  window.location.hash = '';
-  vi.unstubAllGlobals();
 }
 
 describe('App, the history', () => {

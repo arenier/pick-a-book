@@ -33,6 +33,14 @@ describe('PhotoPicker', () => {
     expect(input.getAttribute('accept')).toBe('image/jpeg,image/png');
   });
 
+  it('can be disabled', () => {
+    render(<PhotoPicker label="Photo" accept={accepted} disabled onPick={ignore} />);
+
+    expect(screen.getByLabelText('Photo')).toHaveProperty('disabled', true);
+  });
+});
+
+describe('PhotoPicker, once the user has chosen', () => {
   it('hands over the chosen photo', () => {
     const { input, onPick } = renderPicker();
 
@@ -50,9 +58,17 @@ describe('PhotoPicker', () => {
     expect(onPick.mock.calls[0]?.[0]).toBeUndefined();
   });
 
-  it('can be disabled', () => {
-    render(<PhotoPicker label="Photo" accept={accepted} disabled onPick={ignore} />);
+  // The camera of a phone stays open while the page behind it changes.
+  it('hands over a photo chosen after the screen went away', () => {
+    const onPick = vi.fn<(photo: File | undefined) => void>();
+    const { unmount } = render(
+      <PhotoPicker label="Photo" accept={accepted} disabled={false} onPick={onPick} />,
+    );
+    const input = screen.getByLabelText('Photo');
+    unmount();
 
-    expect(screen.getByLabelText('Photo')).toHaveProperty('disabled', true);
+    fireEvent.change(input, { target: { files: [aJpeg] } });
+
+    expect(onPick).toHaveBeenCalledExactlyOnceWith(aJpeg);
   });
 });

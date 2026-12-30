@@ -26,6 +26,8 @@ export interface SubmitOptions {
   readonly timeout?: (ms: number) => AbortSignal;
   /** Waits between two reads of an analysis whose answer was lost; injected by the specs. */
   readonly pause?: (ms: number) => Promise<void>;
+  /** Told once the photo is stored, before its analysis: sent again, it would be stored twice. */
+  readonly onStored?: () => void;
   /** Makes the smaller image sent along with the photo; the browser's, unless a spec hands one in. */
   readonly makeThumbnail?: (photo: File) => Promise<Blob | undefined>;
 }
@@ -72,6 +74,8 @@ export async function submitShelfPhoto(
     return failure('unexpected');
   }
 
+  options.onStored?.();
+
   return scanStoredPhoto(stored.body.id, options);
 }
 
@@ -83,7 +87,7 @@ async function scanStoredPhoto(id: string, options: SubmitOptions): Promise<Uplo
   const deadline = timeoutOf(options, SCAN_TIMEOUT_MS);
   const scanned = await ask(send, `${url}/scan`, { method: 'POST' }, deadline);
   if (!scanned.reached) {
-    return failure(scanned.cause === 'timeout' ? 'overdue' : 'offline');
+    return failure(scanned.cause === 'timeout' ? 'overdue' : 'cutOff');
   }
   if (isLost(scanned)) {
     const end = await awaitLostScan(
@@ -99,10 +103,10 @@ async function scanStoredPhoto(id: string, options: SubmitOptions): Promise<Uplo
     return failure('upstream');
   }
   if (scanned.status === 429) {
-    return failure(failureOfTooManyRequests(scanned.body));
+    return failure(scanFailureOfTooManyRequests(scanned.body));
   }
   if (scanned.status !== 200 || !isScanResult(scanned.body)) {
-    return failure('unexpected');
+    return failure('analysisUnexpected');
   }
 
   return succeeded(id, scanned.body.books);
@@ -119,14 +123,21 @@ const timeoutOf = (options: SubmitOptions, ms: number): AbortSignal =>
  */
 function failureOfTooManyRequests(body: unknown): UploadFailure {
   const code = codeOf(body);
-  if (code === 'DAILY_SCAN_QUOTA_EXCEEDED') {
-    return 'dailyQuota';
-  }
   if (code === 'DAILY_UPLOAD_QUOTA_EXCEEDED') {
     return 'dailyUploadQuota';
   }
 
   return code === 'TOO_MANY_REQUESTS' ? 'rateLimited' : 'unexpected';
+}
+
+/** The same for the analysis: by then the photo is kept. */
+function scanFailureOfTooManyRequests(body: unknown): UploadFailure {
+  const code = codeOf(body);
+  if (code === 'DAILY_SCAN_QUOTA_EXCEEDED') {
+    return 'dailyQuota';
+  }
+
+  return code === 'TOO_MANY_REQUESTS' ? 'analysisRateLimited' : 'analysisUnexpected';
 }
 
 function succeeded(scanId: string, books: readonly WireBook[]): UploadState {

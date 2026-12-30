@@ -1,4 +1,4 @@
-import { useCallback, type ChangeEvent } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { Input } from './input.js';
 
@@ -19,14 +19,21 @@ export interface PhotoPickerProps {
  * with no way left to pick an existing photo.
  */
 export function PhotoPicker({ label, accept, disabled, onPick }: PhotoPickerProps) {
-  const pick = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      // Indexed rather than `.item(0)`: a `FileList` is indexable, and so is what tests put in
-      // its place. The annotation restores the `undefined` an empty list really gives.
-      const photo: File | undefined = event.target.files?.[0];
-      onPick(photo);
+  const latest = useRef(onPick);
+  latest.current = onPick;
+
+  // Not `onChange`: React hears nothing of an input that left the page, and a phone keeps its camera
+  // open while the page behind it changes. The photo taken meanwhile would be lost without a word.
+  const [pick] = useState(() => (event: Event) => {
+    if (event.currentTarget instanceof HTMLInputElement) {
+      latest.current(event.currentTarget.files?.[0]);
+    }
+  });
+  const listen = useCallback(
+    (input: HTMLInputElement | null) => {
+      input?.addEventListener('change', pick);
     },
-    [onPick],
+    [pick],
   );
 
   return (
@@ -37,7 +44,7 @@ export function PhotoPicker({ label, accept, disabled, onPick }: PhotoPickerProp
         type="file"
         accept={accept.join(',')}
         disabled={disabled}
-        onChange={pick}
+        ref={listen}
       />
     </label>
   );

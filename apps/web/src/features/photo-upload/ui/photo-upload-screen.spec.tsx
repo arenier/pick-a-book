@@ -82,6 +82,10 @@ describe('PhotoUploadScreen, once a photo is settled', () => {
   it.each([
     ['is overdue', 'overdue'],
     ['failed', 'upstream'],
+    ['has to wait for tomorrow', 'dailyQuota'],
+    ['was cut off', 'cutOff'],
+    ['has to wait a minute', 'analysisRateLimited'],
+    ['did not go through', 'analysisUnexpected'],
   ] as const)('cannot send the same photo again when its analysis %s', async (_how, failure) => {
     const submission = aPendingSubmission();
     render(<PhotoUploadScreen submit={submission.submit} />);

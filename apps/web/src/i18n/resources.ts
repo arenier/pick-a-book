@@ -1,5 +1,7 @@
 import shellEn from '../app/i18n/en.json';
 import shellFr from '../app/i18n/fr.json';
+import accessEn from '../features/access/i18n/en.json';
+import accessFr from '../features/access/i18n/fr.json';
 import photoUploadEn from '../features/photo-upload/i18n/en.json';
 import photoUploadFr from '../features/photo-upload/i18n/fr.json';
 import reconciliationEn from '../features/reconciliation/i18n/en.json';
@@ -18,12 +20,14 @@ import uploadHistoryFr from '../features/upload-history/i18n/fr.json';
 export const resources = {
   fr: {
     shell: shellFr,
+    access: accessFr,
     'photo-upload': photoUploadFr,
     'upload-history': uploadHistoryFr,
     reconciliation: reconciliationFr,
   },
   en: {
     shell: shellEn,
+    access: accessEn,
     'photo-upload': photoUploadEn,
     'upload-history': uploadHistoryEn,
     reconciliation: reconciliationEn,

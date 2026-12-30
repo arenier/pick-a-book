@@ -1,0 +1,49 @@
+{
+  "opening": "Ouverture de l’application…",
+  "retry": "Réessayer",
+  "failure": {
+    "offline": "Impossible de joindre l’application. Vérifiez le réseau puis réessayez.",
+    "rateLimited": "Trop de demandes en peu de temps. Patientez une minute puis réessayez.",
+    "failed": "L’application ne répond pas pour le moment. Réessayez dans quelques instants."
+  },
+  "signIn": {
+    "title": "Connexion",
+    "intro": "Cette application est privée : il faut un compte autorisé pour l’ouvrir.",
+    "photoKept": "Votre photo est gardée sur cet appareil. Vous la retrouverez après la connexion.",
+    "embedded": "Vous êtes dans le navigateur d’une autre application, où Google peut refuser la connexion. Ouvrez plutôt cette page dans Safari ou Chrome.",
+    "google": "Se connecter avec Google",
+    "development": "Se connecter (connexion factice)",
+    "otherAccount": "Choisir un autre compte",
+    "leaving": {
+      "google": "Ouverture de Google…",
+      "development": "Connexion en cours…"
+    },
+    "notice": {
+      "refused": "Ce compte n’a pas accès à l’application.",
+      "unavailable": "Google ne répond pas pour le moment. Réessayez dans quelques instants.",
+      "expired": "Cette connexion n’est plus valable. Recommencez.",
+      "signedOut": "Cet appareil est déconnecté.",
+      "signedOutEverywhere": "Tous les appareils sont déconnectés.",
+      "othersStillSignedIn": "Cet appareil était déjà déconnecté. Les autres sont peut-être encore connectés : connectez-vous pour les déconnecter."
+    }
+  },
+  "access": {
+    "title": "Accès",
+    "signingOut": "Déconnexion en cours…",
+    "thisDevice": {
+      "explanation": "Il faudra vous reconnecter pour rouvrir l’application sur cet appareil.",
+      "signOut": "Se déconnecter de cet appareil"
+    },
+    "everyDevice": {
+      "explanation": "À utiliser si un téléphone est perdu ou prêté. Cet appareil sera déconnecté aussi.",
+      "signOut": "Déconnecter tous les appareils",
+      "confirm": "Tout déconnecter",
+      "cancel": "Annuler"
+    },
+    "failure": {
+      "offline": "Impossible de joindre l’application : la déconnexion n’est pas confirmée. Vérifiez le réseau puis réessayez.",
+      "rateLimited": "Trop de demandes en peu de temps : rien n’a été déconnecté. Patientez une minute puis réessayez.",
+      "failed": "L’application ne répond pas pour le moment : la déconnexion n’est pas confirmée. Réessayez dans quelques instants."
+    }
+  }
+}

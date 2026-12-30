@@ -85,8 +85,9 @@ L'écran ne montre pas l'adresse du compte : l'application ne la garde pas.
 | Pas de réseau à l'ouverture, autre appareil | Une phrase sur le réseau et « Réessayer », pas l'écran de connexion. |
 | Google refuse le navigateur intégré d'une autre application | C'est Google qui l'affiche. L'écran de connexion le prévient en une phrase, seulement s'il reconnaît ce navigateur. |
 | Déconnexion en cours | Le bouton touché attend ; l'autre est inactif. |
-| Appareil déconnecté | L'écran de connexion, avec « Vous êtes déconnecté. » ou « Tous les appareils sont déconnectés. » |
-| Déconnexion impossible (réseau) | Une `Alert` qui dit que **rien n'a été déconnecté**, et « Réessayer ». |
+| Appareil déconnecté | L'écran de connexion, avec « Cet appareil est déconnecté. » ou « Tous les appareils sont déconnectés. » |
+| « Tout déconnecter » depuis un appareil déjà déconnecté | L'écran de connexion, et une `Alert` : les autres sont peut-être encore connectés. Jamais « Tous les appareils sont déconnectés », qui serait faux. |
+| Déconnexion impossible (réseau) | Une `Alert` et « Réessayer ». Elle dit que la déconnexion **n'est pas confirmée** : la demande a pu aboutir et sa réponse se perdre. Refusée par la limite, elle dit que rien n'a été déconnecté. Si l'utilisateur a quitté l'écran, il y est ramené. |
 | Analyse de plus de 60 s | La même attente que d'habitude, sans changement visible, jusqu'aux 2 minutes prévues. |
 
 ## 7. Interaction et mise en page

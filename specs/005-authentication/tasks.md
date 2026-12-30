@@ -257,7 +257,7 @@ lignes « PR 1 » de quickstart § 4.
 - [X] T050 **Auteur**, avant de déployer la PR 2 : créer le client de connexion dans la console Google (statut « En production »,
       adresse de retour `https://<site>/api/sign-in/callback`) et donner leur valeur aux trois secrets. Une révision qui cite un
       secret vide ne démarre pas
-- [ ] T051 **Auteur**, une fois la PR 2 déployée : se connecter depuis la console du navigateur, dans **Safari et Chrome sur Mac**,
+- [X] T051 **Auteur**, une fois la PR 2 déployée : se connecter depuis la console du navigateur, dans **Safari et Chrome sur Mac**,
       fermer, rouvrir, et vérifier `GET /api/session` → 204. Noter le résultat dans `specs/005-authentication/research.md`.
       **Si le cookie ne tient pas, s'arrêter avant la PR 3** : l'ADR 0016 est à revoir
 
@@ -269,37 +269,37 @@ lignes « PR 1 » de quickstart § 4.
 
 **Independent Test** : quickstart § 1.
 
-- [ ] T052 [P] [US1] `WEB/features/access/model/access-state.ts` et `sign-in-notice.ts` (+ specs) : les unions de data-model.md, et la
+- [X] T052 [P] [US1] `WEB/features/access/model/access-state.ts` et `sign-in-notice.ts` (+ specs) : les unions de data-model.md, et la
       lecture du paramètre `signin` (`refused`, `unavailable`, `expired`, `failed` ; toute autre valeur ignorée)
-- [ ] T053 [P] [US1] `WEB/features/access/api/access-api.ts` (+ spec) : `readSession`, `startSignIn`, `fetch` et `timeout` injectés, 30 s ;
+- [X] T053 [P] [US1] `WEB/features/access/api/access-api.ts` (+ spec) : `readSession`, `startSignIn`, `fetch` et `timeout` injectés, 30 s ;
       échecs `offline`, `rateLimited`, `failed` ; 409 → déjà connecté ; une adresse de Google hors `https` est refusée, sauf
       en développement
-- [ ] T054 [P] [US1] `WEB/features/access/api/kept-photo.ts` (+ spec) : garder, reprendre, effacer dans IndexedDB, en octets avec type,
+- [X] T054 [P] [US1] `WEB/features/access/api/kept-photo.ts` (+ spec) : garder, reprendre, effacer dans IndexedDB, en octets avec type,
       nom et heure. **Rouge** : photo de plus d'une heure → absente, et effacée ; stockage refusé → un résultat, jamais une
       exception. `fake-indexeddb` en dépendance de développement
-- [ ] T055 [P] [US1] `WEB/features/access/model/device-marks.ts` (+ spec) : « quelqu'un s'est connecté ici » (`localStorage`) et « une
+- [X] T055 [P] [US1] `WEB/features/access/api/device-marks.ts` (+ spec) : « quelqu'un s'est connecté ici » (`localStorage`) et « une
       photo est attendue » (`sessionStorage`). Stockage indisponible → comme un appareil neuf
-- [ ] T056 [US1] Textes de la slice dans `WEB/features/access/i18n/{fr,en}.json`, reliés dans `WEB/i18n/resources.ts` ; passe
+- [X] T056 [US1] Textes de la slice dans `WEB/features/access/i18n/{fr,en}.json`, reliés dans `WEB/i18n/resources.ts` ; passe
       `/impeccable clarify` sur chaque phrase du tableau des états du brief
-- [ ] T057 [P] [US1] `WEB/features/access/ui/google-button.tsx` (+ spec), logo officiel servi par l'application, versions claire et
+- [X] T057 [P] [US1] `WEB/features/access/ui/google-button.tsx` (+ spec), logo officiel servi par l'application, versions claire et
       sombre, 44 px. **Relire d'abord les règles de marque de Google sur la police**, et écrire la raison des couleurs hors
       tokens dans le code (research § 10)
-- [ ] T058 [US1] `WEB/features/access/ui/sign-in-screen.tsx` (+ spec), selon le brief. **Rouge** : une phrase par `notice`, en `Alert`
+- [X] T058 [US1] `WEB/features/access/ui/sign-in-screen.tsx` (+ spec), selon le brief. **Rouge** : une phrase par `notice`, en `Alert`
       sauf les déconnexions, en `<output>` ; renoncement → aucun message ; compte refusé → « Choisir un autre compte » ; photo
       gardée annoncée, jamais montrée ; départ vers Google → bouton inactif ; navigateur intégré reconnu → une phrase ;
       connexion factice présentée comme telle ; focus sur l'intertitre
-- [ ] T059 [US1] `WEB/app/watched-fetch.ts` (+ spec) : signale un 401 `SIGN_IN_REQUIRED` et lui seul, et rend la réponse telle quelle
-- [ ] T060 [US1] `WEB/app/use-access.ts` (+ spec) : la machine à états. **Rouge** : appareil connu → contenu aussitôt ; inconnu →
+- [X] T059 [US1] `WEB/app/watched-fetch.ts` (+ spec) : signale un 401 `SIGN_IN_REQUIRED` et lui seul, et rend la réponse telle quelle
+- [X] T060 [US1] `WEB/app/use-access.ts` (+ spec) : la machine à états. **Rouge** : appareil connu → contenu aussitôt ; inconnu →
       attente puis connexion ; premier 401 → contenu démonté et marque retirée ; pas de réseau → `unreachable` ; page restaurée
       par « retour » (`pageshow`, `persisted`) → revérifie
-- [ ] T061 [US1] `WEB/app/bound-api.ts` (+ spec) : les fonctions d'API de `photo-upload`, `upload-history` et `reconciliation`, liées au
+- [X] T061 [US1] `WEB/app/bound-api.ts` (+ spec) : les fonctions d'API de `photo-upload`, `upload-history` et `reconciliation`, liées au
       `fetch` de T059 et passées en props par `WEB/app/app.tsx`. L'envoi **attend la fin de la vérification**, et la refait après
       un échec réseau
-- [ ] T062 [US1] Photo rendue : `initialPhoto` et `onPhotoChange` dans
+- [X] T062 [US1] Photo rendue : `initialPhoto` et `onPhotoChange` dans
       `WEB/features/photo-upload/ui/{photo-upload-screen.tsx,use-photo-upload.ts}` (+ specs). **Rouge** : au retour, l'aperçu et
       « Analyser la photo » prêt, **aucune requête partie** ; photo introuvable → la phrase prévue ; envoyée, remplacée ou
       abandonnée → oubliée
-- [ ] T063 [US1] Monter l'ensemble dans `WEB/app/app.tsx` et `app.sign-in.spec.tsx` : aucun contenu ni navigation sur l'écran de
+- [X] T063 [US1] Monter l'ensemble dans `WEB/app/app.tsx` et `app.sign-in.spec.tsx` : aucun contenu ni navigation sur l'écran de
       connexion ; retour à `#/historique/<id>` après connexion ; `signin` retiré de l'adresse ; pas d'écran de connexion qui
       clignote sur un appareil reconnu
 
@@ -313,20 +313,21 @@ lignes « PR 1 » de quickstart § 4.
 
 **Independent Test** : quickstart § 3.
 
-- [ ] T064 [P] [US3] `signOut` et `signOutEverywhere` dans `WEB/features/access/api/access-api.ts` (+ spec) ; un 401 vaut une
-      déconnexion réussie
-- [ ] T065 [US3] `WEB/features/access/ui/access-screen.tsx` (+ spec) et ses textes. **Rouge** : cet appareil → immédiat ; tous →
+- [X] T064 [P] [US3] `signOut` et `signOutEverywhere` dans `WEB/features/access/api/access-api.ts` (+ spec). Un 401 vaut une
+      déconnexion réussie **pour cet appareil seulement** : pour tous, il veut dire que rien n'a été fermé
+- [X] T065 [US3] `WEB/features/access/ui/access-screen.tsx` (+ spec) et ses textes. **Rouge** : cet appareil → immédiat ; tous →
       confirmation sur place, focus sur « Annuler » ; l'autre bouton inactif pendant l'attente ; échec réseau → `Alert` qui dit
-      que **rien n'a été déconnecté**, et « Réessayer »
-- [ ] T066 [US3] Route `#/acces` dans `WEB/app/routes.ts` (+ spec), lien discret de 44 px au bas de chaque page dans `WEB/app/app.tsx`,
+      que la déconnexion **n'est pas confirmée**, et « Réessayer »
+- [X] T066 [US3] Route `#/acces` dans `WEB/app/routes.ts` (+ spec), lien discret de 44 px au bas de chaque page dans `WEB/app/app.tsx`,
       absent de l'écran de connexion ; à la déconnexion, marques et photo gardée effacées, contenu démonté
       (`app.access.spec.tsx`)
 
 **Checkpoint, PR 3** : `yarn check` et `translations-auditor` verts ; `/impeccable audit` ; 360 px, texte à 200 %, clair et sombre ;
 relecture à froid. Après déploiement, la photo gardée survit au passage chez Google dans Safari et Chrome sur Mac.
 
-- [ ] T067 **Avant de déployer la PR 4**, mesurer 50 lectures de l'historique, application réveillée : c'est la référence de SC-006,
-      qu'on ne pourra plus prendre ensuite. La noter dans `specs/005-authentication/research.md`
+- [X] T067 **Avant de déployer la PR 3**, qui ajoute la vérification à l'ouverture, mesurer 50 lectures de l'historique et
+      20 ouvertures de sa page, application réveillée : c'est la référence de SC-006, qu'on ne pourra plus prendre ensuite. Notée
+      dans `specs/005-authentication/research.md` § 14
 
 ---
 
@@ -355,6 +356,12 @@ relecture à froid. Après déploiement, la photo gardée survit au passage chez
 - [ ] T073 [P] [US2] Jumeaux : `.claude/rules/backend/controllers.md` (la règle est en vigueur), `CLAUDE.md` (plafonds, frontière HTTP,
       contextes), `apps/web/PRODUCT.md`, `docs/parking.md`, la note de remplacement de FR-012 dans
       `specs/002-upload-history/spec.md`, et la constitution par `/speckit-constitution`
+
+- [ ] T080 [P] [US1] Un envoi qui échoue pendant que l'utilisateur est sur un autre écran perd son message : au retour, la photo est là,
+      prête à partir, sans dire pourquoi elle n'est pas partie. Garder l'échec jusqu'à ce qu'il soit vu (`WEB/app/use-sending.ts`,
+      `app.sending.spec.tsx`)
+- [ ] T081 [P] [US1] Un écran de connexion resté ouvert plus d'une heure annonce encore une photo gardée, qui sera perdue au retour
+      (FR-022). Ne plus l'annoncer passé ce délai, ou la garder de nouveau au départ vers Google (`WEB/app/photo-in-hand.ts`)
 
 **Checkpoint, PR 4** : `yarn check`, `config-sync-auditor` et `docs-index-auditor` verts ; relecture à froid, sécurité seulement ;
 `/security-review` sur la branche.

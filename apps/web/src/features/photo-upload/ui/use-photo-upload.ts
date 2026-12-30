@@ -1,31 +1,42 @@
 import { useCallback, useState } from 'react';
 
 import { photoProblem } from '../model/photo-constraints';
+import { STORED_PHOTO_FAILURES, type UploadFailure } from '../model/upload-failure';
 import type { UploadState } from '../model/upload-state';
+
+export type InitialPhoto = File | 'lost';
+
+/** Sends a photo, and tells once it is stored: its analysis comes after, and may fail. */
+export type SubmitPhoto = (photo: File, onStored: () => void) => Promise<UploadState>;
+
+interface PhotoUploadOptions {
+  readonly submit: SubmitPhoto;
+  readonly initialPhoto?: InitialPhoto;
+  readonly onPhotoChange?: (photo?: File) => void;
+}
 
 /**
  * The state of the upload screen and its transitions (data-model.md#UploadState): pick a
  * photo, send it, start over.
  */
-export function usePhotoUpload(submit: (photo: File) => Promise<UploadState>) {
-  const [photo, setPhoto] = useState<File>();
-  const [state, setState] = useState<UploadState>({ status: 'idle' });
+export function usePhotoUpload({ submit, initialPhoto, onPhotoChange }: PhotoUploadOptions) {
+  const [photo, setPhoto] = useState(initialPhoto === 'lost' ? undefined : initialPhoto);
+  const [state, setState] = useState(() => stateOnOpening(initialPhoto));
   // A file input cannot be emptied from React: bumping its key mounts a fresh one.
   const [pickerKey, setPickerKey] = useState(0);
-
   const uploading = state.status === 'uploading';
-  // The photo is kept, with its result or with an analysis that failed or may still end: it runs
-  // again from the history. Sending it again would store it twice and pay for a second VLM call.
-  const sentForGood =
-    state.status === 'success' ||
-    (state.status === 'error' && (state.failure === 'overdue' || state.failure === 'upstream'));
 
-  // Checked on pick, before any request: a refused file never reaches the network (FR-003).
-  const pick = useCallback((file: File | undefined) => {
-    const problem = file === undefined ? undefined : photoProblem(file);
-    setPhoto(problem === undefined ? file : undefined);
-    setState(problem === undefined ? { status: 'idle' } : { status: 'error', failure: problem });
-  }, []);
+  // Told as it happens rather than from an effect: a photo may be chosen, or stored, once the
+  // screen is off the page.
+  const pick = useCallback(
+    (file?: File) => {
+      const picked = pickedPhoto(file);
+      setPhoto(picked.photo);
+      setState(picked.state);
+      onPhotoChange?.(picked.photo);
+    },
+    [onPhotoChange],
+  );
 
   const send = useCallback(async () => {
     // The disabled button already prevents it; this also covers a click that slipped
@@ -34,15 +45,14 @@ export function usePhotoUpload(submit: (photo: File) => Promise<UploadState>) {
       return;
     }
     setState({ status: 'uploading' });
-    setState(await submit(photo));
-  }, [photo, uploading, submit]);
+    setState(await submit(photo, () => onPhotoChange?.()));
+  }, [photo, uploading, submit, onPhotoChange]);
 
   // US4, FR-008: back to the start, without reloading the page.
   const startOver = useCallback(() => {
-    setPhoto(undefined);
-    setState({ status: 'idle' });
+    pick();
     setPickerKey((key) => key + 1);
-  }, []);
+  }, [pick]);
 
   return {
     // The accepted photo, if any: a refused one is never kept, so never shown (FR-016).
@@ -50,10 +60,36 @@ export function usePhotoUpload(submit: (photo: File) => Promise<UploadState>) {
     state,
     pickerKey,
     uploading,
-    canSend: photo !== undefined && !uploading && !sentForGood,
+    canSend: photo !== undefined && !uploading && !isSentForGood(state),
     settled: state.status === 'success' || state.status === 'error',
     pick,
     send,
     startOver,
   };
 }
+
+interface PickedPhoto {
+  readonly photo?: File;
+  readonly state: UploadState;
+}
+
+/** Checked before any request: a refused file never reaches the network (FR-003). */
+function pickedPhoto(file?: File): PickedPhoto {
+  const problem = file === undefined ? undefined : photoProblem(file);
+
+  return problem === undefined
+    ? { photo: file, state: { status: 'idle' } }
+    : { state: { status: 'error', failure: problem } };
+}
+
+const STORED: ReadonlySet<UploadFailure> = new Set(STORED_PHOTO_FAILURES);
+
+const stateOnOpening = (initialPhoto: InitialPhoto | undefined): UploadState =>
+  initialPhoto === 'lost' ? { status: 'error', failure: 'notKept' } : { status: 'idle' };
+
+/**
+ * Whether the photo is in the history, with its result or with an analysis to run again from there.
+ * Sending it again would store it twice and pay for a second VLM call.
+ */
+const isSentForGood = (state: UploadState): boolean =>
+  state.status === 'success' || (state.status === 'error' && STORED.has(state.failure));
