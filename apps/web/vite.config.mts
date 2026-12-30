@@ -1,5 +1,6 @@
 import { defaultClientConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 
@@ -31,7 +32,7 @@ export default defineConfig({
     conditions: ['@org/source', ...defaultClientConditions],
   },
   // Tailwind 4 through its Vite plugin: the stylesheet comes from @pick-a-book/shared-ui (ADR 0012).
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), nxReadySignal()],
   build: {
     outDir: './dist',
     emptyOutDir: true,
