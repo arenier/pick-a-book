@@ -312,8 +312,8 @@ wt remove                            # nettoie le worktree ; supprime la branche
 
 **Revue** : aucune ne vient d'elle-même. Dès que la CI est verte, poser le label `claude` sur toute PR
 qui ne change pas que de la prose ; la [routine `pr-review`](routines/pr-review/README.md) la relit, et
-la fusion attend que la revue soit traitée. Un critère de revue s'écrit dans une rule. CodeRabbit ne
-relit plus ce dépôt automatiquement · [note 0003](docs/decisions/0003-revue-automatique-coderabbit.md).
+la fusion attend que la revue soit traitée. Un critère de revue s'écrit dans une rule ·
+[note 0003](docs/decisions/0003-revue-automatique-coderabbit.md).
 
 Une décision transverse **et** coûteuse à défaire passe par un ADR avant ou avec le code — seuil et
 procédure dans [`docs/adr/README.md`](docs/adr/README.md).

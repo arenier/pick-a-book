@@ -16,8 +16,8 @@ These rules hold even when the `create-pr` skill is not loaded.
 
 ## A PR is reviewed before it is merged
 
-No review comes by itself: CodeRabbit skips this repository, and the `pr-review` routine starts on a
-label ([note 0003](../../docs/decisions/0003-revue-automatique-coderabbit.md)).
+No review comes by itself: the `pr-review` routine starts on a label
+([note 0003](../../docs/decisions/0003-revue-automatique-coderabbit.md)).
 
 - **Once the CI is green, ask for the review**: `gh pr edit <number> --add-label claude`. Whoever
   opened the PR, a bot included.
