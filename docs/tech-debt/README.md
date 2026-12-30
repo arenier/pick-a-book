@@ -33,3 +33,4 @@ dette, jamais avant.
 | [`tests-de-debit-en-echec-sur-macos.md`](tests-de-debit-en-echec-sur-macos.md) | Deux fichiers de tests de l'API échouent sur macOS et passent en CI |
 | [`photo-gardee-commune-aux-onglets.md`](photo-gardee-commune-aux-onglets.md) | Deux onglets qui gardent une photo pendant la connexion : la seconde écrase la première |
 | [`routine-de-revue-chargee-par-la-pr.md`](routine-de-revue-chargee-par-la-pr.md) | La routine de revue charge d'elle-même le `CLAUDE.md` et les rules de la PR qu'elle relit |
+| [`undici-force-pour-nx.md`](undici-force-pour-nx.md) | `undici` est forcé en 7.30.5 à la place de la version, vulnérable, que demande Nx |

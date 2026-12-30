@@ -99,5 +99,8 @@
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.0",
     "tailwind-merge": "^3.7.0"
+  },
+  "resolutions": {
+    "undici@npm:7.29.0": "7.30.5"
   }
 }
