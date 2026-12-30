@@ -357,6 +357,12 @@ relecture à froid. Après déploiement, la photo gardée survit au passage chez
       contextes), `apps/web/PRODUCT.md`, `docs/parking.md`, la note de remplacement de FR-012 dans
       `specs/002-upload-history/spec.md`, et la constitution par `/speckit-constitution`
 
+- [ ] T080 [P] [US1] Un envoi qui échoue pendant que l'utilisateur est sur un autre écran perd son message : au retour, la photo est là,
+      prête à partir, sans dire pourquoi elle n'est pas partie. Garder l'échec jusqu'à ce qu'il soit vu (`WEB/app/use-sending.ts`,
+      `app.sending.spec.tsx`)
+- [ ] T081 [P] [US1] Un écran de connexion resté ouvert plus d'une heure annonce encore une photo gardée, qui sera perdue au retour
+      (FR-022). Ne plus l'annoncer passé ce délai, ou la garder de nouveau au départ vers Google (`WEB/app/photo-in-hand.ts`)
+
 **Checkpoint, PR 4** : `yarn check`, `config-sync-auditor` et `docs-index-auditor` verts ; relecture à froid, sécurité seulement ;
 `/security-review` sur la branche.
 

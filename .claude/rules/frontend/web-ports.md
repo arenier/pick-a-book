@@ -10,7 +10,8 @@ component through a seam the specs can fill, and what comes back is proven befor
 
 ## The seam
 
-- **Only `api/` calls `fetch`**, and it takes it as an option (`{ fetch?, baseUrl?, timeout? }`,
+- **Only `api/` calls `fetch`** (the shell wraps it once, in `app/api-behind.ts`, and hands it down),
+  and it takes it as an option (`{ fetch?, baseUrl?, timeout? }`,
   default the global `fetch`, the configured base URL and `AbortSignal.timeout`): a spec replays
   without a network nor a wait.
 - **Every request has a deadline**, its body included, sized for that request. A spec checks the
