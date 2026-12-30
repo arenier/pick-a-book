@@ -27,4 +27,5 @@ celle d'[`undici`](undici-force-pour-nx.md), pour un risque très faible.
 
 ## À quel signal la reprendre
 
-La prochaine montée de Nx (`yarn nx migrate`), ou un nouvel avis élevé sur `minimatch`.
+Le prochain rafraîchissement mensuel de `yarn.lock`, pour la copie de `typescript-eslint` ; la prochaine
+montée de Nx (`yarn nx migrate`), pour la sienne ; ou un nouvel avis élevé sur `minimatch`.
