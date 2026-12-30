@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { defineConfig, type Plugin } from 'vitest/config';
 import swc from 'unplugin-swc';
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 
 /**
  * Copies each context's committed Drizzle migrations next to the bundle, where the API applies
@@ -49,6 +50,7 @@ export default defineConfig({
       },
     }),
     copyMigrations(),
+    nxReadySignal(),
   ],
   build: {
     outDir: './dist',
