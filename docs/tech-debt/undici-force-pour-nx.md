@@ -10,14 +10,19 @@ outil de développement, absent de l'image de l'API.
 L'entrée ne vise que `undici@npm:7.29.0`. Quand Nx demandera une autre version, elle ne s'appliquera
 plus, sans erreur ni avertissement : il restera une ligne morte dans `package.json`.
 
+Renovate lit cette entrée comme une dépendance ordinaire. Une alerte sur une autre copie d'`undici` lui a
+fait proposer la 8.12.2 (PR #146), une majeure que Nx ne demande pas. Une règle de
+`.github/renovate.json5` garde donc l'entrée en 7.x.
+
 ## Pourquoi reporté
 
 La correction appartient à Nx. Au 2026-12-30, la 23.3.3 est la version visée et garde la 7.29.0.
 
 ## Ce qu'il faudrait faire
 
-Retirer l'entrée `undici@npm:7.29.0` de `resolutions` et lancer `yarn install`, à condition que Nx
-demande au moins la 7.30.4. Entre la 7.30.1 et la 7.30.3, garder une entrée, sur la nouvelle version.
+Retirer l'entrée `undici@npm:7.29.0` de `resolutions` et la règle `undici` de `.github/renovate.json5`,
+puis lancer `yarn install`, à condition que Nx demande au moins la 7.30.4. Entre la 7.30.1 et la 7.30.3,
+garder une entrée, sur la nouvelle version.
 
 `yarn npm audit` ne suffit pas pour en juger : au 2026-12-30, les avis corrigés par la 7.30.4 sont
 publiés par le dépôt d'`undici`, mais absents de la base d'avis de GitHub, qui dit la 7.30.1 saine.
