@@ -34,4 +34,3 @@ dette, jamais avant.
 | [`photo-gardee-commune-aux-onglets.md`](photo-gardee-commune-aux-onglets.md) | Deux onglets qui gardent une photo pendant la connexion : la seconde écrase la première |
 | [`routine-de-revue-chargee-par-la-pr.md`](routine-de-revue-chargee-par-la-pr.md) | La routine de revue charge d'elle-même le `CLAUDE.md` et les rules de la PR qu'elle relit |
 | [`undici-force-pour-nx.md`](undici-force-pour-nx.md) | `undici` est forcé en 7.30.5 à la place de la version, vulnérable, que demande Nx |
-| [`api-absente-de-docker-compose.md`](api-absente-de-docker-compose.md) | `docker compose up` ne démarre pas l'API : `pino-pretty` manque dans l'image |

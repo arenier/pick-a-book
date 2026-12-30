@@ -1,14 +1,16 @@
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';
 
-import type { NodeEnvironment } from '../config/environment';
 import { buildLoggerOptions } from './logger-options';
 import { aCapturedLog } from './testing/captured-log';
 
 /** A logger built from the options, writing to memory. */
-function aLogger(nodeEnv: NodeEnvironment = 'production') {
+function aLogger() {
   const log = aCapturedLog();
-  const logger = pino(buildLoggerOptions({ nodeEnv, googleCloudProject: undefined }), log.stream);
+  const logger = pino(
+    buildLoggerOptions({ logFormat: 'json', googleCloudProject: undefined }),
+    log.stream,
+  );
 
   return { logger, log };
 }
@@ -111,24 +113,24 @@ describe('buildLoggerOptions, redaction', () => {
   });
 });
 
-describe('buildLoggerOptions, development and production', () => {
-  // A person reads the terminal in development; Cloud Logging reads stdout in production.
-  it('pretty-prints in development', () => {
-    const options = buildLoggerOptions({ nodeEnv: 'development', googleCloudProject: undefined });
+describe('buildLoggerOptions, the two formats', () => {
+  // A person reads the terminal; Cloud Logging reads stdout.
+  it('pretty-prints when asked to', () => {
+    const options = buildLoggerOptions({ logFormat: 'pretty', googleCloudProject: undefined });
 
     expect(options.transport).toMatchObject({ target: 'pino-pretty' });
   });
 
-  it.each(['production', 'test'] as const)('writes raw JSON to stdout in %s', (nodeEnv) => {
-    const options = buildLoggerOptions({ nodeEnv, googleCloudProject: undefined });
+  it('writes raw JSON to stdout otherwise', () => {
+    const options = buildLoggerOptions({ logFormat: 'json', googleCloudProject: undefined });
 
     expect(options.transport).toBeUndefined();
   });
 
   // pino-pretty reads the numeric level to colour a line: mapping it to `severity` there would
   // print a level-less line in the terminal.
-  it('keeps the level readable in development, severity being for Cloud Logging', () => {
-    const options = buildLoggerOptions({ nodeEnv: 'development', googleCloudProject: undefined });
+  it('keeps the level readable when pretty-printing, severity being for Cloud Logging', () => {
+    const options = buildLoggerOptions({ logFormat: 'pretty', googleCloudProject: undefined });
 
     expect(options.formatters?.level).toBeUndefined();
   });

@@ -14,6 +14,9 @@ services:
       dockerfile: docker/api.Dockerfile
     environment:
       NODE_ENV: development
+      # The image leaves the dev dependencies out, `pino-pretty` with them: `pretty`, the default in
+      # development, would stop the API at boot.
+      LOG_FORMAT: json
       PORT: '3000'
       # Local stand-in for the Neon endpoint; production reads this same variable from
       # Secret Manager.

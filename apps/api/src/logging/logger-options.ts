@@ -91,8 +91,8 @@ function pathOf(url: string | undefined): string {
  * The options of the application logger (issue #45): one JSON line per log, in the shape Cloud
  * Logging reads, with what must not leak taken out.
  *
- * - `severity` and `message` are the fields Cloud Logging reads; in development the level stays
- *   readable and `pino-pretty` prints it, a person reading the terminal;
+ * - `severity` and `message` are the fields Cloud Logging reads; in the `pretty` format the level
+ *   stays readable and `pino-pretty` prints it, a person reading the terminal;
  * - what is sensitive — provider keys, credentials, the bytes of a photo — is removed from every
  *   line at any depth, by `redactSensitive`;
  * - the request line keeps the method, the path, the status and the duration — never the
@@ -101,17 +101,15 @@ function pathOf(url: string | undefined): string {
  * - each line of a request carries its trace, when the request brings one.
  */
 export function buildLoggerOptions(
-  environment: Pick<Environment, 'nodeEnv' | 'googleCloudProject'>,
+  environment: Pick<Environment, 'logFormat' | 'googleCloudProject'>,
 ): Options {
-  const development = environment.nodeEnv === 'development';
+  const pretty = environment.logFormat === 'pretty';
 
   return {
     messageKey: 'message',
     timestamp: stdTimeFunctions.isoTime,
     formatters: {
-      ...(development
-        ? {}
-        : { level: (label: string) => ({ severity: SEVERITY[label] ?? 'DEFAULT' }) }),
+      ...(pretty ? {} : { level: (label: string) => ({ severity: SEVERITY[label] ?? 'DEFAULT' }) }),
       log: shaped,
     },
     serializers: {
@@ -128,6 +126,6 @@ export function buildLoggerOptions(
       return withoutError;
     },
     customProps: (request: IncomingMessage) => traceOf(request, environment.googleCloudProject),
-    ...(development ? { transport: { target: 'pino-pretty' } } : {}),
+    ...(pretty ? { transport: { target: 'pino-pretty' } } : {}),
   };
 }
