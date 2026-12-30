@@ -12,7 +12,13 @@ plus, sans erreur ni avertissement : il restera une ligne morte dans `package.js
 
 Renovate lit cette entrée comme une dépendance ordinaire. Une alerte sur une autre copie d'`undici` lui a
 fait proposer la 8.12.2 (PR #146), une majeure que Nx ne demande pas. Une règle de
-`.github/renovate.json5` garde donc l'entrée en 7.x.
+`.github/renovate.json5` garde donc l'entrée en 7.x, avec deux limites, vues en rejouant Renovate 45.60.1
+à blanc :
+
+- tant qu'une alerte corrigée en 8.x est ouverte sur une autre copie, Renovate ne propose **rien** pour
+  l'entrée, pas même un correctif 7.x : la ligne 7 se suit alors à la main ;
+- si la version forcée a elle-même une faille connue d'OSV au même moment, la majeure revient : ne pas la
+  fusionner, et prendre à la main le correctif 7.x.
 
 ## Pourquoi reporté
 
@@ -29,4 +35,5 @@ publiés par le dépôt d'`undici`, mais absents de la base d'avis de GitHub, qu
 
 ## À quel signal la reprendre
 
-La prochaine montée de Nx (`yarn nx migrate`).
+La prochaine montée de Nx (`yarn nx migrate`), une nouvelle faille publiée par le dépôt d'`undici` pour la
+ligne 7, ou une PR de Renovate qui passe cette entrée en 8.x.
