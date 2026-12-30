@@ -1,3 +1,5 @@
+// Types `import.meta.dirname` for oxlint: nothing this file imports brings the Node types.
+/// <reference types="node" />
 import nx from '@nx/eslint-plugin';
 import oxlint from 'eslint-plugin-oxlint';
 
