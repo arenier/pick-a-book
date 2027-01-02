@@ -10,7 +10,7 @@
       "source": { "source": "github", "repo": "arenier/claude-skills" }
     },
     "impeccable": {
-      "source": { "source": "github", "repo": "pbakaus/impeccable", "ref": "skill-v4.8.0" }
+      "source": { "source": "github", "repo": "pbakaus/impeccable", "ref": "skill-v4.13.21" }
     }
   },
   "enabledPlugins": {

@@ -7,7 +7,7 @@
 FROM node:26.15.1-bookworm-slim
 WORKDIR /app
 
-RUN npm install -g @yarnpkg/cli-dist@4.18.0
+RUN npm install -g @yarnpkg/cli-dist@4.19.0
 
 # Every workspace manifest, as in docker/api.Dockerfile: a member missing here makes Yarn
 # resolve a different graph than yarn.lock, and `--immutable` fails. CI checks the list.
