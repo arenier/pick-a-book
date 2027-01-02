@@ -10,7 +10,7 @@ WORKDIR /app
 
 # Yarn 4: `yarn` on npm is Yarn Classic, the modern line is @yarnpkg/cli-dist.
 # Node 26 no longer ships Corepack, so the `packageManager` field is not enough here.
-RUN npm install -g @yarnpkg/cli-dist@4.18.0
+RUN npm install -g @yarnpkg/cli-dist@4.19.0
 
 # One COPY per workspace manifest, so `yarn install` lands in its own layer — rebuilt when a
 # manifest changes, not on every source edit. This list must mirror EVERY workspace member (the

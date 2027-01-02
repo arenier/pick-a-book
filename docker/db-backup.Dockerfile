@@ -11,7 +11,7 @@ FROM node:26.15.1-bookworm-slim AS node
 FROM node AS build
 WORKDIR /app
 
-RUN npm install -g @yarnpkg/cli-dist@4.18.0
+RUN npm install -g @yarnpkg/cli-dist@4.19.0
 
 # Every workspace manifest, as in docker/api.Dockerfile — the list must mirror the root
 # package.json globs, or `yarn install --immutable` resolves a different graph.
@@ -48,7 +48,7 @@ RUN yarn workspaces focus @pick-a-book/db-backup --production \
 # The official Postgres image rather than Node's: it ships pg_dump and pg_restore of exactly
 # the pinned version, where Debian's own postgresql-client would lag behind. Same Debian
 # release (bookworm) as the Node image, so its node binary runs here as is.
-FROM postgres:18.6-bookworm AS runtime
+FROM postgres:18.7-bookworm AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PATH="/usr/lib/postgresql/${PG_MAJOR}/bin:${PATH}"

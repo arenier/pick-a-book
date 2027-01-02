@@ -146,9 +146,9 @@ jobs:
           ref: ${{ needs.freeze.outputs.infra_sha }}
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.9.15 # as in ci.yml
+          version: 2026.12.19 # as in ci.yml
           install_args: terraform
 
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
@@ -243,9 +243,9 @@ jobs:
           ref: ${{ needs.freeze.outputs.infra_sha }}
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.9.15 # as in ci.yml
+          version: 2026.12.19 # as in ci.yml
           install_args: terraform
 
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
@@ -333,9 +333,9 @@ jobs:
           ref: ${{ needs.freeze.outputs.sha }}
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.9.15 # as in ci.yml
+          version: 2026.12.19 # as in ci.yml
           install_args: node npm:@yarnpkg/cli-dist
 
       - name: Install dependencies
@@ -404,9 +404,9 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.9.15 # as in ci.yml
+          version: 2026.12.19 # as in ci.yml
           install_args: node
 
       # One folder per artifact: front/, moved/, publisher/.
@@ -475,9 +475,9 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.9.15 # as in ci.yml
+          version: 2026.12.19 # as in ci.yml
           install_args: node
 
       # One folder per artifact: front/, moved/, publisher/.
